@@ -1,0 +1,33 @@
+group,epoch,reference,metric,value,ci90_low,ci90_high,unit,n,n_of,data_kind,causal_use
+Group A,baseline,,n18.optimal_pause_fraction.observed,0.100052938062,,,1,1889,steps,in_silico,"conditional on an intermittent search that detects only while paused, each pause at a new place"
+Group A,baseline,,n18.optimal_pause_fraction.mean_run,10.5590062112,,,min,1889,steps,in_silico,"conditional on an intermittent search that detects only while paused, each pause at a new place"
+Group A,baseline,,n18.optimal_pause_fraction.detection_rate_if_best,7.66215951401,,,1/min,1889,steps,in_silico,"conditional on an intermittent search that detects only while paused, each pause at a new place"
+Group A,post,,n18.optimal_pause_fraction.observed,0.0999452354874,,,1,3652,steps,in_silico,"conditional on an intermittent search that detects only while paused, each pause at a new place"
+Group A,post,,n18.optimal_pause_fraction.mean_run,10.1450617284,,,min,3652,steps,in_silico,"conditional on an intermittent search that detects only while paused, each pause at a new place"
+Group A,post,,n18.optimal_pause_fraction.detection_rate_if_best,7.99390504785,,,1/min,3652,steps,in_silico,"conditional on an intermittent search that detects only while paused, each pause at a new place"
+Group B,baseline,,n18.optimal_pause_fraction.observed,0.111111111111,,,1,1908,steps,in_silico,"conditional on an intermittent search that detects only while paused, each pause at a new place"
+Group B,baseline,,n18.optimal_pause_fraction.mean_run,9.21739130435,,,min,1908,steps,in_silico,"conditional on an intermittent search that detects only while paused, each pause at a new place"
+Group B,baseline,,n18.optimal_pause_fraction.detection_rate_if_best,6.94339622642,,,1/min,1908,steps,in_silico,"conditional on an intermittent search that detects only while paused, each pause at a new place"
+Group B,post,,n18.optimal_pause_fraction.observed,0.106091518508,,,1,3431,steps,in_silico,"conditional on an intermittent search that detects only while paused, each pause at a new place"
+Group B,post,,n18.optimal_pause_fraction.mean_run,9.86173633441,,,min,3431,steps,in_silico,"conditional on an intermittent search that detects only while paused, each pause at a new place"
+Group B,post,,n18.optimal_pause_fraction.detection_rate_if_best,7.19898713923,,,1/min,3431,steps,in_silico,"conditional on an intermittent search that detects only while paused, each pause at a new place"
+Group A,post,lesion,n19.control_gain.signed,0.119696336282,-0.0439103682643,0.151344832136,um/min,36,tracks,in_silico,conditional on a linear time-invariant response to a step of the stimulus at the event
+Group A,post,lesion,n19.control_gain,0.119696336282,0.0275218939274,0.151344832136,um/min,36,tracks,in_silico,conditional on a linear time-invariant response to a step of the stimulus at the event
+Group A,post,lesion,n19.bandwidth,,,,1/min,36,tracks,in_silico,conditional on a linear time-invariant response to a step of the stimulus at the event
+Group A,post,lesion,n19.response_delay,0,0,5,min,36,tracks,in_silico,conditional on a linear time-invariant response to a step of the stimulus at the event
+Group A,post,lesion,n19.integral_feedback_signature.steady_share,0.376580617904,-0.263349339137,0.472552859957,1,36,tracks,in_silico,conditional on a linear time-invariant response to a step of the stimulus at the event
+Group A,post,lesion,n19.integral_feedback_signature.adaptation_time,1,1,128,min,36,tracks,in_silico,conditional on a linear time-invariant response to a step of the stimulus at the event
+Group A,post,lesion,n19.stability_margin.loop_rate,-0.00246395479702,-0.00293163137382,-0.00203852727277,1/min,36,tracks,in_silico,conditional on a proportional feedback on the range with one delay
+Group A,post,lesion,n19.stability_margin.loop_delay,4.5,4.45,5.5,min,36,tracks,in_silico,conditional on a proportional feedback on the range with one delay
+Group A,post,lesion,n19.stability_margin.phase,,,,rad,36,tracks,in_silico,conditional on a proportional feedback on the range with one delay
+Group A,post,lesion,n19.stability_margin.gain,,,,1,36,tracks,in_silico,conditional on a proportional feedback on the range with one delay
+Group B,post,lesion,n19.control_gain.signed,0.0442425225678,-0.0313640609388,0.083832300596,um/min,36,tracks,in_silico,conditional on a linear time-invariant response to a step of the stimulus at the event
+Group B,post,lesion,n19.control_gain,0.0442425225678,0.00869572141887,0.0858252646243,um/min,36,tracks,in_silico,conditional on a linear time-invariant response to a step of the stimulus at the event
+Group B,post,lesion,n19.bandwidth,0.177884550739,0.0677984545361,0.355799891735,1/min,36,tracks,in_silico,conditional on a linear time-invariant response to a step of the stimulus at the event
+Group B,post,lesion,n19.response_delay,0,0,8,min,36,tracks,in_silico,conditional on a linear time-invariant response to a step of the stimulus at the event
+Group B,post,lesion,n19.integral_feedback_signature.steady_share,0.128633771695,-0.107840284645,0.181257054229,1,36,tracks,in_silico,conditional on a linear time-invariant response to a step of the stimulus at the event
+Group B,post,lesion,n19.integral_feedback_signature.adaptation_time,16,4,32,min,36,tracks,in_silico,conditional on a linear time-invariant response to a step of the stimulus at the event
+Group B,post,lesion,n19.stability_margin.loop_rate,-0.00202624095362,-0.00300804681285,-0.000695920225702,1/min,36,tracks,in_silico,conditional on a proportional feedback on the range with one delay
+Group B,post,lesion,n19.stability_margin.loop_delay,2.5,1.5,4.5,min,36,tracks,in_silico,conditional on a proportional feedback on the range with one delay
+Group B,post,lesion,n19.stability_margin.phase,,,,rad,36,tracks,in_silico,conditional on a proportional feedback on the range with one delay
+Group B,post,lesion,n19.stability_margin.gain,,,,1,36,tracks,in_silico,conditional on a proportional feedback on the range with one delay

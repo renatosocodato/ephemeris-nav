@@ -1,0 +1,9 @@
+"label","metric","reference","epoch","contrast","hedges_g","g_ci90_low","g_ci90_high","n_first","n_second"
+"Radius of gyration","n2.radius_of_gyration","","post","Group B minus Group A",-0.225865567642,-0.623383769541,0.163892021169,36,36
+"Mean speed","n3.mean_speed","","post","Group B minus Group A",0.0551840392331,-0.324712615216,0.454034042464,36,36
+"Pause fraction","n3.pause_fraction","","post","Group B minus Group A",0.202700742002,-0.174517024395,0.640665104641,36,36
+"CV of speed","n3.speed_cv","","post","Group B minus Group A",0.113584182725,-0.29643771155,0.489455841873,36,36
+"Radial persistence","n4.radial_persistence","soma","post","Group B minus Group A",-0.294585205798,-0.681359489832,0.0756947345236,36,36
+"Zero radial rate","n4.zero_rate_fraction","soma","post","Group B minus Group A",0.0994213707028,-0.261268789868,0.654015601113,36,36
+"Approach to lesion","n6.approach_rate","lesion","post","Group B minus Group A",-0.25927687765,-0.682873305785,0.11630424674,36,36
+"Taxis index","n6.taxis_index","lesion","post","Group B minus Group A",-0.171580746514,-0.569043341156,0.209637442919,36,36

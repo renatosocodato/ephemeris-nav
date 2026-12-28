@@ -1,0 +1,97 @@
+"panel","group","angle_deg","steps","relative"
+"bearing to lesion, post","Group A",0,203,1.28837762792543
+"bearing to lesion, post","Group A",22.5,247,1.56763189210631
+"bearing to lesion, post","Group A",45,183,1.16144387147957
+"bearing to lesion, post","Group A",67.5,198,1.25664418881396
+"bearing to lesion, post","Group A",90,137,0.869496231654106
+"bearing to lesion, post","Group A",112.5,131,0.831416104720349
+"bearing to lesion, post","Group A",135,93,0.590241967473225
+"bearing to lesion, post","Group A",157.5,108,0.685442284807616
+"bearing to lesion, post","Group A",180,120,0.761602538675129
+"bearing to lesion, post","Group A",202.5,145,0.920269734232447
+"bearing to lesion, post","Group A",225,130,0.825069416898056
+"bearing to lesion, post","Group A",247.5,152,0.964696548988497
+"bearing to lesion, post","Group A",270,164,1.04085680285601
+"bearing to lesion, post","Group A",292.5,167,1.05989686632289
+"bearing to lesion, post","Group A",315,167,1.05989686632289
+"bearing to lesion, post","Group A",337.5,176,1.11701705672352
+"heading, baseline","Group A",0,73,0.981512605042017
+"heading, baseline","Group A",22.5,87,1.16974789915966
+"heading, baseline","Group A",45,69,0.927731092436975
+"heading, baseline","Group A",67.5,76,1.0218487394958
+"heading, baseline","Group A",90,72,0.968067226890756
+"heading, baseline","Group A",112.5,64,0.860504201680672
+"heading, baseline","Group A",135,67,0.900840336134454
+"heading, baseline","Group A",157.5,74,0.994957983193277
+"heading, baseline","Group A",180,65,0.873949579831933
+"heading, baseline","Group A",202.5,84,1.12941176470588
+"heading, baseline","Group A",225,59,0.79327731092437
+"heading, baseline","Group A",247.5,96,1.29075630252101
+"heading, baseline","Group A",270,66,0.887394957983193
+"heading, baseline","Group A",292.5,78,1.04873949579832
+"heading, baseline","Group A",315,56,0.752941176470588
+"heading, baseline","Group A",337.5,104,1.39831932773109
+"heading, post","Group A",0,136,0.863149543831813
+"heading, post","Group A",22.5,166,1.0535501785006
+"heading, post","Group A",45,136,0.863149543831813
+"heading, post","Group A",67.5,210,1.33280444268148
+"heading, post","Group A",90,151,0.958349861166204
+"heading, post","Group A",112.5,170,1.07893692978977
+"heading, post","Group A",135,139,0.882189607298691
+"heading, post","Group A",157.5,177,1.12336374454582
+"heading, post","Group A",180,139,0.882189607298691
+"heading, post","Group A",202.5,144,0.913923046410155
+"heading, post","Group A",225,139,0.882189607298691
+"heading, post","Group A",247.5,176,1.11701705672352
+"heading, post","Group A",270,158,1.00277667592225
+"heading, post","Group A",292.5,167,1.05989686632289
+"heading, post","Group A",315,146,0.92661642205474
+"heading, post","Group A",337.5,167,1.05989686632289
+"bearing to lesion, post","Group B",0,194,1.31302876480541
+"bearing to lesion, post","Group B",22.5,156,1.05583756345178
+"bearing to lesion, post","Group B",45,182,1.23181049069374
+"bearing to lesion, post","Group B",67.5,161,1.08967851099831
+"bearing to lesion, post","Group B",90,142,0.961082910321489
+"bearing to lesion, post","Group B",112.5,122,0.825719120135364
+"bearing to lesion, post","Group B",135,128,0.866328257191201
+"bearing to lesion, post","Group B",157.5,130,0.879864636209814
+"bearing to lesion, post","Group B",180,135,0.913705583756345
+"bearing to lesion, post","Group B",202.5,130,0.879864636209814
+"bearing to lesion, post","Group B",225,134,0.906937394247039
+"bearing to lesion, post","Group B",247.5,124,0.839255499153976
+"bearing to lesion, post","Group B",270,134,0.906937394247039
+"bearing to lesion, post","Group B",292.5,139,0.94077834179357
+"bearing to lesion, post","Group B",315,165,1.11675126903553
+"bearing to lesion, post","Group B",337.5,188,1.27241962774958
+"heading, baseline","Group B",0,77,0.974683544303797
+"heading, baseline","Group B",22.5,92,1.16455696202532
+"heading, baseline","Group B",45,85,1.07594936708861
+"heading, baseline","Group B",67.5,97,1.22784810126582
+"heading, baseline","Group B",90,58,0.734177215189873
+"heading, baseline","Group B",112.5,72,0.911392405063291
+"heading, baseline","Group B",135,74,0.936708860759494
+"heading, baseline","Group B",157.5,90,1.13924050632911
+"heading, baseline","Group B",180,69,0.873417721518987
+"heading, baseline","Group B",202.5,87,1.10126582278481
+"heading, baseline","Group B",225,75,0.949367088607595
+"heading, baseline","Group B",247.5,100,1.26582278481013
+"heading, baseline","Group B",270,63,0.79746835443038
+"heading, baseline","Group B",292.5,77,0.974683544303797
+"heading, baseline","Group B",315,66,0.835443037974684
+"heading, baseline","Group B",337.5,82,1.0379746835443
+"heading, post","Group B",0,147,0.99492385786802
+"heading, post","Group B",22.5,169,1.14382402707276
+"heading, post","Group B",45,157,1.06260575296108
+"heading, post","Group B",67.5,152,1.02876480541455
+"heading, post","Group B",90,132,0.893401015228426
+"heading, post","Group B",112.5,147,0.99492385786802
+"heading, post","Group B",135,141,0.954314720812183
+"heading, post","Group B",157.5,165,1.11675126903553
+"heading, post","Group B",180,131,0.88663282571912
+"heading, post","Group B",202.5,200,1.35363790186125
+"heading, post","Group B",225,151,1.02199661590525
+"heading, post","Group B",247.5,153,1.03553299492386
+"heading, post","Group B",270,117,0.791878172588833
+"heading, post","Group B",292.5,121,0.818950930626058
+"heading, post","Group B",315,135,0.913705583756345
+"heading, post","Group B",337.5,146,0.988155668358714

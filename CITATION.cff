@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it with these metadata."
+title: "NAVIGATOR-Ephemeris: physics and statistics of tracked trajectories"
+type: software
+version: 0.1.0-rc3
+date-released: '2026-12-25'
+license: Apache-2.0
+repository-code: https://github.com/renatosocodato/ephemeris-nav
+url: https://pypi.org/project/ephemeris-nav/
+abstract: >-
+  Turns tracked positions of cells, organelles or cell protrusions into one self-describing bundle: metrics of motion with 90% intervals,
+  contrasts between groups, readings through models, figures and reports, with a statement of what the design can resolve. Three engines, in
+  Python, R and Julia, are written from one specification and compared value by value.
+keywords: [trajectory analysis, single-particle tracking, cell motility, microscopy, biophysics]
+authors:
+  - family-names: Socodato
+    given-names: Renato

@@ -1,0 +1,13 @@
+variant,frame_interval,sigma,n_tracks,replicates,correct,called_polymerisation,called_supply,called_load,called_none,data_kind,causal_use
+polymerisation,1,0,5,100,0.97,0.97,0.03,0,0,in_silico,resolution of the rung-3 variants; conditional on the rung-3 model and the twin
+polymerisation,1,0,10,100,0.99,0.99,0.01,0,0,in_silico,resolution of the rung-3 variants; conditional on the rung-3 model and the twin
+polymerisation,1,0,20,100,0.99,0.99,0.01,0,0,in_silico,resolution of the rung-3 variants; conditional on the rung-3 model and the twin
+polymerisation,1,0,40,100,1,1,0,0,0,in_silico,resolution of the rung-3 variants; conditional on the rung-3 model and the twin
+supply,1,0,5,100,0.8,0,0.8,0.2,0,in_silico,resolution of the rung-3 variants; conditional on the rung-3 model and the twin
+supply,1,0,10,100,0.99,0,0.99,0.01,0,in_silico,resolution of the rung-3 variants; conditional on the rung-3 model and the twin
+supply,1,0,20,100,1,0,1,0,0,in_silico,resolution of the rung-3 variants; conditional on the rung-3 model and the twin
+supply,1,0,40,100,1,0,1,0,0,in_silico,resolution of the rung-3 variants; conditional on the rung-3 model and the twin
+load,1,0,5,100,0.91,0,0.09,0.91,0,in_silico,resolution of the rung-3 variants; conditional on the rung-3 model and the twin
+load,1,0,10,100,0.96,0,0.04,0.96,0,in_silico,resolution of the rung-3 variants; conditional on the rung-3 model and the twin
+load,1,0,20,100,0.98,0,0.02,0.98,0,in_silico,resolution of the rung-3 variants; conditional on the rung-3 model and the twin
+load,1,0,40,100,1,0,0,1,0,in_silico,resolution of the rung-3 variants; conditional on the rung-3 model and the twin

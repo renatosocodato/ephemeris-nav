@@ -1,0 +1,51 @@
+# Physical constants of the cross-level invariants (python/ephemeris_nav/invariants.py) and of the bridge cards (python/ephemeris_nav/physical.py),
+# with their R and Julia ports, which read the copy spec/physics.json written by tools/check_spec.py. Each value carries its range and the entry of spec/verification.yaml (by card) or the reference that supports it.
+# A data set may override any value under acquisition.physics in its metadata; the override is recorded in the invariants table.
+# Lengths in um, forces in pN, energies in k_B*T unless stated.
+
+constants:
+  kT_pN_nm:            {value: 4.1,    range: [4.1, 4.3],   unit: pN nm, source: "k_B*T at 25 to 37 C; spec/verification.yaml, n8.ratchet_load (k_B*T/delta = 1.52 pN at 25 C)"}
+  delta_um:            {value: 0.0027, range: [0.0027, 0.00276], unit: um, source: "rise per actin subunit; spec/verification.yaml, n8.subunit_addition_rate"}
+  atp_free_energy_kT:  {value: 20.0,   range: [18.0, 25.0], unit: k_B*T, source: "free energy of ATP hydrolysis in cells, about 50 to 60 kJ/mol; Milo and Phillips 2015, Cell Biology by the Numbers, Garland Science, doi 10.1201/9780429258770"}
+  persistence_length_um: {value: 17.0, range: [9.0, 18.0], unit: um, source: "actin filament; spec/verification.yaml, n17.buckling_length (Gittes et al. 1993)"}
+  bundle_moment:       {value: weak,   choices: [weak, tight], source: "I(N) = N (weak cross-linking) or 0.5*N^2 (tight); spec/verification.yaml, n17.buckling_length"}
+  heading_sectors:     {value: 8,      unit: count, source: "sectors of heading and target direction for the plug-in mutual information (Miller-Madow correction)"}
+
+  # Bridge cards (levels N7, N8, N11, N17, N18, N20). Times in minutes, concentrations in uM.
+  kon_per_uM_min:      {value: 696.0,  range: [444.0, 696.0], unit: 1/(uM min), source: "barbed end, Mg-ATP-actin, 11.6 per uM per s; spec/verification.yaml, n8.implied_monomer_concentration (Pollard 1986; Kuhn and Pollard 2005 for the lower value)"}
+  koff_per_min:        {value: 84.0,   range: [53.4, 84.0], unit: 1/min, source: "barbed end, 1.4 per s; the same entry"}
+  critical_uM:         {value: 0.12,   unit: uM, source: "critical concentration of the barbed end; the same entry"}
+  linear_limit_uM:     {value: 20.0,   unit: uM, source: "the linear elongation law is validated up to about 20 uM; the same entry"}
+  free_actin_uM:       {value: 10.0,   range: [1.0, 150.0], unit: uM, source: "ASSUMPTION, not measured in microglia: polymerisable monomer. G-actin in lamellipodia is about 150 uM (Koestler et al. 2009, PLoS ONE 4:e4810, doi 10.1371/journal.pone.0004810), most of it held in a non-polymerisable reserve (Raz-Ben Aroush et al. 2017, Curr. Biol. 27:2963, doi 10.1016/j.cub.2017.08.066). A tenfold change moves a load by 3.5 pN per filament"}
+  microtubule_um_min:  {value: 16.0,   range: [12.0, 20.0], unit: um/min, source: "plus-end growth in cultured cells; spec/verification.yaml, n8.rate_limiting_polymer (Shelden and Wadsworth 1993)"}
+  kcap_per_uM_min:     {value: 270.0,  range: [180.0, 360.0], unit: 1/(uM min), source: "capping protein on barbed ends, 3 to 6 per uM per s; spec/verification.yaml, n8.catastrophe_capping_ratio"}
+  capping_protein_uM:  {value: 1.5,    range: [1.0, 2.0], unit: uM, source: "free capper in intact neutrophils; DiNubile et al. 1995, Mol. Biol. Cell 6:1659, doi 10.1091/mbc.6.12.1659"}
+  gtpase_cycle_min:    {value: 1.667,  range: [0.167, 1.667], unit: min, source: "Cdc42 and Rho activity in cells: pulses of about 10 s to protrusion cycles of 100 s and more; spec/verification.yaml, n8.pause_gtpase_ratio. No measurement in microglia"}
+  filaments_per_tip:   {value: 1.0,    unit: count, source: "one filament: costs are the least the model allows and scale with the number"}
+  load_sharing:        {value: 1.0,    range: [0.1, 1.0], unit: "1", source: "1 for equal sharing, 1/N for none; spec/verification.yaml, n8.ratchet_load"}
+  viscosity_mPa_s:     {value: 0.85,   range: [0.7, 1.0], unit: mPa s, source: "cerebrospinal fluid at 37 C; Bloomfield, Johnston and Bilston 1998, Pediatr. Neurosurg. 28:246, doi 10.1159/000028659"}
+  tip_radius_um:       {value: 0.36,   range: [0.1, 0.5], unit: um, source: "ASSUMPTION: radius of a circle with the cross-section of a microglial process, about 0.4 um2 in electron micrographs (El Hajj et al. 2019, J. Neuroinflammation 16:87, doi 10.1186/s12974-019-1473-9, read from a summary of its Table 3, the table itself not opened)"}
+  density_kg_m3:       {value: 1000.0, unit: kg/m3, source: "water"}
+  bending_pN_um:       {value: 0.27,   unit: pN um, source: "membrane tube of a neuronal growth cone, 2.7e-19 N m; Hochmuth et al. 1996, Biophys. J. 70:358, doi 10.1016/S0006-3495(96)79577-2"}
+  tension_pN_um:       {value: 3.0,    unit: pN/um, source: "apparent tension of the same tubes, 0.003 mN/m; the same paper"}
+  tube_force_pN:       {value: 63.0,   range: [8.0, 63.0], unit: pN, source: "force that holds a membrane tube on resting cultured microglia; spec/verification.yaml, n17.membrane_tension_load (Pontes et al. 2013); 8 pN on growth cones"}
+  actin_diffusion_um2_min: {value: 120.0, unit: um2/min, source: "G-actin in the protruding region of a cell, about 2 um2/s; Appalabhotla, Butler and Bear 2023, Biophys. J. 122:3816, doi 10.1016/j.bpj.2023.08.022"}
+  cue_uM:              {value: null,   unit: uM, source: "concentration of the cue at the tip: declared by the data set, no default"}
+  cue_diffusion_um2_min: {value: null, unit: um2/min, source: "diffusion of the cue: declared, no default"}
+  cue_gradient_per_um: {value: null,   unit: 1/um, source: "relative gradient of the cue (gradient / concentration): declared, no default"}
+  sensing_time_min:    {value: null,   unit: min, source: "integration time of the sensor: declared, no default"}
+
+# Statements of the invariants that are not a single constant
+statements:
+  energy_covers_dissipation: "ATP supply implied by growth (outward advance / delta * N filaments * free energy per ATP) is at least the dissipation bound of the thermodynamic uncertainty relation on the radial current; spec/verification.yaml, n7.entropy_production_bound"
+  information_within_cost: "the rate at which heading carries information on the target direction does not exceed the dissipation rate divided by k_B*T*ln 2; Barato, Hartich and Seifert 2014, New J. Phys. 16:103024, doi 10.1088/1367-2630/16/10/103024; Parrondo, Horowitz and Sagawa 2015, Nat. Phys. 11:131, doi 10.1038/nphys3230"
+
+# Values of the fitted models that the invariants read back. They are the fixed values of each model (python/ephemeris_nav/filaments.py
+# FIXED, python/ephemeris_nav/sbi.py RUNGS); a conformance test checks that they agree.
+model_constants:
+  rung7: {kon_per_min: 600.0, koff_per_min: 10.0, source: "python/ephemeris_nav/filaments.py FIXED: free elongation and depolymerisation of one filament"}
+  rung5: {rho: 1.0, r_base_um: 5.0, source: "python/ephemeris_nav/sbi.py RUNGS[5]['base']: polymer per unit length and the range at zero tip length"}
+
+# What a statement needs before it is coded; a check whose formula awaits this stays not computable, with the reason.
+pending:
+  sensing_within_physics: "the concentration, diffusion and relative gradient of the cue and the integration time are not declared under acquisition.physics (cue_uM, cue_diffusion_um2_min, cue_gradient_per_um, sensing_time_min)"

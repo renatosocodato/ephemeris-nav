@@ -1,0 +1,3 @@
+dataset_id,track_id,unit_id,subject_id,role,scope,label_original
+circle,B_soma,U1,S1,reference:soma,unit,B_soma
+circle,B_tip,U1,S1,tip,track,B_tip

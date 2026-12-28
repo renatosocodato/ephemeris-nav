@@ -1,0 +1,123 @@
+[
+ {
+  "landscape": "declared_groups",
+  "key": {
+   "group": "G",
+   "epoch": "post",
+   "reference": "lesion",
+   "metric": "n6.capture_probability"
+  },
+  "column": "value",
+  "value": 0.5
+ },
+ {
+  "landscape": "declared_groups",
+  "key": {
+   "group": "G",
+   "epoch": "post",
+   "reference": "lesion",
+   "metric": "n6.first_passage_time.median"
+  },
+  "column": "value",
+  "value": 5.0
+ },
+ {
+  "landscape": "declared_tracks",
+  "key": {
+   "track_id": "V_tip",
+   "epoch": "post",
+   "reference": "lesion"
+  },
+  "column": "first_passage_time",
+  "value": 5.0
+ },
+ {
+  "landscape": "declared_tracks",
+  "key": {
+   "track_id": "V_zig",
+   "epoch": "post",
+   "reference": "lesion"
+  },
+  "column": "first_passage_time",
+  "value": null
+ },
+ {
+  "landscape": "physical_groups",
+  "key": {
+   "group": "G",
+   "epoch": "post",
+   "reference": "lesion",
+   "metric": "n11.sensing_limit_ratio"
+  },
+  "column": "value",
+  "value": 1.3220975657578293
+ },
+ {
+  "landscape": "signalling_tracks",
+  "key": {
+   "track_id": "V_tip"
+  },
+  "column": "rise_time",
+  "value": 8.0
+ },
+ {
+  "landscape": "signalling_tracks",
+  "key": {
+   "track_id": "V_tip"
+  },
+  "column": "onset",
+  "value": 5.0
+ },
+ {
+  "landscape": "ensemble_maps",
+  "key": {
+   "metric": "n10.response_surface",
+   "group": "G",
+   "epoch": "post",
+   "reference": "lesion",
+   "bin1": 2,
+   "bin2": 0
+  },
+  "column": "value",
+  "value": 1.0
+ },
+ {
+  "landscape": "ensemble_maps",
+  "key": {
+   "metric": "n10.response_surface",
+   "group": "G",
+   "epoch": "post",
+   "reference": "lesion",
+   "bin1": 2,
+   "bin2": 0
+  },
+  "column": "n",
+  "value": 1
+ },
+ {
+  "landscape": "ensemble_maps",
+  "key": {
+   "metric": "n10.response_surface",
+   "group": "G",
+   "epoch": "post",
+   "reference": "lesion",
+   "bin1": 1,
+   "bin2": 0
+  },
+  "column": "value",
+  "value": 1.0
+ },
+ {
+  "landscape": "ensemble_maps",
+  "key": {
+   "metric": "n10.response_surface",
+   "group": "G",
+   "epoch": "post",
+   "reference": "lesion",
+   "bin1": 1,
+   "bin2": 0
+  },
+  "column": "n",
+  "value": 9
+ }
+]

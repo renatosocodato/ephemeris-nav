@@ -1,0 +1,142 @@
+[
+ {
+  "track_id": "D_tip",
+  "epoch": "baseline",
+  "reference": "",
+  "metric": "n2.path_length",
+  "value": 2.0
+ },
+ {
+  "track_id": "D_tip",
+  "epoch": "baseline",
+  "reference": "",
+  "metric": "n3.mean_speed",
+  "value": 1.0
+ },
+ {
+  "track_id": "D_tip",
+  "epoch": "post",
+  "reference": "",
+  "metric": "n2.path_length",
+  "value": 2.0
+ },
+ {
+  "track_id": "D_tip",
+  "epoch": "post",
+  "reference": "",
+  "metric": "n3.mean_speed",
+  "value": 1.0
+ },
+ {
+  "track_id": "D_tip",
+  "epoch": "baseline",
+  "reference": "soma",
+  "metric": "n6.approach_rate",
+  "value": -1.0
+ },
+ {
+  "track_id": "D_tip",
+  "epoch": "post",
+  "reference": "soma",
+  "metric": "n6.approach_rate",
+  "value": -1.0
+ },
+ {
+  "track_id": "D_tip",
+  "epoch": "post",
+  "reference": "soma",
+  "metric": "n6.taxis_index",
+  "value": -1.0
+ },
+ {
+  "track_id": "D_tip",
+  "epoch": "post",
+  "reference": "lesion",
+  "metric": "n6.approach_rate",
+  "value": 1.0
+ },
+ {
+  "track_id": "D_tip",
+  "epoch": "post",
+  "reference": "lesion",
+  "metric": "n6.taxis_index",
+  "value": 1.0
+ },
+ {
+  "track_id": "D_tip",
+  "epoch": "post",
+  "reference": "lesion",
+  "metric": "n6.chemotactic_index",
+  "value": 1.0
+ },
+ {
+  "track_id": "D_tip",
+  "epoch": "post",
+  "reference": "lesion",
+  "metric": "n4.growth_velocity",
+  "value": null
+ },
+ {
+  "track_id": "D_tip",
+  "epoch": "post",
+  "reference": "lesion",
+  "metric": "n4.shrink_velocity",
+  "value": 1.0
+ },
+ {
+  "track_id": "D_tip",
+  "epoch": "post",
+  "reference": "lesion",
+  "metric": "n4.radial_persistence",
+  "value": 1.0
+ },
+ {
+  "track_id": "D_tip",
+  "epoch": "post",
+  "reference": "soma>lesion",
+  "metric": "n6.axis_projected_velocity",
+  "value": 1.0
+ },
+ {
+  "track_id": "D_tip",
+  "epoch": "post",
+  "reference": "soma>lesion",
+  "metric": "n6.off_axis_rate",
+  "value": 0.0
+ },
+ {
+  "track_id": "D_tip",
+  "epoch": "post",
+  "reference": "soma>lesion",
+  "metric": "n6.tug_of_war_index",
+  "value": 0.0
+ },
+ {
+  "track_id": "D_tip",
+  "epoch": "post",
+  "reference": "lesion",
+  "metric": "n6.commitment_time",
+  "value": 1.0
+ },
+ {
+  "track_id": "D_tip",
+  "epoch": "post",
+  "reference": "lesion",
+  "metric": "n20.peclet_number",
+  "value": null
+ },
+ {
+  "track_id": "D_tip",
+  "epoch": "post",
+  "reference": "",
+  "metric": "n12.response_gain",
+  "value": 0.0
+ },
+ {
+  "track_id": "D_tip",
+  "epoch": "post",
+  "reference": "",
+  "metric": "n12.response_latency",
+  "value": null
+ }
+]

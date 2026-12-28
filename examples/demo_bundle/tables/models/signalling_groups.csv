@@ -1,0 +1,3 @@
+group,epoch,reference,n_responsive,n_tips,D_cue,D_cue_ci90_low,D_cue_ci90_high,delay,onset_distance_exponent,median_adaptation_index,data_kind,causal_use
+Group A,post,lesion,24,36,985.9141924,31.6171646198,1355.88972753,40.1689169595,-0.107739364818,0.84629266638,in_silico,"effective cue diffusivity, conditional on onset tracking the arrival of a cue from a point source"
+Group B,post,lesion,24,36,256.934827613,47.7964045068,1317.09106511,23.4065756289,-0.25506295858,0.928260691541,in_silico,"effective cue diffusivity, conditional on onset tracking the arrival of a cue from a point source"

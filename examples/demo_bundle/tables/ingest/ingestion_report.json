@@ -1,0 +1,16 @@
+{
+ "observations": 16225,
+ "tracks": 102,
+ "tips": 72,
+ "references": 30,
+ "subjects": 6,
+ "units": 24,
+ "frames": [
+  1,
+  180
+ ],
+ "duplicate_keys": 0,
+ "tips_with_gaps": 64,
+ "missing_frames_inside_tracks": 169,
+ "events": 6
+}

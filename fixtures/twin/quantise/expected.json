@@ -1,0 +1,78 @@
+{
+ "frame_interval": 1.0,
+ "events": [],
+ "marks": [
+  {
+   "track_id": "A_soma",
+   "frame": 1,
+   "x": 0.0,
+   "y": 0.0
+  },
+  {
+   "track_id": "A_soma",
+   "frame": 2,
+   "x": 0.0,
+   "y": 0.0
+  },
+  {
+   "track_id": "A_soma",
+   "frame": 3,
+   "x": 0.0,
+   "y": 0.0
+  },
+  {
+   "track_id": "A_soma",
+   "frame": 4,
+   "x": 0.0,
+   "y": 0.0
+  },
+  {
+   "track_id": "A_soma",
+   "frame": 5,
+   "x": 0.0,
+   "y": 0.0
+  },
+  {
+   "track_id": "A_soma",
+   "frame": 6,
+   "x": 0.0,
+   "y": 0.0
+  },
+  {
+   "track_id": "A_tip",
+   "frame": 1,
+   "x": 0.8999999999999999,
+   "y": 0.0
+  },
+  {
+   "track_id": "A_tip",
+   "frame": 2,
+   "x": 2.1,
+   "y": 0.0
+  },
+  {
+   "track_id": "A_tip",
+   "frame": 3,
+   "x": 3.0,
+   "y": 0.0
+  },
+  {
+   "track_id": "A_tip",
+   "frame": 4,
+   "x": 3.9,
+   "y": 0.0
+  },
+  {
+   "track_id": "A_tip",
+   "frame": 5,
+   "x": 5.1,
+   "y": 0.0
+  },
+  {
+   "track_id": "A_tip",
+   "frame": 6,
+   "x": 6.0,
+   "y": 0.0
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+dataset_id,track_id,unit_id,subject_id,role,scope,label_original
+landscape,L_soma,U1,S1,reference:soma,unit,L_soma
+landscape,L_T1,U1,S1,tip,track,L_T1
+landscape,L_T2,U1,S1,tip,track,L_T2
+landscape,L_T3,U1,S1,tip,track,L_T3
+landscape,L_T4,U1,S1,tip,track,L_T4

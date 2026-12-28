@@ -1,0 +1,190 @@
+# NAVIGATOR-Ephemeris: the output family. The product of a run is the bundle, not the code.
+# Checked by tools/check_spec.py: every level reaches at least one table and one figure.
+version: 0.1.0-rc3
+status: release candidate; every product listed is generated for the demonstration data set, except the panels marked needs
+
+principle: >
+  A run turns one canonical data set into one bundle: a versioned, self-describing directory with a fixed
+  structure, readable by people and by other models without the code that made it.
+
+rules:
+  - {id: no_orphan_number, text: "every number shown in a report or figure is a cell of a table of the bundle"}
+  - {id: column_is_card, text: "every metric column is defined by one card of spec/metrics.yaml; the dictionary is generated from the cards"}
+  - {id: value_carries_quality, text: "every metric value is accompanied by its noise floor, its recoverability flag and the number of steps behind it"}
+  - {id: missing_is_explained, text: "a missing value carries a reason code"}
+  - {id: measured_apart_from_modelled, text: "values conditional on a model live in tables of their own and carry the model, data_kind and causal_use"}
+  - {id: deterministic, text: "the same input, specification, parameters and seed give the same tables; the three languages agree within the conformance tolerance"}
+  - {id: long_and_wide, text: "metric tables exist in long form (one value per row) and in wide form (one track per row)"}
+  - {id: stable_keys, text: "every table is keyed by the identifiers of the data contract and joins to every other"}
+  - {id: figures_in_r, text: "every figure is drawn in R from tables of the bundle, with one source table per panel"}
+  - {id: labels_travel, text: "data_kind is on every row and causal_use on every table"}
+
+value_annotations:
+  - {name: value, description: the metric value}
+  - {name: n_steps, description: number of steps (or observations) behind the value}
+  - {name: noise_floor, description: "value expected from marking error alone, from level N0"}
+  - {name: recoverable, values: [yes, no, unknown], description: "whether the recovery curves of level N14 place this value within tolerance at this frame interval, noise and track length"}
+  - {name: na_reason, values: [too_few_steps, no_reference, gap_policy, below_noise_floor, not_defined_for_epoch, model_not_fitted, needs_additional_data, excluded], description: why a value is missing}
+  - {name: mode, values: [standard], description: which definitions produced the value}
+
+layout:
+  - {path: manifest.json, content: "checksums of inputs and outputs, versions of specification and software, language, parameters, seeds, profile, levels run, data_kind and causal_use per table"}
+  - {path: README.md, content: "what the bundle is and how to read it"}
+  - {path: dictionary.csv, content: "one row per column of every table: card id, name, formula, unit, sign, reference, scale, model"}
+  - {path: "tables/<layer>/<table>.parquet", content: "every table, typed; the same as CSV beside it"}
+  - {path: "workbooks/<level>.xlsx", content: "one workbook per level for reading: one sheet per table, a dictionary sheet, a notes sheet"}
+  - {path: "figures/<level>/<figure>.pdf", content: "vector figure; PNG and SVG beside it"}
+  - {path: "figures/<level>/source/<figure>_<panel>.csv", content: "the table drawn in each panel"}
+  - {path: "reports/<level>.md", content: "summary of one level"}
+  - {path: "reports/master.md", content: "the levels together"}
+  - {path: reports/methods.md, content: "methods text generated from the cards and parameters actually used"}
+  - {path: reports/summary.json, content: "the headline values of every level, for machines"}
+
+products:
+  - {id: canonical, layer: ingest, one_row_per: "see the data contract", levels: [N0], kind: measured, produced_by: readers, formats: [parquet, csv], consumers: "every later step; any tool that reads positions"}
+  - {id: ingestion_report, layer: ingest, one_row_per: check, levels: [N0], kind: measured, produced_by: readers, formats: [json, csv], consumers: "quality control"}
+  - {id: metrology, layer: ingest, one_row_per: "data set x reference x quantity", levels: [N0], kind: measured, produced_by: metric_engine, formats: [parquet, csv], consumers: "instrument twin; noise floors of every table"}
+  - {id: steps, layer: primitives, one_row_per: step, levels: [N1], kind: measured, produced_by: metric_engine, formats: [parquet, csv], consumers: "models; other tools"}
+  - {id: steps_reference, layer: primitives, one_row_per: "step x reference", levels: [N1, N4], kind: measured, produced_by: metric_engine, formats: [parquet, csv], consumers: "models; other tools; state analysis"}
+  - {id: track_metrics_long, layer: metrics, one_row_per: "track x epoch x reference x metric", levels: [N2, N3, N4, N5, N6, N12, N15, N16, N18, N20, N21], kind: measured, produced_by: metric_engine, formats: [parquet, csv], consumers: "statistics; figures; fingerprints"}
+  - {id: track_metrics_wide, layer: metrics, one_row_per: "track x epoch x reference", levels: [N2, N3, N4, N5, N6, N12, N15, N16, N18, N20, N21], kind: measured, produced_by: metric_engine, formats: [parquet, csv, xlsx], consumers: "spreadsheets; downstream models"}
+  - {id: unit_metrics, layer: metrics, one_row_per: "unit x epoch x reference x metric", levels: [N9, N10], kind: measured, produced_by: metric_engine, formats: [parquet, csv, xlsx], consumers: "cell-level analysis"}
+  - {id: field_metrics, layer: metrics, one_row_per: "field or subject x epoch x metric", levels: [N10], kind: measured, produced_by: metric_engine, formats: [parquet, csv, xlsx], consumers: "tissue-level analysis"}
+  - {id: curves, layer: metrics, one_row_per: "track x epoch x curve x lag, and group x epoch x curve x lag in the summary table", levels: [N5, N10, N12], kind: measured, produced_by: metric_engine, formats: [parquet, csv], consumers: "figures; model fitting (MSD, autocorrelation, distributions, response surfaces)"}
+  - {id: distributions, layer: metrics, one_row_per: "subject x epoch x reference x distribution x bin, and group x epoch x reference x distribution x bin in the summary table", levels: [N0, N1, N5], kind: measured, produced_by: metric_engine, formats: [parquet, csv, xlsx], consumers: "figures; model fitting; posterior predictive checks"}
+  - {id: summaries, layer: summaries, one_row_per: "group x epoch x metric", levels: [N13], kind: measured, produced_by: inference, formats: [parquet, csv, xlsx], consumers: "reports; papers"}
+  - {id: contrasts, layer: summaries, one_row_per: "contrast x epoch x metric", levels: [N13], kind: measured, produced_by: inference, formats: [parquet, csv, xlsx], consumers: "papers (effect size, interval, permutation p with its floor)"}
+  - {id: fingerprints, layer: summaries, one_row_per: "track x epoch", levels: [N13, N20], kind: measured, produced_by: inference, formats: [parquet, csv], consumers: "clustering; comparison across data sets"}
+  - {id: model_parameters, layer: models, one_row_per: "rung x parameter", levels: [N7, N8, N11, N12, N17, N18, N19], kind: modelled, produced_by: inference, formats: [parquet, csv, xlsx], consumers: "downstream models (prior beside posterior, contraction)"}
+  - {id: model_predictions, layer: models, one_row_per: "rung x metric; for the fitted rungs, rung x group x epoch x summary in tables/models/sbi_predictive (90% posterior predictive interval beside the observed value)", levels: [N7, N8, N11, N12, N17, N18, N19], kind: modelled, produced_by: simulators, formats: [parquet, csv], consumers: "posterior predictive checks; discriminators; the invariant control_matches_response"}
+  - {id: invariants, layer: models, one_row_per: "invariant x check x group x epoch x reference (tables/models/invariants; a summary per invariant in invariants_summary; constants used in invariants_constants.json)", levels: [N7, N8, N11, N12, N17, N18, N19], kind: modelled, produced_by: invariants, formats: [csv], consumers: "acceptance of a fitted model, with margins: holds, violated, outside validity or not computable"}
+  - {id: synthetic, layer: models, one_row_per: "see the data contract", levels: [N14], kind: modelled, produced_by: instrument_twin, formats: [parquet], consumers: "benchmarks; power calculation; training of models"}
+  - {id: recovery, layer: models, one_row_per: "metric x frame interval x noise x track length", levels: [N14], kind: modelled, produced_by: inference, formats: [parquet, csv], consumers: "noise floor and recoverability of every value; the design calculator"}
+  - {id: design, layer: models, one_row_per: "question x design", levels: [N14], kind: modelled, produced_by: design, formats: [csv, xlsx], consumers: "planning of the next experiment"}
+
+visual_standard: >
+  Outputs are meant to be visually outstanding: publication-grade vector figures and designed reports, not
+  default plots. Figures share one theme (r/theme).
+
+figures:
+  engine: R
+  suite:
+    path: r/theme
+    files: [theme.R, palette.R]
+    theme: "theme_cb: Arial regular, discrete point-size scale, classic axes"
+  house_style: "one plot per lettered panel; descriptive titles of at most six words; units on every axis; numbers in the legend, words on the panel; 90% intervals; one shared key per figure; one typographic and colour system across all figures, set in a theme file"
+  formats: [pdf, png, svg]
+  # one line per panel: the figure of the bundle that draws it (figures/<level>/<figure>), or, under `needs`, the data that no table holds
+  per_level:
+    N0:
+      - {panel: marking error and quantisation, figure: N0_marking_error}
+      - {panel: gap spectrum, figure: N0_gap_spectrum}
+      - {panel: reference jitter, figure: N0_reference_jitter}
+    N1:
+      - {panel: step length distribution, figure: N1_step_length}
+      - {panel: range and range rate over time, figure: N1_range_over_time}
+      - {panel: heading and bearing roses, figure: N1_roses}
+    N2:
+      - {panel: trajectories with references, figure: N2_trajectory_map}
+      - {panel: straightness against path length, figure: N2_straightness_path}
+      - {panel: hull and gyration, figure: N2_hull_gyration}
+    N3:
+      - {panel: speed over time, figure: N3_speed_over_time}
+      - {panel: pause and run durations, figure: N3_pause_run}
+      - {panel: speed against its variability, figure: N3_speed_variability}
+    N4:
+      - {panel: state sequences as a raster, figure: N4_state_raster}
+      - {panel: transition matrix, figure: N4_transition_matrix}
+      - {panel: dwell-time survival, figure: N4_dwell_survival}
+    N5:
+      - {panel: mean squared displacement, figure: N5_msd}
+      - {panel: velocity autocorrelation, figure: N5_velocity_autocorrelation}
+      - {panel: displacement distributions, figure: N5_displacement_lag1}
+    N6:
+      - {panel: approach over time, figure: N6_range_over_time}
+      - {panel: directional cosine distribution, figure: N6_directional_cosine}
+      - {panel: first-passage curves, figure: N6_first_passage}
+    N7:
+      - {panel: drift and diffusion fields, figure: [N7_landscape, N7_diffusion]}
+      - {panel: effective potential, figure: N7_landscape}
+      - {panel: probability currents, figure: N7_probability_current}
+    N8:
+      - {panel: implied rates against bounds, figure: N8_rates_against_bounds}
+      - {panel: energy budget, figure: N8_energy_budget}
+      - {panel: load against stall, figure: N8_load_stall}
+    N9:
+      - {panel: tip-tip correlation matrix, figure: N9_tip_correlation_matrix}
+      - {panel: polarity over time, figure: N9_polarity_over_time}
+      - {panel: protrusion lifetime, figure: N9_protrusion_lifetime}
+    N10:
+      - {panel: distance-time response surface, figure: N10_response_surface}
+      - {panel: coverage map, figure: N10_coverage_map}
+      - {panel: front position over time, figure: N10_front_position}
+    N11:
+      - {panel: heading against target direction, figure: N11_heading_target}
+      - {panel: information per step, figure: N11_information_per_step}
+      - {panel: commitment-time fit, figure: N11_commitment_fit}
+    N12:
+      - {panel: response to the event, figure: N12_event_response}
+      - {panel: latency and gain against distance, figure: N12_latency_gain_distance}
+      - {panel: observed against counterfactual, figure: N12_counterfactual}
+    N13:
+      - {panel: contrasts with intervals, figure: N13_contrasts}
+      - {panel: variance partition, figure: N13_variance_partition}
+      - {panel: fingerprint embedding, figure: N13_fingerprint_embedding}
+    N14:
+      - {panel: recovery curves, figure: N14_recovery_error}
+      - {panel: false-positive rates, figure: N14_coverage_at_zero}
+      - {panel: design-size map, figure: N14_design_map}
+    N15:
+      - {panel: records and occupation against their nulls, figure: [N15_records, N15_occupation]}
+      - {panel: calibration of tests, figure: N15_p_values}
+    N16:
+      - {panel: angular momentum and winding, figure: N16_momentum_winding}
+      - {panel: handedness index, figure: N16_handedness}
+    N17:
+      - {panel: speed against length with both exponents, figure: N17_speed_length}
+      - {panel: limits against observed lengths, figure: N17_length_limits}
+    N18:
+      - {panel: coverage against path length, figure: N18_coverage_path}
+      - {panel: revisit rate, figure: N18_revisit_rate}
+      - {panel: search efficiency, figure: N18_search_efficiency}
+    N19:
+      - {panel: transfer function, figure: N19_transfer_function}
+      - {panel: step response, figure: N19_step_response}
+      - {panel: state estimate against marks, figure: N19_state_estimate}
+    N20:
+      - {panel: phase diagram position, figure: N20_phase_position}
+      - {panel: scaling collapse, figure: N20_scaling_collapse}
+    N21:
+      - {panel: range along the process against Euclidean range, needs: traced processes}
+      - {panel: branch order, needs: traced processes}
+  atlas: "one composed figure per data set that places one panel of each level run on a common layout"
+
+reports:
+  per_level_sections: [what was computed, counts at each scale, key values with intervals, missing values by reason, noise floor and recoverability, notes]
+  master: "levels in order, the atlas, the methods text, the list of parameters"
+  methods_text: "generated from the cards and parameters used: definition, unit, sign, reference, gap policy, unit of inference, interval level, seeds"
+  machine_summary: reports/summary.json
+
+profiles:                       # a run computes every level it has data for; the name is kept in the manifest
+  descriptive: [N0, N1, N2, N3, N4, N5, N6, N7, N8, N9, N10, N11, N12, N13, N14, N15, N16, N17, N18, N19, N20]
+
+service_modes:
+  - {id: factory, description: "one data set in, one bundle out"}
+  - {id: provider, description: "bundles as a stable interface for other projects, read by schema without the code"}
+  - {id: generator, description: "synthetic data sets under the same contract, and transformed data: state sequences, fingerprints, data sets harmonised to a common frame interval"}
+
+warehouse:
+  description: "bundles accumulate in one local store of Parquet tables, queried across data sets (python/ephemeris_nav/warehouse.py)"
+  purpose: "comparison of studies under one schema; reference distributions for new data sets"
+  layout: "tables/<layer>/<table>/dataset=<id>/version=<n>/part.parquet, bundles/<id>/<n>/ with the manifest and the acquisition sidecar, and catalog.csv, one row per version"
+  retention: "every version is kept and nothing is overwritten; a query reads the latest version of each data set unless told otherwise; a version leaves only by an explicit remove"
+  place: "outside any repository, at a path the user gives; nothing in the software sends it anywhere"
+  outputs: [reference distributions of every metric by epoch, scaling collapse across data sets]
+
+defaults:
+  default_profile: descriptive
+  workbooks: always
+  group_palette: "gold, navy, blue; lesion orange"
+  png_resolution: "300 dpi previews; PDF and SVG are the vector masters"

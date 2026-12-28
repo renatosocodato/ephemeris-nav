@@ -1,0 +1,7 @@
+model,frame_interval,sigma,n_frames,data_kind,causal_use,metric,reference,epoch,truth,estimate,rel_bias,rel_error,n_units,a_min,unbiased,precise
+two_centre,1,0.05,241,in_silico,recovery of a known landscape; conditional on the rung-2 model and the twin,n7.drift_field,lesion,post,,,0.00727769198,0.1512551375,12,,True,True
+two_centre,1,0.05,241,in_silico,recovery of a known landscape; conditional on the rung-2 model and the twin,n7.drift_field,soma,baseline,,,-0.0142390218,0.127314998,3,,True,True
+two_centre,1,0.05,241,in_silico,recovery of a known landscape; conditional on the rung-2 model and the twin,n7.diffusion_field,lesion,post,0.3,0.2926118172,-0.02462727597,0.02462727597,12,,True,True
+two_centre,1,0.05,241,in_silico,recovery of a known landscape; conditional on the rung-2 model and the twin,n7.tether_stiffness,soma,baseline,0.3013333333,0.2939037471,0.0719319713,0.4962415475,300,,True,False
+two_centre,1,0.05,241,in_silico,recovery of a known landscape; conditional on the rung-2 model and the twin,n7.effective_potential,soma,baseline,,,-0.06594739654,0.08915908861,7,,True,True
+two_centre,1,0.05,241,in_silico,recovery of a known landscape; conditional on the rung-2 model and the twin,n6.response_radius,lesion,post,110,110,0,0,12,0.0951246119,True,True

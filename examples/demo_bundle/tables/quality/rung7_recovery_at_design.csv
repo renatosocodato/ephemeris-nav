@@ -1,0 +1,13 @@
+summary_set,n_tips,parameter,test_sets,median_fold_error,coverage90,coverage90_bootstrap,coverage90_residual,calibration_factor,interval_share_of_range,data_kind,causal_use
+rates,20,nucleation_rate,40,1.57312276497,0.925,0.525,0.95,1.620050084,0.677517534594,in_silico,"conditional on the rung-7 model, its emulator and the twin"
+rates,20,capping_rate,40,1.30955285319,0.85,0.6,0.975,1.276853049,0.449952655316,in_silico,"conditional on the rung-7 model, its emulator and the twin"
+rates,20,load_force,40,1.36138762482,0.875,0.4,0.975,1.154240627,0.500862424458,in_silico,"conditional on the rung-7 model, its emulator and the twin"
+rates,50,nucleation_rate,40,1.48386935069,0.9,0.45,0.925,1.620050084,0.664522543005,in_silico,"conditional on the rung-7 model, its emulator and the twin"
+rates,50,capping_rate,40,1.31618770439,0.9,0.4,1,1.276853049,0.478536246136,in_silico,"conditional on the rung-7 model, its emulator and the twin"
+rates,50,load_force,40,1.36176891963,0.85,0.325,0.975,1.154240627,0.49127366668,in_silico,"conditional on the rung-7 model, its emulator and the twin"
+rates_and_phases,20,nucleation_rate,40,1.30216611977,0.725,0.5,0.95,0.8062795377,0.301766119978,in_silico,"conditional on the rung-7 model, its emulator and the twin"
+rates_and_phases,20,capping_rate,40,1.39345577555,0.85,0.525,0.95,1.218365311,0.384417766833,in_silico,"conditional on the rung-7 model, its emulator and the twin"
+rates_and_phases,20,load_force,40,1.15113802147,0.9,0.325,1,0.7674749301,0.2623804917,in_silico,"conditional on the rung-7 model, its emulator and the twin"
+rates_and_phases,50,nucleation_rate,40,1.24216459191,0.825,0.525,0.925,0.8062795377,0.282197838135,in_silico,"conditional on the rung-7 model, its emulator and the twin"
+rates_and_phases,50,capping_rate,40,1.35970487755,0.9,0.375,0.875,1.218365311,0.336573417229,in_silico,"conditional on the rung-7 model, its emulator and the twin"
+rates_and_phases,50,load_force,40,1.20862416397,0.9,0.25,0.975,0.7674749301,0.269095897441,in_silico,"conditional on the rung-7 model, its emulator and the twin"

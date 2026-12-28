@@ -1,0 +1,59 @@
+[
+ {
+  "track_id": "C_tip",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n2.path_length",
+  "value": 3.0
+ },
+ {
+  "track_id": "C_tip",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n2.net_displacement",
+  "value": 5.0
+ },
+ {
+  "track_id": "C_tip",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n2.global_velocity",
+  "value": 1.0
+ },
+ {
+  "track_id": "C_tip",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n2.straightness",
+  "value": null
+ },
+ {
+  "track_id": "C_tip",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n3.mean_speed",
+  "value": 1.0
+ },
+ {
+  "track_id": "C_tip",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n3.pause_fraction",
+  "value": 0.0
+ },
+ {
+  "track_id": "C_tip",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n0.gap_fraction",
+  "value": 0.16666666666666666
+ },
+ {
+  "subject_id": "S1",
+  "epoch": "all",
+  "reference": "",
+  "distribution": "n0.gap_length_spectrum",
+  "bin": 1,
+  "value": 1
+ }
+]

@@ -1,0 +1,3 @@
+module,frame_interval,sigma,n_cells,replicates,coupling_median,coupling_q05,coupling_q95,coupling_interval_below_zero,exponent_median,exponent_q05,exponent_q95,exponent_interval_below_zero,data_kind,causal_use
+shared pool,1,0,10,100,-0.009304426006,-0.01197382552,-0.006405757963,0.99,-0.2056163688,-0.4830376183,0.04347168186,0.44,in_silico,resolution of a shared pool; conditional on the rung-5 model and the twin
+independent tips,1,0,10,100,-0.0001861252006,-0.00171779998,0.001038157011,0.12,-0.0108819562,-0.3701104576,0.3566586788,0.08,in_silico,resolution of a shared pool; conditional on the rung-5 model and the twin

@@ -1,0 +1,4 @@
+dataset_id,track_id,unit_id,subject_id,role,scope,label_original
+primitives,Q_les,U1,S1,reference:lesion,unit,Q_les
+primitives,Q_soma,U1,S1,reference:soma,unit,Q_soma
+primitives,Q_tip,U1,S1,tip,track,Q_tip

@@ -1,0 +1,7 @@
+dataset_id,event_id,name,scope,scope_id,frame,reference_track_id,boundary_policy
+demo,E_S1,lesion,subject,S1,61,S1_lesion,exclude_crossing_step
+demo,E_S2,lesion,subject,S2,61,S2_lesion,exclude_crossing_step
+demo,E_S3,lesion,subject,S3,61,S3_lesion,exclude_crossing_step
+demo,E_S4,lesion,subject,S4,61,S4_lesion,exclude_crossing_step
+demo,E_S5,lesion,subject,S5,61,S5_lesion,exclude_crossing_step
+demo,E_S6,lesion,subject,S6,61,S6_lesion,exclude_crossing_step

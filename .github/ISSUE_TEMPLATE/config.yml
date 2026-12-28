@@ -1,0 +1,3 @@
+blank_issues_enabled: true
+contact_links:
+  - {name: Report a weakness in private, url: 'https://github.com/renatosocodato/ephemeris-nav/security/advisories/new', about: Anything that could harm a user belongs here and not in an issue.}

@@ -1,0 +1,7 @@
+dataset_id,track_id,unit_id,subject_id,role,scope,label_original
+direction,far,,S1,reference:direction,subject,far
+direction,N_0,U0,S1,tip,track,N_0
+direction,N_1,U1,S1,tip,track,N_1
+direction,N_2,U2,S1,tip,track,N_2
+direction,N_3,U3,S1,tip,track,N_3
+direction,N_4,U4,S1,tip,track,N_4

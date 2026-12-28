@@ -1,0 +1,10 @@
+{
+ "dataset": "fixtures/analytic/groups",
+ "params": {
+  "quantum": {
+   "S1": 0.3,
+   "S2": 0.5
+  }
+ },
+ "note": "a lattice for each subject"
+}

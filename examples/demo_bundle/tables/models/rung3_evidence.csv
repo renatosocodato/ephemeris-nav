@@ -1,0 +1,5 @@
+group,epoch,n_outward_steps,n_catastrophes,n_tracks,best,aic_polymerisation,aic_supply,aic_load,weight_polymerisation,weight_supply,weight_load,data_kind,causal_use
+Group A,baseline,894,384,36,load,42.5199135569,25.8375172195,24.3132968045,7.58778304417e-05,0.318164149323,0.681759972846,in_silico,model-conditional: the three rung-3 variants
+Group A,post,1853,764,36,polymerisation,372.701906338,379.987135473,378.085643046,0.914128565902,0.0239353550522,0.0619360790459,in_silico,model-conditional: the three rung-3 variants
+Group B,baseline,876,396,36,load,172.01588611,170.653082813,170.099062418,0.179076733743,0.353971373047,0.46695189321,in_silico,model-conditional: the three rung-3 variants
+Group B,post,1706,723,36,polymerisation,222.570452682,225.140698239,223.343408126,0.511231113446,0.141415022089,0.347353864465,in_silico,model-conditional: the three rung-3 variants

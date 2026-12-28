@@ -1,0 +1,11 @@
+dataset_id,subject_id,unit_id,track_id,role,frame,x,y,data_kind
+circle,S1,U1,B_soma,reference:soma,1,0.0,0.0,in_silico
+circle,S1,U1,B_soma,reference:soma,2,0.0,0.0,in_silico
+circle,S1,U1,B_soma,reference:soma,3,0.0,0.0,in_silico
+circle,S1,U1,B_soma,reference:soma,4,0.0,0.0,in_silico
+circle,S1,U1,B_soma,reference:soma,5,0.0,0.0,in_silico
+circle,S1,U1,B_tip,tip,1,2.0,0.0,in_silico
+circle,S1,U1,B_tip,tip,2,0.0,2.0,in_silico
+circle,S1,U1,B_tip,tip,3,-2.0,0.0,in_silico
+circle,S1,U1,B_tip,tip,4,0.0,-2.0,in_silico
+circle,S1,U1,B_tip,tip,5,2.0,0.0,in_silico

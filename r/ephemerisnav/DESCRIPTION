@@ -1,0 +1,19 @@
+Package: ephemerisnav
+Title: Physics and Statistics of Tracked Trajectories
+Version: 0.0.0.9003
+Authors@R: person("Renato", "Socodato", role = c("aut", "cre", "cph"),
+    email = "208077503+renatosocodato@users.noreply.github.com")
+Description: The metric engine of 'NAVIGATOR-Ephemeris' in R. Reads the canonical
+    tables of a set of tracked points, and computes geometry, speed, pauses,
+    persistence, direction, approach to a target and coordination for each track,
+    unit and field; contrasts between groups with 90% intervals; readings through
+    models of what could move the points; and, through a simulated instrument, the
+    noise floor of every value. The results agree with those of the engines in
+    Python and Julia to 1e-9.
+License: Apache License (== 2.0)
+URL: https://github.com/renatosocodato/ephemeris-nav
+BugReports: https://github.com/renatosocodato/ephemeris-nav/issues
+Depends: R (>= 4.1)
+Imports: jsonlite, stats, utils
+Suggests: nanoparquet
+Encoding: UTF-8

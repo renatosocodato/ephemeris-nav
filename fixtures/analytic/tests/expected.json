@@ -1,0 +1,261 @@
+[
+ {
+  "track_id": "I_T1",
+  "epoch": "all",
+  "reference": "soma",
+  "metric": "n15.adjusted_drift_test.t",
+  "value": 1.7320508075688772
+ },
+ {
+  "track_id": "I_T1",
+  "epoch": "all",
+  "reference": "soma",
+  "metric": "n15.adjusted_drift_test.n_eff",
+  "value": 7.0
+ },
+ {
+  "track_id": "I_T1",
+  "epoch": "all",
+  "reference": "soma",
+  "metric": "n15.adjusted_drift_test.p",
+  "value": 0.13397459621556118
+ },
+ {
+  "track_id": "I_T1",
+  "epoch": "all",
+  "reference": "soma",
+  "metric": "n15.sign_runs_test.p",
+  "value": 0.2242565566718592
+ },
+ {
+  "track_id": "I_T1",
+  "epoch": "all",
+  "reference": "soma",
+  "metric": "n15.record_count.p_signflip",
+  "value": 0.359375
+ },
+ {
+  "track_id": "I_T1",
+  "epoch": "all",
+  "reference": "soma",
+  "metric": "n15.record_asymmetry.p_signflip",
+  "value": 0.15625
+ },
+ {
+  "track_id": "I_T1",
+  "epoch": "all",
+  "reference": "soma",
+  "metric": "n15.maximum_excursion.p_signflip",
+  "value": 0.234375
+ },
+ {
+  "track_id": "I_T1",
+  "epoch": "all",
+  "reference": "soma",
+  "metric": "n15.record_count.p_floor",
+  "value": 0.0078125
+ },
+ {
+  "track_id": "I_T1",
+  "epoch": "all",
+  "reference": "soma",
+  "metric": "n15.survival_no_return.steps",
+  "value": 7.0
+ },
+ {
+  "track_id": "I_T1",
+  "epoch": "all",
+  "reference": "soma",
+  "metric": "n15.survival_no_return",
+  "value": 0.4189453125
+ },
+ {
+  "track_id": "I_T1",
+  "epoch": "all",
+  "reference": "soma",
+  "metric": "n6.angular_concentration",
+  "value": 0.9479086095079431
+ },
+ {
+  "track_id": "I_T1",
+  "epoch": "all",
+  "reference": "soma",
+  "metric": "n6.angular_concentration.resultant_length",
+  "value": 0.42857142857142855
+ },
+ {
+  "track_id": "I_T1",
+  "epoch": "all",
+  "reference": "soma",
+  "metric": "n6.angular_concentration.v_test_p",
+  "value": 0.9455952849797271
+ },
+ {
+  "track_id": "I_T2",
+  "epoch": "all",
+  "reference": "soma",
+  "metric": "n15.adjusted_drift_test.n_eff",
+  "value": 3.690909090909091
+ },
+ {
+  "track_id": "I_T2",
+  "epoch": "all",
+  "reference": "soma",
+  "metric": "n15.adjusted_drift_test.t",
+  "value": 0.25672765902623523
+ },
+ {
+  "track_id": "I_T2",
+  "epoch": "all",
+  "reference": "soma",
+  "metric": "n15.adjusted_drift_test.p",
+  "value": 0.8157441949110232
+ },
+ {
+  "track_id": "I_T2",
+  "epoch": "all",
+  "reference": "soma",
+  "metric": "n15.survival_no_return.steps",
+  "value": 7.0
+ },
+ {
+  "subject_id": "S1",
+  "epoch": "all",
+  "reference": "",
+  "distribution": "n5.displacement_distribution.lag1",
+  "bin": 2,
+  "value": 11
+ },
+ {
+  "subject_id": "S1",
+  "epoch": "all",
+  "reference": "",
+  "distribution": "n5.displacement_distribution.lag1",
+  "bin": 4,
+  "value": 2
+ },
+ {
+  "subject_id": "S1",
+  "epoch": "all",
+  "reference": "",
+  "distribution": "n5.displacement_distribution.lag1",
+  "bin": 6,
+  "value": 1
+ },
+ {
+  "subject_id": "S1",
+  "epoch": "all",
+  "reference": "",
+  "distribution": "n5.displacement_distribution.lag5",
+  "bin": 10,
+  "value": 1
+ },
+ {
+  "subject_id": "S1",
+  "epoch": "all",
+  "reference": "",
+  "distribution": "n5.displacement_distribution.lag5",
+  "bin": 6,
+  "value": 1
+ },
+ {
+  "subject_id": "S1",
+  "epoch": "all",
+  "reference": "",
+  "distribution": "n5.displacement_distribution.lag5",
+  "bin": 8,
+  "value": 1
+ },
+ {
+  "subject_id": "S1",
+  "epoch": "all",
+  "reference": "",
+  "distribution": "n5.displacement_distribution.lag5",
+  "bin": 2,
+  "value": 3
+ },
+ {
+  "subject_id": "S1",
+  "epoch": "all",
+  "reference": "soma",
+  "distribution": "n1.range_rate",
+  "bin": 2,
+  "value": 6
+ },
+ {
+  "subject_id": "S1",
+  "epoch": "all",
+  "reference": "soma",
+  "distribution": "n1.range_rate",
+  "bin": 4,
+  "value": 2
+ },
+ {
+  "subject_id": "S1",
+  "epoch": "all",
+  "reference": "soma",
+  "distribution": "n1.range_rate",
+  "bin": -2,
+  "value": 5
+ },
+ {
+  "subject_id": "S1",
+  "epoch": "all",
+  "reference": "soma",
+  "distribution": "n1.range_rate",
+  "bin": 6,
+  "value": 1
+ },
+ {
+  "subject_id": "S1",
+  "epoch": "all",
+  "reference": "",
+  "distribution": "n5.turning_angle_distribution",
+  "bin": 12,
+  "value": 6
+ },
+ {
+  "subject_id": "S1",
+  "epoch": "all",
+  "reference": "",
+  "distribution": "n5.turning_angle_distribution",
+  "bin": 23,
+  "value": 6
+ },
+ {
+  "subject_id": "S1",
+  "epoch": "all",
+  "reference": "soma",
+  "distribution": "n1.bearing_to_reference",
+  "bin": 23,
+  "value": 9
+ },
+ {
+  "subject_id": "S1",
+  "epoch": "all",
+  "reference": "soma",
+  "distribution": "n1.bearing_to_reference",
+  "bin": 12,
+  "value": 5
+ },
+ {
+  "selftest": "mrg32k3a.draw1",
+  "value": 0.12701112204657714
+ },
+ {
+  "selftest": "mrg32k3a.draw2",
+  "value": 0.3185275653967945
+ },
+ {
+  "selftest": "mrg32k3a.draw3",
+  "value": 0.3091860155832701
+ },
+ {
+  "selftest": "student_t.two_sided.t2_df2",
+  "value": 0.18350341907227385
+ },
+ {
+  "selftest": "normal.two_sided.z1",
+  "value": 0.3173105078629141
+ }
+]

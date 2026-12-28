@@ -1,0 +1,3 @@
+dataset_id,track_id,unit_id,subject_id,role,scope,label_original
+classes,F_soma,U1,S1,reference:soma,unit,F_soma
+classes,F_tip,U1,S1,tip,track,F_tip

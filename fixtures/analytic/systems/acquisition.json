@@ -1,0 +1,11 @@
+{
+ "dataset_id": "systems",
+ "frame_interval": 1.0,
+ "time_unit": "min",
+ "length_unit": "um",
+ "n_dim": 2,
+ "axis_orientation": "y_up",
+ "tracking_method": "synthetic",
+ "causal_use": "conformance fixture with analytic values",
+ "note": "control, search and coverage"
+}

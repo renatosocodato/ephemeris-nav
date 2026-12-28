@@ -1,0 +1,7 @@
+{
+ "dataset": "fixtures/analytic/event",
+ "params": {
+  "frame_step": 2
+ },
+ "note": "every second frame"
+}

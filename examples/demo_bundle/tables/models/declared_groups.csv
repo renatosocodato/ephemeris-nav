@@ -1,0 +1,13 @@
+group,epoch,reference,metric,value,ci90_low,ci90_high,unit,n,n_of,data_kind,causal_use
+Group A,post,lesion,n6.capture_probability,0.0277777777778,0,0.0833333333333,1,36,tracks,in_silico,conditional on the declared target radius
+Group A,post,lesion,n6.first_passage_time.median,,,,min,36,tracks,in_silico,conditional on the declared target radius
+Group B,post,lesion,n6.capture_probability,0,0,0,1,36,tracks,in_silico,conditional on the declared target radius
+Group B,post,lesion,n6.first_passage_time.median,,,,min,36,tracks,in_silico,conditional on the declared target radius
+Group A,baseline,,n18.detection_time.restricted_mean,44.2483678451,37.5090052494,48.5734134876,min,12,units,in_silico,conditional on the declared detection radius
+Group A,baseline,,n18.detection_time.share_found,0.346998766302,0.266053683522,0.463960476201,1,12,units,in_silico,conditional on the declared detection radius
+Group A,post,,n18.detection_time.restricted_mean,86.2790228413,81.1279242178,91.2996325137,min,12,units,in_silico,conditional on the declared detection radius
+Group A,post,,n18.detection_time.share_found,0.427051261464,0.357433220297,0.509616536133,1,12,units,in_silico,conditional on the declared detection radius
+Group B,baseline,,n18.detection_time.restricted_mean,44.5878671852,41.5608846192,47.4242705595,min,12,units,in_silico,conditional on the declared detection radius
+Group B,baseline,,n18.detection_time.share_found,0.348529779632,0.278552502184,0.434061405742,1,12,units,in_silico,conditional on the declared detection radius
+Group B,post,,n18.detection_time.restricted_mean,83.9831410172,76.8872751277,90.8068198436,min,12,units,in_silico,conditional on the declared detection radius
+Group B,post,,n18.detection_time.share_found,0.35641820013,0.296543302924,0.423474630016,1,12,units,in_silico,conditional on the declared detection radius

@@ -1,0 +1,408 @@
+[
+ {
+  "track_id": "F_tip",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n3.mean_speed",
+  "value": 0.8
+ },
+ {
+  "track_id": "F_tip",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n3.median_speed",
+  "value": 1.0
+ },
+ {
+  "track_id": "F_tip",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n3.pause_fraction",
+  "value": 0.4
+ },
+ {
+  "track_id": "F_tip",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n3.speed_cv",
+  "value": 1.0458250331675945
+ },
+ {
+  "track_id": "F_tip",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n2.path_length",
+  "value": 4.0
+ },
+ {
+  "track_id": "F_tip",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n2.net_displacement",
+  "value": 2.0
+ },
+ {
+  "track_id": "F_tip",
+  "epoch": "all",
+  "reference": "soma",
+  "metric": "n4.zero_rate_fraction",
+  "value": 0.4
+ },
+ {
+  "track_id": "F_tip",
+  "epoch": "all",
+  "reference": "soma",
+  "metric": "n4.radial_persistence",
+  "value": 0.0
+ },
+ {
+  "track_id": "F_tip",
+  "epoch": "all",
+  "reference": "soma",
+  "metric": "n4.growth_velocity",
+  "value": 1.5
+ },
+ {
+  "track_id": "F_tip",
+  "epoch": "all",
+  "reference": "soma",
+  "metric": "n4.shrink_velocity",
+  "value": 1.0
+ },
+ {
+  "track_id": "F_tip",
+  "epoch": "all",
+  "reference": "soma",
+  "metric": "n6.approach_rate",
+  "value": -0.4
+ },
+ {
+  "track_id": "F_tip",
+  "epoch": "all",
+  "reference": "soma",
+  "metric": "n15.sign_test_drift",
+  "value": 1.0
+ },
+ {
+  "track_id": "F_tip",
+  "epoch": "all",
+  "reference": "soma",
+  "metric": "n15.increment_autocorrelation",
+  "value": 0.04615384615384615
+ },
+ {
+  "track_id": "F_tip",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n2.convex_hull_area",
+  "value": 0.0
+ },
+ {
+  "track_id": "F_tip",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n2.convex_hull_perimeter",
+  "value": 4.0
+ },
+ {
+  "track_id": "F_tip",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n3.fano_factor",
+  "value": 0.8749999999999999
+ },
+ {
+  "track_id": "F_tip",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n3.duty_cycle",
+  "value": 0.6
+ },
+ {
+  "track_id": "F_tip",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n3.run_durations.mean",
+  "value": 1.0
+ },
+ {
+  "track_id": "F_tip",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n3.pause_durations.mean",
+  "value": 1.0
+ },
+ {
+  "track_id": "F_tip",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n3.time_irreversibility",
+  "value": 0.7559289460184544
+ },
+ {
+  "track_id": "F_tip",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n5.drift_velocity",
+  "value": 0.4
+ },
+ {
+  "track_id": "F_tip",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n5.msd.lag1",
+  "value": 1.2
+ },
+ {
+  "track_id": "F_tip",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n5.velocity_autocorrelation.lag1",
+  "value": 0.0
+ },
+ {
+  "track_id": "F_tip",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n5.turning_angle_distribution.mean_cosine",
+  "value": null
+ },
+ {
+  "track_id": "F_tip",
+  "epoch": "all",
+  "reference": "soma",
+  "metric": "n2.outreach_ratio",
+  "value": 1.8
+ },
+ {
+  "track_id": "F_tip",
+  "epoch": "all",
+  "reference": "soma",
+  "metric": "n4.state_occupancy.outward",
+  "value": 0.4
+ },
+ {
+  "track_id": "F_tip",
+  "epoch": "all",
+  "reference": "soma",
+  "metric": "n4.state_occupancy.inward",
+  "value": 0.2
+ },
+ {
+  "track_id": "F_tip",
+  "epoch": "all",
+  "reference": "soma",
+  "metric": "n4.catastrophe_frequency",
+  "value": 0.5
+ },
+ {
+  "track_id": "F_tip",
+  "epoch": "all",
+  "reference": "soma",
+  "metric": "n4.rescue_frequency",
+  "value": 1.0
+ },
+ {
+  "track_id": "F_tip",
+  "epoch": "all",
+  "reference": "soma",
+  "metric": "n4.dwell_time_distribution.mean_outward",
+  "value": 1.0
+ },
+ {
+  "track_id": "F_tip",
+  "epoch": "all",
+  "reference": "soma",
+  "metric": "n4.dwell_time_distribution.mean_zero",
+  "value": 1.0
+ },
+ {
+  "track_id": "F_tip",
+  "epoch": "all",
+  "reference": "soma",
+  "metric": "n4.dwell_time_distribution.mean_inward",
+  "value": 1.0
+ },
+ {
+  "track_id": "F_tip",
+  "epoch": "all",
+  "reference": "soma",
+  "metric": "n4.entropy_rate",
+  "value": 0.5
+ },
+ {
+  "track_id": "F_tip",
+  "epoch": "all",
+  "reference": "soma",
+  "metric": "n4.cycle_flux",
+  "value": 0.0
+ },
+ {
+  "track_id": "F_tip",
+  "epoch": "all",
+  "reference": "soma",
+  "metric": "n6.forward_migration_index",
+  "value": -0.5
+ },
+ {
+  "track_id": "F_tip",
+  "epoch": "all",
+  "reference": "soma",
+  "metric": "n6.orthokinesis_index",
+  "value": -0.5
+ },
+ {
+  "track_id": "F_tip",
+  "epoch": "all",
+  "reference": "soma",
+  "metric": "n15.record_count",
+  "value": 4.0
+ },
+ {
+  "track_id": "F_tip",
+  "epoch": "all",
+  "reference": "soma",
+  "metric": "n15.record_asymmetry",
+  "value": -2.0
+ },
+ {
+  "track_id": "F_tip",
+  "epoch": "all",
+  "reference": "soma",
+  "metric": "n15.record_count.expected_continuous",
+  "value": 5.4140625
+ },
+ {
+  "track_id": "F_tip",
+  "epoch": "all",
+  "reference": "soma",
+  "metric": "n15.arcsine_occupation",
+  "value": 0.6
+ },
+ {
+  "track_id": "F_tip",
+  "epoch": "all",
+  "reference": "soma",
+  "metric": "n15.time_of_maximum",
+  "value": 1.0
+ },
+ {
+  "track_id": "F_tip",
+  "epoch": "all",
+  "reference": "soma",
+  "metric": "n15.sign_runs_test.z",
+  "value": 1.4142135623730951
+ },
+ {
+  "track_id": "F_tip",
+  "epoch": "all",
+  "reference": "soma",
+  "metric": "n15.maximum_excursion",
+  "value": 1.8257418583505538
+ },
+ {
+  "track_id": "F_tip",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n2.sinuosity",
+  "value": null
+ },
+ {
+  "track_id": "F_tip",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n3.burstiness",
+  "value": -1.0
+ },
+ {
+  "track_id": "F_tip",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n3.memory_coefficient",
+  "value": null
+ },
+ {
+  "track_id": "F_tip",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n3.autocorrelation_time",
+  "value": 0.0
+ },
+ {
+  "track_id": "F_tip",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n3.permutation_entropy",
+  "value": 0.355245321275764
+ },
+ {
+  "track_id": "F_tip",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n15.hull_perimeter_ratio",
+  "value": 0.6374811369116157
+ },
+ {
+  "track_id": "F_tip",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n15.hull_area_ratio",
+  "value": 0.0
+ },
+ {
+  "track_id": "F_tip",
+  "epoch": "all",
+  "reference": "soma",
+  "metric": "n4.transition_matrix.outward_to_zero",
+  "value": 1.0
+ },
+ {
+  "track_id": "F_tip",
+  "epoch": "all",
+  "reference": "soma",
+  "metric": "n4.transition_matrix.zero_to_inward",
+  "value": 0.5
+ },
+ {
+  "track_id": "F_tip",
+  "epoch": "all",
+  "reference": "soma",
+  "metric": "n4.transition_matrix.zero_to_outward",
+  "value": 0.5
+ },
+ {
+  "track_id": "F_tip",
+  "epoch": "all",
+  "reference": "soma",
+  "metric": "n4.transition_matrix.inward_to_zero",
+  "value": 1.0
+ },
+ {
+  "track_id": "F_tip",
+  "epoch": "all",
+  "reference": "soma",
+  "metric": "n4.transition_matrix.zero_to_zero",
+  "value": 0.0
+ },
+ {
+  "track_id": "F_tip",
+  "epoch": "all",
+  "reference": "soma",
+  "metric": "n6.klinokinesis_index",
+  "value": null
+ },
+ {
+  "track_id": "F_tip",
+  "epoch": "all",
+  "reference": "soma",
+  "metric": "n6.commitment_time",
+  "value": null
+ },
+ {
+  "track_id": "F_tip",
+  "epoch": "all",
+  "reference": "soma",
+  "metric": "n20.peclet_number",
+  "value": 1.0256410256410258
+ }
+]

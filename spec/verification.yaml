@@ -1,0 +1,264 @@
+# Literature verification of the cards marked literature in spec/metrics.yaml.
+# Every DOI resolves at Crossref (tools/check_dois.py); tools/check_spec.py checks that each card marked literature has an entry here;
+# conformance/literature_contract.py tests each law by simulation or by a numerical solution that does not use the engines; what remains
+# are definitions and measured constants (memory coefficient, capping, GTPase and elongation rates, the ratio of fluctuation to response).
+# verdict: confirmed | conditional (right under stated conditions) | corrected (the card was changed) | unresolved
+version: 0.1.0-rc3
+
+entries:
+  - cards: [n0.speed_noise_floor]
+    verdict: confirmed
+    statement: "Two independent marks with Gaussian error sigma per axis differ by a Rayleigh variable of scale sigma*sqrt(2): E[d] = sigma*sqrt(pi) in 2D (4*sigma/sqrt(pi) in 3D, 2*sigma/sqrt(pi) in 1D); E[d^2] = 4*sigma^2."
+    notes: "The floor does not add linearly to true motion: E[d_obs^2] = d_true^2 + 4*sigma^2. Quantisation or correlated errors between consecutive marks break the Rayleigh form."
+    citations:
+      - {ref: "Michalet 2010, Phys. Rev. E 82:041914", doi: 10.1103/PhysRevE.82.041914}
+      - {ref: "Savin and Doyle 2005, Biophysical Journal 88:623", doi: 10.1529/biophysj.104.042457}
+  - cards: [n0.min_detectable_displacement]
+    verdict: confirmed
+    statement: "In 2D, P(d > r) = exp(-r^2/(4*sigma^2)), so r_alpha = 2*sigma*sqrt(-ln(alpha)). Per comparison, not family-wise."
+    notes: "1D: 2*sigma*erfinv(1 - alpha). Unequal errors: sqrt(sigma1^2 + sigma2^2)*sqrt(-2*ln(alpha))."
+    citations:
+      - {ref: "Michalet 2010, Phys. Rev. E 82:041914", doi: 10.1103/PhysRevE.82.041914}
+  - cards: [n2.sinuosity]
+    verdict: confirmed
+    statement: "S = 2 / sqrt(p*((1 + c)/(1 - c) + b^2)), p mean step length, c mean cosine of turning angles, b CV of step length; for a correlated random walk with symmetric turning angles."
+    notes: "Formula read in the code and help of trajr, which quotes the paper (primary paywalled), and tested against the mean squared displacement of a correlated walk. Rediscretise to a constant step first; zero-length steps have no turning angle; diverges as c approaches 1."
+    citations:
+      - {ref: "Benhamou 2004, Journal of Theoretical Biology 229:209", doi: 10.1016/j.jtbi.2004.03.016}
+      - {ref: "Bovet and Benhamou 1988, Journal of Theoretical Biology 131:419", doi: 10.1016/S0022-5193(88)80038-9}
+      - {ref: "McLean and Skowron Volponi 2018, Ethology 124:440", doi: 10.1111/eth.12739}
+  - cards: [n3.burstiness, n3.memory_coefficient]
+    verdict: conditional
+    statement: "B = (sigma - mu)/(sigma + mu) of inter-event times; memory coefficient = correlation of consecutive inter-event times. For short sequences use the finite-n form B_n = (sqrt(n+1)*r - sqrt(n-1)) / ((sqrt(n+1) - 2)*r + sqrt(n-1)), r = sigma/mu."
+    notes: "In the published form (equation 22, read in arXiv 1604.01125) n is the number of events of a periodic sequence, which equals its number of intervals; the card uses the number of intervals between the marks of a track, for which random intervals give E[r^2] = (n - 1)/(n + 1), the zero of the form. The arXiv preprint of the first paper defines a different measure; implement the published one. Intervals quantised to the frame time give ties."
+    citations:
+      - {ref: "Goh and Barabási 2008, Europhysics Letters 81:48002", doi: 10.1209/0295-5075/81/48002}
+      - {ref: "Kim and Jo 2016, Phys. Rev. E 94:032311", doi: 10.1103/PhysRevE.94.032311}
+  - cards: [n5.persistence_time]
+    verdict: confirmed
+    statement: "MSD(t) = 2*S^2*P*(t - P*(1 - exp(-t/P))) with S^2 the mean squared instantaneous speed, in any dimension; equivalently 2*n_dim*D*(t - P*(1 - exp(-t/P))) with D = S^2*P/n_dim."
+    notes: "Fit with the localisation term (MSD_obs = MSD + 4*sigma^2 in 2D). S is not the frame-to-frame speed when dt is comparable to P. Not identifiable when P is far below dt or far above the track length."
+    citations:
+      - {ref: "Fürth 1920, Z. Physik 2:244", doi: 10.1007/BF01328731}
+      - {ref: "Uhlenbeck and Ornstein 1930, Phys. Rev. 36:823", doi: 10.1103/PhysRev.36.823}
+      - {ref: "Selmeczi et al. 2005, Biophysical Journal 89:912", doi: 10.1529/biophysj.105.061150}
+      - {ref: "Wu et al. 2014, Proc. Natl. Acad. Sci. U.S.A. 111:3949", doi: 10.1073/pnas.1318967111}
+  - cards: [n5.non_gaussian_parameter]
+    verdict: confirmed
+    statement: "alpha2 = d*<r^4> / ((d + 2)*<r^2>^2) - 1; in 2D <r^4>/(2*<r^2>^2) - 1; zero for Gaussian displacements."
+    notes: "Subtract drift first. Pooling tracks of different diffusivity gives alpha2 > 0 from heterogeneity alone."
+    citations:
+      - {ref: "Rahman 1964, Phys. Rev. 136:A405", doi: 10.1103/PhysRev.136.A405}
+      - {ref: "Höfling and Franosch 2013, Rep. Prog. Phys. 76:046602", doi: 10.1088/0034-4885/76/4/046602}
+  - cards: [n7.entropy_production_bound]
+    verdict: conditional
+    statement: "For a time-integrated current J_T in a steady state, entropy production rate sigma >= 2*k_B*<J>^2 / (T*Var(J)). Holds for continuous-time Markov jump processes and overdamped Langevin dynamics with time-independent driving."
+    notes: "Zero when the mean current is zero. Not guaranteed for discrete-time chains, underdamped dynamics or a non-stationary epoch such as a post-injury transient. Variance across independent tracks. Bounds a coarse-grained dissipation, not ATP turnover. Shown on simulations only for trajectory inference."
+    citations:
+      - {ref: "Barato and Seifert 2015, Phys. Rev. Lett. 114:158101", doi: 10.1103/PhysRevLett.114.158101}
+      - {ref: "Gingrich et al. 2016, Phys. Rev. Lett. 116:120601", doi: 10.1103/PhysRevLett.116.120601}
+      - {ref: "Li et al. 2019, Nat Commun 10:1666", doi: 10.1038/s41467-019-09631-x}
+      - {ref: "Horowitz and Gingrich 2020, Nat. Phys. 16:15", doi: 10.1038/s41567-019-0702-6}
+  - cards: [n7.memory_kernel]
+    verdict: confirmed
+    statement: "For dv/dt = -int_0^t Gamma(t - s) v(s) ds + F_R(t), the velocity autocorrelation C obeys dC/dt = -int_0^t Gamma(t - s) C(s) ds; in Laplace space Gamma(s) = C(0)/C(s) - s."
+    notes: "Already applied to migrating cells. The card uses the discrete-time recursion, whose exact kernel is returned for a velocity coupled to a hidden variable; the published extraction for single cells (equations 13 to 15 of arXiv 2311.16753) discretises the integrated kernel instead, and the two agree as dt becomes short against the memory. Marking noise adds 2 sigma^2/dt^2 per axis to lag 0 and takes half of that from lag 1. Localisation error contaminates C at lags 0 and dt; the first-kind equation amplifies noise at long lags. For cells the kernel is effective."
+    citations:
+      - {ref: "Mori 1965, Prog. Theor. Phys. 33:423", doi: 10.1143/PTP.33.423}
+      - {ref: "Daldrop, Kowalik, Netz 2017, Phys. Rev. X 7:041065", doi: 10.1103/PhysRevX.7.041065}
+      - {ref: "Mitterwallner et al. 2020, Phys. Rev. E 101:032408", doi: 10.1103/PhysRevE.101.032408}
+      - {ref: "Klimek et al. 2024, Biophysical Journal 123:1173", doi: 10.1016/j.bpj.2024.03.023}
+  - cards: [n7.force_law]
+    verdict: confirmed
+    statement: "Kramers-Moyal coefficients give drift and diffusion as conditional moments of increments; stochastic force inference projects the drift field and the diffusion tensor on a basis and returns currents, entropy production and an error estimate; a second-order version was applied to migrating cells."
+    notes: "Naive conditional averages are biased at finite dt and by localisation noise; use noise-corrected estimators and basis projection rather than binning."
+    citations:
+      - {ref: "Frishman and Ronceray 2020, Phys. Rev. X 10:021009", doi: 10.1103/PhysRevX.10.021009}
+      - {ref: "Brückner, Ronceray, Broedersz 2020, Phys. Rev. Lett. 125:058103", doi: 10.1103/PhysRevLett.125.058103}
+      - {ref: "Brückner et al. 2019, Nat. Phys. 15:595", doi: 10.1038/s41567-019-0445-4}
+      - {ref: "Friedrich et al. 2011, Physics Reports 506:87", doi: 10.1016/j.physrep.2011.05.003}
+  - cards: [n8.advance_quantum]
+    verdict: corrected
+    statement: "r = 2D/(d*v) equals 1/n only for n sequential, irreversible, equal-rate steps of fixed size d; in general 1/r is a lower bound on the number of rate-limiting steps, and 2D/v = <d^2>/<d> for variable step size. Backward steps, heterogeneity and localisation noise inflate it."
+    notes: "Over whole tracks 2D/v is step/(p - q). The card was restricted to unidirectional runs and the whole-track quantity moved to n20.drift_diffusion_length."
+    citations:
+      - {ref: "Svoboda, Mitra, Block 1994, Proc. Natl. Acad. Sci. U.S.A. 91:11782", doi: 10.1073/pnas.91.25.11782}
+      - {ref: "Schnitzer and Block 1997, Nature 388:386", doi: 10.1038/41111}
+      - {ref: "Kolomeisky and Fisher 2003, Biophysical Journal 84:1642", doi: 10.1016/S0006-3495(03)74973-X}
+  - cards: [n11.direction_fisher_information]
+    verdict: confirmed
+    statement: "For a von Mises distribution of concentration kappa, the Fisher information about the mean direction is kappa*I1(kappa)/I0(kappa) per observation."
+    notes: "The maximum-likelihood kappa is biased upward at small n."
+    citations:
+      - {ref: "Mardia and Jupp 1999, Directional Statistics, Wiley", doi: 10.1002/9780470316979}
+  - cards: [n12.fluctuation_response_ratio]
+    verdict: conditional
+    statement: "The Harada-Sasa equality relates the dissipation rate to the integral over frequency of the difference between the velocity correlation and 2*T times the real part of the response function, for overdamped Langevin dynamics in a steady state."
+    notes: "Not computable from passive tracks: it needs a measured response to an applied perturbation. Without one the card is model-conditional."
+    citations:
+      - {ref: "Harada and Sasa 2005, Phys. Rev. Lett. 95:130602", doi: 10.1103/PhysRevLett.95.130602}
+      - {ref: "Mizuno et al. 2007, Science 315:370", doi: 10.1126/science.1134404}
+  - cards: [n15.record_count]
+    verdict: conditional
+    statement: "E[R_n] = (2n + 1)*C(2n, n)/2^(2n), about sqrt(4n/pi), the start counted as the first record; universal for symmetric continuous independent jumps in one dimension."
+    notes: "Lattice walks give sqrt(2n/pi). Quantised positions create ties and break universality: use the sign-flip null on quantised data."
+    citations:
+      - {ref: "Majumdar and Ziff 2008, Phys. Rev. Lett. 101:050601", doi: 10.1103/PhysRevLett.101.050601}
+      - {ref: "Godrèche, Majumdar, Schehr 2017, J. Phys. A: Math. Theor. 50:333001", doi: 10.1088/1751-8121/aa71c1}
+      - {ref: "Edery et al. 2013, Phys. Rev. Lett. 110:180602", doi: 10.1103/PhysRevLett.110.180602}
+  - cards: [n15.arcsine_occupation, n15.time_of_maximum]
+    verdict: confirmed
+    statement: "Continuous limit: density 1/(pi*sqrt(x*(1 - x))). Discrete walks with symmetric continuous jumps: P(N_n = k) = u_k*u_(n-k), u_k = C(2k, k)/4^k, for the number of positive positions and for the index of the first maximum."
+    notes: "Test short tracks against the discrete law. One-dimensional projection only. Lattice walks follow a different law."
+    citations:
+      - {ref: "Sparre Andersen 1953, Math. Scand. 1:263", doi: 10.7146/math.scand.a-10385}
+      - {ref: "Sparre Andersen 1954, Math. Scand. 2:194", doi: 10.7146/math.scand.a-10407}
+  - cards: [n15.survival_no_return]
+    verdict: confirmed
+    statement: "q(n) = C(2n, n)/2^(2n), about 1/sqrt(pi*n), for any symmetric continuous jump law."
+    notes: "Quantised data need an explicit tie rule."
+    citations:
+      - {ref: "Sparre Andersen 1954, Math. Scand. 2:194", doi: 10.7146/math.scand.a-10407}
+      - {ref: "Bray, Majumdar, Schehr 2013, Advances in Physics 62:225", doi: 10.1080/00018732.2013.803819}
+  - cards: [n15.adjusted_drift_test]
+    verdict: conditional
+    statement: "For a stationary series with autocorrelations rho(k), the variance of the mean is s^2/n_e with n_e = n/(1 + 2 sum_k (1 - k/n) rho(k)); for a first-order process and long series n_e = n (1 - r1)/(1 + r1). The mean is then referred to Student's t with n_e in place of n."
+    notes: "The first paper states that the test turns liberal when n_e is estimated from the data, and that the error is small above about 30 (abstract; the full text was not accessible). Simulated here without drift at a nominal 5%: 30 steps give 4% (r1 = 0), 7% (0.3) and 11% (0.6); 120 steps give 4, 6 and 7%; the plain t gives 5, 15 and 33%. With a negative r1 the card keeps n_e = n, as the NCAR implementation does, and the test is conservative (1% at r1 = -0.3). The estimate assumes a first-order process: a longer memory is not corrected. Descriptive, never a gate."
+    citations:
+      - {ref: "Zwiers and von Storch 1995, J. Climate 8:336", doi: "10.1175/1520-0442(1995)008<0336:TSCIAI>2.0.CO;2"}
+      - {ref: "O'Shaughnessy and Cavanaugh 2015, J. Occup. Environ. Hyg. 12:743", doi: 10.1080/15459624.2015.1044603}
+  - cards: [n15.maximum_excursion]
+    verdict: corrected
+    statement: "Signed 1D maximum of n Gaussian steps of SD sigma: E[M_n] = (sigma/sqrt(2*pi))*sum_{k=1..n} k^(-1/2), asymptotically sigma*(sqrt(2n/pi) - 0.5826). The large-n form alone is 10% too high at n = 50. The maximum of the absolute displacement and the 2D radial maximum have different constants."
+    notes: "The card now states which maximum and uses the finite-n sum."
+    citations:
+      - {ref: "Comtet and Majumdar 2005, J. Stat. Mech. 2005:P06013", doi: 10.1088/1742-5468/2005/06/P06013}
+      - {ref: "Spitzer 1956, Trans. Amer. Math. Soc. 82:323", doi: 10.1090/S0002-9947-1956-0079851-X}
+  - cards: [n15.hull_perimeter_ratio, n15.hull_area_ratio]
+    verdict: corrected
+    statement: "Brownian limit with MSD = 4DT: <L> = sqrt(16*pi*D*T), <A> = pi*D*T. For n isotropic Gaussian steps of per-axis SD sigma: <L_n> = sqrt(2*pi)*sigma*sum_{k=1..n} k^(-1/2); <A_n> = (sigma^2/2)*sum_{i=1..n} sum_{j=1..n-i} 1/sqrt(i*j)."
+    notes: "At n = 100 the Brownian values are 7% (perimeter) and 17% (area) too high; the cards now use the finite-n expressions. The area formula is equation 26 of the second paper, sigma^2 the variance along one direction; it is proven for isotropic Gaussian jumps only."
+    citations:
+      - {ref: "Randon-Furling, Majumdar, Comtet 2009, Phys. Rev. Lett. 103:140602", doi: 10.1103/PhysRevLett.103.140602}
+      - {ref: "Grebenkov, Lanoiselée, Majumdar 2017, J. Stat. Mech. 2017:103203", doi: 10.1088/1742-5468/aa8c11}
+  - cards: [n18.optimal_pause_fraction]
+    verdict: conditional
+    statement: "Intermittent-search theory gives optimal mean durations of the slow detecting phase and of the fast relocating phase that minimise the mean search time, under model-specific conditions; there is no universal optimal fraction."
+    notes: "Equations 18 and 19 (two dimensions) and 58 and 59 (one dimension) of the review, give T_run = 2 k T_pause^2 at the joint optimum of both durations. The card fixes T_run and takes each pause at a new place, which gives T_run = k T_pause^2: the detection rate it reads back is twice that of the joint optimum. An observed pause fraction can be compared with an optimum only for a stated model with all its parameters (target size, domain size, speed, detection rate, dimension); otherwise report the surface."
+    citations:
+      - {ref: "Bénichou et al. 2011, Rev. Mod. Phys. 83:81", doi: 10.1103/RevModPhys.83.81}
+      - {ref: "Loverdo et al. 2008, Nature Phys 4:134", doi: 10.1038/nphys830}
+  - cards: [n11.sensing_limit_ratio]
+    verdict: conditional
+    statement: "For a perfectly absorbing sphere of radius a integrating for time T at concentration c0 with diffusion constant D, the relative variance of the concentration estimate is 1/(4*pi*D*a*c0*T), and the gradient estimate has the same relative variance in units of c0/a."
+    notes: "Checked against equations 5 to 7 and 21 to 23 of the paper (arXiv 0906.2468): one component of the gradient has variance c0/(12*pi*D*a^3*T), the vector 1/(4*pi*D*a*c0*T) in units of (c0/a)^2; the direction follows from a two-dimensional Gaussian estimate, <cos> = sqrt(pi*y/2)*exp(-y)*(I0(y) + I1(y)), y = g^2/(4*variance). Sensor size, integration time and the cue's D and c0 are usually unknown: report the dependence."
+    citations:
+      - {ref: "Endres and Wingreen 2008, Proc. Natl. Acad. Sci. U.S.A. 105:15749", doi: 10.1073/pnas.0804688105}
+      - {ref: "Berg and Purcell 1977, Biophysical Journal 20:193", doi: 10.1016/S0006-3495(77)85544-6}
+  - cards: [n10.cue_effective_diffusivity]
+    verdict: conditional
+    statement: "Free diffusion: <r^2> = 2*n_dim*D*t. Point release of M with first-order clearance k in 3D: c(r, t) = M*(4*pi*D*t)^(-3/2)*exp(-r^2/(4*D*t) - k*t)."
+    notes: "A threshold front does not follow r^2 = 2*n_dim*D*t (it advances, then retracts); fitting front position to that law biases D. The card now fits the arrival of a stated fraction of the local peak."
+    citations:
+      - {ref: "Berg 1984, Random Walks in Biology, Princeton University Press", doi: 10.1515/9781400820023}
+      - {ref: "Danckwerts 1951, Trans. Faraday Soc. 47:1014", doi: 10.1039/TF9514701014}
+  - cards: [n8.subunit_addition_rate]
+    verdict: confirmed
+    statement: "Rise per subunit 2.7 nm is the modelling convention (structural value 2.75 to 2.76 nm): 364 to 370 subunits per micrometre."
+    notes: "Use 2.7 nm for consistency with the ratchet literature."
+    citations:
+      - {ref: "Mogilner and Rubinstein 2005, Biophysical Journal 89:782", doi: 10.1529/biophysj.104.056515}
+      - {ref: "Dominguez and Holmes 2011, Annu. Rev. Biophys. 40:169", doi: 10.1146/annurev-biophys-042910-155359}
+  - cards: [n8.implied_monomer_concentration]
+    verdict: corrected
+    statement: "Barbed end, Mg-ATP-actin: k_on = 11.6 per uM per s, k_off = 1.4 per s, critical concentration 0.12 uM (22 C, 50 mM KCl); microscopy-based values are about 35% lower (7.4 and 0.89). The linear law v = delta*(k_on*C - k_off) is validated only up to about 20 uM; on profilin-actin, elongation saturates near 500 subunits per s, and formins raise it further."
+    notes: "The card now carries the range of validity and a saturating form. Microglial process speeds (about 1.5 um/min) are about ten times below the free barbed-end rate at 10 uM."
+    citations:
+      - {ref: "Pollard 1986, The Journal of cell biology 103:2747", doi: 10.1083/jcb.103.6.2747}
+      - {ref: "Kuhn and Pollard 2005, Biophysical Journal 88:1387", doi: 10.1529/biophysj.104.047399}
+      - {ref: "Funk et al. 2019, eLife 8:e50963", doi: 10.7554/eLife.50963}
+      - {ref: "Romero et al. 2004, Cell 119:419", doi: 10.1016/j.cell.2004.09.039}
+  - cards: [n8.ratchet_load, n17.stall_force]
+    verdict: corrected
+    statement: "Single filament: v = delta*(k_on*C*exp(-F*delta/(k_B*T)) - k_off); F_stall = (k_B*T/delta)*ln(C/C_crit), with k_B*T/delta = 1.52 pN at 25 C. Forces of N filaments do not necessarily add: a bundle of about 8 filaments stalled at about the single-filament force, while theory for independent filaments gives a stall force linear in N."
+    notes: "Load sharing is now a parameter between one filament and N. The two ratchet papers were read as abstracts only (their pages hold scans); the same force-velocity law and stall force are written out as equations 9 and 10 of arXiv 2501.05335, and the stall force is the zero of the velocity by algebra."
+    citations:
+      - {ref: "Peskin, Odell, Oster 1993, Biophysical Journal 65:316", doi: 10.1016/S0006-3495(93)81035-X}
+      - {ref: "Mogilner and Oster 1996, Biophysical Journal 71:3030", doi: 10.1016/S0006-3495(96)79496-1}
+      - {ref: "Footer et al. 2007, Proc. Natl. Acad. Sci. U.S.A. 104:2181", doi: 10.1073/pnas.0607052104}
+      - {ref: "van Doorn et al. 2000, European Biophysics Journal 29:2", doi: 10.1007/s002490050245}
+  - cards: [n8.atp_per_length]
+    verdict: confirmed
+    statement: "One ATP is hydrolysed per subunit incorporated per assembly cycle; hydrolysis follows incorporation and is not coupled to the addition step. Estimates of the share of cellular ATP used by actin turnover range from below 1% to about 50% depending on the cell and the method."
+    notes: "Expose the cellular fraction as a range, never a constant."
+    citations:
+      - {ref: "Blanchoin and Pollard 2002, Biochemistry 41:597", doi: 10.1021/bi011214b}
+      - {ref: "Bernstein and Bamburg 2003, J. Neurosci. 23:1", doi: 10.1523/JNEUROSCI.23-01-00002.2003}
+      - {ref: "Engl and Attwell 2015, The Journal of Physiology 593:3417", doi: 10.1113/jphysiol.2014.282517}
+  - cards: [n8.catastrophe_capping_ratio]
+    verdict: corrected
+    statement: "Capping protein binds barbed ends at 3 to 6 per uM per s: a free barbed end lasts about 0.2 to 0.3 s at 1 uM capper. A capped end lasts about half an hour in vitro but only about 1 to 2 s in lamellipodia; a formin on the end slows capping about 60-fold."
+    notes: "The time scale written from memory (about 1 s) was three to five times too long. Use the in-cell off-rate."
+    citations:
+      - {ref: "Schafer, Jennings, Cooper 1996, The Journal of cell biology 135:169", doi: 10.1083/jcb.135.1.169}
+      - {ref: "Miyoshi et al. 2006, The Journal of Cell Biology 175:947", doi: 10.1083/jcb.200604176}
+      - {ref: "Shekhar et al. 2015, Nat Commun 6:8730", doi: 10.1038/ncomms9730}
+  - cards: [n8.pause_gtpase_ratio]
+    verdict: conditional
+    statement: "Intrinsic GTP hydrolysis by Cdc42 is 0.07 to 0.16 per min (half-life 4 to 10 min); the GAP-catalysed rate is about ten thousand times faster. In cells, Cdc42 and Rho activity cycles last from about 10 s (pulses) to 100 s and more (protrusion cycles, waves)."
+    notes: "The intrinsic rate is too slow to time protrusions. At one frame per minute, pulses of 10 to 50 s are aliased; only cycles of 100 s or more are resolvable. No measurement in microglia was found."
+    citations:
+      - {ref: "Zhang, Wang, Zheng 1997, Journal of Biological Chemistry 272:21999", doi: 10.1074/jbc.272.35.21999}
+      - {ref: "Machacek et al. 2009, Nature 461:99", doi: 10.1038/nature08242}
+      - {ref: "Yang, Collins, Meyer 2016, Nat Cell Biol 18:191", doi: 10.1038/ncb3292}
+  - cards: [n8.rate_limiting_polymer]
+    verdict: confirmed
+    statement: "Microtubule plus ends grow at about 12 to 20 um/min in cultured cells; filopodia extend at up to about 7 um/min, with tip assembly near 1 um/min against retrograde flow; microglial processes in vivo extend and retract at 1.47 um/min (range 0.4 to 3.8) and advance toward a laser lesion at 1.8 um/min."
+    notes: "Microglial speeds are an order of magnitude below free elongation of either polymer, so neither is rate-limiting on its own."
+    citations:
+      - {ref: "Shelden and Wadsworth 1993, The Journal of cell biology 120:935", doi: 10.1083/jcb.120.4.935}
+      - {ref: "Mallavarapu and Mitchison 1999, The Journal of Cell Biology 146:1097", doi: 10.1083/jcb.146.5.1097}
+      - {ref: "Nimmerjahn, Kirchhoff, Helmchen 2005, Science 308:1314", doi: 10.1126/science.1110647}
+  - cards: [n17.buckling_length]
+    verdict: corrected
+    statement: "L_max = (pi/2)*sqrt(k_B*T*L_p*I(N)/F), with I(N) = N for a weakly cross-linked bundle and about 0.5*N^2 for a tightly cross-linked one; L_p of actin 9 to 18 um."
+    notes: "A common form (prefactor pi, N^2) overestimated the critical length two- to three-fold. With 10 to 30 filaments and a 20 pN load the limit is 0.5 to 1.5 um, far below the length of a microglial process, which is therefore not a single bundle under this model."
+    citations:
+      - {ref: "Mogilner and Rubinstein 2005, Biophysical Journal 89:782", doi: 10.1529/biophysj.104.056515}
+      - {ref: "Gittes et al. 1993, The Journal of cell biology 120:923", doi: 10.1083/jcb.120.4.923}
+      - {ref: "Isambert et al. 1995, Journal of Biological Chemistry 270:11437", doi: 10.1074/jbc.270.19.11437}
+  - cards: [n17.speed_length_law]
+    verdict: corrected
+    statement: "Diffusion-limited supply gives a monomer concentration at the tip a(L) = a0*Lambda/(L + Lambda), so tip polymerisation falls as 1/(L + Lambda) and net extension stops at a finite maximal length; the exponent -1 holds only for the polymerisation term at L much greater than Lambda."
+    notes: "With the published parameters the maximal length of a filopodium is about 1 um, far below the length of a microglial process. A negative within-track exponent therefore cannot be read as monomer supply by simple diffusion without a model of transport along the process."
+    citations:
+      - {ref: "Mogilner and Rubinstein 2005, Biophysical Journal 89:782", doi: 10.1529/biophysj.104.056515}
+  - cards: [n17.membrane_tension_load]
+    verdict: confirmed
+    statement: "Force to hold a membrane tube f0 = 2*pi*sqrt(2*sigma*kappa), radius sqrt(kappa/(2*sigma)); typically 10 to 50 pN; measured 63 pN in resting cultured microglia."
+    notes: "In cells the tension is effective and includes membrane-cortex adhesion."
+    citations:
+      - {ref: "Derényi, Jülicher, Prost 2002, Phys. Rev. Lett. 88:238101", doi: 10.1103/PhysRevLett.88.238101}
+      - {ref: "Pontes et al. 2013, PLoS ONE 8:e67708", doi: 10.1371/journal.pone.0067708}
+  - cards: [n4.catastrophe_frequency, n4.rescue_frequency]
+    verdict: confirmed
+    statement: "Four-parameter dynamic instability (growth and shrink speeds, catastrophe and rescue frequencies); bounded growth when v_g*f_res < v_s*f_cat. Applied to dendrite tips; microglial process tips have been classified as elongating, retracting or stationary relative to a reference point."
+    notes: "Mean speed (v_g f_res - v_s f_cat)/(f_res + f_cat), attributed to Verde et al. 1992 and Dogterom and Leibler 1993, was read in equation 2 of arXiv 1610.09985 and tested by simulation; the two primary papers were read as abstracts only. No paper applying catastrophe and rescue frequencies to microglial processes was found. Filopodial retraction is usually modelled as assembly minus retrograde flow; a pause state is needed."
+    citations:
+      - {ref: "Mitchison and Kirschner 1984, Nature 312:237", doi: 10.1038/312237a0}
+      - {ref: "Dogterom and Leibler 1993, Phys. Rev. Lett. 70:1347", doi: 10.1103/PhysRevLett.70.1347}
+      - {ref: "Shree et al. 2022, Sci. Adv. 8:eabn0080", doi: 10.1126/sciadv.abn0080}
+      - {ref: "Avignone et al. 2015, J Neuroinflammation 12:202", doi: 10.1186/s12974-015-0421-6}
+  - cards: [n16.handedness_index]
+    verdict: conditional
+    statement: "Actin-dependent cell chirality and right-screw rotation of growth-cone filopodia are established."
+    notes: "No report of handedness in microglial process movement was found. A two-dimensional projection cannot show screw rotation; only its planar trace."
+    citations:
+      - {ref: "Tee et al. 2015, Nat Cell Biol 17:445", doi: 10.1038/ncb3137}
+      - {ref: "Tamada et al. 2010, Journal of Cell Biology 188:429", doi: 10.1083/jcb.200906043}
+  - cards: [n17.reynolds_number]
+    verdict: confirmed
+    statement: "For a 1 um object at 1 um/min in water, Re is about 1.7e-8; lower still in a more viscous medium."
+    notes: "Purely overdamped: velocity follows the instantaneous force."
+    citations:
+      - {ref: "Purcell 1977, American Journal of Physics 45:3", doi: 10.1119/1.10903}

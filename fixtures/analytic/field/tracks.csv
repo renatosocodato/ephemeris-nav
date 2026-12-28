@@ -1,0 +1,5 @@
+dataset_id,track_id,unit_id,subject_id,role,scope,label_original
+field,H_T1,U1,S1,tip,track,H_T1
+field,H_T2,U2,S1,tip,track,H_T2
+field,H_T3,U3,S1,tip,track,H_T3
+field,H_T4,U4,S1,tip,track,H_T4

@@ -1,0 +1,8 @@
+"group","epoch","lower","count","n_total","share"
+"Group A","baseline",1,26,27,0.962962962963
+"Group A","baseline",2,1,27,0.037037037037
+"Group A","post",1,70,71,0.985915492958
+"Group A","post",2,1,71,0.0140845070423
+"Group B","baseline",1,23,23,1
+"Group B","post",1,38,40,0.95
+"Group B","post",2,2,40,0.05

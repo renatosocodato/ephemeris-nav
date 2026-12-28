@@ -1,0 +1,3 @@
+group,epoch,reference,response_radius,a_min,bins_reported,bins_approaching
+Group A,post,lesion,80,0.077328771424,12,6
+Group B,post,lesion,90,0.077328771424,11,3

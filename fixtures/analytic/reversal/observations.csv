@@ -1,0 +1,6 @@
+dataset_id,subject_id,unit_id,track_id,role,frame,x,y,data_kind
+reversal,S1,U1,K_tip,tip,1,0.0,0.0,in_silico
+reversal,S1,U1,K_tip,tip,2,1.0,0.0,in_silico
+reversal,S1,U1,K_tip,tip,3,0.0,0.0,in_silico
+reversal,S1,U1,K_tip,tip,4,1.0,0.0,in_silico
+reversal,S1,U1,K_tip,tip,5,0.0,0.0,in_silico

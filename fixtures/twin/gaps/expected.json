@@ -1,0 +1,62 @@
+{
+ "frame_interval": 1.0,
+ "events": [
+  4
+ ],
+ "marks": [
+  {
+   "track_id": "D_soma",
+   "frame": 1,
+   "x": 0.0,
+   "y": 0.0
+  },
+  {
+   "track_id": "D_soma",
+   "frame": 2,
+   "x": 0.0,
+   "y": 0.0
+  },
+  {
+   "track_id": "D_soma",
+   "frame": 3,
+   "x": 0.0,
+   "y": 0.0
+  },
+  {
+   "track_id": "D_soma",
+   "frame": 4,
+   "x": 0.0,
+   "y": 0.0
+  },
+  {
+   "track_id": "D_soma",
+   "frame": 5,
+   "x": 0.0,
+   "y": 0.0
+  },
+  {
+   "track_id": "D_soma",
+   "frame": 6,
+   "x": 0.0,
+   "y": 0.0
+  },
+  {
+   "track_id": "D_lesion",
+   "frame": 4,
+   "x": 10.0,
+   "y": 0.0
+  },
+  {
+   "track_id": "D_lesion",
+   "frame": 5,
+   "x": 10.0,
+   "y": 0.0
+  },
+  {
+   "track_id": "D_lesion",
+   "frame": 6,
+   "x": 10.0,
+   "y": 0.0
+  }
+ ]
+}

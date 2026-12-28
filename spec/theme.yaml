@@ -1,0 +1,26 @@
+# NAVIGATOR output theme. Typography and line weights are those of r/theme/theme.R;
+# navy, gold and blue, plus an orange for the lesion.
+version: 0.1.0-rc3
+typography: {family: Arial, tick_pt: 6.5, axis_pt: 7.0, title_pt: 7.5, legend_pt: 6.5, tag_pt: 9.0, annotation_pt: 6.0, min_pt: 5.0}
+lines: {axis: 0.3, data: 0.5, emphasis: 0.7, hair: 0.25}
+figure: {width_mm: 180, dpi: 600, formats: [pdf, png, svg], title_max_words: 6}
+colours:
+  ink: "#111111"
+  muted: "#6B6B6B"
+  hair: "#CFCFCF"
+  wash: "#F4F4F4"
+  gold: "#C9971C"
+  gold_tint: "#F3E2B6"
+  navy: "#12295C"
+  navy_tint: "#D3D9E6"
+  blue: "#2F6FD6"
+  blue_tint: "#C9DAF6"
+  lesion: "#D55E00"
+semantic:
+  groups: ["#C9971C", "#12295C", "#2F6FD6", "#7A3E9D", "#2E8B57", "#B23A48", "#6B6B6B", "#E07B39"]   # levels of the group factor in order; a data set may set group_colours in its acquisition
+  reference: {soma: "#111111", lesion: "#D55E00"}
+  radial_class: {outward: "#2F6FD6", zero: "#CFCFCF", inward: "#C9971C"}
+  epoch_tone: {baseline: 0.55, post: 0.0, all: 0.0}  # tint toward white
+  time_ramp: ["#D3D9E6", "#12295C"]
+intervals: {level: 0.90, bootstrap: 999}
+workbook: {header_fill: "#12295C", header_font: "#FFFFFF", band_fill: "#F4F4F4", accent: "#C9971C"}

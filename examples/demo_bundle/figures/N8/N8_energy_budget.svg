@@ -1,0 +1,97 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='368.50pt' height='192.76pt' viewBox='0 0 368.50 192.76'>
+<g class='svglite'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+    .svglite g.glyphgroup path {
+      fill: inherit;
+      stroke: none;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: #FFFFFF;'/>
+<defs>
+  <clipPath id='cpMC4wMHwzNjguNTB8MC4wMHwxOTIuNzY='>
+    <rect x='0.00' y='0.00' width='368.50' height='192.76' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHwzNjguNTB8MC4wMHwxOTIuNzY=)'>
+<rect x='0.00' y='0.00' width='368.50' height='192.76' style='stroke-width: 0.68; stroke: #FFFFFF; fill: #FFFFFF;' />
+</g>
+<defs>
+  <clipPath id='cpNjcuODV8MzY0LjUyfDI0LjQyfDE2OS4xNw=='>
+    <rect x='67.85' y='24.42' width='296.67' height='144.75' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpNjcuODV8MzY0LjUyfDI0LjQyfDE2OS4xNw==)'>
+<rect x='67.85' y='24.42' width='296.67' height='144.75' style='stroke-width: 0.68; stroke: none; fill: #FFFFFF;' />
+<line x1='347.83' y1='62.58' x2='348.72' y2='62.58' style='stroke-width: 1.28; stroke: #E7D099; stroke-linecap: butt;' />
+<line x1='349.55' y1='55.23' x2='351.03' y2='55.23' style='stroke-width: 1.28; stroke: #C9971C; stroke-linecap: butt;' />
+<line x1='348.70' y1='47.88' x2='349.71' y2='47.88' style='stroke-width: 1.28; stroke: #949FB6; stroke-linecap: butt;' />
+<line x1='349.91' y1='40.53' x2='350.97' y2='40.53' style='stroke-width: 1.28; stroke: #12295C; stroke-linecap: butt;' />
+<line x1='133.37' y1='107.82' x2='135.11' y2='107.82' style='stroke-width: 1.28; stroke: #E7D099; stroke-linecap: butt;' />
+<line x1='134.10' y1='100.47' x2='135.85' y2='100.47' style='stroke-width: 1.28; stroke: #C9971C; stroke-linecap: butt;' />
+<line x1='134.03' y1='93.12' x2='136.20' y2='93.12' style='stroke-width: 1.28; stroke: #949FB6; stroke-linecap: butt;' />
+<line x1='133.99' y1='85.77' x2='135.81' y2='85.77' style='stroke-width: 1.28; stroke: #12295C; stroke-linecap: butt;' />
+<circle cx='348.25' cy='62.58' r='1.72' style='stroke-width: 0.45; stroke: #E7D099; fill: #E7D099;' />
+<circle cx='350.31' cy='55.23' r='1.72' style='stroke-width: 0.45; stroke: #C9971C; fill: #C9971C;' />
+<circle cx='349.22' cy='47.88' r='1.72' style='stroke-width: 0.45; stroke: #949FB6; fill: #949FB6;' />
+<circle cx='350.44' cy='40.53' r='1.72' style='stroke-width: 0.45; stroke: #12295C; fill: #12295C;' />
+<circle cx='134.25' cy='107.82' r='1.72' style='stroke-width: 0.45; stroke: #E7D099; fill: #E7D099;' />
+<circle cx='134.97' cy='100.47' r='1.72' style='stroke-width: 0.45; stroke: #C9971C; fill: #C9971C;' />
+<circle cx='135.09' cy='93.12' r='1.72' style='stroke-width: 0.45; stroke: #949FB6; fill: #949FB6;' />
+<circle cx='134.86' cy='85.77' r='1.72' style='stroke-width: 0.45; stroke: #12295C; fill: #12295C;' />
+<circle cx='95.04' cy='149.38' r='1.72' style='stroke-width: 0.45; stroke: #E7D099; fill: #E7D099;' />
+<circle cx='81.33' cy='134.68' r='1.72' style='stroke-width: 0.45; stroke: #949FB6; fill: #949FB6;' />
+</g>
+<g clip-path='url(#cpMC4wMHwzNjguNTB8MC4wMHwxOTIuNzY=)'>
+<polyline points='67.85,169.17 67.85,24.42 ' style='stroke-width: 0.64; stroke: #333333; stroke-linecap: square;' />
+<text x='63.05' y='144.35' text-anchor='end' style='font-size: 6.50px;fill: #111111; font-family: "Arial";' textLength='48.38px' lengthAdjust='spacingAndGlyphs'>Least dissipation</text>
+<text x='63.05' y='99.12' text-anchor='end' style='font-size: 6.50px;fill: #111111; font-family: "Arial";' textLength='52.61px' lengthAdjust='spacingAndGlyphs'>Work against drag</text>
+<text x='63.05' y='53.89' text-anchor='end' style='font-size: 6.50px;fill: #111111; font-family: "Arial";' textLength='60.06px' lengthAdjust='spacingAndGlyphs'>ATP spent on growth</text>
+<polyline points='64.45,142.03 67.85,142.03 ' style='stroke-width: 0.64; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='64.45,96.79 67.85,96.79 ' style='stroke-width: 0.64; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='64.45,51.56 67.85,51.56 ' style='stroke-width: 0.64; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='67.85,169.17 364.52,169.17 ' style='stroke-width: 0.64; stroke: #333333; stroke-linecap: square;' />
+<polyline points='129.39,172.57 129.39,169.17 ' style='stroke-width: 0.64; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='205.50,172.57 205.50,169.17 ' style='stroke-width: 0.64; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='281.61,172.57 281.61,169.17 ' style='stroke-width: 0.64; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='357.72,172.57 357.72,169.17 ' style='stroke-width: 0.64; stroke: #333333; stroke-linecap: butt;' />
+<text x='129.39' y='178.62' text-anchor='middle' style='font-size: 6.50px;fill: #111111; font-family: "Arial";' textLength='12.64px' lengthAdjust='spacingAndGlyphs'>0.01</text>
+<text x='205.50' y='178.62' text-anchor='middle' style='font-size: 6.50px;fill: #111111; font-family: "Arial";' textLength='3.61px' lengthAdjust='spacingAndGlyphs'>1</text>
+<text x='281.61' y='178.62' text-anchor='middle' style='font-size: 6.50px;fill: #111111; font-family: "Arial";' textLength='10.83px' lengthAdjust='spacingAndGlyphs'>100</text>
+<text x='357.72' y='178.62' text-anchor='middle' style='font-size: 6.50px;fill: #111111; font-family: "Arial";' textLength='19.86px' lengthAdjust='spacingAndGlyphs'>10,000</text>
+<text x='162.83' y='186.82' style='font-size: 7.00px;fill: #111111; font-family: "Arial";' textLength='24.11px' lengthAdjust='spacingAndGlyphs'>Power (</text>
+<text x='186.94' y='186.82' style='font-size: 7.00px;fill: #111111; font-family: "Arial";' textLength='3.50px' lengthAdjust='spacingAndGlyphs'>k</text>
+<text x='190.44' y='188.09' style='font-size: 4.90px;fill: #111111; font-family: "Arial";' textLength='3.27px' lengthAdjust='spacingAndGlyphs'>B</text>
+<text x='193.70' y='186.82' style='font-size: 7.00px;fill: #111111; font-family: "Arial";' textLength='75.83px' lengthAdjust='spacingAndGlyphs'>T/min, logarithmic scale)</text>
+<rect x='67.85' y='12.93' width='9.07' height='8.50' style='stroke-width: 0.68; stroke: none; fill: #FFFFFF;' />
+<line x1='68.75' y1='17.18' x2='76.01' y2='17.18' style='stroke-width: 1.28; stroke: #E7D099; stroke-linecap: butt;' />
+<circle cx='72.38' cy='17.18' r='1.72' style='stroke-width: 0.45; stroke: #E7D099; fill: #E7D099;' />
+<rect x='135.53' y='12.93' width='9.07' height='8.50' style='stroke-width: 0.68; stroke: none; fill: #FFFFFF;' />
+<line x1='136.44' y1='17.18' x2='143.70' y2='17.18' style='stroke-width: 1.28; stroke: #C9971C; stroke-linecap: butt;' />
+<circle cx='140.07' cy='17.18' r='1.72' style='stroke-width: 0.45; stroke: #C9971C; fill: #C9971C;' />
+<rect x='191.33' y='12.93' width='9.07' height='8.50' style='stroke-width: 0.68; stroke: none; fill: #FFFFFF;' />
+<line x1='192.23' y1='17.18' x2='199.49' y2='17.18' style='stroke-width: 1.28; stroke: #949FB6; stroke-linecap: butt;' />
+<circle cx='195.86' cy='17.18' r='1.72' style='stroke-width: 0.45; stroke: #949FB6; fill: #949FB6;' />
+<rect x='259.37' y='12.93' width='9.07' height='8.50' style='stroke-width: 0.68; stroke: none; fill: #FFFFFF;' />
+<line x1='260.28' y1='17.18' x2='267.54' y2='17.18' style='stroke-width: 1.28; stroke: #12295C; stroke-linecap: butt;' />
+<circle cx='263.91' cy='17.18' r='1.72' style='stroke-width: 0.45; stroke: #12295C; fill: #12295C;' />
+<text x='80.41' y='19.51' style='font-size: 6.50px;fill: #111111; font-family: "Arial";' textLength='51.64px' lengthAdjust='spacingAndGlyphs'>Group A, baseline</text>
+<text x='148.09' y='19.51' style='font-size: 6.50px;fill: #111111; font-family: "Arial";' textLength='39.75px' lengthAdjust='spacingAndGlyphs'>Group A, post</text>
+<text x='203.89' y='19.51' style='font-size: 6.50px;fill: #111111; font-family: "Arial";' textLength='52.00px' lengthAdjust='spacingAndGlyphs'>Group B, baseline</text>
+<text x='271.93' y='19.51' style='font-size: 6.50px;fill: #111111; font-family: "Arial";' textLength='40.11px' lengthAdjust='spacingAndGlyphs'>Group B, post</text>
+<text x='13.95' y='8.36' style='font-size: 7.50px;fill: #111111; font-family: "Arial";' textLength='73.36px' lengthAdjust='spacingAndGlyphs'>Energy budget of a tip</text>
+</g>
+</g>
+</svg>

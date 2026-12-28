@@ -1,0 +1,13 @@
+dataset_id,subject_id,unit_id,track_id,role,frame,x,y,data_kind
+field,S1,U1,H_T1,tip,1,4.0,0.0,in_silico
+field,S1,U1,H_T1,tip,2,3.0,0.0,in_silico
+field,S1,U1,H_T1,tip,3,2.0,0.0,in_silico
+field,S1,U2,H_T2,tip,1,-4.0,0.0,in_silico
+field,S1,U2,H_T2,tip,2,-3.0,0.0,in_silico
+field,S1,U2,H_T2,tip,3,-2.0,0.0,in_silico
+field,S1,U3,H_T3,tip,1,0.0,4.0,in_silico
+field,S1,U3,H_T3,tip,2,0.0,3.0,in_silico
+field,S1,U3,H_T3,tip,3,0.0,2.0,in_silico
+field,S1,U4,H_T4,tip,1,0.0,-4.0,in_silico
+field,S1,U4,H_T4,tip,2,0.0,-3.0,in_silico
+field,S1,U4,H_T4,tip,3,0.0,-2.0,in_silico

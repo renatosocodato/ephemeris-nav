@@ -1,0 +1,7 @@
+graft spec
+graft reference
+graft r
+graft julia
+graft examples/tutorial
+include CHANGELOG.md CITATION.cff
+global-exclude __pycache__ *.pyc .DS_Store

@@ -1,0 +1,11 @@
+"what","group","epoch","value","ci90_low","ci90_high"
+"ATP spent on growth","Group A","baseline",5639.3640717,5496.06647674,5801.5959004
+"ATP spent on growth","Group A","post",6386.11958136,6100.38614238,6671.99770882
+"ATP spent on growth","Group B","baseline",5980.01463278,5792.92510246,6157.71835594
+"ATP spent on growth","Group B","post",6438.14142362,6231.63450972,6645.46845952
+"Work against drag","Group A","baseline",0.0134223499843,0.0127264766631,0.0141336022109
+"Work against drag","Group A","post",0.0140206959857,0.0132951482134,0.0147794999893
+"Work against drag","Group B","baseline",0.0141200651677,0.013243094513,0.0150981501282
+"Work against drag","Group B","post",0.0139264054773,0.0132064820327,0.0147483907923
+"Least dissipation","Group A","baseline",0.00125179773056,NA,NA
+"Least dissipation","Group B","baseline",0.000546025085999,NA,NA

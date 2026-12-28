@@ -1,0 +1,185 @@
+[
+ {
+  "contrast": "G2 minus G1",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n3.mean_speed",
+  "column": "difference",
+  "value": 2.0
+ },
+ {
+  "contrast": "G2 minus G1",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n3.mean_speed",
+  "column": "hedges_g",
+  "value": 1.0119288512538813
+ },
+ {
+  "contrast": "G2 minus G1",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n3.mean_speed",
+  "column": "median_difference",
+  "value": 2.0
+ },
+ {
+  "contrast": "G2 minus G1",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n3.mean_speed",
+  "column": "wasserstein_1",
+  "value": 2.0
+ },
+ {
+  "contrast": "G2 minus G1",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n3.mean_speed",
+  "column": "permutation_p",
+  "value": 0.3
+ },
+ {
+  "contrast": "G2 minus G1",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n3.mean_speed",
+  "column": "p_floor",
+  "value": 0.1
+ },
+ {
+  "contrast": "G2 minus G1",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n3.mean_speed",
+  "column": "n_first",
+  "value": 3
+ },
+ {
+  "contrast": "G2 minus G1",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n3.mean_speed",
+  "column": "n_second",
+  "value": 3
+ },
+ {
+  "contrast": "G2 minus G1",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n3.mean_speed",
+  "column": "relabellings",
+  "value": 20
+ },
+ {
+  "group": "G1",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n3.mean_speed",
+  "column": "mean",
+  "value": 2.0
+ },
+ {
+  "group": "G1",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n3.mean_speed",
+  "column": "sd",
+  "value": 1.0
+ },
+ {
+  "group": "G1",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n3.mean_speed",
+  "column": "median",
+  "value": 2.0
+ },
+ {
+  "group": "G1",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n3.mean_speed",
+  "column": "n_tracks",
+  "value": 3
+ },
+ {
+  "group": "G2",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n3.mean_speed",
+  "column": "mean",
+  "value": 4.0
+ },
+ {
+  "group": "G2",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n3.mean_speed",
+  "column": "sd",
+  "value": 2.0
+ },
+ {
+  "group": "G2",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n3.mean_speed",
+  "column": "median",
+  "value": 4.0
+ },
+ {
+  "group": "G2",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n3.mean_speed",
+  "column": "q25",
+  "value": 3.0
+ },
+ {
+  "group": "G2",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n3.mean_speed",
+  "column": "q75",
+  "value": 5.0
+ },
+ {
+  "landscape": "equivalence",
+  "column": "inside",
+  "value": 1,
+  "key": {
+   "contrast": "G2 minus G1",
+   "epoch": "all",
+   "reference": "",
+   "metric": "n3.mean_speed",
+   "unit_of_inference": "track",
+   "scale": "difference"
+  }
+ },
+ {
+  "landscape": "equivalence",
+  "column": "beyond",
+  "value": 0,
+  "key": {
+   "contrast": "G2 minus G1",
+   "epoch": "all",
+   "reference": "",
+   "metric": "n3.mean_speed",
+   "unit_of_inference": "track",
+   "scale": "difference"
+  }
+ },
+ {
+  "landscape": "equivalence",
+  "column": "estimate",
+  "value": 2.0,
+  "key": {
+   "contrast": "G2 minus G1",
+   "epoch": "all",
+   "reference": "",
+   "metric": "n3.mean_speed",
+   "unit_of_inference": "track",
+   "scale": "difference"
+  }
+ }
+]

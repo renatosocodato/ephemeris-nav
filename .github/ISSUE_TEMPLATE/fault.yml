@@ -1,0 +1,7 @@
+name: Something stops or fails
+description: A command ended with an error, or did not do what the documentation says
+labels: [bug]
+body:
+  - {type: textarea, id: ran, attributes: {label: What you ran, and the whole message, render: text}, validations: {required: true}}
+  - {type: textarea, id: doctor, attributes: {label: The output of ephemeris-nav doctor, render: text}, validations: {required: true}}
+  - {type: textarea, id: input, attributes: {label: The smallest input that shows it, description: A few invented marks usually show the same fault. Do not attach unpublished data.}}

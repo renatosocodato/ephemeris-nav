@@ -1,0 +1,23 @@
+[
+ {
+  "track_id": "O_0",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n3.mean_speed",
+  "value": 2.0
+ },
+ {
+  "track_id": "O_0",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n2.path_length",
+  "value": 50.0
+ },
+ {
+  "track_id": "O_0",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n2.straightness",
+  "value": 1.0
+ }
+]

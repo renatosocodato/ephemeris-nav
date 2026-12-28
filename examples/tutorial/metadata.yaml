@@ -1,0 +1,29 @@
+# The metadata of the tutorial data set. Every field is explained in spec/acquisition_template.yaml.
+acquisition:
+  dataset_id: tutorial
+  frame_interval: 1
+  time_unit: min
+  frame_interval_source: "set by the generator of the demonstration data"
+  length_unit: um
+  n_dim: 2
+  axis_orientation: y_down
+  tracking_method: "synthetic"
+  causal_use: "demonstration only; generated data, no biological reading"
+  data_kind: in_silico
+  generator: "tools/make_demo.py, seed 20261214"
+  localization_error: 0.041      # SD per axis of a mark (um); here, the rounding to the grid
+  contrasts: [{first: Group A, second: Group B}]
+
+subjects:
+  S1: {group: Group A}
+  S2: {group: Group A}
+  S4: {group: Group B}
+  S5: {group: Group B}
+
+long_table:
+  columns: {subject: animal, unit: cell, label: point, frame: frame, x: x_um, y: y_um}
+
+event:
+  name: lesion
+  reference_role: "reference:lesion"
+  boundary_policy: exclude_crossing_step

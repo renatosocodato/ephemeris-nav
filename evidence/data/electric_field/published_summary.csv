@@ -1,0 +1,25 @@
+genotype,field,substrate,date,directedness,orientation_angle_deg
+wt,no field,grooves,2010-03-02,0.0977,70.873
+wt,no field,flat,2010-03-02,-0.063,45.7742
+wt,no field,grooves,2010-02-25,0.1638,71.508
+wt,no field,flat,2010-02-25,0.1642,45.8774
+wt,no field,grooves,2010-03-09,0.2305,58.9266
+wt,no field,flat,2010-03-09,0.2624,42.8283
+wt,field,grooves,2010-03-02,0.4677,50.5281
+wt,field,flat,2010-03-02,0.7545,31.3776
+wt,field,grooves,2010-02-25,0.5111,54.5035
+wt,field,flat,2010-02-25,0.739,34.9584
+wt,field,grooves,2010-03-09,0.7277,37.9357
+wt,field,flat,2010-03-09,0.8293,27.8394
+pax6,no field,grooves,2009-10-21,0.0935,56.2393
+pax6,no field,flat,2009-10-21,0.1978,44.478
+pax6,no field,grooves,2009-10-17,0.2677,56.6424
+pax6,no field,flat,2009-10-17,0.1993,42.2286
+pax6,no field,grooves,2009-11-07,0.1113,56.0723
+pax6,no field,flat,2009-11-07,-0.0528,41.1893
+pax6,field,grooves,2009-10-21,0.2616,44.5538
+pax6,field,flat,2009-10-21,0.7104,35.4549
+pax6,field,grooves,2009-10-17,0.3811,52.6705
+pax6,field,flat,2009-10-17,0.386,47.1517
+pax6,field,grooves,2009-11-07,0.3539,53.2425
+pax6,field,flat,2009-11-07,0.6054,34.0538

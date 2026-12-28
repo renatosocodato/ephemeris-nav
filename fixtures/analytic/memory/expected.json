@@ -1,0 +1,226 @@
+[
+ {
+  "track_id": "M_states",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n3.change_points.count",
+  "value": 1
+ },
+ {
+  "track_id": "M_states",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n3.change_points.first_time",
+  "value": 12.0
+ },
+ {
+  "track_id": "M_states",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n2.gyration_anisotropy",
+  "value": 1.0
+ },
+ {
+  "track_id": "M_states",
+  "epoch": "all",
+  "reference": "soma",
+  "metric": "n4.stationary_distribution.outward",
+  "value": 0.6666666666666666
+ },
+ {
+  "track_id": "M_states",
+  "epoch": "all",
+  "reference": "soma",
+  "metric": "n4.stationary_distribution.zero",
+  "value": 0.0
+ },
+ {
+  "track_id": "M_states",
+  "epoch": "all",
+  "reference": "soma",
+  "metric": "n4.stationary_distribution.inward",
+  "value": 0.3333333333333333
+ },
+ {
+  "track_id": "M_states",
+  "epoch": "all",
+  "reference": "soma",
+  "metric": "n4.semi_markov_memory",
+  "value": 1.0
+ },
+ {
+  "track_id": "M_states",
+  "epoch": "all",
+  "reference": "soma",
+  "metric": "n11.predictive_information",
+  "value": 0.23645939370363123
+ },
+ {
+  "track_id": "M_states",
+  "epoch": "all",
+  "reference": "soma",
+  "metric": "n11.direction_fisher_information",
+  "value": 0.23559059968541593
+ },
+ {
+  "track_id": "M_impulse",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n3.spectral_slope",
+  "value": 0.0
+ },
+ {
+  "track_id": "M_impulse",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n3.hurst_exponent",
+  "value": null
+ },
+ {
+  "track_id": "M_trend",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n3.hurst_exponent",
+  "value": 2.2562989768596764
+ },
+ {
+  "track_id": "M_ballistic",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n5.generalized_diffusion_coefficient",
+  "value": 1.0
+ },
+ {
+  "track_id": "M_ballistic",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n5.moment_scaling_spectrum.q1",
+  "value": 1.0
+ },
+ {
+  "track_id": "M_ballistic",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n5.moment_scaling_spectrum.q2",
+  "value": 2.0
+ },
+ {
+  "track_id": "M_ballistic",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n5.moment_scaling_spectrum.q4",
+  "value": 4.0
+ },
+ {
+  "track_id": "M_ballistic",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n3.change_points.count",
+  "value": null
+ },
+ {
+  "track_id": "M_ballistic",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n3.spectral_slope",
+  "value": null
+ },
+ {
+  "track_id": "M_ballistic",
+  "epoch": "all",
+  "reference": "soma",
+  "metric": "n11.predictive_information",
+  "value": null
+ },
+ {
+  "track_id": "M_ballistic",
+  "epoch": "all",
+  "reference": "soma",
+  "metric": "n11.direction_fisher_information",
+  "value": null
+ },
+ {
+  "track_id": "M_ballistic",
+  "epoch": "all",
+  "reference": "soma",
+  "metric": "n4.stationary_distribution.outward",
+  "value": 1.0
+ },
+ {
+  "track_id": "M_turn",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n5.persistence_time",
+  "value": 3.2444366180357416
+ },
+ {
+  "track_id": "M_turn",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n5.persistence_length",
+  "value": 3.4605236333462126
+ },
+ {
+  "track_id": "M_turn",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n20.persistence_number",
+  "value": 1.689059196166665
+ },
+ {
+  "track_id": "M_turn",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n20.observation_deborah_number",
+  "value": 0.4055545772544677
+ },
+ {
+  "track_id": "M_turn",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n20.activity_ratio",
+  "value": 1.0
+ },
+ {
+  "track_id": "M_turn",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n17.bundle_persistence_length",
+  "value": 3.24357959731544
+ },
+ {
+  "track_id": "M_states",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n20.activity_ratio",
+  "value": 0.6666666666666666
+ },
+ {
+  "track_id": "M_ballistic",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n2.path_fractal_dimension",
+  "value": 1.0
+ },
+ {
+  "track_id": "M_ballistic",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n5.persistence_time",
+  "value": null
+ },
+ {
+  "track_id": "M_ballistic",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n2.explored_area_rate",
+  "value": 9.786666666666667
+ },
+ {
+  "track_id": "M_ballistic",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n17.bundle_persistence_length",
+  "value": null
+ }
+]

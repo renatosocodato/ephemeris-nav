@@ -1,0 +1,71 @@
+group,metric,n,mean,ci90_low,ci90_high,unit_of_inference,data_kind
+"pax6, flat, field",directedness,182,0.5634871016,0.4991587743,0.6258275856,track,empirical
+"pax6, flat, field",step_directedness,182,0.4265845955,0.373895204,0.4770431741,track,empirical
+"pax6, flat, field",mean_speed,182,0.3127318535,0.2953831921,0.3304127731,track,empirical
+"pax6, flat, field",approach_rate,182,0.1462114617,0.1266339258,0.1659945039,track,empirical
+"pax6, flat, field",straightness,182,0.7746890844,0.7495972552,0.7998679959,track,empirical
+"pax6, flat, field",pause_fraction,182,0.348326328,0.329718185,0.3665182053,track,empirical
+"pax6, flat, field",approaching_steps,182,0.4841342989,0.4580237504,0.508979845,track,empirical
+"pax6, flat, field",retreating_steps,182,0.1675393731,0.1453775257,0.1910082544,track,empirical
+"pax6, flat, field",approach_speed,179,0.3536833039,0.3272096199,0.3805315195,track,empirical
+"pax6, flat, field",retreat_speed,145,0.1210813187,0.1030780459,0.1392118173,track,empirical
+"pax6, grooves, field",directedness,132,0.367894109,0.2937225521,0.4386983685,track,empirical
+"pax6, grooves, field",step_directedness,132,0.2916465795,0.235832536,0.3480911935,track,empirical
+"pax6, grooves, field",mean_speed,132,0.3431770747,0.3168778162,0.3716702099,track,empirical
+"pax6, grooves, field",approach_rate,132,0.1065015197,0.08390994282,0.1297830482,track,empirical
+"pax6, grooves, field",straightness,132,0.796042091,0.7681515547,0.8221530365,track,empirical
+"pax6, grooves, field",pause_fraction,132,0.3213447842,0.3010194107,0.3422357213,track,empirical
+"pax6, grooves, field",approaching_steps,132,0.4423404552,0.4089065773,0.4740957967,track,empirical
+"pax6, grooves, field",retreating_steps,132,0.2363147605,0.2047468929,0.2690584416,track,empirical
+"pax6, grooves, field",approach_speed,126,0.2996480752,0.2671876294,0.3325636591,track,empirical
+"pax6, grooves, field",retreat_speed,108,0.1209180188,0.09863103142,0.145176126,track,empirical
+"pax6, flat, no field",directedness,182,0.1142903765,0.02113551529,0.2051386714,track,empirical
+"pax6, flat, no field",step_directedness,182,0.08384902786,0.01010549594,0.1597536626,track,empirical
+"pax6, flat, no field",mean_speed,182,0.3582080385,0.3370037271,0.3814691286,track,empirical
+"pax6, flat, no field",approach_rate,182,0.04379672495,0.01054034178,0.07836218208,track,empirical
+"pax6, flat, no field",straightness,182,0.8572920902,0.8355632811,0.8783563908,track,empirical
+"pax6, flat, no field",pause_fraction,182,0.2821499929,0.2650335974,0.2988204652,track,empirical
+"pax6, flat, no field",approaching_steps,182,0.3991341991,0.3609723015,0.4363319419,track,empirical
+"pax6, flat, no field",retreating_steps,182,0.318715808,0.2823533015,0.3556578541,track,empirical
+"pax6, flat, no field",approach_speed,142,0.2920482117,0.2632335749,0.3216360697,track,empirical
+"pax6, flat, no field",retreat_speed,134,0.2459634887,0.2144376385,0.280460283,track,empirical
+"pax6, grooves, no field",directedness,174,0.1522176083,0.08062682379,0.2222901047,track,empirical
+"pax6, grooves, no field",step_directedness,174,0.1448904103,0.08720114291,0.1999865979,track,empirical
+"pax6, grooves, no field",mean_speed,174,0.3938416018,0.3677600699,0.4210105234,track,empirical
+"pax6, grooves, no field",approach_rate,174,0.04786519141,0.02238139996,0.07398462214,track,empirical
+"pax6, grooves, no field",straightness,174,0.846000913,0.8236722607,0.866966457,track,empirical
+"pax6, grooves, no field",pause_fraction,174,0.2781857989,0.2588720953,0.297291138,track,empirical
+"pax6, grooves, no field",approaching_steps,174,0.4555667513,0.42297165,0.4869350525,track,empirical
+"pax6, grooves, no field",retreating_steps,174,0.2662474499,0.2346645644,0.2973259069,track,empirical
+"pax6, grooves, no field",approach_speed,161,0.2212276504,0.1948543396,0.2487807661,track,empirical
+"pax6, grooves, no field",retreat_speed,136,0.2085450684,0.1745813966,0.2432745653,track,empirical
+"wt, flat, field",directedness,213,0.7764666221,0.7421201011,0.8080742418,track,empirical
+"wt, flat, field",step_directedness,213,0.612038783,0.583813163,0.6394076856,track,empirical
+"wt, flat, field",mean_speed,213,0.4552533008,0.4253450978,0.486072716,track,empirical
+"wt, flat, field",approach_rate,213,0.2943592717,0.2697674671,0.320374913,track,empirical
+"wt, flat, field",straightness,213,0.8031426115,0.7856933379,0.8199904813,track,empirical
+"wt, flat, field",pause_fraction,213,0.2714112961,0.2534974155,0.2902748139,track,empirical
+"wt, flat, field",approaching_steps,213,0.6345852895,0.6133749466,0.6554447053,track,empirical
+"wt, flat, field",retreating_steps,213,0.09400341443,0.08184959928,0.1066913264,track,empirical
+"wt, flat, field",approach_speed,213,0.4615667863,0.4333477975,0.491507525,track,empirical
+"wt, flat, field",retreat_speed,153,0.09645253176,0.08036458643,0.1130441077,track,empirical
+"wt, flat, no field",directedness,245,0.1292204238,0.05646189848,0.2002048561,track,empirical
+"wt, flat, no field",step_directedness,246,0.08633069715,0.03879724996,0.1331336012,track,empirical
+"wt, flat, no field",mean_speed,246,0.4243190803,0.3947681658,0.4557148762,track,empirical
+"wt, flat, no field",approach_rate,246,0.03393798781,0.01127945223,0.05640643431,track,empirical
+"wt, flat, no field",straightness,246,0.6134707122,0.5859516295,0.6394962553,track,empirical
+"wt, flat, no field",pause_fraction,246,0.2881414034,0.2702461593,0.3059623068,track,empirical
+"wt, flat, no field",approaching_steps,246,0.3975212507,0.3741681848,0.4214786119,track,empirical
+"wt, flat, no field",retreating_steps,246,0.3143373459,0.2915528444,0.3366052987,track,empirical
+"wt, flat, no field",approach_speed,233,0.3202216738,0.2921101064,0.3496435557,track,empirical
+"wt, flat, no field",retreat_speed,226,0.2937988361,0.2667252103,0.3213660885,track,empirical
+"wt, grooves, no field",directedness,243,0.1626174097,0.116704121,0.2091905939,track,empirical
+"wt, grooves, no field",step_directedness,243,0.1059165679,0.07848956761,0.1332494812,track,empirical
+"wt, grooves, no field",mean_speed,243,0.3448967389,0.3260577307,0.3650185268,track,empirical
+"wt, grooves, no field",approach_rate,243,0.02706371454,0.01806504107,0.03615527154,track,empirical
+"wt, grooves, no field",straightness,243,0.6856461069,0.6571295167,0.7138333195,track,empirical
+"wt, grooves, no field",pause_fraction,243,0.3119759058,0.2953508791,0.3280058657,track,empirical
+"wt, grooves, no field",approaching_steps,243,0.4037331256,0.3824482446,0.4249115728,track,empirical
+"wt, grooves, no field",retreating_steps,243,0.2842909686,0.2642623028,0.3046117546,track,empirical
+"wt, grooves, no field",approach_speed,241,0.1649243858,0.1523890606,0.1779081889,track,empirical
+"wt, grooves, no field",retreat_speed,225,0.1385831302,0.1252354773,0.1516615711,track,empirical

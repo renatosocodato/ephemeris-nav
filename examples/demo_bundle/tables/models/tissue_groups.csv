@@ -1,0 +1,5 @@
+group,epoch,n_cells,n_subjects,redundancy_median,redundancy_ci90_low,redundancy_ci90_high,coverage_median,data_kind,causal_use
+Group A,baseline,12,3,0,0,0,0.0272680092024,in_silico,overlap of territories between neighbouring cells; the unit of inference is the cell for redundancy and the subject for coverage
+Group A,post,12,3,0,0,0,0.0779383924714,in_silico,overlap of territories between neighbouring cells; the unit of inference is the cell for redundancy and the subject for coverage
+Group B,baseline,12,3,0,0,0,0.0254863273459,in_silico,overlap of territories between neighbouring cells; the unit of inference is the cell for redundancy and the subject for coverage
+Group B,post,12,3,0,0,0,0.0408010187041,in_silico,overlap of territories between neighbouring cells; the unit of inference is the cell for redundancy and the subject for coverage

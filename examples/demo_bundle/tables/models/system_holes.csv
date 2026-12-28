@@ -1,0 +1,8 @@
+subject_id,unit_id,group,epoch,rank,appears,filled,unit,data_kind
+S1,S1_C3,Group A,baseline,1,13.0493528623,16.30244979,um,in_silico
+S1,S1_C3,Group A,post,1,15.7487570945,18.3035741646,um,in_silico
+S1,S1_C4,Group A,post,1,12.897985928,14.208694838,um,in_silico
+S2,S2_C4,Group A,baseline,1,0.625525714899,1.09093065316,um,in_silico
+S3,S3_C4,Group A,baseline,1,13.238380058,14.6182561281,um,in_silico
+S4,S4_C3,Group B,post,1,15.6087902816,18.2776655878,um,in_silico
+S6,S6_C3,Group B,baseline,1,3.34484609511,4.0589278609,um,in_silico

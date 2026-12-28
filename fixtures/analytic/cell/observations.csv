@@ -1,0 +1,16 @@
+dataset_id,subject_id,unit_id,track_id,role,frame,x,y,data_kind
+cell,S1,U1,G_soma,reference:soma,1,0.0,0.0,in_silico
+cell,S1,U1,G_soma,reference:soma,2,0.0,0.0,in_silico
+cell,S1,U1,G_soma,reference:soma,3,0.0,0.0,in_silico
+cell,S1,U1,G_soma,reference:soma,4,0.0,0.0,in_silico
+cell,S1,U1,G_soma,reference:soma,5,0.0,0.0,in_silico
+cell,S1,U1,G_T1,tip,1,1.0,0.0,in_silico
+cell,S1,U1,G_T1,tip,2,2.0,0.0,in_silico
+cell,S1,U1,G_T1,tip,3,4.0,0.0,in_silico
+cell,S1,U1,G_T1,tip,4,5.0,0.0,in_silico
+cell,S1,U1,G_T1,tip,5,7.0,0.0,in_silico
+cell,S1,U1,G_T2,tip,1,-7.0,0.0,in_silico
+cell,S1,U1,G_T2,tip,2,-6.0,0.0,in_silico
+cell,S1,U1,G_T2,tip,3,-4.0,0.0,in_silico
+cell,S1,U1,G_T2,tip,4,-3.0,0.0,in_silico
+cell,S1,U1,G_T2,tip,5,-1.0,0.0,in_silico

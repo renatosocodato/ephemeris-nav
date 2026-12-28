@@ -1,0 +1,51 @@
+data,program,metric,their_name,missing_frames,tracks,both_defined,only_ours,only_theirs,same,same_with_their_definition,median_ratio,largest_relative_difference,why_they_differ
+electric field,celltrackR 1.2.2,n2.path_length,trackLength,none,1372,1372,0,0,1372,1372,1,0,"a missing frame: they join the two marks around it by a straight step, here no step is made"
+electric field,celltrackR 1.2.2,n2.net_displacement,displacement,none,1372,1372,0,0,1372,1372,1,0,
+electric field,celltrackR 1.2.2,n3.mean_speed,speed,none,1372,1372,0,0,1372,1372,1,0,"a missing frame: they join the two marks around it by a straight step, here no step is made"
+electric field,celltrackR 1.2.2,n2.straightness,straightness,none,1372,1372,0,0,1372,1372,1,0,a missing frame: the ratio is not given here
+electric field,celltrackR 1.2.2,n2.gyration_anisotropy,asphericity,none,1372,1372,0,0,1372,1372,1,0,
+electric field,celltrackR 1.2.2,n5.msd.lag1,"squareDisplacement, one step",none,1372,1372,0,0,1372,1372,1,0,"a missing frame: they join the two marks around it by a straight step, here no step is made"
+electric field,celltrackR 1.2.2,n2.amplitude,maxDisplacement,none,1372,1372,0,0,1082,1372,1,0.9141776126,farthest two positions here; farthest from the first position there
+electric field,celltrackR 1.2.2,mean absolute n1.turning_angle,meanTurningAngle,none,1372,1372,0,0,1372,1372,1,1.469300047e-08,"a missing frame: they join the two marks around it by a straight step, here no step is made"
+filopodia,celltrackR 1.2.2,n2.path_length,trackLength,none,1348,1348,0,0,1348,1348,1,0,"a missing frame: they join the two marks around it by a straight step, here no step is made"
+filopodia,celltrackR 1.2.2,n2.path_length,trackLength,some,892,892,0,0,1,892,0.8968396398,0.6283137809,"a missing frame: they join the two marks around it by a straight step, here no step is made"
+filopodia,celltrackR 1.2.2,n2.net_displacement,displacement,none,1348,1348,0,0,1348,1348,1,0,
+filopodia,celltrackR 1.2.2,n2.net_displacement,displacement,some,892,892,0,0,892,892,1,0,
+filopodia,celltrackR 1.2.2,n3.mean_speed,speed,none,1348,1348,0,0,1348,1348,1,0,"a missing frame: they join the two marks around it by a straight step, here no step is made"
+filopodia,celltrackR 1.2.2,n3.mean_speed,speed,some,892,892,0,0,0,892,1.012955765,0.4782285295,"a missing frame: they join the two marks around it by a straight step, here no step is made"
+filopodia,celltrackR 1.2.2,n2.straightness,straightness,none,1348,1348,0,0,1348,1348,1,0,a missing frame: the ratio is not given here
+filopodia,celltrackR 1.2.2,n2.straightness,straightness,some,892,0,0,892,0,892,,,a missing frame: the ratio is not given here
+filopodia,celltrackR 1.2.2,n2.gyration_anisotropy,asphericity,none,1348,1348,0,0,1348,1348,1,0,
+filopodia,celltrackR 1.2.2,n2.gyration_anisotropy,asphericity,some,892,892,0,0,892,892,1,0,
+filopodia,celltrackR 1.2.2,n5.msd.lag1,"squareDisplacement, one step",none,1348,1348,0,0,1348,1348,1,0,"a missing frame: they join the two marks around it by a straight step, here no step is made"
+filopodia,celltrackR 1.2.2,n5.msd.lag1,"squareDisplacement, one step",some,892,892,0,0,0,892,0.947814545,0.8928360424,"a missing frame: they join the two marks around it by a straight step, here no step is made"
+filopodia,celltrackR 1.2.2,n2.amplitude,maxDisplacement,none,1348,1348,0,0,432,1348,1.075880546,0.9891773263,farthest two positions here; farthest from the first position there
+filopodia,celltrackR 1.2.2,n2.amplitude,maxDisplacement,some,892,892,0,0,229,892,1.105845046,0.9504441999,farthest two positions here; farthest from the first position there
+filopodia,celltrackR 1.2.2,mean absolute n1.turning_angle,meanTurningAngle,none,1348,1348,0,0,1348,1348,1,0,"a missing frame: they join the two marks around it by a straight step, here no step is made"
+filopodia,celltrackR 1.2.2,mean absolute n1.turning_angle,meanTurningAngle,some,892,892,0,0,1,892,0.9952949374,0.5308386714,"a missing frame: they join the two marks around it by a straight step, here no step is made"
+filopodia,"TrackMate and CellTracksColab, as published",n2.path_length,Total Distance Traveled,none,1335,1335,0,0,1335,1335,1,0,"a missing frame: they join the two marks around it by a straight step, here no step is made"
+filopodia,"TrackMate and CellTracksColab, as published",n2.path_length,Total Distance Traveled,some,885,885,0,0,1,885,0.8967216185,0.6283137809,"a missing frame: they join the two marks around it by a straight step, here no step is made"
+filopodia,"TrackMate and CellTracksColab, as published",n2.net_displacement,TRACK_DISPLACEMENT,none,1335,1335,0,0,1335,1335,1,0,
+filopodia,"TrackMate and CellTracksColab, as published",n2.net_displacement,TRACK_DISPLACEMENT,some,885,885,0,0,885,885,1,0,
+filopodia,"TrackMate and CellTracksColab, as published",n2.global_velocity,MEAN_STRAIGHT_LINE_SPEED,none,1335,1335,0,0,1335,1335,1,0,
+filopodia,"TrackMate and CellTracksColab, as published",n2.global_velocity,MEAN_STRAIGHT_LINE_SPEED,some,885,885,0,0,885,885,1,0,
+filopodia,"TrackMate and CellTracksColab, as published",n3.mean_speed,Mean Speed,none,1335,1335,0,0,1335,1335,1,0,"a missing frame: they join the two marks around it by a straight step, here no step is made"
+filopodia,"TrackMate and CellTracksColab, as published",n3.mean_speed,Mean Speed,some,885,885,0,0,0,885,1.006753712,0.3032192421,"a missing frame: they join the two marks around it by a straight step, here no step is made"
+filopodia,"TrackMate and CellTracksColab, as published",n3.median_speed,Median Speed,none,1335,1335,0,0,1335,1335,1,0,"a missing frame: they join the two marks around it by a straight step, here no step is made"
+filopodia,"TrackMate and CellTracksColab, as published",n3.median_speed,Median Speed,some,885,885,0,0,75,885,1.000868874,0.7999994447,"a missing frame: they join the two marks around it by a straight step, here no step is made"
+filopodia,"TrackMate and CellTracksColab, as published",largest n1.planar_speed,Max Speed,none,1335,1335,0,0,1335,1335,1,0,"a missing frame: they join the two marks around it by a straight step, here no step is made"
+filopodia,"TrackMate and CellTracksColab, as published",largest n1.planar_speed,Max Speed,some,885,885,0,0,800,885,1,0.6400853384,"a missing frame: they join the two marks around it by a straight step, here no step is made"
+filopodia,"TrackMate and CellTracksColab, as published",n2.straightness,Directionality,none,1335,1335,0,0,1335,1335,1,0,a missing frame: the ratio is not given here
+filopodia,"TrackMate and CellTracksColab, as published",n2.straightness,Directionality,some,885,0,0,885,0,885,,,a missing frame: the ratio is not given here
+filopodia,"TrackMate and CellTracksColab, as published",n2.straightness,CONFINEMENT_RATIO,none,1335,1335,0,0,1335,1335,1,0,a missing frame: the ratio is not given here
+filopodia,"TrackMate and CellTracksColab, as published",n2.straightness,CONFINEMENT_RATIO,some,885,0,0,885,0,885,,,a missing frame: the ratio is not given here
+filopodia,"TrackMate and CellTracksColab, as published",n2.tortuosity,Tortuosity,none,1335,1335,0,0,1335,1335,1,0,a missing frame: the ratio is not given here
+filopodia,"TrackMate and CellTracksColab, as published",n2.tortuosity,Tortuosity,some,885,0,0,885,0,885,,,a missing frame: the ratio is not given here
+filopodia,"TrackMate and CellTracksColab, as published",n2.convex_hull_area,Spatial Coverage,none,1335,1335,0,0,1335,1335,1,1.248148877e-08,
+filopodia,"TrackMate and CellTracksColab, as published",n2.convex_hull_area,Spatial Coverage,some,885,885,0,0,885,885,1,1.334804936e-08,
+filopodia,"TrackMate and CellTracksColab, as published",n3.speed_cv,Speed Standard Deviation / Mean Speed,none,1335,1335,0,0,0,1335,1.028991511,0.06066017178,"sum of squares over n - 1 here, over n there; a missing frame: they join the two marks around it by a straight step, here no step is made"
+filopodia,"TrackMate and CellTracksColab, as published",n3.speed_cv,Speed Standard Deviation / Mean Speed,some,885,885,0,0,0,885,1.010579703,0.366292427,"sum of squares over n - 1 here, over n there; a missing frame: they join the two marks around it by a straight step, here no step is made"
+filopodia,"TrackMate and CellTracksColab, as published",n2.amplitude,MAX_DISTANCE_TRAVELED,none,1335,1335,0,0,428,1335,1.076157816,0.9891773263,farthest two positions here; farthest from the first position there
+filopodia,"TrackMate and CellTracksColab, as published",n2.amplitude,MAX_DISTANCE_TRAVELED,some,885,885,0,0,227,885,1.105539833,0.9504441999,farthest two positions here; farthest from the first position there
+filopodia,"TrackMate and CellTracksColab, as published",mean absolute n1.turning_angle / interval,MEAN_DIRECTIONAL_CHANGE_RATE,none,1335,1335,0,0,1269,1269,1,0.2857142857,"turns next to a step of length zero; a missing frame: they join the two marks around it by a straight step, here no step is made"
+filopodia,"TrackMate and CellTracksColab, as published",mean absolute n1.turning_angle / interval,MEAN_DIRECTIONAL_CHANGE_RATE,some,885,885,0,0,0,855,1.018718728,0.4767188838,"turns next to a step of length zero; a missing frame: they join the two marks around it by a straight step, here no step is made"

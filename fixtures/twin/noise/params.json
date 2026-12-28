@@ -1,0 +1,7 @@
+{
+ "dataset": "fixtures/analytic/straight",
+ "params": {
+  "sigma": 0.5
+ },
+ "note": "marking error of SD 0.5 per axis"
+}

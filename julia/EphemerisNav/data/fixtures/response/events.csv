@@ -1,0 +1,2 @@
+dataset_id,event_id,name,scope,scope_id,frame,reference_track_id,boundary_policy
+response,E1,lesion,subject,S1,3,V_les,exclude_crossing_step

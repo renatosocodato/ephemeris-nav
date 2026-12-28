@@ -1,0 +1,7 @@
+dataset_id,track_id,unit_id,subject_id,role,scope,label_original
+memory,M_soma,U1,S1,reference:soma,unit,M_soma
+memory,M_states,U1,S1,tip,track,M_states
+memory,M_impulse,U1,S1,tip,track,M_impulse
+memory,M_trend,U1,S1,tip,track,M_trend
+memory,M_ballistic,U1,S1,tip,track,M_ballistic
+memory,M_turn,U1,S1,tip,track,M_turn

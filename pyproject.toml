@@ -1,0 +1,62 @@
+# From a clone: python3 -m pip install -e .   The files that the software reads (spec/, reference/, r/, julia/) are used in place there, and travel
+# inside the wheel as ephemeris_nav/share/ (python/ephemeris_nav/paths.py finds them).
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ephemeris-nav"
+description = "Physics and statistics of tracked trajectories: one data set in, one self-describing bundle out"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{name = "Renato Socodato"}]
+keywords = ["trajectory analysis", "single-particle tracking", "cell motility", "microscopy", "biophysics"]
+requires-python = ">=3.11"
+dynamic = ["version"]
+dependencies = ["numpy>=2.0", "scipy>=1.13", "pandas>=2.2.2,<4", "PyYAML>=6", "openpyxl>=3.1", "pyarrow>=16"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: R",
+  "Topic :: Scientific/Engineering :: Bio-Informatics",
+  "Topic :: Scientific/Engineering :: Physics",
+]
+
+[project.urls]
+Homepage = "https://github.com/renatosocodato/ephemeris-nav"
+Documentation = "https://github.com/renatosocodato/ephemeris-nav/blob/main/docs/README.md"
+Issues = "https://github.com/renatosocodato/ephemeris-nav/issues"
+Changelog = "https://github.com/renatosocodato/ephemeris-nav/blob/main/CHANGELOG.md"
+
+[project.scripts]
+ephemeris-nav = "ephemeris_nav.__main__:main"
+
+[tool.setuptools]
+include-package-data = false
+packages = ["ephemeris_nav", "ephemeris_nav.share.spec", "ephemeris_nav.share.reference", "ephemeris_nav.share.r", "ephemeris_nav.share.julia", "ephemeris_nav.share.examples.tutorial"]
+
+[tool.setuptools.package-dir]
+"ephemeris_nav" = "python/ephemeris_nav"
+"ephemeris_nav.share.spec" = "spec"
+"ephemeris_nav.share.reference" = "reference"
+"ephemeris_nav.share.r" = "r"
+"ephemeris_nav.share.julia" = "julia"
+"ephemeris_nav.share.examples.tutorial" = "examples/tutorial"
+
+[tool.setuptools.package-data]
+"ephemeris_nav.share.spec" = ["*.yaml", "*.json", "*.md", "*.csv"]
+"ephemeris_nav.share.reference" = ["**/*.csv", "**/*.gz", "**/*.json", "**/*.md"]
+"ephemeris_nav.share.r" = ["**/*.R", "ephemerisnav/inst/extdata/*.json"]
+"ephemeris_nav.share.julia" = ["*.jl", "EphemerisNav/*.toml", "EphemerisNav/src/*.jl", "EphemerisNav/data/*.json", "EphemerisNav/data/fixtures/*/*"]
+"ephemeris_nav.share.examples.tutorial" = ["*.csv", "*.yaml"]
+
+[tool.setuptools.dynamic]
+version = {attr = "ephemeris_nav.__version__"}

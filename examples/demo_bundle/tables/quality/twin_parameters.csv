@@ -1,0 +1,10 @@
+parameter,value
+sigma,0.041
+sigma_source,declared in acquisition.json
+quantum,0.14199999999996749
+seed,12345
+replicates,20
+tau,0.25
+z_floor,2.0
+speed_noise_floor,0.07267060788712615
+min_detectable_displacement,0.1419271073733874

@@ -1,0 +1,7 @@
+{
+ "dataset": "fixtures/analytic/straight",
+ "params": {
+  "quantum": 0.3
+ },
+ "note": "lattice of 0.3, no marking error"
+}

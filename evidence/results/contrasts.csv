@@ -1,0 +1,51 @@
+contrast,metric,difference,ci90_low,ci90_high,ratio,unit_of_inference,data_kind
+"wt, flat, field minus wt, flat, no field",directedness,0.6472461984,0.5646221333,0.7274439095,6.008853705,track,empirical
+"wt, flat, field minus wt, flat, no field",step_directedness,0.5257080858,0.4704613516,0.5808007201,7.089468789,track,empirical
+"wt, flat, field minus wt, flat, no field",mean_speed,0.03093422054,-0.01256444386,0.07175374923,1.072903204,track,empirical
+"wt, flat, field minus wt, flat, no field",approach_rate,0.2604212839,0.2274678326,0.2946909229,8.673445029,track,empirical
+"wt, flat, field minus wt, flat, no field",straightness,0.1896718993,0.1590674457,0.2207047584,1.30917841,track,empirical
+"wt, flat, field minus wt, flat, no field",pause_fraction,-0.01673010739,-0.04225898958,0.00840966486,0.9419378569,track,empirical
+"wt, flat, field minus wt, flat, no field",approaching_steps,0.2370640388,0.2053452555,0.2686957316,1.596355637,track,empirical
+"wt, flat, field minus wt, flat, no field",retreating_steps,-0.2203339315,-0.2454393954,-0.1946710212,0.2990526441,track,empirical
+"wt, flat, field minus wt, flat, no field",approach_speed,0.1413451125,0.09932195259,0.1808001562,1.441397707,track,empirical
+"wt, flat, field minus wt, flat, no field",retreat_speed,-0.1973463043,-0.2304295338,-0.1660469198,0.3282944652,track,empirical
+"pax6, flat, field minus pax6, flat, no field",directedness,0.4491967251,0.3345633148,0.5589591966,4.930311009,track,empirical
+"pax6, flat, field minus pax6, flat, no field",step_directedness,0.3427355677,0.2500298249,0.4346291942,5.087531799,track,empirical
+"pax6, flat, field minus pax6, flat, no field",mean_speed,-0.04547618501,-0.07444767664,-0.0184568743,0.8730453253,track,empirical
+"pax6, flat, field minus pax6, flat, no field",approach_rate,0.1024147368,0.06297677222,0.1416257573,3.338410849,track,empirical
+"pax6, flat, field minus pax6, flat, no field",straightness,-0.08260300583,-0.1153553387,-0.04985803,0.9036466022,track,empirical
+"pax6, flat, field minus pax6, flat, no field",pause_fraction,0.06617633519,0.04096215612,0.09049643329,1.234543104,track,empirical
+"pax6, flat, field minus pax6, flat, no field",approaching_steps,0.08500009975,0.0388343262,0.1306629718,1.212961204,track,empirical
+"pax6, flat, field minus pax6, flat, no field",retreating_steps,-0.1511764349,-0.1938647988,-0.109268155,0.5256701075,track,empirical
+"pax6, flat, field minus pax6, flat, no field",approach_speed,0.0616350922,0.02044625537,0.1012626934,1.211044238,track,empirical
+"pax6, flat, field minus pax6, flat, no field",retreat_speed,-0.12488217,-0.163559572,-0.08872889001,0.4922735457,track,empirical
+"pax6, grooves, field minus pax6, grooves, no field",directedness,0.2156765007,0.1162127508,0.3179768953,2.416895871,track,empirical
+"pax6, grooves, field minus pax6, grooves, no field",step_directedness,0.1467561692,0.06654541899,0.2269723333,2.012877035,track,empirical
+"pax6, grooves, field minus pax6, grooves, no field",mean_speed,-0.05066452711,-0.08884872468,-0.01139694169,0.8713581123,track,empirical
+"pax6, grooves, field minus pax6, grooves, no field",approach_rate,0.05863632831,0.02399024477,0.09303611358,2.225030687,track,empirical
+"pax6, grooves, field minus pax6, grooves, no field",straightness,-0.04995882208,-0.08434273754,-0.01546386658,0.9409470826,track,empirical
+"pax6, grooves, field minus pax6, grooves, no field",pause_fraction,0.04315898537,0.01506693745,0.07132182102,1.155144459,track,empirical
+"pax6, grooves, field minus pax6, grooves, no field",approaching_steps,-0.01322629601,-0.05950489922,0.03160714486,0.9709673808,track,empirical
+"pax6, grooves, field minus pax6, grooves, no field",retreating_steps,-0.02993268936,-0.07408296175,0.01493914194,0.8875756768,track,empirical
+"pax6, grooves, field minus pax6, grooves, no field",approach_speed,0.0784204248,0.03626586936,0.1206192416,1.354478406,track,empirical
+"pax6, grooves, field minus pax6, grooves, no field",retreat_speed,-0.08762704959,-0.1275148476,-0.04542124608,0.5798172057,track,empirical
+"pax6, flat, field minus wt, flat, field",directedness,-0.2129795206,-0.2828509195,-0.1427071401,0.7257067921,track,empirical
+"pax6, flat, field minus wt, flat, field",step_directedness,-0.1854541874,-0.2442227876,-0.1265904067,0.696989484,track,empirical
+"pax6, flat, field minus wt, flat, field",mean_speed,-0.1425214473,-0.1772278454,-0.1078556884,0.6869403317,track,empirical
+"pax6, flat, field minus wt, flat, field",approach_rate,-0.14814781,-0.1802047327,-0.1168071345,0.4967109101,track,empirical
+"pax6, flat, field minus wt, flat, field",straightness,-0.02845352712,-0.05919178164,0.002158874047,0.9645722606,track,empirical
+"pax6, flat, field minus wt, flat, field",pause_fraction,0.07691503199,0.05143371579,0.1020787769,1.283389207,track,empirical
+"pax6, flat, field minus wt, flat, field",approaching_steps,-0.1504509906,-0.184320589,-0.1174078856,0.7629144685,track,empirical
+"pax6, flat, field minus wt, flat, field",retreating_steps,0.07353595864,0.04726567644,0.1001428156,1.782269017,track,empirical
+"pax6, flat, field minus wt, flat, field",approach_speed,-0.1078834824,-0.1497974002,-0.0682373436,0.7662667991,track,empirical
+"pax6, flat, field minus wt, flat, field",retreat_speed,0.02462878693,-0.0003053100492,0.04894074526,1.255346194,track,empirical
+"pax6, flat, no field minus wt, flat, no field",directedness,-0.01493004727,-0.1329117736,0.1008544705,0.8844606229,track,empirical
+"pax6, flat, no field minus wt, flat, no field",step_directedness,-0.002481669297,-0.08981876295,0.08724216687,0.971253918,track,empirical
+"pax6, flat, no field minus wt, flat, no field",mean_speed,-0.06611104178,-0.1040493693,-0.02836941646,0.8441949824,track,empirical
+"pax6, flat, no field minus wt, flat, no field",approach_rate,0.00985873714,-0.03129897486,0.0517030898,1.290492683,track,empirical
+"pax6, flat, no field minus wt, flat, no field",straightness,0.243821378,0.2098470027,0.277637954,1.397445833,track,empirical
+"pax6, flat, no field minus wt, flat, no field",pause_fraction,-0.005991410584,-0.03086452889,0.01878556208,0.9792067002,track,empirical
+"pax6, flat, no field minus wt, flat, no field",approaching_steps,0.001612948459,-0.04281389384,0.04681622863,1.004057515,track,empirical
+"pax6, flat, no field minus wt, flat, no field",retreating_steps,0.004378462125,-0.03699877374,0.04720292858,1.013929182,track,empirical
+"pax6, flat, no field minus wt, flat, no field",approach_speed,-0.0281734621,-0.06931127288,0.01296450979,0.9120188781,track,empirical
+"pax6, flat, no field minus wt, flat, no field",retreat_speed,-0.0478353474,-0.08996889573,-0.004031664489,0.8371833325,track,empirical

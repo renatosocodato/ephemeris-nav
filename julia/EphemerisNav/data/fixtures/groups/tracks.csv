@@ -1,0 +1,7 @@
+dataset_id,track_id,unit_id,subject_id,role,scope,label_original
+groups,J_S1,U_S1,S1,tip,track,J_S1
+groups,J_S2,U_S2,S2,tip,track,J_S2
+groups,J_S3,U_S3,S3,tip,track,J_S3
+groups,J_S4,U_S4,S4,tip,track,J_S4
+groups,J_S5,U_S5,S5,tip,track,J_S5
+groups,J_S6,U_S6,S6,tip,track,J_S6

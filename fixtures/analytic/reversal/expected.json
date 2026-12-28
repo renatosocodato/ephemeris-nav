@@ -1,0 +1,23 @@
+[
+ {
+  "track_id": "K_tip",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n2.sinuosity",
+  "value": null
+ },
+ {
+  "track_id": "K_tip",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n3.mean_speed",
+  "value": 1.0
+ },
+ {
+  "track_id": "K_tip",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n2.straightness",
+  "value": 0.0
+ }
+]

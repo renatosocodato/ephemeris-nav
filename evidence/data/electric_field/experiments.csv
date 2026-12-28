@@ -1,0 +1,21 @@
+subject,group,genotype,field,substrate,date
+wt_nofield_flat_2010-02-25,"wt, flat, no field",wt,no field,flat,2010-02-25
+wt_nofield_flat_2010-03-02,"wt, flat, no field",wt,no field,flat,2010-03-02
+wt_nofield_flat_2010-03-09,"wt, flat, no field",wt,no field,flat,2010-03-09
+wt_field_flat_2010-02-25,"wt, flat, field",wt,field,flat,2010-02-25
+wt_field_flat_2010-03-02,"wt, flat, field",wt,field,flat,2010-03-02
+wt_field_flat_2010-03-09,"wt, flat, field",wt,field,flat,2010-03-09
+wt_nofield_grooves_2010-02-25,"wt, grooves, no field",wt,no field,grooves,2010-02-25
+wt_nofield_grooves_2010-03-02,"wt, grooves, no field",wt,no field,grooves,2010-03-02
+wt_nofield_grooves_2010-03-09,"wt, grooves, no field",wt,no field,grooves,2010-03-09
+pax6_nofield_flat_2009-10-17,"pax6, flat, no field",pax6,no field,flat,2009-10-17
+pax6_nofield_flat_2009-10-21,"pax6, flat, no field",pax6,no field,flat,2009-10-21
+pax6_nofield_flat_2009-11-07,"pax6, flat, no field",pax6,no field,flat,2009-11-07
+pax6_field_flat_2009-10-17,"pax6, flat, field",pax6,field,flat,2009-10-17
+pax6_field_flat_2009-10-21,"pax6, flat, field",pax6,field,flat,2009-10-21
+pax6_field_flat_2009-11-07,"pax6, flat, field",pax6,field,flat,2009-11-07
+pax6_nofield_grooves_2009-10-17,"pax6, grooves, no field",pax6,no field,grooves,2009-10-17
+pax6_nofield_grooves_2009-10-21,"pax6, grooves, no field",pax6,no field,grooves,2009-10-21
+pax6_nofield_grooves_2009-11-07,"pax6, grooves, no field",pax6,no field,grooves,2009-11-07
+pax6_field_grooves_2009-10-17,"pax6, grooves, field",pax6,field,grooves,2009-10-17
+pax6_field_grooves_2009-11-07,"pax6, grooves, field",pax6,field,grooves,2009-11-07

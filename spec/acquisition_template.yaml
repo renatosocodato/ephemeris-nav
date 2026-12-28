@@ -1,0 +1,80 @@
+# NAVIGATOR-Ephemeris input: the metadata file filled ONCE per data set by the person who acquired the data.
+# The readers take every acquisition value from here and never from a file name, a header or a video identifier.
+# A required field left empty stops the reader. Checklist: docs/INPUT_CHECKLIST.md. Contract: spec/DATA_CONTRACT.md.
+
+acquisition:
+  dataset_id: ""                 # REQUIRED  short identifier, no spaces (e.g. slices_may)
+  frame_interval: null           # REQUIRED  time between consecutive frames, a number (e.g. 1)
+  time_unit: min                 # REQUIRED  min: the constants of the software are stated in minutes (30 s is frame_interval: 0.5)
+  frame_interval_source: ""      # REQUIRED  where the value comes from and how certain it is (e.g. "acquisition protocol, confirmed by the operator")
+  length_unit: ""                # REQUIRED  um: the coordinates must be in micrometres (pixels: multiply them by the pixel size first; ImageJ files: see imagej)
+  n_dim: 2                       # REQUIRED  2: the metrics are defined in the plane
+  axis_orientation: y_down       # REQUIRED  y_down for image coordinates, y_up otherwise
+  tracking_method: ""            # REQUIRED  manual or automatic, and the software (e.g. "manual, Fiji MTrackJ")
+  causal_use: ""                 # REQUIRED  what readings the data set supports and the aliases of its design
+  data_kind: empirical           # empirical | hybrid | in_silico | re_estimated
+  generator: ""                  # REQUIRED for data_kind in_silico or re_estimated: the program and its seed
+  projection: ""                 # optional  e.g. maximum-intensity projection of n planes
+  scale_to_pixels: null          # optional  pixels per length unit, for overlays on the movies
+  localization_error: null       # optional  marking error: SD per axis of repeated marks of one point (length unit), used for the noise floors;
+                                 #           empty: estimated from the most static reference marked anew in every frame, else not known (W10)
+  response_min_rate: null        # optional  smallest approach rate that counts as a response; empty: a tenth of the median speed of the tips
+  response_near_radius: null     # optional  distance to the target inside which the approach is over (length unit); empty: 15
+  reference_tolerance: 1.0e-6    # optional  largest disagreement allowed between units for a subject-scope reference (length unit)
+  reference_jitter: null         # optional  largest movement allowed for a reference before a warning (length unit)
+  group_colours: {}              # optional  colour of each group in the figures, e.g. {wt: "#2E6B8A", ko: "#8DB6CB"}; default the theme palette
+  contrasts: []                  # optional  the contrasts to compute, each "second minus first", e.g. [{first: wt, second: ko}];
+                                 #           empty: every pair of groups, the later group (order of `subjects`) minus the earlier
+  declared: {}                   # optional  targets and margins only you can set; nothing is computed for what is absent (no defaults), e.g.
+                                 #   target_radius: {lesion: 15}          first passage time and capture probability, per reference
+                                 #   detection_radius: 2                  time for the tips of a cell to find a target in its territory
+                                 #   equivalence_margin: {hedges_g: 0.5, n3.mean_speed: 0.1}     standardised, or in the unit of a metric
+                                 #   equivalence_reason: "why this margin, decided before looking at the contrasts"
+  physics: {}                    # optional  physical constants that replace those of spec/physics.yaml, and the cue (cue_uM, ...)
+
+# design factors of each subject, keyed by its name: the value of the subject column of a table, or the name of the workbook without
+# extension (one column per factor; the factor called group is the one compared, or the first when none has that name);
+# the order of this list orders the groups in tables and figures
+subjects:
+  # S01: {genotype: wt, sex: female, group: wt female}
+
+# labels of the second header row that are not "cell center", "Laser Injury center" or "protrusion <k>"
+labels:
+  # "nucleus": {role: "reference:nucleus", scope: unit}
+
+# track files of ImageJ (MTrackJ .mdf; TrackMate session, export of tracks, or table of spots): what each track is.
+# Such a file holds no animal, cell or role, and nothing is guessed: a track without a role stops the reader.
+imagej: {}
+  # pixel_size: 0.25                    length units per pixel; needed when the file is in pixels (always for MTrackJ)
+  # coordinates: calibrated               calibrated | pixels; only for a TrackMate table without its row of units (before version 7)
+  # file_pattern: '(?P<subject>S\d+)_(?P<unit>Cell\d+)'      subject and unit from the file name, when every name follows one rule
+  # tracks: {"1": cell center}            roles that hold in every file; the key is the number of the track (TrackMate TRACK_ID, or the name typed there)
+  # other_tracks: protrusion              every other track is a tip (protrusion | ignore); absent: every track must be named
+  # branches: split                       a TrackMate track that divides or fuses is cut into unbranched pieces; absent: it stops the reader
+  # reference_point: {label: Laser Injury center, first_frame: 61, last_frame: 120}      the reference of MTrackJ, one point; or ignore
+  # files:                                one entry per file; it wins over the lines above
+  #   S1_Cell1.mdf: {subject: S1, unit: Cell1, frame_offset: 0, tracks: {"1": cell center, "2": Laser Injury center, "3": protrusion 1, "9": ignore}}
+  #   S2.mdf: {subject: S2, clusters: {1: Cell1, 2: Cell2}, tracks: {"1:1": cell center, "2:1": cell center}}      clusters of MTrackJ as cells
+  #   S1_Cell1_injury.xml: {subject: S1, unit: Cell1, frame_offset: 60}      a second movie whose frames continue the first
+
+# only for a table with one row per mark: the name of your column for each field. `label` says what was marked: cell center (the soma), protrusion <k>
+# (a tip), Laser Injury center (the lesion), or a name given a role under `labels`
+long_table:
+  columns: {subject: subject, unit: unit, label: label, frame: frame, x: x, y: y}
+  # separator: ";"       optional  the character between columns of a CSV file; default a comma
+  # decimal: ","         optional  the decimal sign; default a point. Excel writes ; and , where the comma is the decimal sign
+
+# the event that splits the epochs; its frame is the first frame at which the reference has a coordinate.
+# When nothing happened during the recording, replace the four lines below by   event: null
+event:
+  name: lesion
+  reference_role: "reference:lesion"
+  boundary_policy: exclude_crossing_step    # exclude_crossing_step | assign_to_later_epoch | flag_only
+
+# two-workbook layout only: do the injury workbook's frames continue the baseline's, or restart at 1?
+# injury_frames: continue
+# injury_frames: {restart_at: 61}
+
+# exclusions decided before analysis, each with its rule and who decided
+exclusions:
+  # - {exclusion_id: X1, level: track, target_id: "S01|Cell4|soma", frame_first: 1, frame_last: 1, rule: "duplicated mark", decided_by: "A. Author"}

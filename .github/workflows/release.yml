@@ -1,0 +1,84 @@
+# Started by hand only (docs/RELEASING.md). `check` builds and inspects the files and publishes nothing; `testpypi` and `pypi` also publish them, through
+# the trusted publisher of the index, so no password or token is kept here. `pypi` runs from a tag that names the version.
+name: release
+on:
+  workflow_dispatch:
+    inputs:
+      target: {description: 'where to publish', type: choice, options: [check, testpypi, pypi], default: check}
+permissions: {contents: read}
+concurrency: {group: release}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs: {version: '${{ steps.v.outputs.version }}'}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with: {python-version: '3.14'}
+      - run: python -m pip install build twine
+      - run: python -m build
+      - run: python -m twine check --strict dist/*
+      - id: v
+        name: the version, and the tag that must name it
+        run: |
+          v=$(python -c "import re; print(re.search(r\"__version__ = '(.+)'\", open('python/ephemeris_nav/__init__.py').read()).group(1))")
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+          if [ "$TARGET" = pypi ] && [ "$GITHUB_REF" != "refs/tags/v$v" ]; then echo "::error::start this from the tag v$v, not from $GITHUB_REF"; exit 1; fi
+        env: {TARGET: '${{ inputs.target }}'}
+      - name: the package made from the source archive reads and computes
+        run: |
+          python -m venv /tmp/clean && /tmp/clean/bin/pip install dist/*.tar.gz && mkdir /tmp/use && cd /tmp/use
+          /tmp/clean/bin/ephemeris-nav doctor --no-julia && /tmp/clean/bin/ephemeris-nav example .
+          /tmp/clean/bin/ephemeris-nav ingest long_table --meta examples/tutorial/metadata.yaml --out my_data examples/tutorial/marks.csv
+          /tmp/clean/bin/ephemeris-nav run my_data --out my_bundle --no-figures
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with: {name: dist, path: dist/, if-no-files-found: error}
+
+  testpypi:
+    needs: build
+    if: inputs.target == 'testpypi'
+    runs-on: ubuntu-latest
+    environment: {name: testpypi, url: 'https://test.pypi.org/project/ephemeris-nav/'}
+    permissions: {id-token: write}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
+        with: {name: dist, path: dist/}
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086  # v1.14.3
+        with: {repository-url: 'https://test.pypi.org/legacy/'}
+
+  pypi:
+    needs: build
+    if: inputs.target == 'pypi'
+    runs-on: ubuntu-latest
+    environment: {name: pypi, url: 'https://pypi.org/project/ephemeris-nav/'}
+    permissions: {id-token: write}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
+        with: {name: dist, path: dist/}
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086  # v1.14.3
+
+  installed:
+    needs: [build, testpypi, pypi]
+    if: ${{ !cancelled() && (needs.testpypi.result == 'success' || needs.pypi.result == 'success') }}
+    name: from the index, ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix: {os: [ubuntu-latest, macos-latest, windows-latest]}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with: {python-version: '3.13'}
+      - name: install what was published, and make a bundle with it
+        shell: bash
+        env: {VERSION: '${{ needs.build.outputs.version }}', TARGET: '${{ inputs.target }}'}
+        run: |
+          index=https://pypi.org/simple; [ "$TARGET" = testpypi ] && index=https://test.pypi.org/simple
+          for i in 1 2 3 4 5 6 7 8 9 10; do python -m pip download --no-deps --no-cache-dir --pre -d got -i "$index" "ephemeris-nav==$VERSION" && break; sleep 30; done
+          python -m pip install got/*.whl
+          ephemeris-nav --version && ephemeris-nav doctor --no-julia && ephemeris-nav example .
+          ephemeris-nav ingest long_table --meta examples/tutorial/metadata.yaml --out my_data examples/tutorial/marks.csv
+          ephemeris-nav run my_data --out my_bundle --no-figures

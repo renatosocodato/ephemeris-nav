@@ -1,0 +1,7 @@
+{
+ "dataset": "fixtures/analytic/event",
+ "params": {
+  "p_gap": 1.0
+ },
+ "note": "every tip mark dropped"
+}

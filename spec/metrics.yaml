@@ -1,0 +1,525 @@
+# NAVIGATOR-Ephemeris: metric catalogue (the card is data)
+# Checked and expanded by tools/check_spec.py, which also writes docs/METRIC_CATALOGUE.md.
+version: 0.1.0-rc3
+status: release candidate; every formula, law or constant from the literature has its verdict and sources in spec/verification.yaml
+
+notation:
+  p[i]: position of the tracked point (tip) at frame i
+  q[i]: position of a reference point at frame i (q1, q2 when two references are used)
+  u[i]: step, p[i+1] - p[i], defined only when frames i and i+1 both carry a position
+  dt: frame interval (explicit metadata, never assumed)
+  d[i]: range, the distance from p[i] to q[i]
+  s[i]: planar speed
+  rho[i]: range rate
+  n: number of steps of a track
+  L, T: length and time units of the data set (carried as typed units)
+
+conventions:
+  range_rate_sign: positive when the range increases (away from the reference); approach = -range_rate
+  gaps: a step exists only between two consecutive frames that both carry a position
+  zeros: zero steps are kept and form their own class
+  labels: every output table carries data_kind (empirical, in_silico, hybrid, re_estimated) and causal_use
+
+card_fields:
+  id: unique within its level; the full identifier is <level>.<id> in lower case
+  name: short name
+  formula: definition in the notation above
+  unit: L, T, 1 (dimensionless), rad, bits, count, categorical, or a combination
+  origin: C (first computed in the Mathematica notebooks that NOTICE describes), XY (from the position table), PLUS (needs additional data), M (model-conditional)
+  refs: number of reference points the metric needs (0, 1 or 2)
+  agg: scale at which the value is defined (step, track, unit, subject, field, ensemble, dataset)
+  model: the model the value is conditional on, when origin is M
+  src: where the definition comes from (notebooks, paper, or the author)
+  literature: true when the formula, law or constant comes from the literature; the card then needs an entry in spec/verification.yaml
+  noise_floor: filled for every value by the instrument twin (noise.py, noise.R, noise.jl); recovery against a known truth over designs (N14) awaits the simulators
+  min_track_length: filled by the recovery curves of N14 (pending for every card)
+
+families:
+  measure: what the instrument sees and the primitives
+  describe: shape, time, states, transport, direction, coordination
+  test: statistics, universal laws, dimensionless groups
+  infer: landscape, biochemistry, information, control
+  validate: synthetic truth and recovery
+
+levels:
+  - id: N0
+    name: Metrology
+    family: measure
+    question: What can the instrument see?
+    origin: XY
+    refs: 0
+    agg: dataset
+    produced_by: [metric_engine, instrument_twin]
+    consumed_by: [instrument_twin, design, inference]
+    metrics:
+      - {id: localization_error, name: Localisation error, formula: "sigma = SD per axis of repeated marks of one point (static segments or second annotator)", unit: L}
+      - {id: inter_annotator_error, name: Inter-annotator error, formula: "RMS distance between two annotators' marks of the same point and frame", unit: L, origin: PLUS}
+      - {id: quantization_step, name: Coordinate quantisation step, formula: "smallest non-zero coordinate increment of the data set, and of every recording", unit: L}
+      - {id: speed_noise_floor, name: Noise floor of speed, formula: "E[s at rest] = sigma * sqrt(pi) / dt for isotropic Gaussian error sigma per axis per mark", unit: L/T, literature: true}
+      - {id: min_detectable_displacement, name: Minimum detectable displacement, formula: "r_alpha = 2 * sigma * sqrt(-ln(alpha)): displacement exceeded at rest with probability alpha", unit: L, literature: true}
+      - {id: gap_fraction, name: Gap fraction, formula: "missing frames / (last frame - first frame + 1), per track", unit: "1", agg: track}
+      - {id: gap_length_spectrum, name: Gap length spectrum, formula: "counts of the lengths, in frames, of the runs of missing frames, per subject and epoch", unit: T}
+      - {id: track_completeness, name: Track completeness, formula: "observed frames of a track / frames of its epoch", unit: "1", agg: track}
+      - {id: reference_jitter, name: Reference jitter, formula: "share of steps in which a reference mark moves, the RMS of its step, and the share of steps without movement that independent marks on the lattice would give; a reference unmoved more than 0.1 above that share was not marked anew in every frame and does not tell the marking error; computed for every reference", unit: L, refs: 1, src: definition of the author}
+      - {id: reference_noise_share, name: Share of variance inherited from a reference, formula: "Var(reference contribution) / Var(range rate); the contribution is the range rate minus the one with the reference held where it was", unit: "1", refs: 1, src: definition of the author}
+      - {id: field_drift, name: Field drift, formula: "rigid component: mean step per frame common to all points of a field (three or more marks): root mean square speed, and speed of the net drift", unit: L/T, agg: field}
+      - {id: frame_interval_jitter, name: Frame interval jitter, formula: "SD of the differences between consecutive time stamps", unit: T}
+      - {id: effective_temporal_resolution, name: Effective temporal resolution, formula: "shortest dwell that can be resolved: 2 * dt times the mean spacing in frames of successive tip marks", unit: T}
+
+  - id: N1
+    name: Step primitives
+    family: measure
+    question: What is the kinematics of one point between two frames?
+    origin: XY
+    refs: 0
+    agg: step
+    produced_by: [metric_engine, rung7_filaments]
+    consumed_by: [metric_engine, rung2_two_centre, inference, invariants]
+    metrics:
+      - {id: displacement_vector, name: Step vector, formula: "u[i] = p[i+1] - p[i]", unit: L}
+      - {id: planar_speed, name: Planar speed, formula: "s[i] = ||u[i]|| / dt", unit: L/T, origin: C, src: Mathematica notebooks}
+      - {id: heading, name: Heading, formula: "theta[i] = atan2(u_y[i], u_x[i])", unit: rad}
+      - {id: turning_angle, name: Turning angle, formula: "phi[i] = wrap(theta[i+1] - theta[i]) to (-pi, pi]; a reversal (within 1e-9 of pi in absolute value) is reported as +pi, because its sign is not defined", unit: rad}
+      - {id: acceleration, name: Acceleration, formula: "a[i] = (u[i+1] - u[i]) / dt^2", unit: L/T^2}
+      - {id: jerk, name: Jerk, formula: "j[i] = (a[i+1] - a[i]) / dt", unit: L/T^3}
+      - {id: path_curvature, name: Path curvature, formula: "kappa[i] = |phi[i]| / (0.5 * (||u[i]|| + ||u[i+1]||))", unit: 1/L}
+      - {id: range, name: Range to a reference, formula: "d[i] = ||p[i] - q[i]||", unit: L, origin: C, refs: 1, src: Mathematica notebooks}
+      - {id: range_rate, name: Range rate, formula: "rho[i] = (d[i+1] - d[i]) / dt", unit: L/T, origin: C, refs: 1, src: "Mathematica notebooks (there with the opposite sign)"}
+      - {id: radial_acceleration, name: Radial acceleration, formula: "(d[i+2] - 2 * d[i+1] + d[i]) / dt^2", unit: L/T^2, origin: C, refs: 1, src: Mathematica notebooks}
+      - {id: tangential_rate, name: Tangential rate, formula: "tau[i] = cross(e_r[i], u[i]) / dt with e_r = (p[i] - q[i]) / d[i]; signed", unit: L/T, refs: 1}
+      - {id: angular_velocity, name: Angular velocity about a reference, formula: "omega[i] = wrap(beta[i+1] - beta[i]) / dt with beta the polar angle of p - q", unit: rad/T, refs: 1}
+      - {id: bearing_to_reference, name: Bearing to a reference, formula: "psi[i] = wrap(angle(q[i] - p[i]) - theta[i])", unit: rad, refs: 1}
+      - {id: directional_cosine, name: Directional cosine, formula: "c[i] = dot(u[i], q[i] - p[i]) / (||u[i]|| * d[i]); +1 is straight toward the reference", unit: "1", refs: 1, src: definition of the author}
+      - {id: reference_relative_step, name: Reference-relative step, formula: "w[i] = (p[i+1] - q[i+1]) - (p[i] - q[i])", unit: L, refs: 1, src: definition of the author}
+      - {id: two_centre_coordinates, name: Two-centre coordinates, formula: "(d1[i], d2[i]) = (||p[i] - q1[i]||, ||p[i] - q2[i]||), with the side of the q1-q2 axis as a sign bit", unit: L, refs: 2, src: "Mathematica notebooks (structure)"}
+      - {id: two_centre_rates, name: Two-centre rates, formula: "(rho1[i], rho2[i])", unit: L/T, refs: 2}
+
+  - id: N2
+    name: Track geometry
+    family: describe
+    question: What is the shape of the path?
+    origin: XY
+    refs: 0
+    agg: track
+    produced_by: [metric_engine, rung1_kinematic]
+    consumed_by: [inference, rung1_kinematic]
+    metrics:
+      - {id: path_length, name: Path length, formula: "L = sum_i ||u[i]||", unit: L}
+      - {id: net_displacement, name: Net displacement, formula: "D = ||p[last] - p[first]||", unit: L}
+      - {id: global_velocity, name: Global velocity, formula: "D / (t[last] - t[first])", unit: L/T, src: "J Neuroinflammation 22, 264 (2025), Methods"}
+      - {id: straightness, name: Straightness, formula: "D / L", unit: "1"}
+      - {id: tortuosity, name: Tortuosity, formula: "L / D", unit: "1"}
+      - {id: amplitude, name: Trajectory amplitude, formula: "max over pairs i, j of ||p[i] - p[j]||", unit: L, src: "J Neuroinflammation 22, 264 (2025), Methods"}
+      - {id: sinuosity, name: Sinuosity, formula: "S = 2 / sqrt(m * ((1 + c) / (1 - c) + b^2)), m mean step length, c mean cosine of turning angles, b CV of step length", unit: L^-0.5, literature: true}
+      - {id: radius_of_gyration, name: Radius of gyration, formula: "Rg = sqrt(mean_i ||p[i] - mean(p)||^2)", unit: L}
+      - {id: gyration_anisotropy, name: Gyration anisotropy, formula: "(l1 - l2)^2 / (l1 + l2)^2 with l1 >= l2 the eigenvalues of the gyration tensor", unit: "1"}
+      - {id: convex_hull_area, name: Convex hull area, formula: "area of the convex hull of the positions", unit: L^2}
+      - {id: convex_hull_perimeter, name: Convex hull perimeter, formula: "perimeter of the convex hull of the positions", unit: L}
+      - {id: path_fractal_dimension, name: Path fractal dimension, formula: "divider method: strides of k steps have mean length eps(k) and there are N ~ 1 / k of them; the slope of log N against log(1 / eps) over k = 1 to 4, held between 1 (straight) and 2 (the plane)", unit: "1"}
+      - {id: explored_area_rate, name: Explored area rate, formula: "area of the union of discs of radius r = 2 length units around visited positions (counted on a lattice of side 0.2) / duration", unit: L^2/T}
+      - {id: outreach_ratio, name: Outreach ratio, formula: "max_i d[i] / mean_i d[i]", unit: "1", refs: 1}
+
+  - id: N3
+    name: Temporal organisation
+    family: describe
+    question: How is movement distributed in time?
+    origin: XY
+    refs: 0
+    agg: track
+    produced_by: [metric_engine, rung3_mechanochemical]
+    consumed_by: [inference, rung1_kinematic]
+    metrics:
+      - {id: mean_speed, name: Mean speed, formula: "mean_i s[i], zero steps included", unit: L/T, src: definition of the author}
+      - {id: median_speed, name: Median speed, formula: "median_i s[i]", unit: L/T}
+      - {id: speed_cv, name: CV of speed, formula: "SD(s) / mean(s), sample SD", unit: "1", src: definition of the author}
+      - {id: fano_factor, name: Fano factor of step length, formula: "Var(l) / mean(l) with l[i] = ||u[i]||", unit: L}
+      - {id: pause_fraction, name: Pause fraction, formula: "share of steps with s[i] <= c; c = 0 by default", unit: "1", src: definition of the author}
+      - {id: run_durations, name: Run durations, formula: "lengths of maximal runs of consecutive moving steps", unit: T}
+      - {id: pause_durations, name: Pause durations, formula: "lengths of maximal runs of consecutive pause steps", unit: T}
+      - {id: duty_cycle, name: Duty cycle, formula: "time moving / total observed time", unit: "1"}
+      - {id: burstiness, name: Burstiness, formula: "B = (sd - m) / (sd + m) of the intervals between movement events; finite-n form B_n = (sqrt(n+1) * r - sqrt(n-1)) / ((sqrt(n+1) - 2) * r + sqrt(n-1)), r = sd / m and n the number of intervals", unit: "1", literature: true}
+      - {id: memory_coefficient, name: Memory coefficient, formula: "correlation between consecutive intervals between movement events", unit: "1", literature: true}
+      - {id: autocorrelation_time, name: Autocorrelation time of speed, formula: "sum_k acf_s(k) * dt up to the first non-positive lag", unit: T}
+      - {id: spectral_slope, name: Spectral slope, formula: "slope of log power against log frequency of s, over the Fourier frequencies below the Nyquist frequency on the longest gap-free run of steps (16 or more)", unit: "1"}
+      - {id: hurst_exponent, name: Hurst exponent, formula: "H from detrended fluctuation analysis of s: slope of log F(w) against log w, linear detrending, windows w of 4 to n / 4 steps, on the longest gap-free run (24 steps or more); 0.5 for an uncorrelated series", unit: "1"}
+      - {id: permutation_entropy, name: Permutation entropy, formula: "Shannon entropy of the ordinal patterns of order m in s, divided by ln(m!); two speeds within the numerical zero are tied and ties are ranked by order of appearance", unit: "1"}
+      - {id: time_irreversibility, name: Time irreversibility, formula: "mean((s[i+1] - s[i])^3) / mean((s[i+1] - s[i])^2)^1.5; zero for a reversible series", unit: "1"}
+      - {id: change_points, name: Change points, formula: "number of change points of the mean of s and time of the first from the start of the epoch; optimal partitioning with penalty 3 * log(n) * V per change, V the long-run variance from the differences at one and two steps, segments of 2 steps or more, on the longest gap-free run (10 steps or more)", unit: count}
+
+  - id: N4
+    name: State dynamics
+    family: describe
+    question: Which states does the tip visit and how does it switch?
+    origin: XY
+    refs: 1
+    agg: track
+    produced_by: [metric_engine, rung3_mechanochemical]
+    consumed_by: [inference, rung1_kinematic, rung3_mechanochemical]
+    metrics:
+      - {id: radial_state_sequence, name: Radial state sequence, formula: "c[i] = outward if rho[i] > eps; zero if |rho[i]| <= eps; inward if rho[i] < -eps; eps defaults to 1e-9 in data units (numerical zero), because exact floating equality of a derived range is not portable across implementations", unit: categorical, agg: step, origin: C, src: Mathematica notebooks}
+      - {id: state_occupancy, name: State occupancy, formula: "share of steps in each state", unit: "1"}
+      - {id: zero_rate_fraction, name: Fraction of steps with zero radial rate, formula: "share of steps with |rho[i]| <= eps", unit: "1", src: definition of the author}
+      - {id: radial_persistence, name: Radial persistence, formula: "R = 1 - share of consecutive step pairs whose state differs", unit: "1", src: definition of the author}
+      - {id: transition_matrix, name: Transition matrix, formula: "P[a,b] = count(c[i] = a and c[i+1] = b) / count(c[i] = a)", unit: "1"}
+      - {id: catastrophe_frequency, name: Catastrophe frequency, formula: "switches from outward to inward (directly or through zero) / time spent outward", unit: 1/T}
+      - {id: rescue_frequency, name: Rescue frequency, formula: "switches from inward to outward / time spent inward", unit: 1/T}
+      - {id: growth_velocity, name: Growth velocity, formula: "mean rho over outward steps", unit: L/T}
+      - {id: shrink_velocity, name: Shrink velocity, formula: "mean |rho| over inward steps", unit: L/T}
+      - {id: dwell_time_distribution, name: Dwell time distribution, formula: "distribution of run lengths per state; exponential against heavier-tailed fits", unit: T}
+      - {id: stationary_distribution, name: Stationary distribution, formula: "left eigenvector of P for eigenvalue 1, over the radial states visited; not defined when a visited state is never left", unit: "1"}
+      - {id: entropy_rate, name: Entropy rate, formula: "h = -sum_a pi[a] * sum_b P[a,b] * log2(P[a,b])", unit: bits/step}
+      - {id: semi_markov_memory, name: Semi-Markov memory, formula: "P(leave) after two steps or more in a state minus P(leave) after one, averaged over the radial states with Mantel-Haenszel weights; dwells whose start was not seen are left out; 0 without memory", unit: "1"}
+      - {id: cycle_flux, name: Cycle flux, formula: "J[a,b] = pi[a] * P[a,b] - pi[b] * P[b,a]; a non-zero net flux breaks detailed balance", unit: 1/step}
+      - {id: speed_state_hmm, name: Speed-state hidden Markov model, formula: "Gaussian hidden Markov model of the square root of speed over the steps of a group and epoch (Baum-Welch, 100 passes from the quantiles, chains cut at missing frames, 200 steps or more): number of states 1 to 3 by the Bayesian criterion; for two states the mean speed, share of time and mean dwell of each, and per step the probability of the fast state", unit: categorical, origin: M, refs: 0, model: hidden Markov model with K states}
+
+  - id: N5
+    name: Transport physics
+    family: describe
+    question: What kind of random walk is it?
+    origin: XY
+    refs: 0
+    agg: track
+    produced_by: [metric_engine, rung3_mechanochemical]
+    consumed_by: [inference, rung1_kinematic]
+    metrics:
+      - {id: msd, name: Mean squared displacement, formula: "MSD(k) = mean_i ||p[i+k] - p[i]||^2, time-averaged per track and ensemble-averaged", unit: L^2}
+      - {id: anomalous_exponent, name: Anomalous exponent, formula: "alpha from MSD(k) ~ k^alpha over a stated lag window", unit: "1"}
+      - {id: generalized_diffusion_coefficient, name: Generalised diffusion coefficient, formula: "K from MSD = 2 * n_dim * K * t^alpha, the log-log fit of the anomalous exponent (lags 1 to 4)", unit: L^2/T^alpha}
+      - {id: ergodicity_breaking, name: Ergodicity breaking parameter, formula: "EB = Var(TAMSD) / mean(TAMSD)^2 across tracks at a lag of one frame", unit: "1", agg: ensemble}
+      - {id: velocity_autocorrelation, name: Velocity autocorrelation, formula: "C(k) = mean_i dot(u[i], u[i+k]) / dt^2", unit: L^2/T^2}
+      - {id: persistence_time, name: Persistence time, formula: "P from MSD = 2 * S^2 * P * (t - P * (1 - exp(-t / P))) + localisation term, S^2 the mean squared instantaneous speed (any dimension); solved from the increments of the MSD between lags 1, 2 and 3, which are free of the localisation term; 0 without persistence, not defined on a straight path", unit: T, origin: M, model: persistent random walk, literature: true}
+      - {id: persistence_length, name: Persistence length, formula: "S * P", unit: L, origin: M, model: persistent random walk}
+      - {id: non_gaussian_parameter, name: Non-Gaussian parameter, formula: "alpha2(k) = <r^4> / (2 * <r^2>^2) - 1 in two dimensions", unit: "1", literature: true}
+      - {id: displacement_distribution, name: Displacement distribution, formula: "G(r, k): counts of the displacements at lag k (1, 5 and 10 frames) in bins of 0.5 length units, per subject and epoch", unit: 1/L}
+      - {id: step_tail_exponent, name: Tail exponent of step length, formula: "mu of P(l) ~ l^(-mu) in the upper quarter of the non-zero step lengths of a group (maximum likelihood), with the Vuong z of the likelihood ratio against an exponential (negative: exponential favoured)", unit: "1"}
+      - {id: drift_velocity, name: Drift velocity, formula: "v_d = mean_i u[i] / dt, vector and norm", unit: L/T}
+      - {id: turning_angle_distribution, name: Turning angle distribution, formula: "distribution of phi; mean cosine and circular variance", unit: rad}
+      - {id: moment_scaling_spectrum, name: Moment scaling spectrum, formula: "exponents zeta(q) of <|r(k)|^q> ~ k^zeta(q) for q = 1, 2, 4 over lags 1 to 4; linear in q for self-similar motion", unit: "1"}
+      - {id: motion_model_class, name: Motion model class, formula: "weights, by the Bayesian criterion, of five walks fitted to the longest gap-free stretch of a track (20 steps or more): Brownian, directed, confined (discrete Ornstein-Uhlenbeck), fractional (Hurst exponent 0.05 to 0.95 in steps of 0.05) and run and pause (two step variances, the smaller at least the rounding variance); per group the share of tracks in each class", unit: categorical, origin: M, model: set of candidate walk models}
+
+  - id: N6
+    name: Taxis and reference anchoring
+    family: describe
+    question: Is the movement directed at something?
+    origin: XY
+    refs: 1
+    agg: track
+    produced_by: [metric_engine, rung2_two_centre, rung4_signalling]
+    consumed_by: [inference, rung2_two_centre, invariants]
+    metrics:
+      - {id: approach_rate, name: Approach rate, formula: "a = mean_i (d[i] - d[i+1]) / dt = -mean(rho)", unit: L/T, origin: C, src: Mathematica notebooks}
+      - {id: chemotactic_index, name: Chemotactic index, formula: "CI = (d[first] - d[last]) / path_length", unit: "1"}
+      - {id: forward_migration_index, name: Forward migration index, formula: "FMI = sum_i dot(u[i], e) / path_length, e the unit vector from the start to the target", unit: "1"}
+      - {id: axis_projected_velocity, name: Velocity along a reference axis, formula: "y[i] = dot(w[i], e[i]) / dt, e the unit vector from the anchor reference to the target reference", unit: L/T, refs: 2, src: definition of the author}
+      - {id: off_axis_rate, name: Off-axis rate, formula: "component of w[i] perpendicular to the q1-q2 axis / dt", unit: L/T, refs: 2}
+      - {id: commitment_time, name: Commitment time, formula: "first time at which the cumulative approach reaches one half of its final value; censored otherwise", unit: T, src: definition of the author}
+      - {id: first_passage_time, name: First-passage time to a target radius, formula: "first time with d[i] <= r_target, from the first mark of the epoch; r_target declared per reference; tracks that start inside are left out; group median by Kaplan-Meier", unit: T}
+      - {id: capture_probability, name: Capture probability, formula: "share of tracks reaching d <= r_target within the observation window, among those that start outside it", unit: "1", agg: ensemble}
+      - {id: response_radius, name: Response radius, formula: "largest starting range at which the 90% interval of the mean approach rate lies above a stated minimum rate a_min; a_min declared in acquisition.json (response_min_rate), else one tenth of the median mean speed of the tips in the baseline epoch, a default that moves with the frame interval (a radius set by an effect size, not by the number of steps)", unit: L, agg: ensemble}
+      - {id: orthokinesis_index, name: Orthokinesis index, formula: "slope of s against d: speed depends on the distance to the reference", unit: 1/T}
+      - {id: klinokinesis_index, name: Klinokinesis index, formula: "slope of |phi| against the sign of rho: turning depends on progress", unit: rad}
+      - {id: taxis_index, name: Taxis index, formula: "mean directional cosine <c>; zero without directional bias", unit: "1"}
+      - {id: angular_concentration, name: Angular concentration, formula: "kappa of a von Mises distribution with the mean resultant length R of the bearing psi, by Fisher's approximation (2R + R^3 + 5R^5/6 below 0.53; -0.4 + 1.39R + 0.43/(1-R) below 0.85; 1/(R^3 - 4R^2 + 3R) above); reported with R and the one-sided p of the V test toward the reference, 1 - Phi(mean(cos psi) * sqrt(2n))", unit: "1"}
+      - {id: tug_of_war_index, name: Tug-of-war index, formula: "(rho1[i] + rho2[i]) / (|rho1[i]| + |rho2[i]|); zero for motion along the axis between the two centres", unit: "1", refs: 2, agg: step, src: exploratory definition of the author}
+
+  - id: N7
+    name: Stochastic dynamics and effective forces
+    family: infer
+    question: In which landscape does the tip move?
+    origin: M
+    refs: 1
+    agg: ensemble
+    produced_by: [inference, rung2_two_centre, rung7_filaments]
+    consumed_by: [rung2_two_centre, invariants]
+    metrics:
+      - {id: drift_field, name: Drift field, formula: "F(x) = E[x[i+1] - x[i] given x[i] = x] / dt in a stated state space (position, d, or (d1, d2))", unit: L/T, model: Markov diffusion in the stated state space}
+      - {id: diffusion_field, name: Diffusion field, formula: "D(x) = E[(dx - F * dt)(dx - F * dt)^T given x] / (2 * dt)", unit: L^2/T, model: Markov diffusion in the stated state space}
+      - {id: effective_potential, name: Effective potential, formula: "U(d) = -ln P_stationary(d) + const, in units of the effective temperature", unit: "1", model: "stationary, overdamped"}
+      - {id: tether_stiffness, name: Tether stiffness, formula: "k = -ln(r1*) / dt, r1* = r1 + (1 + 3 r1) / n the lag-1 autocorrelation of d corrected to first order for its small-sample bias, n the number of pairs; missing unless 0 < r1* < 1", unit: 1/T, model: Ornstein-Uhlenbeck process for d}
+      - {id: tether_relaxation_time, name: Tether relaxation time, formula: "1 / k", unit: T, model: Ornstein-Uhlenbeck process for d}
+      - {id: probability_current, name: Probability current, formula: "J(x) = F(x) * P(x) - div(D(x) * P(x)) on a grid of the state space (range to the lesion, range to the soma), read as the mean displacement of the steps whose midpoint lies in a cell, per unit time and area (10 steps or more)", unit: 1/(L*T), refs: 2, model: Markov diffusion in the stated state space}
+      - {id: entropy_production_bound, name: Lower bound of entropy production, formula: "sigma >= 2 * <J>^2 / (Var(J) * T_obs) for a time-integrated current J", unit: k_B/T, model: "thermodynamic uncertainty relation: steady state, continuous-time Markov or overdamped dynamics", literature: true}
+      - {id: effective_temperature, name: Effective temperature, formula: "T_eff = D / mobility, from fluctuation against response", unit: energy, model: needs a response measurement (N12)}
+      - {id: work_toward_target, name: Work toward a target, formula: "W = sum_i gamma * rho[i] * (d[i+1] - d[i]) under an assumed drag coefficient gamma", unit: energy, model: viscous drag with coefficient gamma}
+      - {id: power_toward_target, name: Power toward a target, formula: "W / duration", unit: energy/T, model: viscous drag with coefficient gamma}
+      - {id: force_law, name: Discovered force law, formula: "rate of the range regressed on every set of one or two terms among constant, 1/d, d, exp(-d/20) and exp(-d/50), d the range one step earlier (so that the marking error of a step does not enter both sides); weight of each set by the Bayesian criterion against no drift, with its coefficients; 100 steps or more", unit: categorical, refs: 2, model: library of candidate terms, literature: true}
+      - {id: memory_kernel, name: Memory kernel, formula: "kernel of the discrete-time generalised Langevin equation v(t+dt) = v(t) - dt^2 sum_k K(k) v(t - k dt) + noise, by recursion on the velocity autocorrelation, lags 0 to 10; the marking error is removed from lags 0 and 1 when acquisition.localization_error is declared, otherwise K(0) contains it", unit: 1/T^2, refs: 0, model: generalised Langevin equation, literature: true}
+
+  - id: N8
+    name: Bridges to cytoskeleton biochemistry
+    family: infer
+    question: What does the measured speed imply for the polymer machinery?
+    origin: M
+    refs: 1
+    agg: track
+    produced_by: [inference, rung3_mechanochemical, rung7_filaments]
+    consumed_by: [rung3_mechanochemical, rung5_resource_cell, rung7_filaments, invariants]
+    metrics:
+      - {id: subunit_addition_rate, name: Subunit addition rate, formula: "v / delta per filament, delta = 2.7 nm per actin subunit", unit: 1/T, model: each filament advances the tip by delta per subunit, literature: true}
+      - {id: implied_monomer_concentration, name: Implied monomer concentration, formula: "C = (v / delta + k_off) / k_on for barbed-end elongation; valid from the critical concentration to about 20 uM, above which elongation saturates", unit: concentration, model: free barbed-end elongation with a saturating rate, literature: true}
+      - {id: ratchet_load, name: Load implied by the Brownian ratchet, formula: "F = (k_B * T / delta) * ln(v0 / v) per filament", unit: force, model: "v = v0 * exp(-F * delta / (k_B * T))", literature: true}
+      - {id: min_filament_number, name: Minimum number of filaments, formula: "N >= F_load / (g * F_stall of one filament), g the load-sharing factor between 1/N (no sharing) and 1 (equal sharing)", unit: count, model: filaments with a stated load-sharing factor}
+      - {id: atp_per_length, name: ATP per unit advance, formula: "1 / delta per filament: one ATP per subunit added", unit: 1/L, model: one ATP hydrolysed per subunit, literature: true}
+      - {id: surveillance_energy_cost, name: Energy cost of surveillance, formula: "sum over protrusions of N_filaments * path_length / (delta * duration)", unit: 1/T, agg: unit, model: one ATP per subunit; assumed N_filaments}
+      - {id: depolymerization_rate, name: Depolymerisation rate, formula: "shrink_velocity / delta; an upper bound when retraction includes contraction", unit: 1/T, model: retraction by subunit loss}
+      - {id: catastrophe_capping_ratio, name: Catastrophe against capping, formula: "catastrophe_frequency / (k_cap * [capper]), k_cap 3 to 6 per uM per s", unit: "1", model: catastrophe caused by capping, literature: true}
+      - {id: pause_gtpase_ratio, name: Pause against GTPase cycle, formula: "mean pause duration / cycle time of the GTPase module (cycles shorter than two frames are aliased)", unit: "1", model: pauses gated by a GTPase cycle, literature: true}
+      - {id: rate_limiting_polymer, name: Rate-limiting polymer, formula: "growth_velocity / free elongation speed, for actin and for microtubules", unit: "1", model: free elongation speeds of each polymer, literature: true}
+      - {id: advance_quantum, name: Effective step of advance within runs, formula: "2 * D / v computed inside unidirectional runs only; equals the elementary step when the tip never steps back", unit: L, model: unidirectional stepper (randomness parameter); needs sub-frame sampling inside runs, literature: true, src: definition of the author}
+
+  - id: N9
+    name: Coordination between protrusions
+    family: describe
+    question: Does the cell behave as one system?
+    origin: XY
+    refs: 1
+    agg: unit
+    produced_by: [metric_engine, rung5_resource_cell]
+    consumed_by: [inference, rung5_resource_cell, rung6_tissue, invariants]
+    metrics:
+      - {id: tip_cross_correlation, name: Cross-correlation between tips, formula: "correlation of rho (or s) between two protrusions of one cell at lag k", unit: "1"}
+      - {id: extension_retraction_compensation, name: Extension-retraction compensation, formula: "Var(sum_k rho_k) / sum_k Var(rho_k) across the protrusions of a cell; below 1 is compensation", unit: "1"}
+      - {id: synchrony_index, name: Synchrony index, formula: "mean pairwise agreement of the state sequences of the tips of a cell, against chance", unit: "1"}
+      - {id: polarity_vector, name: Polarity vector, formula: "||sum_k (p_k - q)|| / sum_k ||p_k - q|| over the tips of a cell", unit: "1"}
+      - {id: polarization_order, name: Polarisation order parameter, formula: "|mean_k exp(i * beta_k)| over tip polar angles, or over headings", unit: "1"}
+      - {id: angular_coverage, name: Angular coverage, formula: "1 - largest angular gap between tips / (2 * pi)", unit: "1"}
+      - {id: soma_tip_coupling, name: Soma-tip coupling, formula: "regression of the soma step on the mean tip step of the cell", unit: "1"}
+      - {id: active_protrusion_count, name: Active protrusion count, formula: "number of tips with s > c per frame", unit: count}
+      - {id: protrusion_birth_rate, name: Protrusion birth rate, formula: "track starts per cell per unit time", unit: 1/T}
+      - {id: protrusion_death_rate, name: Protrusion death rate, formula: "track ends per cell per unit time", unit: 1/T}
+      - {id: protrusion_lifetime, name: Protrusion lifetime, formula: "median of the Kaplan-Meier survival of track duration; a track that touches an edge of the recording is censored; with the share of tracks seen whole", unit: T, agg: ensemble}
+
+  - id: N10
+    name: Spatial fields and tissue
+    family: describe
+    question: What happens at the scale of the field?
+    origin: XY
+    refs: 1
+    agg: field
+    produced_by: [metric_engine, rung2_two_centre, rung6_tissue]
+    consumed_by: [inference, rung4_signalling, rung6_tissue, invariants]
+    metrics:
+      - {id: response_surface, name: Distance-time response surface, formula: "E[approach rate given distance to the event site, time since the event] in cells of 10 by 10 units, smoothed with binomial weights over the neighbouring cells", unit: L/T, src: definition of the author}
+      - {id: velocity_divergence, name: Divergence of the velocity field, formula: "trace of the matrix A of the least-squares affine fit u = c + A * (p - mean p) to all steps of the tips of a subject in the epoch, divided by dt; negative is convergence", unit: 1/T, refs: 0}
+      - {id: recruitment_front_speed, name: Recruitment front speed, formula: "slope of the range of a tip at the start of the epoch on its commitment time, over the tips of a subject: the speed at which commitment spreads outward from the reference", unit: L/T}
+      - {id: cue_effective_diffusivity, name: Effective diffusivity of the cue, formula: "D_cue from the arrival time of a stated fraction of the local peak against distance, under c(r, t) = M * (4 * pi * D * t)^(-1.5) * exp(-r^2 / (4 * D * t) - k * t)", unit: L^2/T, origin: M, model: point release and free diffusion of the cue, literature: true}
+      - {id: territory_coverage, name: Territory coverage, formula: "area visited by the tips of a unit in the epoch (number of visited cells of a grid of side g, times g^2) / area of the convex hull of all its tip positions; g defaults to 2 length units", unit: "1", refs: 0}
+      - {id: territory_overlap, name: Territory overlap, formula: "visited grid cells shared by two units / grid cells visited by either, averaged over all pairs of units of a subject", unit: "1", refs: 0}
+      - {id: full_surveillance_time, name: Time to full surveillance, formula: "time from the start of the epoch at which a unit has visited the fraction f of the grid cells it visits in the epoch; f defaults to 0.5", unit: T, refs: 0}
+      - {id: speed_spatial_autocorrelation, name: Spatial autocorrelation of speed, formula: "Moran's I of track mean speed over the tips of a subject, with weights the inverse distance between track centroids", unit: "1", refs: 0}
+      - {id: tip_pair_correlation, name: Pair correlation of tips, formula: "g(r) of tip positions of a subject pooled over frames, against a uniform density over the convex hull of its tips (no edge correction: it falls at large r)", unit: "1", refs: 0}
+
+  - id: N11
+    name: Information and decision
+    family: infer
+    question: How much does the tip know, and when does it commit?
+    origin: XY
+    refs: 1
+    agg: ensemble
+    produced_by: [inference, rung4_signalling]
+    consumed_by: [rung4_signalling, invariants]
+    metrics:
+      - {id: heading_target_information, name: Information of heading about the target direction, formula: "I(heading sector; target-direction sector) in bits per step, bias-corrected", unit: bits/step, src: definition of the author}
+      - {id: transfer_entropy, name: Transfer entropy, formula: "TE(X -> Y) between the radial state sequences of two tips of a unit (one step of memory), less its mean over nine circular shifts of X; mean over ordered pairs, then over units", unit: bits/step}
+      - {id: predictive_information, name: Predictive information, formula: "I(past k steps; next step) of the radial state sequence, k = 1, with the Miller-Madow correction (10 step pairs or more); can fall below 0 when there is no information", unit: bits}
+      - {id: direction_fisher_information, name: Fisher information about the target direction, formula: "kappa * A(kappa) for a von Mises bearing distribution of concentration kappa", unit: 1/rad^2, literature: true}
+      - {id: gradient_sensing_capacity, name: Gradient-sensing capacity, formula: "maximum over input distributions of the information between target direction and heading (8 sectors, Blahut-Arimoto), less the bias of the counts; 512 steps or more", unit: bits/step, origin: M, model: memoryless channel from direction to heading}
+      - {id: sensing_limit_ratio, name: Ratio to the physical sensing limit, formula: "observed angular error / minimal error of a sensor of size a integrating for time T in the cue gradient; errors as circular standard deviations sqrt(-2 ln <cos>); the cue is declared", unit: "1", origin: M, model: diffusive cue and a perfect absorber of size a, literature: true}
+      - {id: decision_drift_rate, name: Decision drift rate, formula: "mu of a drift diffusion to one bound with unit noise per square root of time, fitted to the commitment times (inverse Gaussian with a shift; 10 tracks or more)", unit: 1/T, origin: M, model: drift diffusion to a bound}
+      - {id: decision_bound, name: Decision bound, formula: "B of the same fit, in units of the noise", unit: "1", origin: M, model: drift diffusion to a bound}
+      - {id: non_decision_time, name: Non-decision time, formula: "t0 of the same fit: the shift, on a grid of 50 steps from 0 to the shortest commitment time; weakly determined below about 100 tracks", unit: T, origin: M, model: drift diffusion to a bound}
+      - {id: speed_accuracy_tradeoff, name: Speed-accuracy trade-off, formula: "slope across tracks of the final angular error (absolute bearing of the last step) on commitment_time", unit: rad/T}
+      - {id: bits_per_atp, name: Information per ATP, formula: "heading_target_information rate / ATP rate of N8", unit: bits, origin: M, model: the energy model of N8}
+
+  - id: N12
+    name: Response to perturbation
+    family: infer
+    question: How does the system respond to a step?
+    origin: XY
+    refs: 1
+    agg: ensemble
+    produced_by: [metric_engine, inference, rung2_two_centre, rung4_signalling]
+    consumed_by: [rung4_signalling, invariants]
+    metrics:
+      - {id: response_latency, name: Response latency, formula: "time after the event of the first step whose planar speed leaves the range of the pre-event speeds of the same track", unit: T}
+      - {id: rise_time, name: Rise time, formula: "time from 10% to 90% of the largest approach to the event site, for tips that approach by 5 length units or more", unit: T}
+      - {id: response_gain, name: Response gain, formula: "mean planar speed after the event / mean planar speed before it, minus 1, per track", unit: "1"}
+      - {id: adaptation_index, name: Adaptation index, formula: "1 - late response / peak response, measured on the part of the approach before the tip enters the near field of the target (range at most a near radius, default 15 length units, or response_near_radius in acquisition.json); peak over sliding windows of ten minutes, late over the last window (a tip that stops because it has arrived does not count as adapted)", unit: "1"}
+      - {id: stimulus_strength_scaling, name: Scaling with stimulus strength, formula: "slope of response_gain against stimulus strength", unit: "1", origin: PLUS}
+      - {id: fluctuation_response_ratio, name: Fluctuation-response ratio, formula: "response function / time derivative of the spontaneous correlation; 1 at equilibrium", unit: "1", origin: M, model: linear response; needs a measured response to an applied perturbation, literature: true}
+      - {id: counterfactual_effect, name: Counterfactual effect per track, formula: "distance to the event site predicted from the pre-event segment (a tethered walk whose memory is the lag-1 autocorrelation of position) minus the distance observed: mean over the post-event frames, last frame, and last frame in standard deviations of the forecast; positive is closer than forecast", unit: L, agg: track, origin: M, model: the forecasting model of the pre-event segment}
+
+  - id: N13
+    name: Heterogeneity and inference
+    family: test
+    question: How do groups differ, at which unit, with what uncertainty?
+    origin: XY
+    refs: 0
+    agg: dataset
+    produced_by: [metric_engine, rung6_tissue]
+    consumed_by: [inference, design]
+    metrics:
+      - {id: variance_partition, name: Variance partition, formula: "shares of the variance of planar speed between subjects, units, tracks and steps (nested components from the sums of squares; negative ones count as 0)", unit: "1"}
+      - {id: standardized_effect, name: Standardised effect with interval, formula: "Hedges g with small-sample correction and a 90% percentile bootstrap interval (999 resamples within each group) at the declared unit of inference", unit: "1", src: definition of the author}
+      - {id: quantile_contrast, name: Quantile contrast, formula: "difference of the medians between groups (quantiles by linear interpolation between order statistics)", unit: metric unit}
+      - {id: distribution_distance, name: Distance between distributions, formula: "Wasserstein-1 distance between the empirical distributions of two groups, the integral of |F1 - F2|", unit: metric unit}
+      - {id: permutation_p, name: Permutation p with design floor, formula: "two-sided share of relabellings whose absolute difference of means is at least the observed one: every relabelling when there are at most 10000, otherwise 999 random relabellings from the generator MRG32k3a with p = (1 + count) / 1000; the smallest attainable p is reported (2 / C(N, n1) for equal groups, 1 / C(N, n1) otherwise, 1/1000 for the random null)", unit: "1"}
+      - {id: equivalence_test, name: Equivalence test, formula: "two one-sided tests at 5% against a declared margin: the 90% interval of the contrast lies inside it; on Hedges g, or on the difference in the unit of the metric", unit: "1"}
+      - {id: behavioural_mixture, name: Behavioural types, formula: "Gaussian mixture (diagonal covariances) on the first two principal components of the standardised fingerprint of each track, 1 to 3 types by the Bayesian criterion; type of each track and share of each type per group (20 tracks or more)", unit: categorical, origin: M, model: finite mixture}
+      - {id: kinematic_fingerprint, name: Kinematic fingerprint, formula: "eight standardised metrics of a track and epoch and their first two principal components, one embedding per epoch", unit: "1", agg: track}
+      - {id: condition_transport_map, name: Transport map between conditions, formula: "optimal transport between the Gaussian clouds of the standardised fingerprints of two groups: for each metric the shift of the mean, and its share of the squared Wasserstein-2 distance (mean and spread)", unit: "1"}
+      - {id: specification_registry, name: Specification registry, formula: "every specification tried, with N and the expected number of positives under no effect", unit: count}
+
+  - id: N14
+    name: Generative models and validation
+    family: validate
+    question: Would the method find the truth if it were there?
+    origin: M
+    refs: 0
+    agg: dataset
+    produced_by: [inference]
+    consumed_by: [design, metric_engine]
+    metrics:
+      - {id: metric_recovery_curve, name: Recovery curve of a metric, formula: "bias and RMSE of each metric on synthetic tracks against frame interval, noise and track length", unit: metric unit, model: any rung plus the instrument twin}
+      - {id: false_positive_rate_at_zero, name: False-positive rate at zero, formula: "rate at which a contrast is called when the generating difference is zero", unit: "1", model: any rung plus the instrument twin}
+      - {id: posterior_contraction, name: Posterior contraction, formula: "1 - Var(posterior) / Var(prior), per parameter", unit: "1", model: the rung being fitted}
+      - {id: calibration_coverage, name: Calibration coverage, formula: "simulation-based calibration: uniformity of the ranks of true parameters in their posteriors", unit: "1", model: the rung being fitted}
+      - {id: posterior_predictive_discrepancy, name: Posterior predictive discrepancy, formula: "distance between observed and simulated metric vectors under the posterior", unit: "1", model: the rung being fitted}
+      - {id: identifiability_spectrum, name: Identifiability spectrum, formula: "eigenvalues of the Fisher information of the summaries of one data set at the centre of the prior, parameters in units of their prior standard deviation: 1 means that the data say as much as the prior; from the simulated draws of each model, with the part due to their number subtracted", unit: "1", model: the rung being fitted}
+      - {id: sensitivity_indices, name: Sensitivity indices, formula: "first-order and total Sobol indices of each summary with respect to each parameter over the prior (polynomial chaos expansion to total degree 3), with the share of the variance that the parameters cause at all (summaries below 5% are left out)", unit: "1", model: the rung being analysed}
+      - {id: design_resolution_size, name: Design size that resolves two mechanisms, formula: "smallest design (frame interval, track length, number of tracks) at which two rungs separate with a stated probability", unit: count, model: the two rungs compared}
+      - {id: model_evidence, name: Model evidence, formula: "expected log predictive density or Bayes factor between rungs", unit: "1", model: the rungs compared}
+      - {id: perturbation_fingerprint, name: Fingerprint of a perturbation, formula: "shift of every summary, in standard deviations of its scatter between data sets, when one parameter moves by one prior standard deviation from the centre; and the cosine between the fingerprints of two parameters", unit: "1", model: the rung perturbed}
+
+  - id: N15
+    name: Universal laws for short tracks
+    family: test
+    question: Does a short track depart from a symmetric walk, with no parameter fitted?
+    origin: XY
+    refs: 1
+    agg: track
+    produced_by: [metric_engine, rung1_kinematic]
+    consumed_by: [inference]
+    metrics:
+      - {id: record_count, name: Record count, formula: "new maxima plus new minima of d (a record must exceed the previous extreme by more than the numerical zero, 1e-9), against the null made by flipping the sign of each of the track's own increments: every sign pattern for up to 10 increments, otherwise 999 patterns from the generator MRG32k3a with p = (1 + count) / 1000, upper tail; the smallest attainable p is reported; continuous limit E = (2n+1) * C(2n,n) / 4^n per side", unit: count, literature: true, src: definition of the author}
+      - {id: record_asymmetry, name: Record asymmetry, formula: "new minima minus new maxima of d, against the same sign-flip null; separates net drift from persistence", unit: count, src: definition of the author}
+      - {id: arcsine_occupation, name: Arcsine occupation, formula: "share of time with d above its starting value; density 1 / (pi * sqrt(x * (1 - x))) under a symmetric walk", unit: "1", literature: true}
+      - {id: time_of_maximum, name: Time of the maximum, formula: "t_max / T_obs; arcsine-distributed under a symmetric walk", unit: "1", literature: true}
+      - {id: survival_no_return, name: Survival without return, formula: "n = steps during which d stays on the side of its start taken at its first non-zero excursion; reported with the null probability of at least n such steps, 2 * C(2n, n) / 4^n (1 for n = 0), for any symmetric continuous jump law", unit: "1", agg: ensemble, literature: true}
+      - {id: sign_runs_test, name: Runs test of signs, formula: "Wald-Wolfowitz runs test on the non-zero signs of rho; the recommended test of serial structure", unit: "1", src: definition of the author}
+      - {id: sign_test_drift, name: Sign test of drift, formula: "exact binomial test of the share of positive among non-zero rho; the recommended test of drift for independent steps", unit: "1", src: definition of the author}
+      - {id: adjusted_drift_test, name: Drift test with effective sample size, formula: "t = mean(rho) / (SD(rho) / sqrt(n_eff)), n_eff = n * (1 - r1) / (1 + r1) limited to the interval from 2 to n, r1 the lag-1 autocorrelation of rho; two-sided p from Student's t with n_eff - 1 degrees of freedom; for steps with a positive lag-1 correlation of the first-order kind; liberal in short tracks (at a nominal 5%, 7% of 30-step tracks for r1 = 0.3 and 11% for r1 = 0.6)", unit: "1", literature: true, src: definition of the author}
+      - {id: increment_autocorrelation, name: Lag-1 autocorrelation of range increments, formula: "r1 = sum_i (rho[i] - m)(rho[i+1] - m) / sum_i (rho[i] - m)^2", unit: "1", src: definition of the author}
+      - {id: maximum_excursion, name: Maximum excursion, formula: "signed maximum max_i (d[i] - d[first]) / sigma, against E[M_n] = (1 / sqrt(2 * pi)) * sum_{k=1..n} k^(-0.5) for n Gaussian steps of SD sigma, and against the sign-flip null", unit: "1", literature: true}
+      - {id: hull_perimeter_ratio, name: Convex hull perimeter ratio, formula: "convex_hull_perimeter / (sqrt(2 * pi) * sigma * sum_{k=1..n} k^(-0.5)), the expectation for n isotropic Gaussian steps of per-axis SD sigma", unit: "1", refs: 0, literature: true}
+      - {id: hull_area_ratio, name: Convex hull area ratio, formula: "convex_hull_area / ((sigma^2 / 2) * sum_{i=1..n} sum_{j=1..n-i} (i * j)^(-0.5)), the expectation for n isotropic Gaussian steps of per-axis SD sigma", unit: "1", refs: 0, literature: true}
+
+  - id: N16
+    name: Symmetry and chirality
+    family: describe
+    question: Is there a handedness or a broken symmetry?
+    origin: XY
+    refs: 1
+    agg: track
+    produced_by: [metric_engine, rung1_kinematic]
+    consumed_by: [inference]
+    metrics:
+      - {id: angular_momentum, name: Angular momentum about a reference, formula: "l[i] = cross(p[i] - q[i], u[i]) / dt; mean and sign", unit: L^2/T}
+      - {id: winding_number, name: Winding number, formula: "sum_i wrap(beta[i+1] - beta[i]) / (2 * pi) about the reference", unit: turns}
+      - {id: signed_swept_area, name: Signed swept area, formula: "0.5 * sum_i cross(p[i] - q[i], p[i+1] - q[i+1])", unit: L^2}
+      - {id: handedness_index, name: Handedness index, formula: "(n_ccw - n_cw) / (n_ccw + n_cw) over steps by the sign of tau; depends on the recorded axis orientation", unit: "1"}
+      - {id: rotational_isotropy, name: Rotational isotropy, formula: "Rayleigh test of uniformity of headings", unit: "1", refs: 0}
+      - {id: mirror_asymmetry, name: Mirror asymmetry of turning, formula: "skewness of the turning-angle distribution about zero", unit: "1", refs: 0}
+
+  - id: N17
+    name: Mechanics and physical limits
+    family: infer
+    question: Which physical limit governs growth and retraction?
+    origin: M
+    refs: 1
+    agg: ensemble
+    produced_by: [inference, rung3_mechanochemical]
+    consumed_by: [rung3_mechanochemical, rung7_filaments, invariants]
+    metrics:
+      - {id: speed_length_law, name: Speed-length law, formula: "within-track exponents of |rate| against range to the soma at the start of the step, b_out over outward and b_in over inward steps, both on the steps that start beyond one frame of shrinkage (the track's mean inward rate times dt) from the track's minimum range in the epoch, at least five of each (near its base a short protrusion moves less inward within a frame, which gives b_in > 0 with no noise and no tether); diffusion-limited supply gives tip polymerisation proportional to 1 / (L + Lambda), so b_out tends to -1 only for L much greater than Lambda; marking noise in the starting range gives b_in > 0", unit: "1", model: "diffusion-limited supply along the process, a(L) = a0 * Lambda / (L + Lambda)", literature: true, src: definition of the author}
+      - {id: buckling_length, name: Buckling length, formula: "L_max = (pi / 2) * sqrt(k_B * T * L_p * I(N) / F), I(N) = N (weakly cross-linked) or about 0.5 * N^2 (tightly cross-linked)", unit: L, model: "Euler buckling of a bundle of N filaments, base fixed and tip free", literature: true}
+      - {id: stall_force, name: Stall force, formula: "(k_B * T / delta) * ln(C / C_crit) per filament, times a load-sharing factor between 1 and N", unit: force, model: Brownian ratchet with a stated load-sharing factor, literature: true}
+      - {id: bundle_persistence_length, name: Persistence length of the path, formula: "decay length of the tangent correlations along the tracked path, from successive steps: -mean step / (2 ln <cos phi>), 0 when <cos phi> is not positive", unit: L, refs: 0, model: worm-like chain reading of the path}
+      - {id: drag_force, name: Drag force, formula: "F = gamma * v with gamma from an assumed geometry and viscosity", unit: force, refs: 0, model: Stokes drag}
+      - {id: reynolds_number, name: Reynolds number, formula: "Re = density * v * a / viscosity", unit: "1", refs: 0, model: assumed size a and viscosity}
+      - {id: membrane_tension_load, name: Membrane tension load, formula: "F = 2 * pi * sqrt(2 * bending_rigidity * tension) for a membrane tube", unit: force, refs: 0, model: membrane tube of stated rigidity and tension, literature: true}
+      - {id: obstruction_factor, name: Obstruction factor, formula: "mean outward velocity over the velocity of an unloaded filament at the stated free actin (the drift in a free medium); the same ratio as n8.rate_limiting_polymer.actin", unit: "1", model: the free-medium rung}
+
+  - id: N18
+    name: Search theory and optimality
+    family: infer
+    question: Is the movement a good search?
+    origin: XY
+    refs: 0
+    agg: unit
+    produced_by: [metric_engine, inference, rung6_tissue]
+    consumed_by: [rung6_tissue, invariants]
+    metrics:
+      - {id: search_efficiency, name: Search efficiency, formula: "area visited by a track (number of visited cells of a grid of side g, times g^2) / path length; g defaults to 2 length units", unit: L}
+      - {id: revisit_rate, name: Revisit rate, formula: "share of steps ending in a grid cell the track has already visited; grid of side g, default 2 length units", unit: "1"}
+      - {id: detection_time, name: Detection time, formula: "mean time for a tip of a cell to come within a of a target placed uniformly in the territory (convex hull of its tips in the epoch; lattice of side a / 2); a target not found counts the whole epoch, with the share found beside it; a declared", unit: T}
+      - {id: neighbour_redundancy, name: Redundancy between neighbours, formula: "share of the area visited by a cell also visited by a neighbour within T", unit: "1", agg: field}
+      - {id: levy_foraging_test, name: Levy foraging test, formula: "Akaike weights of power-law, exponential and composite (two exponentials) models of the lengths of directed runs, from the shortest run (50 runs or more)", unit: categorical}
+      - {id: coverage_per_energy, name: Coverage per energy, formula: "explored_area_rate / surveillance_energy_cost", unit: L^2, origin: M, model: the energy model of N8}
+      - {id: optimal_pause_fraction, name: Optimal pause fraction, formula: "share of time paused that finds a target soonest when only pauses detect, at rate k, and each pause is at a new place: 1 / (1 + sqrt(k T_run)) (a search free to choose both durations settles where T_run = 2 k T_pause^2, for which the same share points to half the k), T_run the mean duration of a move; reported against k, with the k for which the observed share is best; no universal optimum", unit: "1", origin: M, model: intermittent search, literature: true}
+
+  - id: N19
+    name: Control and systems
+    family: infer
+    question: Seen as a controller, what are its gain, speed and stability?
+    origin: M
+    refs: 1
+    agg: ensemble
+    produced_by: [inference, rung4_signalling]
+    consumed_by: [rung4_signalling, metric_engine, invariants]
+    metrics:
+      - {id: transfer_function, name: Transfer function, formula: "discrete Fourier transform of the increments of the group's approach speed to the event site after a step stimulus at the event, less its pre-event value (the response to a unit impulse); magnitude and phase from 1/(n dt) to 1/(2 dt)", unit: response/stimulus, model: linear time-invariant response}
+      - {id: control_gain, name: Gain, formula: "steady approach speed per unit step of the stimulus, from a two-pole response with a delay fitted to the same time course; its absolute value is |H| at zero frequency, the signed value keeps the direction and is the one to read against zero", unit: response/stimulus, model: linear time-invariant response}
+      - {id: bandwidth, name: Bandwidth, formula: "highest frequency at which |H| of the fitted response is still 1/sqrt(2) of its maximum; missing above 1/(2 dt)", unit: 1/T, model: linear time-invariant response}
+      - {id: response_delay, name: Delay, formula: "delay of the fitted response, 0 to 10 frames", unit: T, model: linear time-invariant response}
+      - {id: integral_feedback_signature, name: Integral feedback signature, formula: "steady response over peak response of the fitted response: 0 is a full return under a sustained stimulus, 1 no adaptation; with the time constant of the return", unit: "1", model: integral feedback}
+      - {id: stability_margin, name: Stability margins, formula: "margins of the loop rate = -k (range(t - T) - r0) on the range to the event site: phase margin pi/2 - k T and gain margin pi / (2 k T); k and T from the regression of the rate on the range 1 to 5 steps earlier (T is that lag plus half a step); missing when k is not positive", unit: "1", model: fitted feedback loop}
+      - {id: kalman_state_estimate, name: Kalman state estimate, formula: "smoothed position and velocity, with the standard deviation of the position, under a constant-velocity model with random acceleration; measurement noise as declared, else from a soma marked anew in every frame, else the rounding of the lattice; acceleration noise by likelihood on a grid; longest gap-free stretch", unit: L, refs: 0, agg: step, model: constant-velocity state-space model}
+
+  - id: N20
+    name: Dimensionless numbers and scaling
+    family: test
+    question: Where does the system sit, free of units, and does it collapse onto others?
+    origin: XY
+    refs: 0
+    agg: track
+    produced_by: [metric_engine, rung1_kinematic]
+    consumed_by: [inference, design]
+    metrics:
+      - {id: peclet_number, name: Peclet number, formula: "Pe = v_d * L / D with a stated length L (range to the target or to the soma)", unit: "1"}
+      - {id: drift_diffusion_length, name: Drift-diffusion length, formula: "l = 2 * D / v from the slope of the within-track variance of range increments against lag and the mean increment; equals step / (p - q) for a walk approaching with probability p and receding with q", unit: L, refs: 1, agg: ensemble, src: definition of the author}
+      - {id: persistence_number, name: Persistence number, formula: "S * P / L, L the radius of gyration", unit: "1"}
+      - {id: observation_deborah_number, name: Observation Deborah number, formula: "P / T_obs", unit: "1"}
+      - {id: activity_ratio, name: Activity ratio, formula: "time in directed runs / total observed time; a directed run is two or more successive steps that each turn by less than a quarter turn", unit: "1"}
+      - {id: damkohler_number, name: Damkohler number, formula: "reaction rate * L^2 / D_monomer: reaction against transport of monomer along the process; the reaction is addition by N filaments to the monomer of a process of length L and cross-section A, k_on * N / (N_A * A * L)", unit: "1", origin: M, model: reaction-diffusion supply of monomer}
+      - {id: scaling_collapse, name: Scaling collapse, formula: "1 - D / D0 over the pairs of groups from different data sets, epoch by epoch: D the mean distance in log10 between their mean squared displacement curves after dividing the lag by P and the curve by (S P)^2, D0 the same before; 1 is a full collapse, 0 no gain, below 0 worse; needs two data sets in the warehouse", unit: "1", agg: dataset}
+      - {id: speed_length_allometry, name: Speed-length allometry, formula: "exponent of mean speed against mean range to the soma across cells (5 or more)", unit: "1", agg: dataset, refs: 1}
+      - {id: phase_diagram_position, name: Position in the phase diagram, formula: "coordinates of a track or condition in (Pe, persistence number, activity ratio)", unit: "1"}
+      - {id: critical_fluctuation_peak, name: Critical fluctuation peak, formula: "variance of the polarisation order in the last 10 frames before the median commitment of a unit, over its mean in the earlier windows of 10 frames, and the change in lag-1 autocorrelation; median over units", unit: "1", agg: ensemble}
+
+  - id: N21
+    name: Topology and shape
+    family: describe
+    question: What does the position table not see?
+    origin: PLUS
+    refs: 1
+    agg: track
+    produced_by: [metric_engine, rung5_resource_cell, rung7_filaments]
+    consumed_by: [inference, rung7_filaments]
+    metrics:
+      - {id: arbor_path_length, name: Path length along the process, formula: "length along the process from soma to tip", unit: L}
+      - {id: tree_aware_range_rate, name: Range rate along the process, formula: "rate of change of arbor_path_length", unit: L/T}
+      - {id: branch_order, name: Branch order, formula: "number of branch points between soma and tip", unit: count}
+      - {id: tip_depth, name: Tip depth, formula: "z of the tip and its rate", unit: L, refs: 0}
+      - {id: tip_shape_descriptor, name: Tip shape descriptor, formula: "width, area and curvature of the tip outline", unit: L, refs: 0}
+      - {id: coverage_persistent_homology, name: Persistent homology of coverage, formula: "persistence diagram of the union of discs of one radius around the marks of a unit: radius at which it becomes one piece, and radius at which each hole appears and is filled, from the distance to the nearest mark on a lattice of 80 cells along the longer side (holes shorter-lived than two cells are left out)", unit: L, refs: 0, agg: unit}

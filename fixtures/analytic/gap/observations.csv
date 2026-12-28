@@ -1,0 +1,6 @@
+dataset_id,subject_id,unit_id,track_id,role,frame,x,y,data_kind
+gap,S1,U1,C_tip,tip,1,0.0,0.0,in_silico
+gap,S1,U1,C_tip,tip,2,1.0,0.0,in_silico
+gap,S1,U1,C_tip,tip,3,2.0,0.0,in_silico
+gap,S1,U1,C_tip,tip,5,4.0,0.0,in_silico
+gap,S1,U1,C_tip,tip,6,5.0,0.0,in_silico

@@ -1,0 +1,92 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='283.46pt' height='175.75pt' viewBox='0 0 283.46 175.75'>
+<g class='svglite'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+    .svglite g.glyphgroup path {
+      fill: inherit;
+      stroke: none;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: #FFFFFF;'/>
+<defs>
+  <clipPath id='cpMC4wMHwyODMuNDZ8MC4wMHwxNzUuNzU='>
+    <rect x='0.00' y='0.00' width='283.46' height='175.75' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHwyODMuNDZ8MC4wMHwxNzUuNzU=)'>
+<rect x='-0.000000000000032' y='0.000000000000028' width='283.46' height='175.75' style='stroke-width: 0.68; stroke: #FFFFFF; fill: #FFFFFF;' />
+</g>
+<defs>
+  <clipPath id='cpOTUuMTh8Mjc5LjQ4fDI0LjQyfDE1My43Mg=='>
+    <rect x='95.18' y='24.42' width='184.30' height='129.30' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpOTUuMTh8Mjc5LjQ4fDI0LjQyfDE1My43Mg==)'>
+<rect x='95.18' y='24.42' width='184.30' height='129.30' style='stroke-width: 0.68; stroke: none; fill: #FFFFFF;' />
+<line x1='95.18' y1='57.79' x2='127.46' y2='57.79' style='stroke-width: 1.07; stroke: #6B6B6B; stroke-linecap: butt;' />
+<line x1='95.18' y1='141.21' x2='104.50' y2='141.21' style='stroke-width: 1.07; stroke: #6B6B6B; stroke-linecap: butt;' />
+<line x1='95.18' y1='99.50' x2='126.59' y2='99.50' style='stroke-width: 1.07; stroke: #C9971C; stroke-linecap: butt;' />
+<line x1='95.18' y1='120.35' x2='117.85' y2='120.35' style='stroke-width: 1.07; stroke: #C9971C; stroke-linecap: butt;' />
+<line x1='95.18' y1='78.64' x2='127.45' y2='78.64' style='stroke-width: 1.07; stroke: #6B6B6B; stroke-linecap: butt;' />
+<line x1='95.18' y1='36.93' x2='269.05' y2='36.93' style='stroke-width: 1.07; stroke: #12295C; stroke-linecap: butt;' />
+<circle cx='127.46' cy='57.79' r='2.25' style='stroke-width: 0.45; stroke: #6B6B6B; fill: #6B6B6B;' />
+<circle cx='104.50' cy='141.21' r='2.25' style='stroke-width: 0.45; stroke: #6B6B6B; fill: #6B6B6B;' />
+<circle cx='126.59' cy='99.50' r='2.25' style='stroke-width: 0.45; stroke: #C9971C; fill: #C9971C;' />
+<circle cx='117.85' cy='120.35' r='2.25' style='stroke-width: 0.45; stroke: #C9971C; fill: #C9971C;' />
+<circle cx='127.45' cy='78.64' r='2.25' style='stroke-width: 0.45; stroke: #6B6B6B; fill: #6B6B6B;' />
+<circle cx='269.05' cy='36.93' r='2.25' style='stroke-width: 0.45; stroke: #12295C; fill: #12295C;' />
+</g>
+<g clip-path='url(#cpMC4wMHwyODMuNDZ8MC4wMHwxNzUuNzU=)'>
+<polyline points='95.18,153.72 95.18,24.42 ' style='stroke-width: 0.64; stroke: #333333; stroke-linecap: square;' />
+<text x='90.38' y='143.54' text-anchor='end' style='font-size: 6.50px;fill: #111111; font-family: "Arial";' textLength='63.22px' lengthAdjust='spacingAndGlyphs'>Marking error per axis</text>
+<text x='90.38' y='122.68' text-anchor='end' style='font-size: 6.50px;fill: #111111; font-family: "Arial";' textLength='66.47px' lengthAdjust='spacingAndGlyphs'>Step of the lesion mark</text>
+<text x='90.38' y='101.83' text-anchor='end' style='font-size: 6.50px;fill: #111111; font-family: "Arial";' textLength='65.41px' lengthAdjust='spacingAndGlyphs'>Step of the soma mark</text>
+<text x='90.38' y='80.97' text-anchor='end' style='font-size: 6.50px;fill: #111111; font-family: "Arial";' textLength='80.88px' lengthAdjust='spacingAndGlyphs'>Smallest displacement seen</text>
+<text x='90.38' y='60.12' text-anchor='end' style='font-size: 6.50px;fill: #111111; font-family: "Arial";' textLength='87.39px' lengthAdjust='spacingAndGlyphs'>Smallest coordinate increment</text>
+<text x='90.38' y='39.26' text-anchor='end' style='font-size: 6.50px;fill: #111111; font-family: "Arial";' textLength='56.72px' lengthAdjust='spacingAndGlyphs'>Median step of a tip</text>
+<polyline points='91.77,141.21 95.18,141.21 ' style='stroke-width: 0.64; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='91.77,120.35 95.18,120.35 ' style='stroke-width: 0.64; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='91.77,99.50 95.18,99.50 ' style='stroke-width: 0.64; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='91.77,78.64 95.18,78.64 ' style='stroke-width: 0.64; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='91.77,57.79 95.18,57.79 ' style='stroke-width: 0.64; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='91.77,36.93 95.18,36.93 ' style='stroke-width: 0.64; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='95.18,153.72 279.48,153.72 ' style='stroke-width: 0.64; stroke: #333333; stroke-linecap: square;' />
+<polyline points='95.18,157.12 95.18,153.72 ' style='stroke-width: 0.64; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='140.65,157.12 140.65,153.72 ' style='stroke-width: 0.64; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='186.13,157.12 186.13,153.72 ' style='stroke-width: 0.64; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='231.60,157.12 231.60,153.72 ' style='stroke-width: 0.64; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='277.08,157.12 277.08,153.72 ' style='stroke-width: 0.64; stroke: #333333; stroke-linecap: butt;' />
+<text x='95.18' y='163.17' text-anchor='middle' style='font-size: 6.50px;fill: #111111; font-family: "Arial";' textLength='9.03px' lengthAdjust='spacingAndGlyphs'>0.0</text>
+<text x='140.65' y='163.17' text-anchor='middle' style='font-size: 6.50px;fill: #111111; font-family: "Arial";' textLength='9.03px' lengthAdjust='spacingAndGlyphs'>0.2</text>
+<text x='186.13' y='163.17' text-anchor='middle' style='font-size: 6.50px;fill: #111111; font-family: "Arial";' textLength='9.03px' lengthAdjust='spacingAndGlyphs'>0.4</text>
+<text x='231.60' y='163.17' text-anchor='middle' style='font-size: 6.50px;fill: #111111; font-family: "Arial";' textLength='9.03px' lengthAdjust='spacingAndGlyphs'>0.6</text>
+<text x='277.08' y='163.17' text-anchor='middle' style='font-size: 6.50px;fill: #111111; font-family: "Arial";' textLength='9.03px' lengthAdjust='spacingAndGlyphs'>0.8</text>
+<text x='187.33' y='171.29' text-anchor='middle' style='font-size: 7.00px;fill: #111111; font-family: "Arial";' textLength='37.84px' lengthAdjust='spacingAndGlyphs'>Length (µm)</text>
+<rect x='95.18' y='12.93' width='9.07' height='8.50' style='stroke-width: 0.68; stroke: none; fill: #FFFFFF;' />
+<line x1='96.08' y1='17.18' x2='103.34' y2='17.18' style='stroke-width: 1.07; stroke: #6B6B6B; stroke-linecap: butt;' />
+<circle cx='99.71' cy='17.18' r='2.25' style='stroke-width: 0.45; stroke: #6B6B6B; fill: #6B6B6B;' />
+<rect x='141.56' y='12.93' width='9.07' height='8.50' style='stroke-width: 0.68; stroke: none; fill: #FFFFFF;' />
+<line x1='142.47' y1='17.18' x2='149.73' y2='17.18' style='stroke-width: 1.07; stroke: #C9971C; stroke-linecap: butt;' />
+<circle cx='146.10' cy='17.18' r='2.25' style='stroke-width: 0.45; stroke: #C9971C; fill: #C9971C;' />
+<rect x='204.58' y='12.93' width='9.07' height='8.50' style='stroke-width: 0.68; stroke: none; fill: #FFFFFF;' />
+<line x1='205.48' y1='17.18' x2='212.74' y2='17.18' style='stroke-width: 1.07; stroke: #12295C; stroke-linecap: butt;' />
+<circle cx='209.11' cy='17.18' r='2.25' style='stroke-width: 0.45; stroke: #12295C; fill: #12295C;' />
+<text x='107.73' y='19.51' style='font-size: 6.50px;fill: #111111; font-family: "Arial";' textLength='30.34px' lengthAdjust='spacingAndGlyphs'>instrument</text>
+<text x='154.12' y='19.51' style='font-size: 6.50px;fill: #111111; font-family: "Arial";' textLength='46.97px' lengthAdjust='spacingAndGlyphs'>reference marks</text>
+<text x='217.14' y='19.51' style='font-size: 6.50px;fill: #111111; font-family: "Arial";' textLength='10.11px' lengthAdjust='spacingAndGlyphs'>tips</text>
+<text x='13.95' y='8.36' style='font-size: 7.50px;fill: #111111; font-family: "Arial";' textLength='101.73px' lengthAdjust='spacingAndGlyphs'>Marking error and quantisation</text>
+</g>
+</g>
+</svg>

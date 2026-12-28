@@ -1,0 +1,453 @@
+[
+ {
+  "landscape": "fit_groups",
+  "column": "value",
+  "value": 0.7142857142857143,
+  "key": {
+   "epoch": "all",
+   "reference": "soma",
+   "metric": "n7.force_law.weight: linear",
+   "group": "decay"
+  }
+ },
+ {
+  "landscape": "fit_groups",
+  "column": "value",
+  "value": -0.1,
+  "key": {
+   "epoch": "all",
+   "reference": "soma",
+   "metric": "n7.force_law.coefficient: linear in linear",
+   "group": "decay"
+  }
+ },
+ {
+  "landscape": "fit_curves",
+  "column": "value",
+  "value": 2.0,
+  "key": {
+   "epoch": "all",
+   "coordinate": "",
+   "metric": "n7.memory_kernel",
+   "group": "back",
+   "lag": 0
+  }
+ },
+ {
+  "landscape": "fit_curves",
+  "column": "value",
+  "value": 0.0,
+  "key": {
+   "epoch": "all",
+   "coordinate": "",
+   "metric": "n7.memory_kernel",
+   "group": "back",
+   "lag": 1
+  }
+ },
+ {
+  "landscape": "fit_curves",
+  "column": "value",
+  "value": 0.0,
+  "key": {
+   "epoch": "all",
+   "coordinate": "",
+   "metric": "n7.memory_kernel",
+   "group": "back",
+   "lag": 2
+  }
+ },
+ {
+  "landscape": "fit_curves",
+  "column": "value",
+  "value": 0.0,
+  "key": {
+   "epoch": "all",
+   "coordinate": "",
+   "metric": "n7.memory_kernel",
+   "group": "back",
+   "lag": 3
+  }
+ },
+ {
+  "landscape": "fit_curves",
+  "column": "value",
+  "value": 0.0,
+  "key": {
+   "epoch": "all",
+   "coordinate": "",
+   "metric": "n7.memory_kernel",
+   "group": "back",
+   "lag": 4
+  }
+ },
+ {
+  "landscape": "fit_curves",
+  "column": "value",
+  "value": 0.0,
+  "key": {
+   "epoch": "all",
+   "coordinate": "",
+   "metric": "n7.memory_kernel",
+   "group": "back",
+   "lag": 5
+  }
+ },
+ {
+  "landscape": "fit_curves",
+  "column": "value",
+  "value": 0.0,
+  "key": {
+   "epoch": "all",
+   "coordinate": "",
+   "metric": "n7.memory_kernel",
+   "group": "back",
+   "lag": 6
+  }
+ },
+ {
+  "landscape": "fit_curves",
+  "column": "value",
+  "value": 0.0,
+  "key": {
+   "epoch": "all",
+   "coordinate": "",
+   "metric": "n7.memory_kernel",
+   "group": "back",
+   "lag": 7
+  }
+ },
+ {
+  "landscape": "fit_curves",
+  "column": "value",
+  "value": 0.0,
+  "key": {
+   "epoch": "all",
+   "coordinate": "",
+   "metric": "n7.memory_kernel",
+   "group": "back",
+   "lag": 8
+  }
+ },
+ {
+  "landscape": "fit_curves",
+  "column": "value",
+  "value": 0.0,
+  "key": {
+   "epoch": "all",
+   "coordinate": "",
+   "metric": "n7.memory_kernel",
+   "group": "back",
+   "lag": 9
+  }
+ },
+ {
+  "landscape": "fit_curves",
+  "column": "value",
+  "value": 0.0,
+  "key": {
+   "epoch": "all",
+   "coordinate": "",
+   "metric": "n7.memory_kernel",
+   "group": "back",
+   "lag": 10
+  }
+ },
+ {
+  "landscape": "fit_curves",
+  "column": "value",
+  "value": 0.0,
+  "key": {
+   "epoch": "all",
+   "coordinate": "",
+   "metric": "n7.memory_kernel",
+   "group": "ahead",
+   "lag": 0
+  }
+ },
+ {
+  "landscape": "fit_curves",
+  "column": "value",
+  "value": 0.0,
+  "key": {
+   "epoch": "all",
+   "coordinate": "",
+   "metric": "n7.memory_kernel",
+   "group": "ahead",
+   "lag": 1
+  }
+ },
+ {
+  "landscape": "fit_curves",
+  "column": "value",
+  "value": 0.0,
+  "key": {
+   "epoch": "all",
+   "coordinate": "",
+   "metric": "n7.memory_kernel",
+   "group": "ahead",
+   "lag": 2
+  }
+ },
+ {
+  "landscape": "fit_curves",
+  "column": "value",
+  "value": 0.0,
+  "key": {
+   "epoch": "all",
+   "coordinate": "",
+   "metric": "n7.memory_kernel",
+   "group": "ahead",
+   "lag": 3
+  }
+ },
+ {
+  "landscape": "fit_curves",
+  "column": "value",
+  "value": 0.0,
+  "key": {
+   "epoch": "all",
+   "coordinate": "",
+   "metric": "n7.memory_kernel",
+   "group": "ahead",
+   "lag": 4
+  }
+ },
+ {
+  "landscape": "fit_curves",
+  "column": "value",
+  "value": 0.0,
+  "key": {
+   "epoch": "all",
+   "coordinate": "",
+   "metric": "n7.memory_kernel",
+   "group": "ahead",
+   "lag": 5
+  }
+ },
+ {
+  "landscape": "fit_curves",
+  "column": "value",
+  "value": 0.0,
+  "key": {
+   "epoch": "all",
+   "coordinate": "",
+   "metric": "n7.memory_kernel",
+   "group": "ahead",
+   "lag": 6
+  }
+ },
+ {
+  "landscape": "fit_curves",
+  "column": "value",
+  "value": 0.0,
+  "key": {
+   "epoch": "all",
+   "coordinate": "",
+   "metric": "n7.memory_kernel",
+   "group": "ahead",
+   "lag": 7
+  }
+ },
+ {
+  "landscape": "fit_curves",
+  "column": "value",
+  "value": 0.0,
+  "key": {
+   "epoch": "all",
+   "coordinate": "",
+   "metric": "n7.memory_kernel",
+   "group": "ahead",
+   "lag": 8
+  }
+ },
+ {
+  "landscape": "fit_curves",
+  "column": "value",
+  "value": 0.0,
+  "key": {
+   "epoch": "all",
+   "coordinate": "",
+   "metric": "n7.memory_kernel",
+   "group": "ahead",
+   "lag": 9
+  }
+ },
+ {
+  "landscape": "fit_curves",
+  "column": "value",
+  "value": 0.0,
+  "key": {
+   "epoch": "all",
+   "coordinate": "",
+   "metric": "n7.memory_kernel",
+   "group": "ahead",
+   "lag": 10
+  }
+ },
+ {
+  "landscape": "fit_groups",
+  "column": "value",
+  "value": 1.0,
+  "key": {
+   "epoch": "all",
+   "reference": "",
+   "metric": "n5.motion_model_class.share_directed",
+   "group": "ahead"
+  }
+ },
+ {
+  "landscape": "fit_tracks",
+  "column": "value",
+  "value": 1.0,
+  "key": {
+   "epoch": "all",
+   "reference": "",
+   "metric": "n5.motion_model_class.weight_directed",
+   "track_id": "ahead_1"
+  }
+ },
+ {
+  "landscape": "fit_groups",
+  "column": "value",
+  "value": 1.0,
+  "key": {
+   "epoch": "all",
+   "reference": "",
+   "metric": "n4.speed_state_hmm.mean_speed_slow",
+   "group": "blocks"
+  }
+ },
+ {
+  "landscape": "fit_groups",
+  "column": "value",
+  "value": 4.0,
+  "key": {
+   "epoch": "all",
+   "reference": "",
+   "metric": "n4.speed_state_hmm.mean_speed_fast",
+   "group": "blocks"
+  }
+ },
+ {
+  "landscape": "fit_groups",
+  "column": "value",
+  "value": 0.5121951219512195,
+  "key": {
+   "epoch": "all",
+   "reference": "",
+   "metric": "n4.speed_state_hmm.occupancy_slow",
+   "group": "blocks"
+  }
+ },
+ {
+  "landscape": "fit_groups",
+  "column": "value",
+  "value": 0.4878048780487805,
+  "key": {
+   "epoch": "all",
+   "reference": "",
+   "metric": "n4.speed_state_hmm.occupancy_fast",
+   "group": "blocks"
+  }
+ },
+ {
+  "landscape": "fit_groups",
+  "column": "value",
+  "value": 4.0,
+  "key": {
+   "epoch": "all",
+   "reference": "",
+   "metric": "n4.speed_state_hmm.dwell_slow",
+   "group": "blocks"
+  }
+ },
+ {
+  "landscape": "fit_groups",
+  "column": "value",
+  "value": 4.0,
+  "key": {
+   "epoch": "all",
+   "reference": "",
+   "metric": "n4.speed_state_hmm.dwell_fast",
+   "group": "blocks"
+  }
+ },
+ {
+  "landscape": "fit_tracks",
+  "column": "value",
+  "value": 5.0,
+  "key": {
+   "epoch": "post",
+   "reference": "lesion",
+   "metric": "n12.counterfactual_effect.approach",
+   "track_id": "event_1"
+  }
+ },
+ {
+  "landscape": "fit_tracks",
+  "column": "value",
+  "value": 5.0,
+  "key": {
+   "epoch": "post",
+   "reference": "lesion",
+   "metric": "n12.counterfactual_effect.final_approach",
+   "track_id": "event_1"
+  }
+ },
+ {
+  "landscape": "fit_tracks",
+  "column": "value",
+  "value": 7.0710678118654755,
+  "key": {
+   "epoch": "post",
+   "reference": "lesion",
+   "metric": "n12.counterfactual_effect.final_in_sd",
+   "track_id": "event_1"
+  }
+ },
+ {
+  "landscape": "fit_steps",
+  "column": "x",
+  "value": 5.0,
+  "key": {
+   "track_id": "event_1",
+   "epoch": "post",
+   "frame": 25,
+   "quantity": "smoothed_state"
+  }
+ },
+ {
+  "landscape": "fit_steps",
+  "column": "y",
+  "value": 0.0,
+  "key": {
+   "track_id": "event_1",
+   "epoch": "post",
+   "frame": 25,
+   "quantity": "smoothed_state"
+  }
+ },
+ {
+  "landscape": "fit_steps",
+  "column": "vx",
+  "value": 0.0,
+  "key": {
+   "track_id": "event_1",
+   "epoch": "post",
+   "frame": 25,
+   "quantity": "smoothed_state"
+  }
+ },
+ {
+  "landscape": "fit_steps",
+  "column": "vy",
+  "value": 0.0,
+  "key": {
+   "track_id": "event_1",
+   "epoch": "post",
+   "frame": 25,
+   "quantity": "smoothed_state"
+  }
+ }
+]

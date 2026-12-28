@@ -1,0 +1,11 @@
+dataset_id,track_id,unit_id,subject_id,role,scope,label_original
+crowd,W_soma3,U3,S1,reference:soma,unit,W_soma3
+crowd,W_tip3,U3,S1,tip,track,W_tip3
+crowd,W_soma4,U4,S1,reference:soma,unit,W_soma4
+crowd,W_tip4,U4,S1,tip,track,W_tip4
+crowd,W_soma5,U5,S1,reference:soma,unit,W_soma5
+crowd,W_tip5,U5,S1,tip,track,W_tip5
+crowd,W_soma6,U6,S1,reference:soma,unit,W_soma6
+crowd,W_tip6,U6,S1,tip,track,W_tip6
+crowd,W_soma7,U7,S1,reference:soma,unit,W_soma7
+crowd,W_tip7,U7,S1,tip,track,W_tip7

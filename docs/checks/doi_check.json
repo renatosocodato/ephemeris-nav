@@ -1,0 +1,822 @@
+[
+ {
+  "doi": "10.1103/PhysRevE.82.041914",
+  "ref": "Michalet 2010, Phys. Rev. E 82:041914",
+  "resolved": true,
+  "first_author": "Michalet",
+  "year": 2010,
+  "title": "Mean square displacement analysis of single-particle trajectories with localization error: Brownian motion in an isotropic medium",
+  "container": "Physical Review E",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1529/biophysj.104.042457",
+  "ref": "Savin and Doyle 2005, Biophysical Journal 88:623",
+  "resolved": true,
+  "first_author": "Savin",
+  "year": 2005,
+  "title": "Static and Dynamic Errors in Particle Tracking Microrheology",
+  "container": "Biophysical Journal",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1016/j.jtbi.2004.03.016",
+  "ref": "Benhamou 2004, Journal of Theoretical Biology 229:209",
+  "resolved": true,
+  "first_author": "Benhamou",
+  "year": 2004,
+  "title": "How to reliably estimate the tortuosity of an animal's path:",
+  "container": "Journal of Theoretical Biology",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1016/S0022-5193(88)80038-9",
+  "ref": "Bovet and Benhamou 1988, Journal of Theoretical Biology 131:419",
+  "resolved": true,
+  "first_author": "Bovet",
+  "year": 1988,
+  "title": "Spatial analysis of animals' movements using a correlated random walk model",
+  "container": "Journal of Theoretical Biology",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1111/eth.12739",
+  "ref": "McLean and Skowron Volponi 2018, Ethology 124:440",
+  "resolved": true,
+  "first_author": "McLean",
+  "year": 2018,
+  "title": "trajr: An R package for characterisation of animal trajectories",
+  "container": "Ethology",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1209/0295-5075/81/48002",
+  "ref": "Goh and Barab\u00e1si 2008, Europhysics Letters 81:48002",
+  "resolved": true,
+  "first_author": "Goh",
+  "year": 2008,
+  "title": "Burstiness and memory in complex systems",
+  "container": "Europhysics Letters",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1103/PhysRevE.94.032311",
+  "ref": "Kim and Jo 2016, Phys. Rev. E 94:032311",
+  "resolved": true,
+  "first_author": "Kim",
+  "year": 2016,
+  "title": "Measuring burstiness for finite event sequences",
+  "container": "Physical Review E",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1007/BF01328731",
+  "ref": "F\u00fcrth 1920, Z. Physik 2:244",
+  "resolved": true,
+  "first_author": "F\ufffdrth",
+  "year": 1920,
+  "title": "Die Brownsche Bewegung bei Ber\ufffdcksichtigung einer Persistenz der Bewegungsrichtung. Mit Anwendungen auf die Bewegung lebender Infusorien",
+  "container": "Zeitschrift f\ufffdr Physik",
+  "first_author_matches_ref": false
+ },
+ {
+  "doi": "10.1103/PhysRev.36.823",
+  "ref": "Uhlenbeck and Ornstein 1930, Phys. Rev. 36:823",
+  "resolved": true,
+  "first_author": "Uhlenbeck",
+  "year": 1930,
+  "title": "On the Theory of the Brownian Motion",
+  "container": "Physical Review",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1529/biophysj.105.061150",
+  "ref": "Selmeczi et al. 2005, Biophysical Journal 89:912",
+  "resolved": true,
+  "first_author": "Selmeczi",
+  "year": 2005,
+  "title": "Cell Motility as Persistent Random Motion: Theories from Experiments",
+  "container": "Biophysical Journal",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1073/pnas.1318967111",
+  "ref": "Wu et al. 2014, Proc. Natl. Acad. Sci. U.S.A. 111:3949",
+  "resolved": true,
+  "first_author": "Wu",
+  "year": 2014,
+  "title": "Three-dimensional cell migration does not follow a random walk",
+  "container": "Proceedings of the National Academy of Sciences",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1103/PhysRev.136.A405",
+  "ref": "Rahman 1964, Phys. Rev. 136:A405",
+  "resolved": true,
+  "first_author": "Rahman",
+  "year": 1964,
+  "title": "Correlations in the Motion of Atoms in Liquid Argon",
+  "container": "Physical Review",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1088/0034-4885/76/4/046602",
+  "ref": "H\u00f6fling and Franosch 2013, Rep. Prog. Phys. 76:046602",
+  "resolved": true,
+  "first_author": "H\u00f6fling",
+  "year": 2013,
+  "title": "Anomalous transport in the crowded world of biological cells",
+  "container": "Reports on Progress in Physics",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1103/PhysRevLett.114.158101",
+  "ref": "Barato and Seifert 2015, Phys. Rev. Lett. 114:158101",
+  "resolved": true,
+  "first_author": "Barato",
+  "year": 2015,
+  "title": "Thermodynamic Uncertainty Relation for Biomolecular Processes",
+  "container": "Physical Review Letters",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1103/PhysRevLett.116.120601",
+  "ref": "Gingrich et al. 2016, Phys. Rev. Lett. 116:120601",
+  "resolved": true,
+  "first_author": "Gingrich",
+  "year": 2016,
+  "title": "Dissipation Bounds All Steady-State Current Fluctuations",
+  "container": "Physical Review Letters",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1038/s41467-019-09631-x",
+  "ref": "Li et al. 2019, Nat Commun 10:1666",
+  "resolved": true,
+  "first_author": "Li",
+  "year": 2019,
+  "title": "Quantifying dissipation using fluctuating currents",
+  "container": "Nature Communications",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1038/s41567-019-0702-6",
+  "ref": "Horowitz and Gingrich 2020, Nat. Phys. 16:15",
+  "resolved": true,
+  "first_author": "Horowitz",
+  "year": 2019,
+  "title": "Thermodynamic uncertainty relations constrain non-equilibrium fluctuations",
+  "container": "Nature Physics",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1143/PTP.33.423",
+  "ref": "Mori 1965, Prog. Theor. Phys. 33:423",
+  "resolved": true,
+  "first_author": "Mori",
+  "year": 1965,
+  "title": "Transport, Collective Motion, and Brownian Motion",
+  "container": "Progress of Theoretical Physics",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1103/PhysRevX.7.041065",
+  "ref": "Daldrop, Kowalik, Netz 2017, Phys. Rev. X 7:041065",
+  "resolved": true,
+  "first_author": "Daldrop",
+  "year": 2017,
+  "title": "External Potential Modifies Friction of Molecular Solutes in Water",
+  "container": "Physical Review X",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1103/PhysRevE.101.032408",
+  "ref": "Mitterwallner et al. 2020, Phys. Rev. E 101:032408",
+  "resolved": true,
+  "first_author": "Mitterwallner",
+  "year": 2020,
+  "title": "Non-Markovian data-driven modeling of single-cell motility",
+  "container": "Physical Review E",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1016/j.bpj.2024.03.023",
+  "ref": "Klimek et al. 2024, Biophysical Journal 123:1173",
+  "resolved": true,
+  "first_author": "Klimek",
+  "year": 2024,
+  "title": "Data-driven classification of individual cells by their non-Markovian motion",
+  "container": "Biophysical Journal",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1103/PhysRevX.10.021009",
+  "ref": "Frishman and Ronceray 2020, Phys. Rev. X 10:021009",
+  "resolved": true,
+  "first_author": "Frishman",
+  "year": 2020,
+  "title": "Learning Force Fields from Stochastic Trajectories",
+  "container": "Physical Review X",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1103/PhysRevLett.125.058103",
+  "ref": "Br\u00fcckner, Ronceray, Broedersz 2020, Phys. Rev. Lett. 125:058103",
+  "resolved": true,
+  "first_author": "Br\u00fcckner",
+  "year": 2020,
+  "title": "Inferring the Dynamics of Underdamped Stochastic Systems",
+  "container": "Physical Review Letters",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1038/s41567-019-0445-4",
+  "ref": "Br\u00fcckner et al. 2019, Nat. Phys. 15:595",
+  "resolved": true,
+  "first_author": "Br\u00fcckner",
+  "year": 2019,
+  "title": "Stochastic nonlinear dynamics of confined cell migration in two-state systems",
+  "container": "Nature Physics",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1016/j.physrep.2011.05.003",
+  "ref": "Friedrich et al. 2011, Physics Reports 506:87",
+  "resolved": true,
+  "first_author": "Friedrich",
+  "year": 2011,
+  "title": "Approaching complexity by stochastic methods: From biological systems to turbulence",
+  "container": "Physics Reports",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1073/pnas.91.25.11782",
+  "ref": "Svoboda, Mitra, Block 1994, Proc. Natl. Acad. Sci. U.S.A. 91:11782",
+  "resolved": true,
+  "first_author": "Svoboda",
+  "year": 1994,
+  "title": "Fluctuation analysis of motor protein movement and single enzyme kinetics.",
+  "container": "Proceedings of the National Academy of Sciences",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1038/41111",
+  "ref": "Schnitzer and Block 1997, Nature 388:386",
+  "resolved": true,
+  "first_author": "Schnitzer",
+  "year": 1997,
+  "title": "Kinesin hydrolyses one ATP per 8-nm step",
+  "container": "Nature",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1016/S0006-3495(03)74973-X",
+  "ref": "Kolomeisky and Fisher 2003, Biophysical Journal 84:1642",
+  "resolved": true,
+  "first_author": "Kolomeisky",
+  "year": 2003,
+  "title": "A Simple Kinetic Model Describes the Processivity of Myosin-V",
+  "container": "Biophysical Journal",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1002/9780470316979",
+  "ref": "Mardia and Jupp 1999, Directional Statistics, Wiley",
+  "resolved": true,
+  "first_author": "Mardia",
+  "year": 1999,
+  "title": "Directional Statistics",
+  "container": "Wiley Series in Probability and Statistics",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1103/PhysRevLett.95.130602",
+  "ref": "Harada and Sasa 2005, Phys. Rev. Lett. 95:130602",
+  "resolved": true,
+  "first_author": "Harada",
+  "year": 2005,
+  "title": "Equality Connecting Energy Dissipation with a Violation of the Fluctuation-Response Relation",
+  "container": "Physical Review Letters",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1126/science.1134404",
+  "ref": "Mizuno et al. 2007, Science 315:370",
+  "resolved": true,
+  "first_author": "Mizuno",
+  "year": 2007,
+  "title": "Nonequilibrium Mechanics of Active Cytoskeletal Networks",
+  "container": "Science",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1103/PhysRevLett.101.050601",
+  "ref": "Majumdar and Ziff 2008, Phys. Rev. Lett. 101:050601",
+  "resolved": true,
+  "first_author": "Majumdar",
+  "year": 2008,
+  "title": "Universal Record Statistics of Random Walks and L\u00e9vy Flights",
+  "container": "Physical Review Letters",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1088/1751-8121/aa71c1",
+  "ref": "Godr\u00e8che, Majumdar, Schehr 2017, J. Phys. A: Math. Theor. 50:333001",
+  "resolved": true,
+  "first_author": "Godr\u00e8che",
+  "year": 2017,
+  "title": "Record statistics of a strongly correlated time series: random walks and L\u00e9vy flights",
+  "container": "Journal of Physics A: Mathematical and Theoretical",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1103/PhysRevLett.110.180602",
+  "ref": "Edery et al. 2013, Phys. Rev. Lett. 110:180602",
+  "resolved": true,
+  "first_author": "Edery",
+  "year": 2013,
+  "title": "Record-Breaking Statistics for Random Walks in the Presence of Measurement Error and Noise",
+  "container": "Physical Review Letters",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.7146/math.scand.a-10385",
+  "ref": "Sparre Andersen 1953, Math. Scand. 1:263",
+  "resolved": true,
+  "first_author": "Andersen",
+  "year": 1953,
+  "title": "On the fluctuations of sums of random variables",
+  "container": "MATHEMATICA SCANDINAVICA",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.7146/math.scand.a-10407",
+  "ref": "Sparre Andersen 1954, Math. Scand. 2:194",
+  "resolved": true,
+  "first_author": "Andersen",
+  "year": 1954,
+  "title": "On the fluctuations of sums of random variables II",
+  "container": "MATHEMATICA SCANDINAVICA",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1080/00018732.2013.803819",
+  "ref": "Bray, Majumdar, Schehr 2013, Advances in Physics 62:225",
+  "resolved": true,
+  "first_author": "Bray",
+  "year": 2013,
+  "title": "Persistence and first-passage properties in nonequilibrium systems",
+  "container": "Advances in Physics",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1175/1520-0442(1995)008<0336:TSCIAI>2.0.CO;2",
+  "ref": "Zwiers and von Storch 1995, J. Climate 8:336",
+  "resolved": true,
+  "first_author": "Zwiers",
+  "year": 1995,
+  "title": "Taking Serial Correlation into Account in Tests of the Mean",
+  "container": "Journal of Climate",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1080/15459624.2015.1044603",
+  "ref": "O'Shaughnessy and Cavanaugh 2015, J. Occup. Environ. Hyg. 12:743",
+  "resolved": true,
+  "first_author": "O\u2019Shaughnessy",
+  "year": 2015,
+  "title": "Performing T-tests to Compare Autocorrelated Time Series Data Collected from Direct-Reading Instruments",
+  "container": "Journal of Occupational and Environmental Hygiene",
+  "first_author_matches_ref": false
+ },
+ {
+  "doi": "10.1088/1742-5468/2005/06/P06013",
+  "ref": "Comtet and Majumdar 2005, J. Stat. Mech. 2005:P06013",
+  "resolved": true,
+  "first_author": "Comtet",
+  "year": 2005,
+  "title": "Precise asymptotics for a random walker\u2019s maximum",
+  "container": "Journal of Statistical Mechanics: Theory and Experiment",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1090/S0002-9947-1956-0079851-X",
+  "ref": "Spitzer 1956, Trans. Amer. Math. Soc. 82:323",
+  "resolved": true,
+  "first_author": "Spitzer",
+  "year": 1956,
+  "title": "A combinatorial lemma and its application to probability theory",
+  "container": "Transactions of the American Mathematical Society",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1103/PhysRevLett.103.140602",
+  "ref": "Randon-Furling, Majumdar, Comtet 2009, Phys. Rev. Lett. 103:140602",
+  "resolved": true,
+  "first_author": "Randon-Furling",
+  "year": 2009,
+  "title": "Convex Hull of<mml:math xmlns:mml=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mml:mi>N</mml:mi></mml:math>Planar Brownian Motions: Exact Results and an Application to Ecology",
+  "container": "Physical Review Letters",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1088/1742-5468/aa8c11",
+  "ref": "Grebenkov, Lanoisel\u00e9e, Majumdar 2017, J. Stat. Mech. 2017:103203",
+  "resolved": true,
+  "first_author": "Grebenkov",
+  "year": 2017,
+  "title": "Mean perimeter and mean area of the convex hull over planar random walks",
+  "container": "Journal of Statistical Mechanics: Theory and Experiment",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1103/RevModPhys.83.81",
+  "ref": "B\u00e9nichou et al. 2011, Rev. Mod. Phys. 83:81",
+  "resolved": true,
+  "first_author": "B\u00e9nichou",
+  "year": 2011,
+  "title": "Intermittent search strategies",
+  "container": "Reviews of Modern Physics",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1038/nphys830",
+  "ref": "Loverdo et al. 2008, Nature Phys 4:134",
+  "resolved": true,
+  "first_author": "Loverdo",
+  "year": 2008,
+  "title": "Enhanced reaction kinetics in biological cells",
+  "container": "Nature Physics",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1073/pnas.0804688105",
+  "ref": "Endres and Wingreen 2008, Proc. Natl. Acad. Sci. U.S.A. 105:15749",
+  "resolved": true,
+  "first_author": "Endres",
+  "year": 2008,
+  "title": "Accuracy of direct gradient sensing by single cells",
+  "container": "Proceedings of the National Academy of Sciences",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1016/S0006-3495(77)85544-6",
+  "ref": "Berg and Purcell 1977, Biophysical Journal 20:193",
+  "resolved": true,
+  "first_author": "Berg",
+  "year": 1977,
+  "title": "Physics of chemoreception",
+  "container": "Biophysical Journal",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1515/9781400820023",
+  "ref": "Berg 1984, Random Walks in Biology, Princeton University Press",
+  "resolved": true,
+  "first_author": "Berg",
+  "year": 1984,
+  "title": "Random Walks in Biology",
+  "container": "",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1039/TF9514701014",
+  "ref": "Danckwerts 1951, Trans. Faraday Soc. 47:1014",
+  "resolved": true,
+  "first_author": "Danckwerts",
+  "year": 1951,
+  "title": "Absorption by simultaneous diffusion and chemical reaction into particles of various shapes and into falling drops",
+  "container": "Transactions of the Faraday Society",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1529/biophysj.104.056515",
+  "ref": "Mogilner and Rubinstein 2005, Biophysical Journal 89:782",
+  "resolved": true,
+  "first_author": "Mogilner",
+  "year": 2005,
+  "title": "The Physics of Filopodial Protrusion",
+  "container": "Biophysical Journal",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1146/annurev-biophys-042910-155359",
+  "ref": "Dominguez and Holmes 2011, Annu. Rev. Biophys. 40:169",
+  "resolved": true,
+  "first_author": "Dominguez",
+  "year": 2011,
+  "title": "Actin Structure and Function",
+  "container": "Annual Review of Biophysics",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1083/jcb.103.6.2747",
+  "ref": "Pollard 1986, The Journal of cell biology 103:2747",
+  "resolved": true,
+  "first_author": "Pollard",
+  "year": 1986,
+  "title": "Rate constants for the reactions of ATP- and ADP-actin with the ends of actin filaments.",
+  "container": "The Journal of cell biology",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1529/biophysj.104.047399",
+  "ref": "Kuhn and Pollard 2005, Biophysical Journal 88:1387",
+  "resolved": true,
+  "first_author": "Kuhn",
+  "year": 2005,
+  "title": "Real-Time Measurements of Actin Filament Polymerization by Total Internal Reflection Fluorescence Microscopy",
+  "container": "Biophysical Journal",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.7554/eLife.50963",
+  "ref": "Funk et al. 2019, eLife 8:e50963",
+  "resolved": true,
+  "first_author": "Funk",
+  "year": 2019,
+  "title": "Profilin and formin constitute a pacemaker system for robust actin filament growth",
+  "container": "eLife",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1016/j.cell.2004.09.039",
+  "ref": "Romero et al. 2004, Cell 119:419",
+  "resolved": true,
+  "first_author": "Romero",
+  "year": 2004,
+  "title": "Formin Is a Processive Motor that Requires Profilin to Accelerate Actin Assembly and Associated ATP Hydrolysis",
+  "container": "Cell",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1016/S0006-3495(93)81035-X",
+  "ref": "Peskin, Odell, Oster 1993, Biophysical Journal 65:316",
+  "resolved": true,
+  "first_author": "Peskin",
+  "year": 1993,
+  "title": "Cellular motions and thermal fluctuations: the Brownian ratchet",
+  "container": "Biophysical Journal",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1016/S0006-3495(96)79496-1",
+  "ref": "Mogilner and Oster 1996, Biophysical Journal 71:3030",
+  "resolved": true,
+  "first_author": "Mogilner",
+  "year": 1996,
+  "title": "Cell motility driven by actin polymerization",
+  "container": "Biophysical Journal",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1073/pnas.0607052104",
+  "ref": "Footer et al. 2007, Proc. Natl. Acad. Sci. U.S.A. 104:2181",
+  "resolved": true,
+  "first_author": "Footer",
+  "year": 2007,
+  "title": "Direct measurement of force generation by actin filament polymerization using an optical trap",
+  "container": "Proceedings of the National Academy of Sciences",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1007/s002490050245",
+  "ref": "van Doorn et al. 2000, European Biophysics Journal 29:2",
+  "resolved": true,
+  "first_author": "van Doorn",
+  "year": 2000,
+  "title": "On the stall force for growing microtubules",
+  "container": "European Biophysics Journal",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1021/bi011214b",
+  "ref": "Blanchoin and Pollard 2002, Biochemistry 41:597",
+  "resolved": true,
+  "first_author": "Blanchoin",
+  "year": 2001,
+  "title": "Hydrolysis of ATP by Polymerized Actin Depends on the Bound Divalent Cation but Not Profilin",
+  "container": "Biochemistry",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1523/JNEUROSCI.23-01-00002.2003",
+  "ref": "Bernstein and Bamburg 2003, J. Neurosci. 23:1",
+  "resolved": true,
+  "first_author": "Bernstein",
+  "year": 2003,
+  "title": "Actin-ATP Hydrolysis Is a Major Energy Drain for Neurons",
+  "container": "The Journal of Neuroscience",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1113/jphysiol.2014.282517",
+  "ref": "Engl and Attwell 2015, The Journal of Physiology 593:3417",
+  "resolved": true,
+  "first_author": "Engl",
+  "year": 2015,
+  "title": "Non\u2010signalling energy use in the brain",
+  "container": "The Journal of Physiology",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1083/jcb.135.1.169",
+  "ref": "Schafer, Jennings, Cooper 1996, The Journal of cell biology 135:169",
+  "resolved": true,
+  "first_author": "Schafer",
+  "year": 1996,
+  "title": "Dynamics of capping protein and actin assembly in vitro: uncapping barbed ends by polyphosphoinositides.",
+  "container": "The Journal of cell biology",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1083/jcb.200604176",
+  "ref": "Miyoshi et al. 2006, The Journal of Cell Biology 175:947",
+  "resolved": true,
+  "first_author": "Miyoshi",
+  "year": 2006,
+  "title": "Actin turnover\u2013dependent fast dissociation of capping protein in the dendritic nucleation actin network: evidence of frequent filament severing",
+  "container": "The Journal of Cell Biology",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1038/ncomms9730",
+  "ref": "Shekhar et al. 2015, Nat Commun 6:8730",
+  "resolved": true,
+  "first_author": "Shekhar",
+  "year": 2015,
+  "title": "Formin and capping protein together embrace the actin filament in a m\u00e9nage \u00e0 trois",
+  "container": "Nature Communications",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1074/jbc.272.35.21999",
+  "ref": "Zhang, Wang, Zheng 1997, Journal of Biological Chemistry 272:21999",
+  "resolved": true,
+  "first_author": "Zhang",
+  "year": 1997,
+  "title": "Characterization of the Interactions between the Small GTPase Cdc42 and Its GTPase-activating Proteins and Putative Effectors",
+  "container": "Journal of Biological Chemistry",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1038/nature08242",
+  "ref": "Machacek et al. 2009, Nature 461:99",
+  "resolved": true,
+  "first_author": "Machacek",
+  "year": 2009,
+  "title": "Coordination of Rho GTPase activities during cell protrusion",
+  "container": "Nature",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1038/ncb3292",
+  "ref": "Yang, Collins, Meyer 2016, Nat Cell Biol 18:191",
+  "resolved": true,
+  "first_author": "Yang",
+  "year": 2015,
+  "title": "Locally excitable Cdc42 signals steer cells during\u00a0chemotaxis",
+  "container": "Nature Cell Biology",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1083/jcb.120.4.935",
+  "ref": "Shelden and Wadsworth 1993, The Journal of cell biology 120:935",
+  "resolved": true,
+  "first_author": "Shelden",
+  "year": 1993,
+  "title": "Observation and quantification of individual microtubule behavior in vivo: microtubule dynamics are cell-type specific.",
+  "container": "The Journal of cell biology",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1083/jcb.146.5.1097",
+  "ref": "Mallavarapu and Mitchison 1999, The Journal of Cell Biology 146:1097",
+  "resolved": true,
+  "first_author": "Mallavarapu",
+  "year": 1999,
+  "title": "Regulated Actin Cytoskeleton Assembly at Filopodium Tips Controls Their Extension and Retraction",
+  "container": "The Journal of Cell Biology",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1126/science.1110647",
+  "ref": "Nimmerjahn, Kirchhoff, Helmchen 2005, Science 308:1314",
+  "resolved": true,
+  "first_author": "Nimmerjahn",
+  "year": 2005,
+  "title": "Resting Microglial Cells Are Highly Dynamic Surveillants of Brain Parenchyma in Vivo",
+  "container": "Science",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1083/jcb.120.4.923",
+  "ref": "Gittes et al. 1993, The Journal of cell biology 120:923",
+  "resolved": true,
+  "first_author": "Gittes",
+  "year": 1993,
+  "title": "Flexural rigidity of microtubules and actin filaments measured from thermal fluctuations in shape.",
+  "container": "The Journal of cell biology",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1074/jbc.270.19.11437",
+  "ref": "Isambert et al. 1995, Journal of Biological Chemistry 270:11437",
+  "resolved": true,
+  "first_author": "Isambert",
+  "year": 1995,
+  "title": "Flexibility of Actin Filaments Derived from Thermal Fluctuations",
+  "container": "Journal of Biological Chemistry",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1103/PhysRevLett.88.238101",
+  "ref": "Der\u00e9nyi, J\u00fclicher, Prost 2002, Phys. Rev. Lett. 88:238101",
+  "resolved": true,
+  "first_author": "Der\u00e9nyi",
+  "year": 2002,
+  "title": "Formation and Interaction of Membrane Tubes",
+  "container": "Physical Review Letters",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1371/journal.pone.0067708",
+  "ref": "Pontes et al. 2013, PLoS ONE 8:e67708",
+  "resolved": true,
+  "first_author": "Pontes",
+  "year": 2013,
+  "title": "Membrane Elastic Properties and Cell Function",
+  "container": "PLoS ONE",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1038/312237a0",
+  "ref": "Mitchison and Kirschner 1984, Nature 312:237",
+  "resolved": true,
+  "first_author": "Mitchison",
+  "year": 1984,
+  "title": "Dynamic instability of microtubule growth",
+  "container": "Nature",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1103/PhysRevLett.70.1347",
+  "ref": "Dogterom and Leibler 1993, Phys. Rev. Lett. 70:1347",
+  "resolved": true,
+  "first_author": "Dogterom",
+  "year": 1993,
+  "title": "Physical aspects of the growth and regulation of microtubule structures",
+  "container": "Physical Review Letters",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1126/sciadv.abn0080",
+  "ref": "Shree et al. 2022, Sci. Adv. 8:eabn0080",
+  "resolved": true,
+  "first_author": "Shree",
+  "year": 2022,
+  "title": "Dynamic instability of dendrite tips generates the highly branched morphologies of sensory neurons",
+  "container": "Science Advances",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1186/s12974-015-0421-6",
+  "ref": "Avignone et al. 2015, J Neuroinflammation 12:202",
+  "resolved": true,
+  "first_author": "Avignone",
+  "year": 2015,
+  "title": "Altered morphological dynamics of activated microglia after induction of status epilepticus",
+  "container": "Journal of Neuroinflammation",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1038/ncb3137",
+  "ref": "Tee et al. 2015, Nat Cell Biol 17:445",
+  "resolved": true,
+  "first_author": "Tee",
+  "year": 2015,
+  "title": "Cellular chirality arising from the self-organization of the actin cytoskeleton",
+  "container": "Nature Cell Biology",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1083/jcb.200906043",
+  "ref": "Tamada et al. 2010, Journal of Cell Biology 188:429",
+  "resolved": true,
+  "first_author": "Tamada",
+  "year": 2010,
+  "title": "Autonomous right-screw rotation of growth cone filopodia drives neurite turning",
+  "container": "Journal of Cell Biology",
+  "first_author_matches_ref": true
+ },
+ {
+  "doi": "10.1119/1.10903",
+  "ref": "Purcell 1977, American Journal of Physics 45:3",
+  "resolved": true,
+  "first_author": "Purcell",
+  "year": 1977,
+  "title": "Life at low Reynolds number",
+  "container": "American Journal of Physics",
+  "first_author_matches_ref": true
+ }
+]

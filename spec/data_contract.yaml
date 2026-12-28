@@ -1,0 +1,139 @@
+# NAVIGATOR-Ephemeris: canonical input contract. Prose in spec/DATA_CONTRACT.md.
+version: 0.1.0-rc3
+interchange: {primary: "Parquet (Arrow)", fallback: CSV, metadata: "JSON or YAML sidecar"}
+
+types: {id: string, int: integer, float: floating point, str: string, bool: boolean, enum: one of the listed values}
+
+tables:
+  observations:
+    one_row_per: tracked point per frame
+    key: [dataset_id, track_id, frame]
+    columns:
+      - {name: dataset_id, type: id, required: true, description: data set identifier}
+      - {name: subject_id, type: id, required: true, description: "animal, sample or any top-level unit"}
+      - {name: unit_id, type: id, required: true, description: "cell or any group of tracks sharing references"}
+      - {name: track_id, type: id, required: true, description: "tracked entity; the same id before and after an event"}
+      - {name: role, type: enum, values: [tip, "reference:<name>"], required: true, description: "tracked point or named reference (for instance reference:soma, reference:lesion)"}
+      - {name: frame, type: int, required: true, description: "real frame index as acquired; never renumbered, never compressed"}
+      - {name: t, type: float, required: false, description: "reserved for irregular time stamps; a filled value is stopped (E02) in this version"}
+      - {name: x, type: float, required: true, description: "coordinate in the length unit of acquisition.length_unit"}
+      - {name: y, type: float, required: true, description: coordinate}
+      - {name: z, type: float, required: false, description: "reserved for three-dimensional positions; a filled value is stopped (E02) in this version"}
+      - {name: qc, type: enum, values: [ok, uncertain, interpolated], required: false, description: quality flag set at marking or at ingestion}
+      - {name: covariates, type: float, required: false, repeated: true, description: "any number of named per-observation covariates (intensity, biosensor ratio, curvature)"}
+      - {name: source_file, type: str, required: true, description: source file name}
+      - {name: source_locator, type: str, required: true, description: "sheet and cell, or row, of the value in the source file"}
+      - {name: data_kind, type: enum, values: [empirical, in_silico, hybrid, re_estimated], required: true, description: label of the origin of the row}
+  tracks:
+    one_row_per: tracked entity
+    key: [dataset_id, track_id]
+    columns:
+      - {name: dataset_id, type: id, required: true, description: data set identifier}
+      - {name: track_id, type: id, required: true, description: tracked entity}
+      - {name: unit_id, type: id, required: true, description: owning unit}
+      - {name: subject_id, type: id, required: true, description: owning subject}
+      - {name: role, type: enum, values: [tip, "reference:<name>"], required: true, description: role of the entity}
+      - {name: scope, type: enum, values: [track, unit, subject, dataset], required: true, description: "to what a reference applies (a soma to its unit, a lesion to its subject)"}
+      - {name: label_original, type: str, required: true, description: "label in the source (for instance protrusion 3)"}
+      - {name: parent_track_id, type: id, required: false, description: parent entity when tracks form a tree}
+      - {name: annotator, type: str, required: false, description: who marked the track}
+  subjects:
+    one_row_per: subject
+    key: [dataset_id, subject_id]
+    columns:
+      - {name: dataset_id, type: id, required: true, description: data set identifier}
+      - {name: subject_id, type: id, required: true, description: subject}
+      - {name: session_id, type: str, required: false, description: acquisition session or movie identifier}
+      - {name: factors, type: str, required: false, repeated: true, description: "named design factors (genotype, sex, treatment); one column each"}
+      - {name: covariates, type: float, required: false, repeated: true, description: "named subject covariates (for instance stimulus strength)"}
+      - {name: blinding_code, type: str, required: false, description: code used while marking}
+  events:
+    one_row_per: event
+    key: [dataset_id, event_id]
+    columns:
+      - {name: dataset_id, type: id, required: true, description: data set identifier}
+      - {name: event_id, type: id, required: true, description: event}
+      - {name: name, type: str, required: true, description: "name (for instance lesion)"}
+      - {name: scope, type: enum, values: [unit, subject, dataset], required: true, description: to what the event applies}
+      - {name: scope_id, type: id, required: true, description: the unit or subject concerned}
+      - {name: frame, type: int, required: true, description: first frame after the event}
+      - {name: reference_track_id, type: id, required: false, description: reference that exists from this event on}
+      - {name: boundary_policy, type: enum, values: [exclude_crossing_step, assign_to_later_epoch, flag_only], required: true, description: what happens to the step that crosses the event}
+  exclusions:
+    one_row_per: exclusion
+    key: [dataset_id, exclusion_id]
+    columns:
+      - {name: dataset_id, type: id, required: true, description: data set identifier}
+      - {name: exclusion_id, type: id, required: true, description: exclusion}
+      - {name: level, type: enum, values: [subject, unit, track, frame_range], required: true, description: what is excluded}
+      - {name: target_id, type: id, required: true, description: identifier of what is excluded}
+      - {name: frame_first, type: int, required: false, description: first frame of a range}
+      - {name: frame_last, type: int, required: false, description: last frame of a range}
+      - {name: rule, type: str, required: true, description: the rule that applies}
+      - {name: decided_by, type: str, required: true, description: who decided}
+      - {name: applies_to, type: str, required: false, description: analyses or epochs the exclusion applies to}
+  acquisition:
+    one_row_per: dataset (sidecar metadata)
+    key: [dataset_id]
+    columns:
+      - {name: dataset_id, type: id, required: true, description: data set identifier}
+      - {name: frame_interval, type: float, required: true, description: time between consecutive frames}
+      - {name: time_unit, type: str, required: true, description: unit of frame_interval and of t}
+      - {name: frame_interval_source, type: str, required: true, description: "where the value comes from and how certain it is"}
+      - {name: length_unit, type: str, required: true, description: unit of x, y, z}
+      - {name: scale_to_pixels, type: float, required: false, description: pixels per length unit, for overlays}
+      - {name: n_dim, type: int, required: true, description: "2: the metrics are defined in the plane"}
+      - {name: projection, type: str, required: false, description: "for instance maximum-intensity projection of n planes"}
+      - {name: axis_orientation, type: enum, values: [y_down, y_up], required: true, description: "image coordinates have y down; handedness depends on it"}
+      - {name: origin, type: str, required: false, description: where the coordinate origin is}
+      - {name: tracking_method, type: str, required: true, description: "manual or automatic, and the software"}
+      - {name: localization_error, type: float, required: false, description: estimate per axis per mark, when known}
+      - {name: causal_use, type: str, required: true, description: "what readings the data set supports and the aliases of its design"}
+      - {name: source_checksums, type: str, required: true, repeated: true, description: SHA-256 of every source file}
+      - {name: ingest_version, type: str, required: true, description: reader and version that produced the tables}
+  steps:
+    one_row_per: movement vector (alternative entry when positions are not available; otherwise derived)
+    key: [dataset_id, track_id, frame0]
+    optional: true
+    columns:
+      - {name: dataset_id, type: id, required: true, description: data set identifier}
+      - {name: track_id, type: id, required: true, description: tracked entity}
+      - {name: frame0, type: int, required: true, description: first frame of the step}
+      - {name: frame1, type: int, required: true, description: second frame of the step}
+      - {name: dx, type: float, required: true, description: displacement}
+      - {name: dy, type: float, required: true, description: displacement}
+      - {name: dz, type: float, required: false, description: displacement}
+      - {name: data_kind, type: enum, values: [empirical, in_silico, hybrid, re_estimated], required: true, description: label of the origin of the row}
+
+validation:
+  # rule identifiers (E01-E12, W01-W11) and their tests: python/ephemeris_nav/ingest.py RULES, conformance/input_contract.py
+  provenance_kinds: [empirical, hybrid]   # rows of these kinds carry source_file and source_locator; in_silico and re_estimated
+                                          # data sets carry their generator or seed in the sidecar
+  errors:
+    - duplicate key in any table
+    - x present without y, or the reverse
+    - a subject without a group, a contrast that names no group, or a data set without a tip
+    - a track_id in observations absent from tracks, or a subject_id absent from subjects
+    - a reference used by an event that is absent from tracks
+    - frame not an integer, or frames not increasing within a track
+    - missing frame_interval, time_unit, length_unit, n_dim or axis_orientation
+    - a reference of scope subject whose positions differ between units of that subject beyond a stated tolerance
+  warnings:
+    - gaps inside a track (reported as a spectrum, never filled silently)
+    - a track with fewer than two observations in an epoch
+    - coordinates on a lattice (quantisation step detected)
+    - a reference that moves more than a stated jitter
+    - a subject of the metadata file that no mark names
+    - frame interval taken from a file name or header rather than from declared metadata
+
+readers:
+  - {id: workbook_single, source: "one workbook per subject, one sheet per unit, three header rows, columns: frame, cell centre x y, lesion x y, pairs per protrusion", status: "implemented (ingest.read_workbook_single); tested by round trip"}
+  - {id: workbook_pair, source: "two workbooks per subject (baseline; injury with lesion columns first)", status: "implemented (ingest.read_workbook_pair) and tested on generated files only; injury_frames declared in the metadata"}
+  - {id: imagej, source: "MTrackJ .mdf; TrackMate session, export of tracks and table of spots", status: "implemented (imagej.py); tested by round trip"}
+  - {id: long_table, source: "one row per mark, CSV or Parquet", status: "implemented (ingest.read_long_table); tested by round trip"}
+
+tests:
+  - round trip: canonical tables to the single-workbook layout and back give identical tables (to the 15 significant digits a workbook keeps)
+  - rules: one table made to break each rule is caught by that rule (conformance/input_contract.py)
+  - determinism: the same sources and metadata give the same canonical_sha256
+  - provenance: every observation row resolves to a value in a source file with a matching checksum

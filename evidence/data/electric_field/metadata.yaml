@@ -1,0 +1,24 @@
+# Neural progenitor cells in an electric field: Arocena, Rajnicek and Collinson, R. Soc. Open Sci. 2017, 4:170625.
+acquisition:
+  dataset_id: electric_field
+  frame_interval: 5
+  time_unit: min
+  frame_interval_source: "Methods of the article: phase-contrast images every 5 min for 2 to 3 h"
+  length_unit: um
+  n_dim: 2
+  axis_orientation: y_down
+  tracking_method: "marks of the authors, one per cell and image"
+  causal_use: "field and substrate were set by the experimenters and alternate within a day; the two genotypes were recorded on different days"
+  data_kind: empirical
+  contrasts:
+    - {first: "wt, flat, no field", second: "wt, flat, field"}
+    - {first: "pax6, flat, no field", second: "pax6, flat, field"}
+    - {first: "wt, flat, field", second: "pax6, flat, field"}
+
+labels:
+  "far point on the cathode side": {role: "reference:cathode", scope: subject}
+
+long_table:
+  columns: {subject: experiment, unit: cell, label: point, frame: frame, x: x_um, y: y_um}
+
+event: null

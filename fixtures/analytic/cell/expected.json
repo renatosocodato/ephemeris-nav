@@ -1,0 +1,72 @@
+[
+ {
+  "unit_id": "U1",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n9.active_protrusion_count",
+  "value": 2.0
+ },
+ {
+  "unit_id": "U1",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n9.protrusion_birth_rate",
+  "value": 0.0
+ },
+ {
+  "unit_id": "U1",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n9.protrusion_death_rate",
+  "value": 0.0
+ },
+ {
+  "unit_id": "U1",
+  "epoch": "all",
+  "reference": "soma",
+  "metric": "n9.polarity_vector",
+  "value": 0.45
+ },
+ {
+  "unit_id": "U1",
+  "epoch": "all",
+  "reference": "soma",
+  "metric": "n9.polarization_order",
+  "value": 0.0
+ },
+ {
+  "unit_id": "U1",
+  "epoch": "all",
+  "reference": "soma",
+  "metric": "n9.angular_coverage",
+  "value": 0.5
+ },
+ {
+  "unit_id": "U1",
+  "epoch": "all",
+  "reference": "soma",
+  "metric": "n9.tip_cross_correlation",
+  "value": -1.0
+ },
+ {
+  "unit_id": "U1",
+  "epoch": "all",
+  "reference": "soma",
+  "metric": "n9.extension_retraction_compensation",
+  "value": 0.0
+ },
+ {
+  "unit_id": "U1",
+  "epoch": "all",
+  "reference": "soma",
+  "metric": "n9.synchrony_index",
+  "value": 0.0
+ },
+ {
+  "unit_id": "U1",
+  "epoch": "all",
+  "reference": "soma",
+  "metric": "n9.soma_tip_coupling",
+  "value": 0.0
+ }
+]

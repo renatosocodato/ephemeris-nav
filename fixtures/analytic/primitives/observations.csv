@@ -1,0 +1,13 @@
+dataset_id,subject_id,unit_id,track_id,role,frame,x,y,data_kind
+primitives,S1,U1,Q_les,reference:lesion,1,0.0,-5.0,in_silico
+primitives,S1,U1,Q_les,reference:lesion,2,0.0,-5.0,in_silico
+primitives,S1,U1,Q_les,reference:lesion,3,0.0,-5.0,in_silico
+primitives,S1,U1,Q_les,reference:lesion,4,0.0,-5.0,in_silico
+primitives,S1,U1,Q_soma,reference:soma,1,-2.0,0.0,in_silico
+primitives,S1,U1,Q_soma,reference:soma,2,-2.0,0.0,in_silico
+primitives,S1,U1,Q_soma,reference:soma,3,-3.0,0.0,in_silico
+primitives,S1,U1,Q_soma,reference:soma,4,-3.0,0.0,in_silico
+primitives,S1,U1,Q_tip,tip,1,0.0,0.0,in_silico
+primitives,S1,U1,Q_tip,tip,2,1.0,0.0,in_silico
+primitives,S1,U1,Q_tip,tip,3,1.0,1.0,in_silico
+primitives,S1,U1,Q_tip,tip,4,0.0,1.0,in_silico

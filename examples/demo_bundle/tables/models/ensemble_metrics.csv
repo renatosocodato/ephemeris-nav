@@ -1,0 +1,83 @@
+group,epoch,reference,metric,value,ci90_low,ci90_high,unit,n,n_of,data_kind,causal_use
+Group A,baseline,,n5.ergodicity_breaking,0.0266224957384,0.0142744599855,0.0374766911098,1,36,tracks,in_silico,descriptive
+Group A,baseline,,n5.step_tail_exponent.mu,5.14192329703,4.89737874488,5.42152211139,1,433,steps,in_silico,descriptive
+Group A,baseline,,n5.step_tail_exponent.vuong_z,-3.14216751253,,,1,433,steps,in_silico,descriptive
+Group A,baseline,,n18.levy_foraging_test.weight_power_law,2.2677842133e-224,,,1,978,runs,in_silico,conditional on the three candidate laws
+Group A,baseline,,n18.levy_foraging_test.weight_exponential,0.880797077978,,,1,978,runs,in_silico,conditional on the three candidate laws
+Group A,baseline,,n18.levy_foraging_test.weight_composite,0.119202922022,,,1,978,runs,in_silico,conditional on the three candidate laws
+Group A,baseline,,n18.levy_foraging_test.mu,1.49020837291,,,1,978,runs,in_silico,conditional on the three candidate laws
+Group A,baseline,,n13.variance_partition.subject,0,,,1,1889,steps,in_silico,descriptive
+Group A,baseline,,n13.variance_partition.unit,0,,,1,1889,steps,in_silico,descriptive
+Group A,baseline,,n13.variance_partition.track,0,,,1,1889,steps,in_silico,descriptive
+Group A,baseline,,n13.variance_partition.step,1,,,1,1889,steps,in_silico,descriptive
+Group A,post,,n5.ergodicity_breaking,0.108578638066,0.0741112262388,0.136178665534,1,36,tracks,in_silico,descriptive
+Group A,post,,n5.step_tail_exponent.mu,4.66152339906,4.45703402648,4.91824431372,1,831,steps,in_silico,descriptive
+Group A,post,,n5.step_tail_exponent.vuong_z,-3.4909003151,,,1,831,steps,in_silico,descriptive
+Group A,post,,n18.levy_foraging_test.weight_power_law,0,,,1,1833,runs,in_silico,conditional on the three candidate laws
+Group A,post,,n18.levy_foraging_test.weight_exponential,0.880797077978,,,1,1833,runs,in_silico,conditional on the three candidate laws
+Group A,post,,n18.levy_foraging_test.weight_composite,0.119202922022,,,1,1833,runs,in_silico,conditional on the three candidate laws
+Group A,post,,n18.levy_foraging_test.mu,1.45300471185,,,1,1833,runs,in_silico,conditional on the three candidate laws
+Group A,post,,n13.variance_partition.subject,0,,,1,3652,steps,in_silico,descriptive
+Group A,post,,n13.variance_partition.unit,0,,,1,3652,steps,in_silico,descriptive
+Group A,post,,n13.variance_partition.track,0.0600142816332,,,1,3652,steps,in_silico,descriptive
+Group A,post,,n13.variance_partition.step,0.939985718367,,,1,3652,steps,in_silico,descriptive
+Group B,baseline,,n5.ergodicity_breaking,0.0399958661773,0.0241725892098,0.0573634620088,1,36,tracks,in_silico,descriptive
+Group B,baseline,,n5.step_tail_exponent.mu,5.22555363433,4.98299543204,5.48152333856,1,435,steps,in_silico,descriptive
+Group B,baseline,,n5.step_tail_exponent.vuong_z,-2.29096320555,,,1,435,steps,in_silico,descriptive
+Group B,baseline,,n18.levy_foraging_test.weight_power_law,1.16674502186e-262,,,1,986,runs,in_silico,conditional on the three candidate laws
+Group B,baseline,,n18.levy_foraging_test.weight_exponential,0.880797077978,,,1,986,runs,in_silico,conditional on the three candidate laws
+Group B,baseline,,n18.levy_foraging_test.weight_composite,0.119202922022,,,1,986,runs,in_silico,conditional on the three candidate laws
+Group B,baseline,,n18.levy_foraging_test.mu,1.46515623136,,,1,986,runs,in_silico,conditional on the three candidate laws
+Group B,baseline,,n13.variance_partition.subject,0.00132314554235,,,1,1908,steps,in_silico,descriptive
+Group B,baseline,,n13.variance_partition.unit,0,,,1,1908,steps,in_silico,descriptive
+Group B,baseline,,n13.variance_partition.track,0.00753861820318,,,1,1908,steps,in_silico,descriptive
+Group B,baseline,,n13.variance_partition.step,0.991138236254,,,1,1908,steps,in_silico,descriptive
+Group B,post,,n5.ergodicity_breaking,0.0575379602842,0.0388580695311,0.0768863027516,1,36,tracks,in_silico,descriptive
+Group B,post,,n5.step_tail_exponent.mu,5.01407877002,4.81413294215,5.23718221056,1,785,steps,in_silico,descriptive
+Group B,post,,n5.step_tail_exponent.vuong_z,-3.26000322294,,,1,785,steps,in_silico,descriptive
+Group B,post,,n18.levy_foraging_test.weight_power_law,0,,,1,1720,runs,in_silico,conditional on the three candidate laws
+Group B,post,,n18.levy_foraging_test.weight_exponential,0.880797077978,,,1,1720,runs,in_silico,conditional on the three candidate laws
+Group B,post,,n18.levy_foraging_test.weight_composite,0.119202922022,,,1,1720,runs,in_silico,conditional on the three candidate laws
+Group B,post,,n18.levy_foraging_test.mu,1.4550511872,,,1,1720,runs,in_silico,conditional on the three candidate laws
+Group B,post,,n13.variance_partition.subject,0,,,1,3431,steps,in_silico,descriptive
+Group B,post,,n13.variance_partition.unit,0.00763864599863,,,1,3431,steps,in_silico,descriptive
+Group B,post,,n13.variance_partition.track,0.0155334652404,,,1,3431,steps,in_silico,descriptive
+Group B,post,,n13.variance_partition.step,0.976827888761,,,1,3431,steps,in_silico,descriptive
+Group A,baseline,soma,n20.drift_diffusion_length,50.2712396013,20.1797255533,554.126217052,um,36,tracks,in_silico,descriptive
+Group A,baseline,soma,n11.gradient_sensing_capacity,0.0970192579655,,,bits/step,1700,steps,in_silico,conditional on a memoryless channel
+Group A,baseline,soma,n11.speed_accuracy_tradeoff,0.00120014334778,-0.0231428707495,0.035256082321,rad/min,16,tracks,in_silico,descriptive
+Group A,baseline,soma,n20.speed_length_allometry,0.182364257965,0.00968869185167,0.401814499313,1,12,units,in_silico,descriptive
+Group A,baseline,soma,n11.transfer_entropy,-0.0231328351885,-0.0423294359579,-0.00622792135624,bits/step,12,units,in_silico,descriptive
+Group A,post,lesion,n20.drift_diffusion_length,3.66360571778,2.94219540248,4.73179374888,um,36,tracks,in_silico,descriptive
+Group A,post,lesion,n11.gradient_sensing_capacity,0.0800112322228,,,bits/step,3287,steps,in_silico,conditional on a memoryless channel
+Group A,post,lesion,n11.speed_accuracy_tradeoff,0.00598654972348,-0.00897476244087,0.0158543739788,rad/min,31,tracks,in_silico,descriptive
+Group A,post,soma,n20.drift_diffusion_length,5.52340313263,4.10216517649,8.3304695598,um,36,tracks,in_silico,descriptive
+Group A,post,soma,n11.gradient_sensing_capacity,0.0641127790946,,,bits/step,3287,steps,in_silico,conditional on a memoryless channel
+Group A,post,soma,n11.speed_accuracy_tradeoff,0.00144939363874,-0.0620834624053,0.0124732701417,rad/min,12,tracks,in_silico,descriptive
+Group A,post,soma,n20.speed_length_allometry,0.573628562713,0.341365803872,0.782679694581,1,12,units,in_silico,descriptive
+Group A,post,soma,n11.transfer_entropy,0.000403459339933,-0.00761405807516,0.00964920517785,bits/step,12,units,in_silico,descriptive
+Group B,baseline,soma,n20.drift_diffusion_length,79.9225612491,25.1464957877,828.284391828,um,36,tracks,in_silico,descriptive
+Group B,baseline,soma,n11.gradient_sensing_capacity,0.0265178333962,,,bits/step,1696,steps,in_silico,conditional on a memoryless channel
+Group B,baseline,soma,n11.speed_accuracy_tradeoff,-0.00522040238881,-0.0333341175936,0.0253818071029,rad/min,18,tracks,in_silico,descriptive
+Group B,baseline,soma,n20.speed_length_allometry,0.228102353478,-0.0255249039167,0.329511681595,1,12,units,in_silico,descriptive
+Group B,baseline,soma,n11.transfer_entropy,0.0251690464981,0.00222320719915,0.0527019112518,bits/step,12,units,in_silico,descriptive
+Group B,post,lesion,n20.drift_diffusion_length,5.60642620267,4.25336553896,8.68829703797,um,36,tracks,in_silico,descriptive
+Group B,post,lesion,n11.gradient_sensing_capacity,0.0793814895942,,,bits/step,3067,steps,in_silico,conditional on a memoryless channel
+Group B,post,lesion,n11.speed_accuracy_tradeoff,-0.00135043362653,-0.00921861227856,0.0123825041245,rad/min,26,tracks,in_silico,descriptive
+Group B,post,soma,n20.drift_diffusion_length,8.51440116159,6.64188544861,11.7888110793,um,36,tracks,in_silico,descriptive
+Group B,post,soma,n11.gradient_sensing_capacity,0.0248904293986,,,bits/step,3067,steps,in_silico,conditional on a memoryless channel
+Group B,post,soma,n11.speed_accuracy_tradeoff,,,,rad/min,4,tracks,in_silico,descriptive
+Group B,post,soma,n20.speed_length_allometry,0.302382491372,0.0965370833977,0.47101892074,1,12,units,in_silico,descriptive
+Group B,post,soma,n11.transfer_entropy,-0.00531454918918,-0.02308688013,0.0107858883442,bits/step,12,units,in_silico,descriptive
+Group A,all,,n9.protrusion_lifetime.median,,,,min,36,tracks,in_silico,descriptive
+Group A,all,,n9.protrusion_lifetime.share_seen_whole,0.0277777777778,,,1,36,tracks,in_silico,descriptive
+Group B,all,,n9.protrusion_lifetime.median,,,,min,36,tracks,in_silico,descriptive
+Group B,all,,n9.protrusion_lifetime.share_seen_whole,0.0555555555556,,,1,36,tracks,in_silico,descriptive
+Group A,post,lesion,n20.critical_fluctuation_peak.variance_ratio,0.410429088634,0.0888282518057,3.13957920906,1,7,units,in_silico,descriptive
+Group A,post,lesion,n20.critical_fluctuation_peak.autocorrelation_change,-0.379078664021,-0.461880866058,-0.291256972064,1,7,units,in_silico,descriptive
+Group B,post,lesion,n20.critical_fluctuation_peak.variance_ratio,0.954090468776,,,1,2,units,in_silico,descriptive
+Group B,post,lesion,n20.critical_fluctuation_peak.autocorrelation_change,-0.290049546001,,,1,2,units,in_silico,descriptive
+all groups,baseline,,n13.kinematic_fingerprint.explained_pc1,0.384710091696,,,1,72,tracks,in_silico,descriptive
+all groups,baseline,,n13.kinematic_fingerprint.explained_pc2,0.198679266318,,,1,72,tracks,in_silico,descriptive
+all groups,post,,n13.kinematic_fingerprint.explained_pc1,0.397883152413,,,1,72,tracks,in_silico,descriptive
+all groups,post,,n13.kinematic_fingerprint.explained_pc2,0.272251219548,,,1,72,tracks,in_silico,descriptive

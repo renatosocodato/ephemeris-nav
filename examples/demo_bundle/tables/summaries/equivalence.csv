@@ -1,0 +1,342 @@
+contrast,epoch,reference,metric,unit_of_inference,scale,margin,estimate,ci90_low,ci90_high,inside,beyond,reading,reason,data_kind
+Group B minus Group A,baseline,,n10.speed_spatial_autocorrelation,subject,hedges_g,0.5,-0.190324823531,-1.38556442429,2.71088456586,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,,n10.velocity_divergence,subject,hedges_g,0.5,0.59506940635,-0.301444315478,5.55474776841,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,,n10.speed_spatial_autocorrelation,subject,hedges_g,0.5,0.348644783456,-0.607331667443,5.37485561934,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,,n10.territory_overlap,subject,hedges_g,0.5,-0.653197264742,-1.30639452948,-0.653197264742,0,1,beyond the margin,demonstration of the output only,in_silico
+Group B minus Group A,post,,n10.velocity_divergence,subject,hedges_g,0.5,-0.119512371358,-1.3650364508,4.41532386385,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,lesion,n10.recruitment_front_speed,subject,hedges_g,0.5,0.454470511531,-0.523037280055,7.29784878133,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,,n0.gap_fraction,track,hedges_g,0.5,-0.189858030271,-0.545924587499,0.205687388773,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,,n0.track_completeness,track,hedges_g,0.5,0.0423068408155,-0.347198295794,0.402134171606,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,baseline,,n15.hull_area_ratio,track,hedges_g,0.5,0.0323797754585,-0.501112195499,0.580232372365,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,,n15.hull_perimeter_ratio,track,hedges_g,0.5,-0.00931877523981,-0.540303494004,0.550509772848,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,,n16.mirror_asymmetry,track,hedges_g,0.5,0.124832051158,-0.251840395453,0.518368755801,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,,n16.rotational_isotropy.resultant_length,track,hedges_g,0.5,-0.0151359502115,-0.397077075146,0.374054360779,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,baseline,,n17.bundle_persistence_length,track,hedges_g,0.5,0.0964348425358,-0.273708407053,0.512136012455,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,,n18.revisit_rate,track,hedges_g,0.5,-0.503997535412,-0.928990828819,-0.131373798609,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,,n18.search_efficiency,track,hedges_g,0.5,0.518161184962,-0.00940851313521,1.04708126872,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,,n2.amplitude,track,hedges_g,0.5,0.310304089741,-0.0690307294121,0.720299575993,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,,n2.convex_hull_area,track,hedges_g,0.5,0.528190010215,0.158766777198,0.922770102783,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,,n2.convex_hull_perimeter,track,hedges_g,0.5,0.422701374896,0.0430921184254,0.848912549971,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,,n2.explored_area_rate,track,hedges_g,0.5,0.327329489543,-0.063027897562,0.827629084292,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,,n2.global_velocity,track,hedges_g,0.5,0.039638441404,-0.321466928263,0.508674022855,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,,n2.gyration_anisotropy,track,hedges_g,0.5,0.0221781539362,-0.350833161985,0.410482939016,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,baseline,,n2.net_displacement,track,hedges_g,0.5,0.191915081549,-0.190658736929,0.589126861699,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,,n2.path_fractal_dimension,track,hedges_g,0.5,0.0604052975607,-0.319118611722,0.471175358237,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,baseline,,n2.path_length,track,hedges_g,0.5,0.386236543152,0.00449249918597,0.845971578085,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,,n2.radius_of_gyration,track,hedges_g,0.5,0.392742535928,0.0191287374637,0.789340453001,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,,n2.sinuosity,track,hedges_g,0.5,-0.167957821985,-0.595682092651,0.199518257513,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,,n2.straightness,track,hedges_g,0.5,-0.00217047199511,-0.549935974663,0.554065593059,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,,n2.tortuosity,track,hedges_g,0.5,0.38500773123,-0.215963507499,0.714591834772,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,,n20.activity_ratio,track,hedges_g,0.5,-0.115829977209,-0.492782814045,0.272565337522,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,baseline,,n20.observation_deborah_number,track,hedges_g,0.5,0.209706992597,-0.417748891957,0.418900607126,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,baseline,,n20.persistence_number,track,hedges_g,0.5,0.198501907413,-0.431364885783,0.412369521474,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,baseline,,n3.autocorrelation_time,track,hedges_g,0.5,0.112536081058,-0.379962622608,0.424643074582,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,baseline,,n3.burstiness,track,hedges_g,0.5,0.0820545037692,-0.296337076473,0.461166328988,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,baseline,,n3.duty_cycle,track,hedges_g,0.5,-0.258440367343,-0.640821766322,0.117095643774,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,,n3.fano_factor,track,hedges_g,0.5,0.338726908973,-0.0371919924267,0.737087789885,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,,n3.hurst_exponent,track,hedges_g,0.5,-0.100237872637,-0.470386222332,0.341526957153,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,baseline,,n3.mean_speed,track,hedges_g,0.5,0.554780868776,0.151092641484,1.07313752205,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,,n3.mean_speed,track,difference,0.05,0.0459878257458,0.0132812282235,0.0761344900462,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,,n3.median_speed,track,hedges_g,0.5,0.581882904104,0.183499625732,1.11451389594,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,,n3.memory_coefficient,track,hedges_g,0.5,0.178957017435,-0.21116147582,0.608198656851,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,,n3.pause_durations.mean,track,hedges_g,0.5,-0.227866452665,-0.57259440565,0.197945015624,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,,n3.pause_fraction,track,hedges_g,0.5,0.258440367343,-0.114549687004,0.655110880898,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,,n3.permutation_entropy,track,hedges_g,0.5,0.0541911660012,-0.385754953027,0.40420736622,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,baseline,,n3.run_durations.mean,track,hedges_g,0.5,-0.281629725085,-0.694441597119,0.103150858895,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,,n3.spectral_slope,track,hedges_g,0.5,-0.064400617719,-0.514247252565,0.305676823108,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,,n3.speed_cv,track,hedges_g,0.5,0.0568518020881,-0.338282614668,0.432631373264,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,baseline,,n3.time_irreversibility,track,hedges_g,0.5,0.205446722469,-0.177993969212,0.592278710315,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,,n5.anomalous_exponent,track,hedges_g,0.5,-0.132708436445,-0.546595952439,0.23416919568,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,,n5.drift_velocity,track,hedges_g,0.5,-0.0574146378929,-0.42699971092,0.368269949335,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,baseline,,n5.generalized_diffusion_coefficient,track,hedges_g,0.5,0.643700538394,0.253228699995,1.09940256653,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,,n5.moment_scaling_spectrum.q1,track,hedges_g,0.5,0.0100299810564,-0.391014855497,0.365085942131,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,baseline,,n5.moment_scaling_spectrum.q2,track,hedges_g,0.5,-0.132708436445,-0.546595952439,0.23416919568,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,,n5.moment_scaling_spectrum.q4,track,hedges_g,0.5,-0.255593573299,-0.648440664974,0.135332256457,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,,n5.msd.lag1,track,hedges_g,0.5,0.662492311853,0.275864666296,1.12861960502,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,,n5.non_gaussian_parameter,track,hedges_g,0.5,0.0235658921304,-0.381823798812,0.411549316585,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,baseline,,n5.persistence_length,track,hedges_g,0.5,0.192154121031,-0.362933466523,0.420338997629,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,baseline,,n5.persistence_time,track,hedges_g,0.5,0.191646235894,-0.446604257149,0.411376404603,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,baseline,,n5.turning_angle_distribution.mean_cosine,track,hedges_g,0.5,-0.0951194989826,-0.457312941859,0.305181470897,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,baseline,,n5.velocity_autocorrelation.lag1,track,hedges_g,0.5,-0.227066039397,-0.601817080873,0.151709104558,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,soma,n11.direction_fisher_information,track,hedges_g,0.5,-0.00810364334827,-0.405366407343,0.392399556289,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,baseline,soma,n11.predictive_information,track,hedges_g,0.5,0.0438579153778,-0.330341351789,0.435869171223,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,baseline,soma,n15.adjusted_drift_test.n_eff,track,hedges_g,0.5,0.285389456552,-0.0842627213072,0.662500204275,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,soma,n15.adjusted_drift_test.p,track,hedges_g,0.5,0.349790937548,-0.0231529557957,0.747225571876,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,soma,n15.adjusted_drift_test.t,track,hedges_g,0.5,-0.106581455246,-0.503583922862,0.277407043702,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,soma,n15.arcsine_occupation,track,hedges_g,0.5,0.00665040246142,-0.376575166315,0.400470506657,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,baseline,soma,n15.increment_autocorrelation,track,hedges_g,0.5,-0.652945930213,-1.06487318161,-0.282320032093,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,soma,n15.maximum_excursion,track,hedges_g,0.5,-0.189799085092,-0.622106785852,0.184102851676,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,soma,n15.maximum_excursion.p_signflip,track,hedges_g,0.5,-0.418605874607,-0.838541321338,-0.0504691615252,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,soma,n15.record_asymmetry,track,hedges_g,0.5,-0.0652823404956,-0.434554909229,0.330032088711,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,baseline,soma,n15.record_asymmetry.p_signflip,track,hedges_g,0.5,-0.389884501678,-0.808157944225,-0.00840035648674,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,soma,n15.record_count,track,hedges_g,0.5,-0.264035134147,-0.670045481493,0.132954366352,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,soma,n15.record_count.expected_continuous,track,hedges_g,0.5,0.0382071897571,-0.352252520289,0.399621803805,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,baseline,soma,n15.record_count.p_signflip,track,hedges_g,0.5,0.240390906431,-0.134138538796,0.646558920761,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,soma,n15.sign_runs_test.p,track,hedges_g,0.5,-0.165073754649,-0.543943661152,0.226521778293,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,soma,n15.sign_runs_test.z,track,hedges_g,0.5,0.271385280044,-0.1068125657,0.68401226397,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,soma,n15.sign_test_drift,track,hedges_g,0.5,0.239665415709,-0.132382504197,0.626285968052,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,soma,n15.survival_no_return,track,hedges_g,0.5,-0.34298172517,-0.75846169259,0.0528065526413,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,soma,n15.survival_no_return.steps,track,hedges_g,0.5,0.31262537043,-0.0733811755764,0.685252468023,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,soma,n15.time_of_maximum,track,hedges_g,0.5,-0.0482169790919,-0.425720801326,0.348083708111,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,baseline,soma,n16.angular_momentum,track,hedges_g,0.5,-0.353383133044,-0.690515279871,0.020309141167,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,soma,n16.handedness_index,track,hedges_g,0.5,-0.16207847339,-0.515342269255,0.228062734162,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,soma,n16.signed_swept_area,track,hedges_g,0.5,-0.290578491224,-0.651320436588,0.102351194376,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,soma,n16.winding_number,track,hedges_g,0.5,-0.1929982264,-0.583768847869,0.18886931055,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,soma,n2.outreach_ratio,track,hedges_g,0.5,-0.788004872645,-1.17355556878,-0.442201086572,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,soma,n20.peclet_number,track,hedges_g,0.5,-0.275107922242,-0.59260476184,0.122088160596,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,soma,n4.catastrophe_frequency,track,hedges_g,0.5,0.35827502336,-0.00474932891287,0.755402407109,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,soma,n4.cycle_flux,track,hedges_g,0.5,0.00897816941477,-0.363764545988,0.418354053678,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,baseline,soma,n4.dwell_time_distribution.mean_inward,track,hedges_g,0.5,-0.267465852997,-0.642230363907,0.118021549562,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,soma,n4.dwell_time_distribution.mean_outward,track,hedges_g,0.5,-0.349373798859,-0.764067538655,0.0421620877434,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,soma,n4.dwell_time_distribution.mean_zero,track,hedges_g,0.5,0.105737849237,-0.289677156066,0.524075795148,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,soma,n4.entropy_rate,track,hedges_g,0.5,0.214041880402,-0.164750973257,0.60630770254,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,soma,n4.growth_velocity,track,hedges_g,0.5,0.12853630307,-0.263239540752,0.508976684666,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,soma,n4.radial_persistence,track,hedges_g,0.5,-0.425225250498,-0.813610036925,-0.0528536724629,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,soma,n4.rescue_frequency,track,hedges_g,0.5,0.143244719034,-0.243270780109,0.531043176666,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,soma,n4.semi_markov_memory,track,hedges_g,0.5,0.071539118542,-0.310453387555,0.46857240771,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,baseline,soma,n4.shrink_velocity,track,hedges_g,0.5,0.149211591176,-0.24547178106,0.52346642162,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,soma,n4.state_occupancy.inward,track,hedges_g,0.5,0.0128285805382,-0.369076478377,0.404641635507,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,baseline,soma,n4.state_occupancy.outward,track,hedges_g,0.5,-0.218525112609,-0.631060682832,0.157754552264,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,soma,n4.stationary_distribution.inward,track,hedges_g,0.5,-0.0494719761984,-0.425580459664,0.339675504516,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,baseline,soma,n4.stationary_distribution.outward,track,hedges_g,0.5,-0.135643306648,-0.540657680278,0.235876093619,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,soma,n4.stationary_distribution.zero,track,hedges_g,0.5,0.252806774031,-0.118420156859,0.661756873277,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,soma,n4.transition_matrix.inward_to_inward,track,hedges_g,0.5,-0.228042786527,-0.604686313241,0.168615399617,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,soma,n4.transition_matrix.inward_to_outward,track,hedges_g,0.5,0.227206229431,-0.149335536899,0.594306640485,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,soma,n4.transition_matrix.inward_to_zero,track,hedges_g,0.5,0.00610480781497,-0.377148949619,0.390054348639,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,baseline,soma,n4.transition_matrix.outward_to_inward,track,hedges_g,0.5,0.216197744326,-0.164179148966,0.594349579436,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,soma,n4.transition_matrix.outward_to_outward,track,hedges_g,0.5,-0.417439041728,-0.815964653173,-0.045558908464,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,soma,n4.transition_matrix.outward_to_zero,track,hedges_g,0.5,0.320758816383,-0.0602925817317,0.730591825682,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,soma,n4.transition_matrix.zero_to_inward,track,hedges_g,0.5,0.0319927463286,-0.385192123542,0.452129125221,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,baseline,soma,n4.transition_matrix.zero_to_outward,track,hedges_g,0.5,-0.062437205881,-0.465693056943,0.354054894401,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,baseline,soma,n4.transition_matrix.zero_to_zero,track,hedges_g,0.5,0.0762507954951,-0.31456131004,0.50216217122,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,soma,n4.zero_rate_fraction,track,hedges_g,0.5,0.274773215575,-0.0949940622291,0.683949392675,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,soma,n6.angular_concentration,track,hedges_g,0.5,0.0473102070092,-0.330808923001,0.440385611203,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,baseline,soma,n6.angular_concentration.resultant_length,track,hedges_g,0.5,0.0501083727145,-0.327416785675,0.441794464835,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,baseline,soma,n6.angular_concentration.v_test_p,track,hedges_g,0.5,-0.294098017218,-0.736766641782,0.0749500083511,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,soma,n6.approach_rate,track,hedges_g,0.5,0.10649106253,-0.281266640164,0.496814798912,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,baseline,soma,n6.chemotactic_index,track,hedges_g,0.5,0.210422682781,-0.321625550057,0.794158976976,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,soma,n6.commitment_time,track,hedges_g,0.5,-0.284711202186,-0.858234017865,0.300610942756,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,soma,n6.forward_migration_index,track,hedges_g,0.5,0.215474787558,-0.318870294045,0.805442036401,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,soma,n6.klinokinesis_index,track,hedges_g,0.5,-0.0453883866479,-0.416956097758,0.35307906551,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,baseline,soma,n6.orthokinesis_index,track,hedges_g,0.5,0.119759456134,-0.258255300999,0.507729467614,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,soma,n6.taxis_index,track,hedges_g,0.5,0.247560077012,-0.121600698853,0.68958339897,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,,n0.gap_fraction,track,hedges_g,0.5,-0.582179314985,-1.02644856636,-0.21114484285,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,,n0.track_completeness,track,hedges_g,0.5,-0.220468482468,-0.638440557174,0.132811428607,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,,n12.response_gain,track,hedges_g,0.5,-0.297661535792,-0.69051074111,0.0773346020655,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,,n12.response_latency,track,hedges_g,0.5,0.151222371258,-0.279426392158,0.635279258893,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,,n15.hull_area_ratio,track,hedges_g,0.5,-1.05220537909,-2.53117108268,-0.314306252524,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,,n15.hull_perimeter_ratio,track,hedges_g,0.5,-0.858589174162,-2.7115634963,-0.192373845999,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,,n16.mirror_asymmetry,track,hedges_g,0.5,0.21937098137,-0.169789721418,0.580198343425,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,,n16.rotational_isotropy.resultant_length,track,hedges_g,0.5,0.124689269095,-0.266452684399,0.4958704761,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,post,,n17.bundle_persistence_length,track,hedges_g,0.5,0.0826803648253,-0.298325242926,0.454678146852,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,post,,n18.revisit_rate,track,hedges_g,0.5,0.00977884411553,-0.360102847831,0.41452511211,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,post,,n18.search_efficiency,track,hedges_g,0.5,-0.578372768362,-1.52254783154,0.142594003903,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,,n2.amplitude,track,hedges_g,0.5,-0.112498638095,-0.50855307828,0.267121793129,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,,n2.convex_hull_area,track,hedges_g,0.5,-0.158524505453,-0.551055163165,0.239811063007,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,,n2.convex_hull_perimeter,track,hedges_g,0.5,-0.119210882834,-0.513231327791,0.275464421597,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,,n2.explored_area_rate,track,hedges_g,0.5,0.00140810878784,-0.406387245293,0.379929849523,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,post,,n2.global_velocity,track,hedges_g,0.5,0.00714206964103,-0.41017349485,0.374886595938,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,post,,n2.gyration_anisotropy,track,hedges_g,0.5,-0.239476816103,-0.629975569686,0.125966610295,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,,n2.net_displacement,track,hedges_g,0.5,-0.11364364144,-0.509313359161,0.26084085181,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,,n2.path_fractal_dimension,track,hedges_g,0.5,-0.0997059975582,-0.462566067354,0.291805568144,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,post,,n2.path_length,track,hedges_g,0.5,-0.190887886378,-0.582905124366,0.176234875175,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,,n2.radius_of_gyration,track,hedges_g,0.5,-0.225865567642,-0.623383769541,0.163892021169,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,,n2.sinuosity,track,hedges_g,0.5,-0.0881110469103,-0.464725664722,0.309653595763,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,post,,n2.straightness,track,hedges_g,0.5,-0.641314554538,-1.86303111467,0.0645427313702,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,,n2.tortuosity,track,hedges_g,0.5,0.809652220336,0.465604206653,1.22121776535,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,,n20.activity_ratio,track,hedges_g,0.5,-0.0759088380332,-0.511964919833,0.29347770757,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,,n20.observation_deborah_number,track,hedges_g,0.5,0.177145686613,-0.302850533821,0.454184769372,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,post,,n20.persistence_number,track,hedges_g,0.5,0.0766887059427,-0.354788519443,0.417702386698,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,post,,n3.autocorrelation_time,track,hedges_g,0.5,-0.156570891594,-0.486086678835,0.300904037574,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,post,,n3.burstiness,track,hedges_g,0.5,0.301659460573,-0.0738686313515,0.641125584995,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,,n3.duty_cycle,track,hedges_g,0.5,-0.202700742002,-0.645364454072,0.170371954412,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,,n3.fano_factor,track,hedges_g,0.5,0.160074536029,-0.24178288395,0.502525507308,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,,n3.hurst_exponent,track,hedges_g,0.5,-0.0585994106049,-0.441936065682,0.368427572571,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,post,,n3.mean_speed,track,hedges_g,0.5,0.0551840392331,-0.324712615216,0.454034042464,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,post,,n3.mean_speed,track,difference,0.05,0.00702294870381,-0.040805701986,0.0550020822852,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,,n3.median_speed,track,hedges_g,0.5,0.163621186941,-0.208469306997,0.579857861626,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,,n3.memory_coefficient,track,hedges_g,0.5,0.0111715378756,-0.402902783532,0.379480675181,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,post,,n3.pause_durations.mean,track,hedges_g,0.5,0.155119589568,-0.21906458173,0.569714325253,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,,n3.pause_fraction,track,hedges_g,0.5,0.202700742002,-0.174517024395,0.640665104641,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,,n3.permutation_entropy,track,hedges_g,0.5,0.306233250443,-0.0486804413473,0.549924835592,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,,n3.run_durations.mean,track,hedges_g,0.5,-0.10929137372,-0.45775355968,0.312723288935,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,post,,n3.spectral_slope,track,hedges_g,0.5,-0.161034424855,-0.574733358217,0.214084363627,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,,n3.speed_cv,track,hedges_g,0.5,0.113584182725,-0.29643771155,0.489455841873,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,post,,n3.time_irreversibility,track,hedges_g,0.5,-0.128197150683,-0.527207653974,0.251292828673,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,,n5.anomalous_exponent,track,hedges_g,0.5,0.103423976878,-0.292443684352,0.464557611422,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,post,,n5.drift_velocity,track,hedges_g,0.5,-0.0191369418716,-0.43634274389,0.346273205444,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,post,,n5.generalized_diffusion_coefficient,track,hedges_g,0.5,0.0395511295255,-0.328648382142,0.434204423916,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,post,,n5.moment_scaling_spectrum.q1,track,hedges_g,0.5,0.176470943003,-0.218413379053,0.54005455571,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,,n5.moment_scaling_spectrum.q2,track,hedges_g,0.5,0.103423976878,-0.292443684352,0.464557611422,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,post,,n5.moment_scaling_spectrum.q4,track,hedges_g,0.5,0.145826669214,-0.228065103715,0.538391273254,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,,n5.msd.lag1,track,hedges_g,0.5,0.0482120790944,-0.323382829677,0.442528961438,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,post,,n5.non_gaussian_parameter,track,hedges_g,0.5,0.0817379710985,-0.528693713751,0.350673908569,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,,n5.persistence_length,track,hedges_g,0.5,0.0452384312089,-0.382947927438,0.39472059391,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,post,,n5.persistence_time,track,hedges_g,0.5,0.0577823348258,-0.397216864314,0.399696025105,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,post,,n5.turning_angle_distribution.mean_cosine,track,hedges_g,0.5,-0.0176311525594,-0.427929924315,0.363080693343,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,post,,n5.velocity_autocorrelation.lag1,track,hedges_g,0.5,-0.106750033359,-0.504991799485,0.281529393781,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,lesion,n11.direction_fisher_information,track,hedges_g,0.5,0.104325198875,-0.345712830698,0.434899823498,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,post,lesion,n11.predictive_information,track,hedges_g,0.5,0.104786345333,-0.302792047049,0.448672513952,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,post,lesion,n15.adjusted_drift_test.n_eff,track,hedges_g,0.5,-0.176956135378,-0.611088329616,0.168876026473,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,lesion,n15.adjusted_drift_test.p,track,hedges_g,0.5,0.190658818636,-0.178004864649,0.606063533288,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,lesion,n15.adjusted_drift_test.t,track,hedges_g,0.5,0.426184529704,0.0639242318661,0.848384258662,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,lesion,n15.arcsine_occupation,track,hedges_g,0.5,0.0904827291852,-0.289970150868,0.500459569301,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,lesion,n15.increment_autocorrelation,track,hedges_g,0.5,-0.383807698556,-0.73908708291,-0.019265122897,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,lesion,n15.maximum_excursion,track,hedges_g,0.5,0.215406624474,-0.157630940543,0.60037816101,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,lesion,n15.maximum_excursion.p_signflip,track,hedges_g,0.5,-0.0453800813895,-0.412282594936,0.3593730872,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,post,lesion,n15.record_asymmetry,track,hedges_g,0.5,-0.299008214178,-0.692786397106,0.0811956360098,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,lesion,n15.record_asymmetry.p_signflip,track,hedges_g,0.5,0.144701087754,-0.219881544925,0.534901487113,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,lesion,n15.record_count,track,hedges_g,0.5,-0.253508976703,-0.654621257614,0.138529380274,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,lesion,n15.record_count.expected_continuous,track,hedges_g,0.5,-0.190323815991,-0.607465805007,0.160739137052,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,lesion,n15.record_count.p_floor,track,hedges_g,0.5,0.233167827488,0.233167827488,0.415916649445,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,post,lesion,n15.record_count.p_signflip,track,hedges_g,0.5,-0.0611267525836,-0.433162433464,0.338871625095,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,post,lesion,n15.sign_runs_test.p,track,hedges_g,0.5,0.231496848313,-0.140679690581,0.625904003489,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,lesion,n15.sign_runs_test.z,track,hedges_g,0.5,0.201685737296,-0.173553610431,0.59210870378,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,lesion,n15.sign_test_drift,track,hedges_g,0.5,0.00133387446878,-0.365083747772,0.402829307923,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,post,lesion,n15.survival_no_return,track,hedges_g,0.5,-0.157363094305,-0.543506231447,0.23973306044,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,lesion,n15.survival_no_return.steps,track,hedges_g,0.5,0.190738077046,-0.1766550117,0.602061956576,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,lesion,n15.time_of_maximum,track,hedges_g,0.5,0.335777573384,-0.0427948454219,0.737378127007,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,lesion,n16.angular_momentum,track,hedges_g,0.5,-0.0136523147621,-0.377784723601,0.417931941804,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,post,lesion,n16.handedness_index,track,hedges_g,0.5,-0.0114860499383,-0.376321211168,0.411393446628,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,post,lesion,n16.signed_swept_area,track,hedges_g,0.5,0.143428263266,-0.237673613976,0.536606981519,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,lesion,n16.winding_number,track,hedges_g,0.5,0.249576339559,-0.127016079468,0.623377285725,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,lesion,n2.outreach_ratio,track,hedges_g,0.5,-0.392062191402,-0.769740148037,-0.00389200953454,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,lesion,n20.peclet_number,track,hedges_g,0.5,0.0137452586806,-0.388545467909,0.39520746983,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,post,lesion,n4.catastrophe_frequency,track,hedges_g,0.5,0.00569624373804,-0.374460414966,0.409918369239,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,post,lesion,n4.cycle_flux,track,hedges_g,0.5,-0.0207503713385,-0.593219516414,0.297058854795,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,lesion,n4.dwell_time_distribution.mean_inward,track,hedges_g,0.5,-0.172874658463,-0.488574759162,0.252821669653,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,post,lesion,n4.dwell_time_distribution.mean_outward,track,hedges_g,0.5,-0.0660223720278,-0.467392144595,0.321996674368,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,post,lesion,n4.dwell_time_distribution.mean_zero,track,hedges_g,0.5,-0.0644073912595,-0.451665492387,0.321112378031,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,post,lesion,n4.entropy_rate,track,hedges_g,0.5,0.208374573292,-0.217134493924,0.50866482918,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,lesion,n4.growth_velocity,track,hedges_g,0.5,0.582744392554,0.238001658873,0.932750196621,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,lesion,n4.radial_persistence,track,hedges_g,0.5,-0.188894528548,-0.563529355505,0.199305039138,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,lesion,n4.rescue_frequency,track,hedges_g,0.5,0.228814468592,-0.149585902989,0.630500072972,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,lesion,n4.semi_markov_memory,track,hedges_g,0.5,0.0765066521557,-0.312009518922,0.474424953773,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,post,lesion,n4.shrink_velocity,track,hedges_g,0.5,0.0492358568837,-0.355417749187,0.413325785317,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,post,lesion,n4.state_occupancy.inward,track,hedges_g,0.5,-0.193434612009,-0.563985089754,0.197245792002,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,lesion,n4.state_occupancy.outward,track,hedges_g,0.5,0.159449750809,-0.209849394826,0.552167872389,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,lesion,n4.stationary_distribution.inward,track,hedges_g,0.5,-0.132072517729,-0.499294553342,0.255051209381,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,post,lesion,n4.stationary_distribution.outward,track,hedges_g,0.5,0.129009810393,-0.244210822711,0.521828415986,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,lesion,n4.stationary_distribution.zero,track,hedges_g,0.5,0.0207180577891,-0.337723004913,0.460123308759,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,post,lesion,n4.transition_matrix.inward_to_inward,track,hedges_g,0.5,-0.135968075185,-0.562133507211,0.239200491625,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,lesion,n4.transition_matrix.inward_to_outward,track,hedges_g,0.5,0.163028283613,-0.217774811033,0.541868150957,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,lesion,n4.transition_matrix.inward_to_zero,track,hedges_g,0.5,-0.00331100338195,-0.32567479889,0.573996448162,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,lesion,n4.transition_matrix.outward_to_inward,track,hedges_g,0.5,0.0409151844101,-0.3557289396,0.436757127701,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,post,lesion,n4.transition_matrix.outward_to_outward,track,hedges_g,0.5,-0.0724714633531,-0.464404618586,0.306063884742,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,post,lesion,n4.transition_matrix.outward_to_zero,track,hedges_g,0.5,0.0529556164687,-0.326007302538,0.4536820064,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,post,lesion,n4.transition_matrix.zero_to_inward,track,hedges_g,0.5,-0.196136411005,-0.621637586808,0.184372375951,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,lesion,n4.transition_matrix.zero_to_outward,track,hedges_g,0.5,0.234031009332,-0.142786918625,0.684435012126,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,lesion,n4.transition_matrix.zero_to_zero,track,hedges_g,0.5,-0.0930116042976,-0.486705237767,0.27919747098,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,post,lesion,n4.zero_rate_fraction,track,hedges_g,0.5,0.0795798608855,-0.294035295826,0.51827297035,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,lesion,n6.angular_concentration,track,hedges_g,0.5,0.11371981175,-0.292301934876,0.470038966787,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,post,lesion,n6.angular_concentration.resultant_length,track,hedges_g,0.5,0.101011852686,-0.29795927529,0.475723382377,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,post,lesion,n6.angular_concentration.v_test_p,track,hedges_g,0.5,0.279806295405,-0.0985309352783,0.687210058357,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,lesion,n6.approach_rate,track,hedges_g,0.5,-0.25927687765,-0.682873305785,0.11630424674,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,lesion,n6.chemotactic_index,track,hedges_g,0.5,-0.729592624717,-1.95707913549,-0.0560739846377,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,lesion,n6.commitment_time,track,hedges_g,0.5,-0.286775398772,-0.8366405342,0.167016784687,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,lesion,n6.forward_migration_index,track,hedges_g,0.5,-0.685488663198,-1.89788730669,-0.0381645896699,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,lesion,n6.klinokinesis_index,track,hedges_g,0.5,0.0130211700918,-0.357086803868,0.423675599094,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,post,lesion,n6.orthokinesis_index,track,hedges_g,0.5,-0.0599784632414,-0.337674538174,0.633593510258,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,lesion,n6.taxis_index,track,hedges_g,0.5,-0.171580746514,-0.569043341156,0.209637442919,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,soma,n11.direction_fisher_information,track,hedges_g,0.5,0.145315081013,-0.294603807969,0.473474226156,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,post,soma,n11.predictive_information,track,hedges_g,0.5,0.550281837655,0.22613650117,0.884017314099,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,soma,n15.adjusted_drift_test.n_eff,track,hedges_g,0.5,-0.175033134322,-0.58908705919,0.185987783966,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,soma,n15.adjusted_drift_test.p,track,hedges_g,0.5,0.41004010996,0.0330458819646,0.842633297843,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,soma,n15.adjusted_drift_test.t,track,hedges_g,0.5,-0.423638519169,-0.847100739549,-0.034496072812,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,soma,n15.arcsine_occupation,track,hedges_g,0.5,-0.0171711201812,-0.42726264058,0.361627483356,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,post,soma,n15.increment_autocorrelation,track,hedges_g,0.5,-0.0463351349434,-0.466462098693,0.320067850866,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,post,soma,n15.maximum_excursion,track,hedges_g,0.5,-0.608779699354,-1.02223500508,-0.232561066967,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,soma,n15.maximum_excursion.p_signflip,track,hedges_g,0.5,0.405359902045,0.0323149200636,0.826737670415,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,soma,n15.record_asymmetry,track,hedges_g,0.5,0.492225057886,0.129999854984,0.901711316823,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,soma,n15.record_asymmetry.p_signflip,track,hedges_g,0.5,0.342740598536,-0.0215423834773,0.755808127156,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,soma,n15.record_count,track,hedges_g,0.5,-0.639294679074,-1.03542227274,-0.259906525826,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,soma,n15.record_count.expected_continuous,track,hedges_g,0.5,-0.190323815991,-0.607465805007,0.160739137052,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,soma,n15.record_count.p_floor,track,hedges_g,0.5,0.233167827488,0.233167827488,0.415916649445,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,post,soma,n15.record_count.p_signflip,track,hedges_g,0.5,0.352616737082,-0.0291608741352,0.770523698033,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,soma,n15.sign_runs_test.p,track,hedges_g,0.5,-0.5224568905,-0.940999647494,-0.150685734244,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,soma,n15.sign_runs_test.z,track,hedges_g,0.5,0.336856339042,-0.0299912617589,0.735712990839,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,soma,n15.sign_test_drift,track,hedges_g,0.5,0.104968241572,-0.274657989014,0.497281863997,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,post,soma,n15.survival_no_return,track,hedges_g,0.5,-0.171197210198,-0.571356523465,0.21723145139,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,soma,n15.survival_no_return.steps,track,hedges_g,0.5,-0.0537008380903,-0.446130498257,0.346065543517,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,post,soma,n15.time_of_maximum,track,hedges_g,0.5,-0.0875764593995,-0.486876255814,0.28178202695,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,post,soma,n16.angular_momentum,track,hedges_g,0.5,-0.154123542636,-0.528616284853,0.241703826334,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,soma,n16.handedness_index,track,hedges_g,0.5,0.00826381976078,-0.390379440901,0.388913228581,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,post,soma,n16.signed_swept_area,track,hedges_g,0.5,-0.199519539588,-0.594070367432,0.179672696323,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,soma,n16.winding_number,track,hedges_g,0.5,-0.115381359431,-0.498844926393,0.280180479009,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,post,soma,n2.outreach_ratio,track,hedges_g,0.5,-0.626484090175,-1.06286698092,-0.249074428236,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,soma,n20.peclet_number,track,hedges_g,0.5,-0.770580347476,-1.17013262275,-0.398730667128,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,soma,n4.catastrophe_frequency,track,hedges_g,0.5,0.257152122704,-0.126017468228,0.701383289564,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,soma,n4.cycle_flux,track,hedges_g,0.5,0.107270491089,-0.283860404013,0.504828329069,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,soma,n4.dwell_time_distribution.mean_inward,track,hedges_g,0.5,-0.0616745903943,-0.483055597161,0.316152604366,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,post,soma,n4.dwell_time_distribution.mean_outward,track,hedges_g,0.5,-0.0667348054013,-0.476210299658,0.303134594761,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,post,soma,n4.dwell_time_distribution.mean_zero,track,hedges_g,0.5,0.112437205254,-0.285890462008,0.490030616806,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,post,soma,n4.entropy_rate,track,hedges_g,0.5,-0.0139028736945,-0.412613229565,0.36960388283,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,post,soma,n4.growth_velocity,track,hedges_g,0.5,-0.131867641935,-0.657567501386,0.233494397141,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,soma,n4.radial_persistence,track,hedges_g,0.5,-0.294585205798,-0.681359489832,0.0756947345236,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,soma,n4.rescue_frequency,track,hedges_g,0.5,0.237736447123,-0.142107634723,0.601608149402,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,soma,n4.semi_markov_memory,track,hedges_g,0.5,0.150024223381,-0.230309408787,0.569121747299,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,soma,n4.shrink_velocity,track,hedges_g,0.5,0.334903075847,-0.0464839594224,0.775443288973,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,soma,n4.state_occupancy.inward,track,hedges_g,0.5,0.128703502105,-0.246258431785,0.516325988433,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,soma,n4.state_occupancy.outward,track,hedges_g,0.5,-0.172907666573,-0.575914959477,0.207103832226,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,soma,n4.stationary_distribution.inward,track,hedges_g,0.5,0.0571996279012,-0.310546410463,0.444687521132,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,post,soma,n4.stationary_distribution.outward,track,hedges_g,0.5,-0.067107174816,-0.488029472465,0.310458997754,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,post,soma,n4.stationary_distribution.zero,track,hedges_g,0.5,0.032160484596,-0.308042217835,0.57522767768,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,soma,n4.transition_matrix.inward_to_inward,track,hedges_g,0.5,-0.184618961398,-0.577990842272,0.208157311543,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,soma,n4.transition_matrix.inward_to_outward,track,hedges_g,0.5,0.174229249755,-0.198470367866,0.575565872306,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,soma,n4.transition_matrix.inward_to_zero,track,hedges_g,0.5,0.00305560706861,-0.351792837171,0.451483729419,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,post,soma,n4.transition_matrix.outward_to_inward,track,hedges_g,0.5,0.228875027914,-0.145584827393,0.645805702611,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,soma,n4.transition_matrix.outward_to_outward,track,hedges_g,0.5,-0.199401305271,-0.605049157541,0.174591300215,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,soma,n4.transition_matrix.outward_to_zero,track,hedges_g,0.5,0.00856560410387,-0.34296125613,0.492283121087,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,post,soma,n4.transition_matrix.zero_to_inward,track,hedges_g,0.5,0.292134430201,-0.0902685290135,0.672641178138,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,soma,n4.transition_matrix.zero_to_outward,track,hedges_g,0.5,-0.323717648255,-0.736766930315,0.0584332553362,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,soma,n4.transition_matrix.zero_to_zero,track,hedges_g,0.5,0.0552486826712,-0.343296838121,0.43566826234,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,post,soma,n4.zero_rate_fraction,track,hedges_g,0.5,0.0994213707028,-0.261268789868,0.654015601113,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,soma,n6.angular_concentration,track,hedges_g,0.5,0.154809122596,-0.256620936037,0.509651524613,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,soma,n6.angular_concentration.resultant_length,track,hedges_g,0.5,0.142843186027,-0.253100220619,0.508043516031,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,soma,n6.angular_concentration.v_test_p,track,hedges_g,0.5,-0.128368468522,-0.523804473063,0.249982664993,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,soma,n6.approach_rate,track,hedges_g,0.5,0.344486770948,-0.0340488396187,0.785201915011,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,soma,n6.chemotactic_index,track,hedges_g,0.5,0.170279487876,-0.832632548411,2.05361452239,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,soma,n6.commitment_time,track,hedges_g,0.5,-0.235515740464,-0.804401753582,0.702007720204,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,soma,n6.forward_migration_index,track,hedges_g,0.5,0.076111585883,-0.853419056473,2.24639066446,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,soma,n6.klinokinesis_index,track,hedges_g,0.5,0.131062538842,-0.294499628297,0.459971695273,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,post,soma,n6.orthokinesis_index,track,hedges_g,0.5,-0.500062573808,-0.840905067839,-0.160862753286,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,soma,n6.taxis_index,track,hedges_g,0.5,0.270095574445,-0.115032428158,0.701061639863,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,soma>lesion,n6.axis_projected_velocity,track,hedges_g,0.5,-0.280130014844,-0.697220778802,0.0998966052895,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,soma>lesion,n6.off_axis_rate,track,hedges_g,0.5,-0.0647411989323,-0.431724569294,0.335680440292,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,post,soma>lesion,n6.tug_of_war_index,track,hedges_g,0.5,-0.00324529533604,-0.393464348801,0.380010190567,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,baseline,,n10.full_surveillance_time,unit,hedges_g,0.5,-0.183173202221,-0.832539069735,0.501129066845,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,,n10.territory_coverage,unit,hedges_g,0.5,-0.0106910019409,-0.539279194069,0.986621728067,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,,n9.active_protrusion_count,unit,hedges_g,0.5,-0.00826150657049,-0.704508619508,0.676286994314,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,,n9.protrusion_birth_rate,unit,hedges_g,0.5,-0.387618992292,-1.04480571853,0.249295479756,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,,n9.protrusion_death_rate,unit,hedges_g,0.5,0,-0.58464972355,0.58464972355,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,soma,n9.angular_coverage,unit,hedges_g,0.5,0.0528374553199,-0.644253369679,0.762342434261,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,soma,n9.extension_retraction_compensation,unit,hedges_g,0.5,-0.304589183362,-0.99820111074,0.372052526379,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,soma,n9.polarity_vector,unit,hedges_g,0.5,0.0389062220107,-0.65937802761,0.71843725596,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,soma,n9.polarization_order,unit,hedges_g,0.5,0.0634131262817,-0.643553683799,0.734902031909,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,soma,n9.soma_tip_coupling,unit,hedges_g,0.5,-0.0677380067891,-0.791073667564,0.592362687549,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,soma,n9.synchrony_index,unit,hedges_g,0.5,-1.08128911506,-1.68212838206,-0.622511393507,0,1,beyond the margin,demonstration of the output only,in_silico
+Group B minus Group A,baseline,soma,n9.tip_cross_correlation,unit,hedges_g,0.5,-0.606859372355,-1.25005164169,0.0363267346083,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,,n10.full_surveillance_time,unit,hedges_g,0.5,-1.39929480784,-2.3372234753,-0.854238929192,0,1,beyond the margin,demonstration of the output only,in_silico
+Group B minus Group A,post,,n10.territory_coverage,unit,hedges_g,0.5,-0.228615532788,-0.89309690028,0.449513803348,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,,n9.active_protrusion_count,unit,hedges_g,0.5,-0.117551451062,-0.834211003278,0.554488622956,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,,n9.protrusion_birth_rate,unit,hedges_g,0.5,0.58464972355,0.394170763206,0.924412379903,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,,n9.protrusion_death_rate,unit,hedges_g,0.5,0.426399634774,-0.204552589385,1.17064079856,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,soma,n9.angular_coverage,unit,hedges_g,0.5,-0.158799928097,-1.02669677557,0.460853814282,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,soma,n9.extension_retraction_compensation,unit,hedges_g,0.5,-0.344358298713,-1.08940045294,0.264020437869,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,soma,n9.polarity_vector,unit,hedges_g,0.5,0.168671662456,-0.472302945868,0.903152303635,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,soma,n9.polarization_order,unit,hedges_g,0.5,0.331317228304,-0.326078276382,1.17649727572,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,soma,n9.soma_tip_coupling,unit,hedges_g,0.5,0.0108166964747,-0.609165227958,0.760240212234,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,soma,n9.synchrony_index,unit,hedges_g,0.5,-0.0653429717313,-0.863933398986,0.575741240565,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,soma,n9.tip_cross_correlation,unit,hedges_g,0.5,-0.482523511932,-1.32583265781,0.143429797391,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,soma,n7.tether_relaxation_time,track,hedges_g,0.5,-0.152053328991,-0.670042408664,0.255102327646,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,soma,n7.tether_stiffness,track,hedges_g,0.5,0.345272563929,-0.0731832091285,0.846043696628,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,soma,n7.tether_relaxation_time,track,hedges_g,0.5,0.102634385165,-0.423569359022,0.657856028799,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,soma,n7.tether_stiffness,track,hedges_g,0.5,-0.200944405286,-0.781702919975,0.361844495876,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,soma,n17.speed_length_law.b_in,track,hedges_g,0.5,0.147616711481,-0.239967952563,0.50852750258,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,baseline,soma,n17.speed_length_law.b_out,track,hedges_g,0.5,0.132711461256,-0.546302706833,0.363146035274,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,soma,n17.speed_length_law.b_in,track,hedges_g,0.5,0.116084565671,-0.30558921534,0.452921289581,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,post,soma,n17.speed_length_law.b_out,track,hedges_g,0.5,-0.091753450877,-0.424313564456,0.340749422623,1,0,equivalent within the margin,demonstration of the output only,in_silico
+Group B minus Group A,post,lesion,n12.adaptation_index,track,hedges_g,0.5,0.343056163399,-0.0185057642346,0.782073815084,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,lesion,n12.max_approach,track,hedges_g,0.5,-0.238362492574,-0.645088872617,0.143375688588,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,lesion,n12.onset_half_approach,track,hedges_g,0.5,-0.631639237955,-1.14599852936,-0.199291204617,0,0,not separated at this size,demonstration of the output only,in_silico
+Group B minus Group A,post,lesion,n12.rise_time,track,hedges_g,0.5,-0.468283778959,-0.967987341875,-0.0256894068954,0,0,not separated at this size,demonstration of the output only,in_silico

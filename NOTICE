@@ -1,0 +1,16 @@
+NAVIGATOR-Ephemeris
+Copyright 2026 Renato Socodato
+Conception, modelling and production: Renato Socodato, sole author.
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Some step definitions were first computed in Mathematica notebooks, which are not part of this distribution. The notebooks are
+computationally and architecturally related to:
+Profilin 1 controls a microglial cytoskeleton checkpoint to prevent senescence and premature synaptic decline.
+Journal of Neuroinflammation 22, 264 (2025). https://doi.org/10.1186/s12974-025-03588-z
+
+evidence/data holds public data of others, under their own terms:
+electric_field: Arocena, Rajnicek and Collinson, https://doi.org/10.5061/dryad.53512 (CC0 1.0).
+filopodia: a sample of the data set of CellTracksColab, deposited with Gómez-de-Mariscal and co-workers 2024
+(https://doi.org/10.1371/journal.pbio.3002740) at https://zenodo.org/records/11285514 (CC BY 4.0,
+https://creativecommons.org/licenses/by/4.0/); the changes are listed in evidence/README.md.

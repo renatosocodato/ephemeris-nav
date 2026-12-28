@@ -1,0 +1,7 @@
+rung,model,frame_interval,sigma,parameter,test_draws,coverage90,ks_distance,share_below_5,share_above_95,mean_contraction,median_abs_error,error_scale,prior_low,prior_high,data_kind,causal_use
+5,shared pool,1,0,v0,120,0.875,0.046922272,0.075,0.05,0.94578791,0.09204989,log,0.3,3,in_silico,"calibration of approximate Bayesian computation; conditional on the rung-5 model, its prior, the summaries and the twin"
+5,shared pool,1,0,K,120,0.88333333,0.070580947,0.058333333,0.058333333,0.34746301,0.57018151,log,2,40,in_silico,"calibration of approximate Bayesian computation; conditional on the rung-5 model, its prior, the summaries and the twin"
+5,shared pool,1,0,pool,120,0.85,0.15360645,0.075,0.075,0.85754132,0.22056693,log,10,300,in_silico,"calibration of approximate Bayesian computation; conditional on the rung-5 model, its prior, the summaries and the twin"
+5,shared pool,1,0.3,v0,120,0.95,0.088192467,0.041666667,0.016666667,0.91348175,0.12815559,log,0.3,3,in_silico,"calibration of approximate Bayesian computation; conditional on the rung-5 model, its prior, the summaries and the twin"
+5,shared pool,1,0.3,K,120,0.875,0.062506942,0.075,0.05,0.25755465,0.42338654,log,2,40,in_silico,"calibration of approximate Bayesian computation; conditional on the rung-5 model, its prior, the summaries and the twin"
+5,shared pool,1,0.3,pool,120,0.85833333,0.13184798,0.075,0.058333333,0.7789639,0.22348322,log,10,300,in_silico,"calibration of approximate Bayesian computation; conditional on the rung-5 model, its prior, the summaries and the twin"

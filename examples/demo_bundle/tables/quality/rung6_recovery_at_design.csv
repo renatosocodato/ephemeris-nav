@@ -1,0 +1,4 @@
+frame_interval,sigma,n_fields,n_cells,replicates,tiling_median,tiling_q05,tiling_q95,independent_median,independent_q05,independent_q95,tiling_called,false_call,data_kind,causal_use
+1,0,1,16,100,0.01272928526,0,0.03696581197,0.06276344094,0.03400993088,0.09918032787,0.7,0.05,in_silico,resolution of tiling against independent territories; conditional on the rung-6 model and the twin
+1,0,2,32,100,0.01593853188,0,0.02689515594,0.05969565848,0.0367096068,0.08333667463,0.77,0.03,in_silico,resolution of tiling against independent territories; conditional on the rung-6 model and the twin
+1,0,4,64,100,0.01296954913,0.008770089513,0.02123445901,0.05878340562,0.04081269351,0.08265027322,0.99,0.02,in_silico,resolution of tiling against independent territories; conditional on the rung-6 model and the twin

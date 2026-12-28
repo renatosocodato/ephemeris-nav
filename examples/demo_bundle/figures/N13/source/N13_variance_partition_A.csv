@@ -1,0 +1,17 @@
+"group","epoch","scale","value","n"
+"Group A","baseline","subject",0,1889
+"Group A","baseline","unit",0,1889
+"Group A","baseline","track",0,1889
+"Group A","baseline","step",1,1889
+"Group A","post","subject",0,3652
+"Group A","post","unit",0,3652
+"Group A","post","track",0.0600142816332,3652
+"Group A","post","step",0.939985718367,3652
+"Group B","baseline","subject",0.00132314554235,1908
+"Group B","baseline","unit",0,1908
+"Group B","baseline","track",0.00753861820318,1908
+"Group B","baseline","step",0.991138236254,1908
+"Group B","post","subject",0,3431
+"Group B","post","unit",0.00763864599863,3431
+"Group B","post","track",0.0155334652404,3431
+"Group B","post","step",0.976827888761,3431

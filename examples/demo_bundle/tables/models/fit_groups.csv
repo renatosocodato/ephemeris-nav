@@ -1,0 +1,319 @@
+group,epoch,reference,metric,value,ci90_low,ci90_high,unit,n,n_of,data_kind,causal_use
+Group A,baseline,,n4.speed_state_hmm.states,3,,,count,1887,steps,in_silico,conditional on a Gaussian hidden Markov model of the square root of speed
+Group A,baseline,,n4.speed_state_hmm.mean_speed_slow,2.88190071362e-241,,,um/min,1887,steps,in_silico,conditional on a Gaussian hidden Markov model of the square root of speed
+Group A,baseline,,n4.speed_state_hmm.occupancy_slow,0.0995192773511,,,1,1887,steps,in_silico,conditional on a Gaussian hidden Markov model of the square root of speed
+Group A,baseline,,n4.speed_state_hmm.dwell_slow,1.13739342881,,,min,1887,steps,in_silico,conditional on a Gaussian hidden Markov model of the square root of speed
+Group A,baseline,,n4.speed_state_hmm.mean_speed_fast,0.838446518625,,,um/min,1887,steps,in_silico,conditional on a Gaussian hidden Markov model of the square root of speed
+Group A,baseline,,n4.speed_state_hmm.occupancy_fast,0.900480722649,,,1,1887,steps,in_silico,conditional on a Gaussian hidden Markov model of the square root of speed
+Group A,baseline,,n4.speed_state_hmm.dwell_fast,10.2537687308,,,min,1887,steps,in_silico,conditional on a Gaussian hidden Markov model of the square root of speed
+Group A,baseline,,n5.motion_model_class.share_brownian,0.25,0.138888888889,0.361111111111,1,36,tracks,in_silico,conditional on the five candidate walks
+Group A,baseline,,n5.motion_model_class.share_directed,0,0,0,1,36,tracks,in_silico,conditional on the five candidate walks
+Group A,baseline,,n5.motion_model_class.share_confined,0,0,0,1,36,tracks,in_silico,conditional on the five candidate walks
+Group A,baseline,,n5.motion_model_class.share_fractional,0,0,0,1,36,tracks,in_silico,conditional on the five candidate walks
+Group A,baseline,,n5.motion_model_class.share_run_and_pause,0.75,0.638888888889,0.861111111111,1,36,tracks,in_silico,conditional on the five candidate walks
+Group A,post,,n4.speed_state_hmm.states,3,,,count,3649,steps,in_silico,conditional on a Gaussian hidden Markov model of the square root of speed
+Group A,post,,n4.speed_state_hmm.mean_speed_slow,0.62826665869,,,um/min,3649,steps,in_silico,conditional on a Gaussian hidden Markov model of the square root of speed
+Group A,post,,n4.speed_state_hmm.occupancy_slow,0.355398118101,,,1,3649,steps,in_silico,conditional on a Gaussian hidden Markov model of the square root of speed
+Group A,post,,n4.speed_state_hmm.dwell_slow,1.60018017096,,,min,3649,steps,in_silico,conditional on a Gaussian hidden Markov model of the square root of speed
+Group A,post,,n4.speed_state_hmm.mean_speed_fast,0.994024091171,,,um/min,3649,steps,in_silico,conditional on a Gaussian hidden Markov model of the square root of speed
+Group A,post,,n4.speed_state_hmm.occupancy_fast,0.644601881899,,,1,3649,steps,in_silico,conditional on a Gaussian hidden Markov model of the square root of speed
+Group A,post,,n4.speed_state_hmm.dwell_fast,2.81604335669,,,min,3649,steps,in_silico,conditional on a Gaussian hidden Markov model of the square root of speed
+Group A,post,,n5.motion_model_class.share_brownian,0.171428571429,0.0571428571429,0.285714285714,1,35,tracks,in_silico,conditional on the five candidate walks
+Group A,post,,n5.motion_model_class.share_directed,0.0285714285714,0,0.0857142857143,1,35,tracks,in_silico,conditional on the five candidate walks
+Group A,post,,n5.motion_model_class.share_confined,0.0285714285714,0,0.0857142857143,1,35,tracks,in_silico,conditional on the five candidate walks
+Group A,post,,n5.motion_model_class.share_fractional,0,0,0,1,35,tracks,in_silico,conditional on the five candidate walks
+Group A,post,,n5.motion_model_class.share_run_and_pause,0.771428571429,0.657142857143,0.885714285714,1,35,tracks,in_silico,conditional on the five candidate walks
+Group B,baseline,,n4.speed_state_hmm.states,3,,,count,1905,steps,in_silico,conditional on a Gaussian hidden Markov model of the square root of speed
+Group B,baseline,,n4.speed_state_hmm.mean_speed_slow,3.3854002916e-217,,,um/min,1905,steps,in_silico,conditional on a Gaussian hidden Markov model of the square root of speed
+Group B,baseline,,n4.speed_state_hmm.occupancy_slow,0.110682892077,,,1,1905,steps,in_silico,conditional on a Gaussian hidden Markov model of the square root of speed
+Group B,baseline,,n4.speed_state_hmm.dwell_slow,1.12489659633,,,min,1905,steps,in_silico,conditional on a Gaussian hidden Markov model of the square root of speed
+Group B,baseline,,n4.speed_state_hmm.mean_speed_fast,0.90860217935,,,um/min,1905,steps,in_silico,conditional on a Gaussian hidden Markov model of the square root of speed
+Group B,baseline,,n4.speed_state_hmm.occupancy_fast,0.889317107923,,,1,1905,steps,in_silico,conditional on a Gaussian hidden Markov model of the square root of speed
+Group B,baseline,,n4.speed_state_hmm.dwell_fast,8.94099667396,,,min,1905,steps,in_silico,conditional on a Gaussian hidden Markov model of the square root of speed
+Group B,baseline,,n5.motion_model_class.share_brownian,0.142857142857,0.0571428571429,0.257142857143,1,35,tracks,in_silico,conditional on the five candidate walks
+Group B,baseline,,n5.motion_model_class.share_directed,0,0,0,1,35,tracks,in_silico,conditional on the five candidate walks
+Group B,baseline,,n5.motion_model_class.share_confined,0,0,0,1,35,tracks,in_silico,conditional on the five candidate walks
+Group B,baseline,,n5.motion_model_class.share_fractional,0,0,0,1,35,tracks,in_silico,conditional on the five candidate walks
+Group B,baseline,,n5.motion_model_class.share_run_and_pause,0.857142857143,0.771428571429,0.942857142857,1,35,tracks,in_silico,conditional on the five candidate walks
+Group B,post,,n4.speed_state_hmm.states,3,,,count,3428,steps,in_silico,conditional on a Gaussian hidden Markov model of the square root of speed
+Group B,post,,n4.speed_state_hmm.mean_speed_slow,0.0737169108474,,,um/min,3428,steps,in_silico,conditional on a Gaussian hidden Markov model of the square root of speed
+Group B,post,,n4.speed_state_hmm.occupancy_slow,0.147461775636,,,1,3428,steps,in_silico,conditional on a Gaussian hidden Markov model of the square root of speed
+Group B,post,,n4.speed_state_hmm.dwell_slow,1.18019630809,,,min,3428,steps,in_silico,conditional on a Gaussian hidden Markov model of the square root of speed
+Group B,post,,n4.speed_state_hmm.mean_speed_fast,0.997112082445,,,um/min,3428,steps,in_silico,conditional on a Gaussian hidden Markov model of the square root of speed
+Group B,post,,n4.speed_state_hmm.occupancy_fast,0.852538224364,,,1,3428,steps,in_silico,conditional on a Gaussian hidden Markov model of the square root of speed
+Group B,post,,n4.speed_state_hmm.dwell_fast,6.41337644772,,,min,3428,steps,in_silico,conditional on a Gaussian hidden Markov model of the square root of speed
+Group B,post,,n5.motion_model_class.share_brownian,0.0285714285714,0,0.0857142857143,1,35,tracks,in_silico,conditional on the five candidate walks
+Group B,post,,n5.motion_model_class.share_directed,0.0285714285714,0,0.0857142857143,1,35,tracks,in_silico,conditional on the five candidate walks
+Group B,post,,n5.motion_model_class.share_confined,0.0285714285714,0,0.0857142857143,1,35,tracks,in_silico,conditional on the five candidate walks
+Group B,post,,n5.motion_model_class.share_fractional,0,0,0,1,35,tracks,in_silico,conditional on the five candidate walks
+Group B,post,,n5.motion_model_class.share_run_and_pause,0.914285714286,0.828571428571,0.971428571429,1,35,tracks,in_silico,conditional on the five candidate walks
+Group A,baseline,soma,n7.force_law.weight: none,0.00578894286344,,,1,1831,steps,in_silico,conditional on the library of terms
+Group A,baseline,soma,n7.force_law.weight: constant,0.000139788985608,,,1,1831,steps,in_silico,conditional on the library of terms
+Group A,baseline,soma,n7.force_law.coefficient: constant in constant,0.00452334250582,,,um/min,1831,steps,in_silico,conditional on the library of terms
+Group A,baseline,soma,n7.force_law.weight: constant + inverse,0.156995793044,,,1,1831,steps,in_silico,conditional on the library of terms
+Group A,baseline,soma,n7.force_law.coefficient: constant in constant + inverse,-0.299000376048,,,um/min,1831,steps,in_silico,conditional on the library of terms
+Group A,baseline,soma,n7.force_law.coefficient: inverse in constant + inverse,5.51913377774,,,um^2/min,1831,steps,in_silico,conditional on the library of terms
+Group A,baseline,soma,n7.force_law.weight: constant + linear,0.0723507550642,,,1,1831,steps,in_silico,conditional on the library of terms
+Group A,baseline,soma,n7.force_law.coefficient: constant in constant + linear,0.31481505851,,,um/min,1831,steps,in_silico,conditional on the library of terms
+Group A,baseline,soma,n7.force_law.coefficient: linear in constant + linear,-0.0159449848821,,,1/min,1831,steps,in_silico,conditional on the library of terms
+Group A,baseline,soma,n7.force_law.weight: constant + exp20,0.114331342294,,,1,1831,steps,in_silico,conditional on the library of terms
+Group A,baseline,soma,n7.force_law.coefficient: constant in constant + exp20,-0.331476230834,,,um/min,1831,steps,in_silico,conditional on the library of terms
+Group A,baseline,soma,n7.force_law.coefficient: exp20 in constant + exp20,0.862888655342,,,um/min,1831,steps,in_silico,conditional on the library of terms
+Group A,baseline,soma,n7.force_law.weight: constant + exp50,0.0889580165892,,,1,1831,steps,in_silico,conditional on the library of terms
+Group A,baseline,soma,n7.force_law.coefficient: constant in constant + exp50,-0.810875821283,,,um/min,1831,steps,in_silico,conditional on the library of terms
+Group A,baseline,soma,n7.force_law.coefficient: exp50 in constant + exp50,1.19754885448,,,um/min,1831,steps,in_silico,conditional on the library of terms
+Group A,baseline,soma,n7.force_law.weight: inverse,0.000388617952237,,,1,1831,steps,in_silico,conditional on the library of terms
+Group A,baseline,soma,n7.force_law.coefficient: inverse in inverse,0.450733123304,,,um^2/min,1831,steps,in_silico,conditional on the library of terms
+Group A,baseline,soma,n7.force_law.weight: inverse + linear,0.135689859068,,,1,1831,steps,in_silico,conditional on the library of terms
+Group A,baseline,soma,n7.force_law.coefficient: inverse in inverse + linear,2.89492775213,,,um^2/min,1831,steps,in_silico,conditional on the library of terms
+Group A,baseline,soma,n7.force_law.coefficient: linear in inverse + linear,-0.00792972807521,,,1/min,1831,steps,in_silico,conditional on the library of terms
+Group A,baseline,soma,n7.force_law.weight: inverse + exp20,0.000439844390116,,,1,1831,steps,in_silico,conditional on the library of terms
+Group A,baseline,soma,n7.force_law.coefficient: inverse in inverse + exp20,17.9155862711,,,um^2/min,1831,steps,in_silico,conditional on the library of terms
+Group A,baseline,soma,n7.force_law.coefficient: exp20 in inverse + exp20,-2.4872126064,,,um/min,1831,steps,in_silico,conditional on the library of terms
+Group A,baseline,soma,n7.force_law.weight: inverse + exp50,0.126572746236,,,1,1831,steps,in_silico,conditional on the library of terms
+Group A,baseline,soma,n7.force_law.coefficient: inverse in inverse + exp50,8.30613210811,,,um^2/min,1831,steps,in_silico,conditional on the library of terms
+Group A,baseline,soma,n7.force_law.coefficient: exp50 in inverse + exp50,-0.663626860159,,,um/min,1831,steps,in_silico,conditional on the library of terms
+Group A,baseline,soma,n7.force_law.weight: linear,0.000194309301467,,,1,1831,steps,in_silico,conditional on the library of terms
+Group A,baseline,soma,n7.force_law.coefficient: linear in linear,-0.000749108632605,,,1/min,1831,steps,in_silico,conditional on the library of terms
+Group A,baseline,soma,n7.force_law.weight: linear + exp20,0.0947666539108,,,1,1831,steps,in_silico,conditional on the library of terms
+Group A,baseline,soma,n7.force_law.coefficient: linear in linear + exp20,-0.00820908159492,,,1/min,1831,steps,in_silico,conditional on the library of terms
+Group A,baseline,soma,n7.force_law.coefficient: exp20 in linear + exp20,0.422439335076,,,um/min,1831,steps,in_silico,conditional on the library of terms
+Group A,baseline,soma,n7.force_law.weight: linear + exp50,0.0771244909727,,,1,1831,steps,in_silico,conditional on the library of terms
+Group A,baseline,soma,n7.force_law.coefficient: linear in linear + exp50,-0.0114913519212,,,1/min,1831,steps,in_silico,conditional on the library of terms
+Group A,baseline,soma,n7.force_law.coefficient: exp50 in linear + exp50,0.335159933198,,,um/min,1831,steps,in_silico,conditional on the library of terms
+Group A,baseline,soma,n7.force_law.weight: exp20,0.000320573816708,,,1,1831,steps,in_silico,conditional on the library of terms
+Group A,baseline,soma,n7.force_law.coefficient: exp20 in exp20,0.0579731679522,,,um/min,1831,steps,in_silico,conditional on the library of terms
+Group A,baseline,soma,n7.force_law.weight: exp20 + exp50,0.125766268158,,,1,1831,steps,in_silico,conditional on the library of terms
+Group A,baseline,soma,n7.force_law.coefficient: exp20 in exp20 + exp50,1.44896024241,,,um/min,1831,steps,in_silico,conditional on the library of terms
+Group A,baseline,soma,n7.force_law.coefficient: exp50 in exp20 + exp50,-0.822080414664,,,um/min,1831,steps,in_silico,conditional on the library of terms
+Group A,baseline,soma,n7.force_law.weight: exp50,0.00017199735327,,,1,1831,steps,in_silico,conditional on the library of terms
+Group A,baseline,soma,n7.force_law.coefficient: exp50 in exp50,0.0179040152022,,,um/min,1831,steps,in_silico,conditional on the library of terms
+Group A,post,lesion,n7.force_law.weight: none,2.50458383864e-33,,,1,3548,steps,in_silico,conditional on the library of terms
+Group A,post,lesion,n7.force_law.weight: constant,1.58634906623e-10,,,1,3548,steps,in_silico,conditional on the library of terms
+Group A,post,lesion,n7.force_law.coefficient: constant in constant,-0.131516975749,,,um/min,3548,steps,in_silico,conditional on the library of terms
+Group A,post,lesion,n7.force_law.weight: constant + inverse,2.14987539956e-10,,,1,3548,steps,in_silico,conditional on the library of terms
+Group A,post,lesion,n7.force_law.coefficient: constant in constant + inverse,-0.0701434030723,,,um/min,3548,steps,in_silico,conditional on the library of terms
+Group A,post,lesion,n7.force_law.coefficient: inverse in constant + inverse,-3.5632166083,,,um^2/min,3548,steps,in_silico,conditional on the library of terms
+Group A,post,lesion,n7.force_law.weight: constant + linear,0.000119547368453,,,1,3548,steps,in_silico,conditional on the library of terms
+Group A,post,lesion,n7.force_law.coefficient: constant in constant + linear,-0.31507172447,,,um/min,3548,steps,in_silico,conditional on the library of terms
+Group A,post,lesion,n7.force_law.coefficient: linear in constant + linear,0.00252202744961,,,1/min,3548,steps,in_silico,conditional on the library of terms
+Group A,post,lesion,n7.force_law.weight: constant + exp20,8.0662864517e-11,,,1,3548,steps,in_silico,conditional on the library of terms
+Group A,post,lesion,n7.force_law.coefficient: constant in constant + exp20,-0.108178964048,,,um/min,3548,steps,in_silico,conditional on the library of terms
+Group A,post,lesion,n7.force_law.coefficient: exp20 in constant + exp20,-0.352338152217,,,um/min,3548,steps,in_silico,conditional on the library of terms
+Group A,post,lesion,n7.force_law.weight: constant + exp50,3.37276381503e-07,,,1,3548,steps,in_silico,conditional on the library of terms
+Group A,post,lesion,n7.force_law.coefficient: constant in constant + exp50,-0.0290113035574,,,um/min,3548,steps,in_silico,conditional on the library of terms
+Group A,post,lesion,n7.force_law.coefficient: exp50 in constant + exp50,-0.372893942273,,,um/min,3548,steps,in_silico,conditional on the library of terms
+Group A,post,lesion,n7.force_law.weight: inverse,1.83020187017e-10,,,1,3548,steps,in_silico,conditional on the library of terms
+Group A,post,lesion,n7.force_law.coefficient: inverse in inverse,-6.57928661181,,,um^2/min,3548,steps,in_silico,conditional on the library of terms
+Group A,post,lesion,n7.force_law.weight: inverse + linear,6.46954193866e-12,,,1,3548,steps,in_silico,conditional on the library of terms
+Group A,post,lesion,n7.force_law.coefficient: inverse in inverse + linear,-5.95926123474,,,um^2/min,3548,steps,in_silico,conditional on the library of terms
+Group A,post,lesion,n7.force_law.coefficient: linear in inverse + linear,-0.000248367097034,,,1/min,3548,steps,in_silico,conditional on the library of terms
+Group A,post,lesion,n7.force_law.weight: inverse + exp20,1.58177540903e-09,,,1,3548,steps,in_silico,conditional on the library of terms
+Group A,post,lesion,n7.force_law.coefficient: inverse in inverse + exp20,-11.5324652506,,,um^2/min,3548,steps,in_silico,conditional on the library of terms
+Group A,post,lesion,n7.force_law.coefficient: exp20 in inverse + exp20,0.962050872798,,,um/min,3548,steps,in_silico,conditional on the library of terms
+Group A,post,lesion,n7.force_law.weight: inverse + exp50,0.996834113262,,,1,3548,steps,in_silico,conditional on the library of terms
+Group A,post,lesion,n7.force_law.coefficient: inverse in inverse + exp50,22.6559331102,,,um^2/min,3548,steps,in_silico,conditional on the library of terms
+Group A,post,lesion,n7.force_law.coefficient: exp50 in inverse + exp50,-1.86323876207,,,um/min,3548,steps,in_silico,conditional on the library of terms
+Group A,post,lesion,n7.force_law.weight: linear,3.20458152844e-22,,,1,3548,steps,in_silico,conditional on the library of terms
+Group A,post,lesion,n7.force_law.coefficient: linear in linear,-0.00122112477575,,,1/min,3548,steps,in_silico,conditional on the library of terms
+Group A,post,lesion,n7.force_law.weight: linear + exp20,3.00753099279e-15,,,1,3548,steps,in_silico,conditional on the library of terms
+Group A,post,lesion,n7.force_law.coefficient: linear in linear + exp20,-0.000905844028697,,,1/min,3548,steps,in_silico,conditional on the library of terms
+Group A,post,lesion,n7.force_law.coefficient: exp20 in linear + exp20,-0.729326984089,,,um/min,3548,steps,in_silico,conditional on the library of terms
+Group A,post,lesion,n7.force_law.weight: linear + exp50,1.97844038124e-07,,,1,3548,steps,in_silico,conditional on the library of terms
+Group A,post,lesion,n7.force_law.coefficient: linear in linear + exp50,-0.000118107544941,,,1/min,3548,steps,in_silico,conditional on the library of terms
+Group A,post,lesion,n7.force_law.coefficient: exp50 in linear + exp50,-0.43369574767,,,um/min,3548,steps,in_silico,conditional on the library of terms
+Group A,post,lesion,n7.force_law.weight: exp20,5.07858902835e-20,,,1,3548,steps,in_silico,conditional on the library of terms
+Group A,post,lesion,n7.force_law.coefficient: exp20 in exp20,-0.919057633846,,,um/min,3548,steps,in_silico,conditional on the library of terms
+Group A,post,lesion,n7.force_law.weight: exp20 + exp50,0.00303589556721,,,1,3548,steps,in_silico,conditional on the library of terms
+Group A,post,lesion,n7.force_law.coefficient: exp20 in exp20 + exp50,1.05925683845,,,um/min,3548,steps,in_silico,conditional on the library of terms
+Group A,post,lesion,n7.force_law.coefficient: exp50 in exp20 + exp50,-0.786019901242,,,um/min,3548,steps,in_silico,conditional on the library of terms
+Group A,post,lesion,n7.force_law.weight: exp50,9.90645595849e-06,,,1,3548,steps,in_silico,conditional on the library of terms
+Group A,post,lesion,n7.force_law.coefficient: exp50 in exp50,-0.451933822412,,,um/min,3548,steps,in_silico,conditional on the library of terms
+Group A,post,lesion,n11.decision_drift_rate,0.109333655192,0.0843886810388,0.179101724717,1/min,31,tracks,in_silico,conditional on a drift-diffusion to one bound with unit noise per square root of time
+Group A,post,lesion,n11.decision_bound,3.64680643448,2.74470008072,6.31590328485,1,31,tracks,in_silico,conditional on a drift-diffusion to one bound with unit noise per square root of time
+Group A,post,lesion,n11.non_decision_time,0,0,0,min,31,tracks,in_silico,conditional on a drift-diffusion to one bound with unit noise per square root of time
+Group A,post,soma,n7.force_law.weight: none,4.33949488861e-12,,,1,3548,steps,in_silico,conditional on the library of terms
+Group A,post,soma,n7.force_law.weight: constant,0.00778209350519,,,1,3548,steps,in_silico,conditional on the library of terms
+Group A,post,soma,n7.force_law.coefficient: constant in constant,0.0919668665086,,,um/min,3548,steps,in_silico,conditional on the library of terms
+Group A,post,soma,n7.force_law.weight: constant + inverse,0.00249822723399,,,1,3548,steps,in_silico,conditional on the library of terms
+Group A,post,soma,n7.force_law.coefficient: constant in constant + inverse,0.175192080923,,,um/min,3548,steps,in_silico,conditional on the library of terms
+Group A,post,soma,n7.force_law.coefficient: inverse in constant + inverse,-1.87919918668,,,um^2/min,3548,steps,in_silico,conditional on the library of terms
+Group A,post,soma,n7.force_law.weight: constant + linear,0.0110646170998,,,1,3548,steps,in_silico,conditional on the library of terms
+Group A,post,soma,n7.force_law.coefficient: constant in constant + linear,-0.00613117618268,,,um/min,3548,steps,in_silico,conditional on the library of terms
+Group A,post,soma,n7.force_law.coefficient: linear in constant + linear,0.00375587435572,,,1/min,3548,steps,in_silico,conditional on the library of terms
+Group A,post,soma,n7.force_law.weight: constant + exp20,0.0104759117792,,,1,3548,steps,in_silico,conditional on the library of terms
+Group A,post,soma,n7.force_law.coefficient: constant in constant + exp20,0.180709555909,,,um/min,3548,steps,in_silico,conditional on the library of terms
+Group A,post,soma,n7.force_law.coefficient: exp20 in constant + exp20,-0.29233484467,,,um/min,3548,steps,in_silico,conditional on the library of terms
+Group A,post,soma,n7.force_law.weight: constant + exp50,0.0135608558244,,,1,3548,steps,in_silico,conditional on the library of terms
+Group A,post,soma,n7.force_law.coefficient: constant in constant + exp50,0.298390509336,,,um/min,3548,steps,in_silico,conditional on the library of terms
+Group A,post,soma,n7.force_law.coefficient: exp50 in constant + exp50,-0.341227906015,,,um/min,3548,steps,in_silico,conditional on the library of terms
+Group A,post,soma,n7.force_law.weight: inverse,1.60899498555e-06,,,1,3548,steps,in_silico,conditional on the library of terms
+Group A,post,soma,n7.force_law.coefficient: inverse in inverse,1.58846749275,,,um^2/min,3548,steps,in_silico,conditional on the library of terms
+Group A,post,soma,n7.force_law.weight: inverse + linear,0.0108992993473,,,1,3548,steps,in_silico,conditional on the library of terms
+Group A,post,soma,n7.force_law.coefficient: inverse in inverse + linear,0.00207167031686,,,um^2/min,3548,steps,in_silico,conditional on the library of terms
+Group A,post,soma,n7.force_law.coefficient: linear in inverse + linear,0.00354952950273,,,1/min,3548,steps,in_silico,conditional on the library of terms
+Group A,post,soma,n7.force_law.weight: inverse + exp20,0.267294951485,,,1,3548,steps,in_silico,conditional on the library of terms
+Group A,post,soma,n7.force_law.coefficient: inverse in inverse + exp20,22.3729014425,,,um^2/min,3548,steps,in_silico,conditional on the library of terms
+Group A,post,soma,n7.force_law.coefficient: exp20 in inverse + exp20,-2.98474511236,,,um/min,3548,steps,in_silico,conditional on the library of terms
+Group A,post,soma,n7.force_law.weight: inverse + exp50,4.59155832866e-05,,,1,3548,steps,in_silico,conditional on the library of terms
+Group A,post,soma,n7.force_law.coefficient: inverse in inverse + exp50,-3.96214473261,,,um^2/min,3548,steps,in_silico,conditional on the library of terms
+Group A,post,soma,n7.force_law.coefficient: exp50 in inverse + exp50,0.433973275075,,,um/min,3548,steps,in_silico,conditional on the library of terms
+Group A,post,soma,n7.force_law.weight: linear,0.649209596852,,,1,3548,steps,in_silico,conditional on the library of terms
+Group A,post,soma,n7.force_law.coefficient: linear in linear,0.00355216485601,,,1/min,3548,steps,in_silico,conditional on the library of terms
+Group A,post,soma,n7.force_law.weight: linear + exp20,0.0111515904023,,,1,3548,steps,in_silico,conditional on the library of terms
+Group A,post,soma,n7.force_law.coefficient: linear in linear + exp20,0.00365308010626,,,1/min,3548,steps,in_silico,conditional on the library of terms
+Group A,post,soma,n7.force_law.coefficient: exp20 in linear + exp20,-0.0119419222296,,,um/min,3548,steps,in_silico,conditional on the library of terms
+Group A,post,soma,n7.force_law.weight: linear + exp50,0.0111261241839,,,1,3548,steps,in_silico,conditional on the library of terms
+Group A,post,soma,n7.force_law.coefficient: linear in linear + exp50,0.00370086533924,,,1/min,3548,steps,in_silico,conditional on the library of terms
+Group A,post,soma,n7.force_law.coefficient: exp50 in linear + exp50,-0.00798625161613,,,um/min,3548,steps,in_silico,conditional on the library of terms
+Group A,post,soma,n7.force_law.weight: exp20,1.40093809273e-07,,,1,3548,steps,in_silico,conditional on the library of terms
+Group A,post,soma,n7.force_law.coefficient: exp20 in exp20,0.210499232114,,,um/min,3548,steps,in_silico,conditional on the library of terms
+Group A,post,soma,n7.force_law.weight: exp20 + exp50,0.0048189064824,,,1,3548,steps,in_silico,conditional on the library of terms
+Group A,post,soma,n7.force_law.coefficient: exp20 in exp20 + exp50,-0.723775637719,,,um/min,3548,steps,in_silico,conditional on the library of terms
+Group A,post,soma,n7.force_law.coefficient: exp50 in exp20 + exp50,0.513689660562,,,um/min,3548,steps,in_silico,conditional on the library of terms
+Group A,post,soma,n7.force_law.weight: exp50,7.01611278689e-05,,,1,3548,steps,in_silico,conditional on the library of terms
+Group A,post,soma,n7.force_law.coefficient: exp50 in exp50,0.134894248575,,,um/min,3548,steps,in_silico,conditional on the library of terms
+Group B,baseline,soma,n7.force_law.weight: none,0.824618076748,,,1,1851,steps,in_silico,conditional on the library of terms
+Group B,baseline,soma,n7.force_law.weight: constant,0.0201867125327,,,1,1851,steps,in_silico,conditional on the library of terms
+Group B,baseline,soma,n7.force_law.coefficient: constant in constant,0.00573422524158,,,um/min,1851,steps,in_silico,conditional on the library of terms
+Group B,baseline,soma,n7.force_law.weight: constant + inverse,0.00503134266621,,,1,1851,steps,in_silico,conditional on the library of terms
+Group B,baseline,soma,n7.force_law.coefficient: constant in constant + inverse,-0.136011969549,,,um/min,1851,steps,in_silico,conditional on the library of terms
+Group B,baseline,soma,n7.force_law.coefficient: inverse in constant + inverse,2.95857072454,,,um^2/min,1851,steps,in_silico,conditional on the library of terms
+Group B,baseline,soma,n7.force_law.weight: constant + linear,0.00716871257285,,,1,1851,steps,in_silico,conditional on the library of terms
+Group B,baseline,soma,n7.force_law.coefficient: constant in constant + linear,0.181533656168,,,um/min,1851,steps,in_silico,conditional on the library of terms
+Group B,baseline,soma,n7.force_law.coefficient: linear in constant + linear,-0.00790240640092,,,1/min,1851,steps,in_silico,conditional on the library of terms
+Group B,baseline,soma,n7.force_law.weight: constant + exp20,0.00638927190476,,,1,1851,steps,in_silico,conditional on the library of terms
+Group B,baseline,soma,n7.force_law.coefficient: constant in constant + exp20,-0.147059367134,,,um/min,1851,steps,in_silico,conditional on the library of terms
+Group B,baseline,soma,n7.force_law.coefficient: exp20 in constant + exp20,0.448868461691,,,um/min,1851,steps,in_silico,conditional on the library of terms
+Group B,baseline,soma,n7.force_law.weight: constant + exp50,0.00690491894452,,,1,1851,steps,in_silico,conditional on the library of terms
+Group B,baseline,soma,n7.force_law.coefficient: constant in constant + exp50,-0.384728507136,,,um/min,1851,steps,in_silico,conditional on the library of terms
+Group B,baseline,soma,n7.force_law.coefficient: exp50 in constant + exp50,0.605900140494,,,um/min,1851,steps,in_silico,conditional on the library of terms
+Group B,baseline,soma,n7.force_law.weight: inverse,0.0283524588174,,,1,1851,steps,in_silico,conditional on the library of terms
+Group B,baseline,soma,n7.force_law.coefficient: inverse in inverse,0.317230896613,,,um^2/min,1851,steps,in_silico,conditional on the library of terms
+Group B,baseline,soma,n7.force_law.weight: inverse + linear,0.00621892100777,,,1,1851,steps,in_silico,conditional on the library of terms
+Group B,baseline,soma,n7.force_law.coefficient: inverse in inverse + linear,1.72873573473,,,um^2/min,1851,steps,in_silico,conditional on the library of terms
+Group B,baseline,soma,n7.force_law.coefficient: linear in inverse + linear,-0.00348228790235,,,1/min,1851,steps,in_silico,conditional on the library of terms
+Group B,baseline,soma,n7.force_law.weight: inverse + exp20,0.000696691749268,,,1,1851,steps,in_silico,conditional on the library of terms
+Group B,baseline,soma,n7.force_law.coefficient: inverse in inverse + exp20,-2.41913367944,,,um^2/min,1851,steps,in_silico,conditional on the library of terms
+Group B,baseline,soma,n7.force_law.coefficient: exp20 in inverse + exp20,0.386216715622,,,um/min,1851,steps,in_silico,conditional on the library of terms
+Group B,baseline,soma,n7.force_law.weight: inverse + exp50,0.00372541192918,,,1,1851,steps,in_silico,conditional on the library of terms
+Group B,baseline,soma,n7.force_law.coefficient: inverse in inverse + exp50,4.27864930771,,,um^2/min,1851,steps,in_silico,conditional on the library of terms
+Group B,baseline,soma,n7.force_law.coefficient: exp50 in inverse + exp50,-0.30790696078,,,um/min,1851,steps,in_silico,conditional on the library of terms
+Group B,baseline,soma,n7.force_law.weight: linear,0.0196509193786,,,1,1851,steps,in_silico,conditional on the library of terms
+Group B,baseline,soma,n7.force_law.coefficient: linear in linear,-0.000173999930963,,,1/min,1851,steps,in_silico,conditional on the library of terms
+Group B,baseline,soma,n7.force_law.weight: linear + exp20,0.0068177361992,,,1,1851,steps,in_silico,conditional on the library of terms
+Group B,baseline,soma,n7.force_law.coefficient: linear in linear + exp20,-0.00355927261159,,,1/min,1851,steps,in_silico,conditional on the library of terms
+Group B,baseline,soma,n7.force_law.coefficient: exp20 in linear + exp20,0.249118793514,,,um/min,1851,steps,in_silico,conditional on the library of terms
+Group B,baseline,soma,n7.force_law.weight: linear + exp50,0.00709634154458,,,1,1851,steps,in_silico,conditional on the library of terms
+Group B,baseline,soma,n7.force_law.coefficient: linear in linear + exp50,-0.00537340197838,,,1/min,1851,steps,in_silico,conditional on the library of terms
+Group B,baseline,soma,n7.force_law.coefficient: exp50 in linear + exp50,0.194361877918,,,um/min,1851,steps,in_silico,conditional on the library of terms
+Group B,baseline,soma,n7.force_law.weight: exp20,0.0287013395259,,,1,1851,steps,in_silico,conditional on the library of terms
+Group B,baseline,soma,n7.force_law.coefficient: exp20 in exp20,0.0454251292029,,,um/min,1851,steps,in_silico,conditional on the library of terms
+Group B,baseline,soma,n7.force_law.weight: exp20 + exp50,0.00597275551265,,,1,1851,steps,in_silico,conditional on the library of terms
+Group B,baseline,soma,n7.force_law.coefficient: exp20 in exp20 + exp50,0.720291025379,,,um/min,1851,steps,in_silico,conditional on the library of terms
+Group B,baseline,soma,n7.force_law.coefficient: exp50 in exp20 + exp50,-0.371316479321,,,um/min,1851,steps,in_silico,conditional on the library of terms
+Group B,baseline,soma,n7.force_law.weight: exp50,0.0224683889661,,,1,1851,steps,in_silico,conditional on the library of terms
+Group B,baseline,soma,n7.force_law.coefficient: exp50 in exp50,0.0154924893432,,,um/min,1851,steps,in_silico,conditional on the library of terms
+Group B,post,lesion,n7.force_law.weight: none,2.85470493155e-11,,,1,3356,steps,in_silico,conditional on the library of terms
+Group B,post,lesion,n7.force_law.weight: constant,0.0225287627149,,,1,3356,steps,in_silico,conditional on the library of terms
+Group B,post,lesion,n7.force_law.coefficient: constant in constant,-0.0910986993433,,,um/min,3356,steps,in_silico,conditional on the library of terms
+Group B,post,lesion,n7.force_law.weight: constant + inverse,0.00113673498706,,,1,3356,steps,in_silico,conditional on the library of terms
+Group B,post,lesion,n7.force_law.coefficient: constant in constant + inverse,-0.0444123522293,,,um/min,3356,steps,in_silico,conditional on the library of terms
+Group B,post,lesion,n7.force_law.coefficient: inverse in constant + inverse,-3.537893308,,,um^2/min,3356,steps,in_silico,conditional on the library of terms
+Group B,post,lesion,n7.force_law.weight: constant + linear,0.154712760268,,,1,3356,steps,in_silico,conditional on the library of terms
+Group B,post,lesion,n7.force_law.coefficient: constant in constant + linear,-0.249974435689,,,um/min,3356,steps,in_silico,conditional on the library of terms
+Group B,post,lesion,n7.force_law.coefficient: linear in constant + linear,0.00188169567541,,,1/min,3356,steps,in_silico,conditional on the library of terms
+Group B,post,lesion,n7.force_law.weight: constant + exp20,0.000449831028348,,,1,3356,steps,in_silico,conditional on the library of terms
+Group B,post,lesion,n7.force_law.coefficient: constant in constant + exp20,-0.0865223491134,,,um/min,3356,steps,in_silico,conditional on the library of terms
+Group B,post,lesion,n7.force_law.coefficient: exp20 in constant + exp20,-0.150408915978,,,um/min,3356,steps,in_silico,conditional on the library of terms
+Group B,post,lesion,n7.force_law.weight: constant + exp50,0.0043213627488,,,1,3356,steps,in_silico,conditional on the library of terms
+Group B,post,lesion,n7.force_law.coefficient: constant in constant + exp50,-0.0360124025371,,,um/min,3356,steps,in_silico,conditional on the library of terms
+Group B,post,lesion,n7.force_law.coefficient: exp50 in constant + exp50,-0.265435139438,,,um/min,3356,steps,in_silico,conditional on the library of terms
+Group B,post,lesion,n7.force_law.weight: inverse,0.0286238642348,,,1,3356,steps,in_silico,conditional on the library of terms
+Group B,post,lesion,n7.force_law.coefficient: inverse in inverse,-6.4265015213,,,um^2/min,3356,steps,in_silico,conditional on the library of terms
+Group B,post,lesion,n7.force_law.weight: inverse + linear,0.000515712171457,,,1,3356,steps,in_silico,conditional on the library of terms
+Group B,post,lesion,n7.force_law.coefficient: inverse in inverse + linear,-6.0713377892,,,um^2/min,3356,steps,in_silico,conditional on the library of terms
+Group B,post,lesion,n7.force_law.coefficient: linear in inverse + linear,-7.20591122803e-05,,,1/min,3356,steps,in_silico,conditional on the library of terms
+Group B,post,lesion,n7.force_law.weight: inverse + exp20,0.0123300401998,,,1,3356,steps,in_silico,conditional on the library of terms
+Group B,post,lesion,n7.force_law.coefficient: inverse in inverse + exp20,-9.68439745366,,,um^2/min,3356,steps,in_silico,conditional on the library of terms
+Group B,post,lesion,n7.force_law.coefficient: exp20 in inverse + exp20,1.02347718271,,,um/min,3356,steps,in_silico,conditional on the library of terms
+Group B,post,lesion,n7.force_law.weight: inverse + exp50,0.00398733384424,,,1,3356,steps,in_silico,conditional on the library of terms
+Group B,post,lesion,n7.force_law.coefficient: inverse in inverse + exp50,9.49173700034,,,um^2/min,3356,steps,in_silico,conditional on the library of terms
+Group B,post,lesion,n7.force_law.coefficient: exp50 in inverse + exp50,-0.977541010147,,,um/min,3356,steps,in_silico,conditional on the library of terms
+Group B,post,lesion,n7.force_law.weight: linear,1.00946451605e-05,,,1,3356,steps,in_silico,conditional on the library of terms
+Group B,post,lesion,n7.force_law.coefficient: linear in linear,-0.000861035109902,,,1/min,3356,steps,in_silico,conditional on the library of terms
+Group B,post,lesion,n7.force_law.weight: linear + exp20,3.27190028185e-06,,,1,3356,steps,in_silico,conditional on the library of terms
+Group B,post,lesion,n7.force_law.coefficient: linear in linear + exp20,-0.00072805993819,,,1/min,3356,steps,in_silico,conditional on the library of terms
+Group B,post,lesion,n7.force_law.coefficient: exp20 in linear + exp20,-0.60357362269,,,um/min,3356,steps,in_silico,conditional on the library of terms
+Group B,post,lesion,n7.force_law.weight: linear + exp50,0.00248074189844,,,1,3356,steps,in_silico,conditional on the library of terms
+Group B,post,lesion,n7.force_law.coefficient: linear in linear + exp50,-0.000156844436178,,,1/min,3356,steps,in_silico,conditional on the library of terms
+Group B,post,lesion,n7.force_law.coefficient: exp50 in linear + exp50,-0.359081649479,,,um/min,3356,steps,in_silico,conditional on the library of terms
+Group B,post,lesion,n7.force_law.weight: exp20,4.63904379846e-09,,,1,3356,steps,in_silico,conditional on the library of terms
+Group B,post,lesion,n7.force_law.coefficient: exp20 in exp20,-1.00362038038,,,um/min,3356,steps,in_silico,conditional on the library of terms
+Group B,post,lesion,n7.force_law.weight: exp20 + exp50,0.65788955875,,,1,3356,steps,in_silico,conditional on the library of terms
+Group B,post,lesion,n7.force_law.coefficient: exp20 in exp20 + exp50,1.48742268521,,,um/min,3356,steps,in_silico,conditional on the library of terms
+Group B,post,lesion,n7.force_law.coefficient: exp50 in exp20 + exp50,-0.701382668522,,,um/min,3356,steps,in_silico,conditional on the library of terms
+Group B,post,lesion,n7.force_law.weight: exp50,0.111009925941,,,1,3356,steps,in_silico,conditional on the library of terms
+Group B,post,lesion,n7.force_law.coefficient: exp50 in exp50,-0.402485711437,,,um/min,3356,steps,in_silico,conditional on the library of terms
+Group B,post,lesion,n11.decision_drift_rate,0.157310679547,0.107121599032,0.24556572886,1/min,26,tracks,in_silico,conditional on a drift-diffusion to one bound with unit noise per square root of time
+Group B,post,lesion,n11.decision_bound,4.19898506174,2.66084301645,5.88482973584,1,26,tracks,in_silico,conditional on a drift-diffusion to one bound with unit noise per square root of time
+Group B,post,lesion,n11.non_decision_time,0,0,7.38,min,26,tracks,in_silico,conditional on a drift-diffusion to one bound with unit noise per square root of time
+Group B,post,soma,n7.force_law.weight: none,0.000102148244134,,,1,3356,steps,in_silico,conditional on the library of terms
+Group B,post,soma,n7.force_law.weight: constant,0.0502207563699,,,1,3356,steps,in_silico,conditional on the library of terms
+Group B,post,soma,n7.force_law.coefficient: constant in constant,0.0598130797269,,,um/min,3356,steps,in_silico,conditional on the library of terms
+Group B,post,soma,n7.force_law.weight: constant + inverse,0.00956759414783,,,1,3356,steps,in_silico,conditional on the library of terms
+Group B,post,soma,n7.force_law.coefficient: constant in constant + inverse,-0.0366471538553,,,um/min,3356,steps,in_silico,conditional on the library of terms
+Group B,post,soma,n7.force_law.coefficient: inverse in constant + inverse,2.18123024728,,,um^2/min,3356,steps,in_silico,conditional on the library of terms
+Group B,post,soma,n7.force_law.weight: constant + linear,0.00507817922431,,,1,3356,steps,in_silico,conditional on the library of terms
+Group B,post,soma,n7.force_law.coefficient: constant in constant + linear,0.150437065805,,,um/min,3356,steps,in_silico,conditional on the library of terms
+Group B,post,soma,n7.force_law.coefficient: linear in constant + linear,-0.00369678015083,,,1/min,3356,steps,in_silico,conditional on the library of terms
+Group B,post,soma,n7.force_law.weight: constant + exp20,0.00657378294893,,,1,3356,steps,in_silico,conditional on the library of terms
+Group B,post,soma,n7.force_law.coefficient: constant in constant + exp20,-0.0220157895187,,,um/min,3356,steps,in_silico,conditional on the library of terms
+Group B,post,soma,n7.force_law.coefficient: exp20 in constant + exp20,0.264027663286,,,um/min,3356,steps,in_silico,conditional on the library of terms
+Group B,post,soma,n7.force_law.weight: constant + exp50,0.0056802671216,,,1,3356,steps,in_silico,conditional on the library of terms
+Group B,post,soma,n7.force_law.coefficient: constant in constant + exp50,-0.133930859031,,,um/min,3356,steps,in_silico,conditional on the library of terms
+Group B,post,soma,n7.force_law.coefficient: exp50 in constant + exp50,0.313547161672,,,um/min,3356,steps,in_silico,conditional on the library of terms
+Group B,post,soma,n7.force_law.weight: inverse,0.403175179957,,,1,3356,steps,in_silico,conditional on the library of terms
+Group B,post,soma,n7.force_law.coefficient: inverse in inverse,1.42073422782,,,um^2/min,3356,steps,in_silico,conditional on the library of terms
+Group B,post,soma,n7.force_law.weight: inverse + linear,0.00882345638377,,,1,3356,steps,in_silico,conditional on the library of terms
+Group B,post,soma,n7.force_law.coefficient: inverse in inverse + linear,1.74123727188,,,um^2/min,3356,steps,in_silico,conditional on the library of terms
+Group B,post,soma,n7.force_law.coefficient: linear in inverse + linear,-0.000683002451884,,,1/min,3356,steps,in_silico,conditional on the library of terms
+Group B,post,soma,n7.force_law.weight: inverse + exp20,0.00880310174928,,,1,3356,steps,in_silico,conditional on the library of terms
+Group B,post,soma,n7.force_law.coefficient: inverse in inverse + exp20,5.52601027611,,,um^2/min,3356,steps,in_silico,conditional on the library of terms
+Group B,post,soma,n7.force_law.coefficient: exp20 in inverse + exp20,-0.582322375326,,,um/min,3356,steps,in_silico,conditional on the library of terms
+Group B,post,soma,n7.force_law.weight: inverse + exp50,0.0107148959382,,,1,3356,steps,in_silico,conditional on the library of terms
+Group B,post,soma,n7.force_law.coefficient: inverse in inverse + exp50,2.99548560459,,,um^2/min,3356,steps,in_silico,conditional on the library of terms
+Group B,post,soma,n7.force_law.coefficient: exp50 in inverse + exp50,-0.118278698394,,,um/min,3356,steps,in_silico,conditional on the library of terms
+Group B,post,soma,n7.force_law.weight: linear,0.00317600949851,,,1,3356,steps,in_silico,conditional on the library of terms
+Group B,post,soma,n7.force_law.coefficient: linear in linear,0.00201279616258,,,1/min,3356,steps,in_silico,conditional on the library of terms
+Group B,post,soma,n7.force_law.weight: linear + exp20,0.00642298322647,,,1,3356,steps,in_silico,conditional on the library of terms
+Group B,post,soma,n7.force_law.coefficient: linear in linear + exp20,-0.000444536877132,,,1/min,3356,steps,in_silico,conditional on the library of terms
+Group B,post,soma,n7.force_law.coefficient: exp20 in linear + exp20,0.228800687882,,,um/min,3356,steps,in_silico,conditional on the library of terms
+Group B,post,soma,n7.force_law.weight: linear + exp50,0.00540865482365,,,1,3356,steps,in_silico,conditional on the library of terms
+Group B,post,soma,n7.force_law.coefficient: linear in linear + exp50,-0.00172905516694,,,1/min,3356,steps,in_silico,conditional on the library of terms
+Group B,post,soma,n7.force_law.coefficient: exp50 in linear + exp50,0.165506044236,,,um/min,3356,steps,in_silico,conditional on the library of terms
+Group B,post,soma,n7.force_law.weight: exp20,0.333476151454,,,1,3356,steps,in_silico,conditional on the library of terms
+Group B,post,soma,n7.force_law.coefficient: exp20 in exp20,0.199750332593,,,um/min,3356,steps,in_silico,conditional on the library of terms
+Group B,post,soma,n7.force_law.weight: exp20 + exp50,0.00672247641542,,,1,3356,steps,in_silico,conditional on the library of terms
+Group B,post,soma,n7.force_law.coefficient: exp20 in exp20 + exp50,0.32091366943,,,um/min,3356,steps,in_silico,conditional on the library of terms
+Group B,post,soma,n7.force_law.coefficient: exp50 in exp20 + exp50,-0.0644239178667,,,um/min,3356,steps,in_silico,conditional on the library of terms
+Group B,post,soma,n7.force_law.weight: exp50,0.136054362497,,,1,3356,steps,in_silico,conditional on the library of terms
+Group B,post,soma,n7.force_law.coefficient: exp50 in exp50,0.100506863093,,,um/min,3356,steps,in_silico,conditional on the library of terms
+Group A,post,lesion,n12.counterfactual_effect.approach,8.20578269615,5.9642523834,10.4288876017,um,36,tracks,in_silico,conditional on the pre-event segment continued as a tethered walk
+Group A,post,lesion,n12.counterfactual_effect.final_approach,14.4411319094,10.849786195,18.0606101298,um,36,tracks,in_silico,conditional on the pre-event segment continued as a tethered walk
+Group A,post,lesion,n12.counterfactual_effect.final_in_sd,10.2932328112,7.53474034011,13.1163714012,1,36,tracks,in_silico,conditional on the pre-event segment continued as a tethered walk
+Group B,post,lesion,n12.counterfactual_effect.approach,6.6947184367,4.27133845974,9.05939249567,um,36,tracks,in_silico,conditional on the pre-event segment continued as a tethered walk
+Group B,post,lesion,n12.counterfactual_effect.final_approach,9.27886781208,5.84952649753,12.7116532904,um,36,tracks,in_silico,conditional on the pre-event segment continued as a tethered walk
+Group B,post,lesion,n12.counterfactual_effect.final_in_sd,6.0833388006,3.70929704502,8.52827932279,1,36,tracks,in_silico,conditional on the pre-event segment continued as a tethered walk
+all groups,baseline,,n13.behavioural_mixture.types,1,,,count,72,tracks,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+all groups,baseline,,n13.behavioural_mixture.weight_of_1,0.998305670214,,,1,72,tracks,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+all groups,baseline,,n13.behavioural_mixture.weight_of_2,0.00169367120497,,,1,72,tracks,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+all groups,baseline,,n13.behavioural_mixture.weight_of_3,6.58581045154e-07,,,1,72,tracks,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+Group A,baseline,,n13.behavioural_mixture.share_type_1,1,,,1,36,tracks,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+Group B,baseline,,n13.behavioural_mixture.share_type_1,1,,,1,36,tracks,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+all groups,post,,n13.behavioural_mixture.types,1,,,count,72,tracks,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+all groups,post,,n13.behavioural_mixture.weight_of_1,0.986942340278,,,1,72,tracks,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+all groups,post,,n13.behavioural_mixture.weight_of_2,0.0129235785042,,,1,72,tracks,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+all groups,post,,n13.behavioural_mixture.weight_of_3,0.000134081218092,,,1,72,tracks,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+Group A,post,,n13.behavioural_mixture.share_type_1,1,,,1,36,tracks,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+Group B,post,,n13.behavioural_mixture.share_type_1,1,,,1,36,tracks,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint

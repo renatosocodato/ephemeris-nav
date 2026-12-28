@@ -1,0 +1,4 @@
+dataset_id,track_id,unit_id,subject_id,role,scope,label_original
+response,V_les,,S1,reference:lesion,subject,V_les
+response,V_tip,U1,S1,tip,track,V_tip
+response,V_zig,U1,S1,tip,track,V_zig

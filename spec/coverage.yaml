@@ -1,0 +1,71 @@
+# Where each card of spec/metrics.yaml is computed, when it has no rows of its own under its id, and what the others wait for.
+# tools/check_cards.py reads a bundle, checks every `elsewhere` entry against its tables and lists what is left.
+
+elsewhere:        # card: [table, column] or [table, column, value the column takes]
+  n0.localization_error: [quality/twin_parameters, parameter, sigma]
+  n0.quantization_step: [ingest/metrology, quantity, n0.quantization_step]
+  n0.reference_jitter: [ingest/metrology, quantity, n0.reference_jitter.rms_step]
+  n1.displacement_vector: [primitives/steps, dx]
+  n1.planar_speed: [primitives/steps, planar_speed]
+  n1.heading: [primitives/steps, heading]
+  n1.turning_angle: [primitives/steps, turning_angle]
+  n1.range: [primitives/steps_reference, range0]
+  n1.tangential_rate: [primitives/steps_reference, tangential_rate]
+  n1.directional_cosine: [primitives/steps_reference, directional_cosine]
+  n1.two_centre_rates: [primitives/steps_reference, range_rate]
+  n4.radial_state_sequence: [primitives/steps_reference, radial_class]
+  n6.response_radius: [models/response_radius, response_radius]
+  n7.drift_field: [models/landscape_fields, drift]
+  n7.diffusion_field: [models/landscape_fields, diffusion]
+  n7.effective_potential: [models/landscape_potential, potential]
+  n7.entropy_production_bound: [models/invariants, check, tur_bound]
+  n10.cue_effective_diffusivity: [models/signalling_groups, D_cue]
+  n11.heading_target_information: [models/invariants, check, heading_target]
+  n13.standardized_effect: [summaries/contrasts, hedges_g]
+  n13.quantile_contrast: [summaries/contrasts, median_difference]
+  n13.distribution_distance: [summaries/contrasts, wasserstein_1]
+  n13.permutation_p: [summaries/contrasts, permutation_p]
+  n14.metric_recovery_curve: [quality/recovery_curves, metric]
+  n14.false_positive_rate_at_zero: [quality/false_positive_at_zero, metric]
+  n14.posterior_contraction: [models/sbi_posteriors, contraction]
+  n14.calibration_coverage: [quality/sbi_calibration, parameter]
+  n14.posterior_predictive_discrepancy: [models/sbi_predictive, predictive_median]
+  n14.design_resolution_size: [quality/rung3_resolution, n_tracks]
+  n14.model_evidence: [models/rung3_evidence, weight_supply]
+  n17.stall_force: [models/invariants, check, stall]
+  n17.buckling_length: [models/invariants, check, buckling]
+  n18.neighbour_redundancy: [models/tissue_cells, neighbour_redundancy]
+  n0.reference_noise_share: [ingest/metrology, quantity, n0.reference_noise_share.range_rate]
+  n0.field_drift: [ingest/metrology, quantity, n0.field_drift.rms_speed]
+  n0.effective_temporal_resolution: [ingest/metrology, quantity, n0.effective_temporal_resolution]
+  n0.speed_noise_floor: [quality/twin_parameters, parameter, speed_noise_floor]
+  n0.min_detectable_displacement: [quality/twin_parameters, parameter, min_detectable_displacement]
+  n1.acceleration: [primitives/steps, acceleration_x]
+  n1.jerk: [primitives/steps, jerk_x]
+  n1.path_curvature: [primitives/steps, path_curvature]
+  n1.radial_acceleration: [primitives/steps_reference, radial_acceleration]
+  n1.angular_velocity: [primitives/steps_reference, angular_velocity]
+  n1.reference_relative_step: [primitives/steps_reference, relative_dx]
+  n1.two_centre_coordinates: [primitives/steps_reference, axis_side]
+  n20.phase_diagram_position: [metrics/track_metrics_wide, n20.persistence_number]      # the three coordinates are metrics of the track
+  n13.equivalence_test: [summaries/equivalence, inside]
+  n17.obstruction_factor: [models/physical_groups, metric, n8.rate_limiting_polymer.actin]
+  n19.kalman_state_estimate: [models/fit_steps, quantity, smoothed_state]
+  n14.identifiability_spectrum: [quality/sensitivity_spectrum, metric, n14.identifiability_spectrum]
+  n14.sensitivity_indices: [quality/sensitivity_indices, metric, n14.sensitivity_indices]
+  n14.perturbation_fingerprint: [quality/sensitivity_fingerprint, metric, n14.perturbation_fingerprint]
+
+waiting:
+  other_data:     # needs something the tables of tip positions do not hold
+    n7.effective_temperature: a measured response to a known force
+    n0.inter_annotator_error: a second annotator
+    n0.frame_interval_jitter: time stamps
+    n12.stimulus_strength_scaling: stimuli of known strength
+    n12.fluctuation_response_ratio: a measured response to an applied force
+    n13.specification_registry: a registry of the analyses tried on a data set
+    n20.scaling_collapse: several data sets, read from the warehouse and not from one bundle (ephemeris-nav warehouse collapse)
+    n21.arbor_path_length: traced processes
+    n21.tree_aware_range_rate: traced processes
+    n21.branch_order: traced processes
+    n21.tip_depth: a z coordinate
+    n21.tip_shape_descriptor: outlines of the tip

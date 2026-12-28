@@ -1,0 +1,7 @@
+name: A number or a definition looks wrong
+description: A value of a metric, a formula, a unit or a citation
+labels: [definition]
+body:
+  - {type: input, id: metric, attributes: {label: Metric, placeholder: n3.mean_speed}, validations: {required: true}}
+  - {type: textarea, id: expected, attributes: {label: What you expected, and why, description: A source or a calculation by hand helps most.}, validations: {required: true}}
+  - {type: textarea, id: got, attributes: {label: What came out, and the version (ephemeris-nav --version)}, validations: {required: true}}

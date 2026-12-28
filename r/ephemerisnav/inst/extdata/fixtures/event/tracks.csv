@@ -1,0 +1,4 @@
+dataset_id,track_id,unit_id,subject_id,role,scope,label_original
+event,D_soma,U1,S1,reference:soma,unit,D_soma
+event,D_lesion,,S1,reference:lesion,subject,D_lesion
+event,D_tip,U1,S1,tip,track,D_tip

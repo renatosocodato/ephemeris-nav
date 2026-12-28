@@ -1,0 +1,7 @@
+"what","value","of"
+"Smallest coordinate increment",0.142,"instrument"
+"Marking error per axis",0.041,"instrument"
+"Step of the soma mark",0.138163489775,"reference"
+"Step of the lesion mark",0.0997035381429,"reference"
+"Smallest displacement seen",0.141927107373387,"instrument"
+"Median step of a tip",0.7646934026131,"tip"

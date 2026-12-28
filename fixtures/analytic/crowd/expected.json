@@ -1,0 +1,277 @@
+[
+ {
+  "landscape": "ensemble_metrics",
+  "key": {
+   "group": "G",
+   "epoch": "all",
+   "reference": "soma",
+   "metric": "n20.speed_length_allometry"
+  },
+  "column": "value",
+  "value": 0.5
+ },
+ {
+  "landscape": "ensemble_metrics",
+  "key": {
+   "group": "G",
+   "epoch": "all",
+   "reference": "",
+   "metric": "n5.ergodicity_breaking"
+  },
+  "column": "value",
+  "value": 0.2781893004115226
+ },
+ {
+  "landscape": "ensemble_metrics",
+  "key": {
+   "group": "G",
+   "epoch": "all",
+   "reference": "soma",
+   "metric": "n20.drift_diffusion_length"
+  },
+  "column": "value",
+  "value": 0.0
+ },
+ {
+  "landscape": "ensemble_metrics",
+  "key": {
+   "group": "G",
+   "epoch": "all",
+   "reference": "",
+   "metric": "n9.protrusion_lifetime.median"
+  },
+  "column": "value",
+  "value": 6.0
+ },
+ {
+  "landscape": "ensemble_metrics",
+  "key": {
+   "group": "G",
+   "epoch": "all",
+   "reference": "",
+   "metric": "n9.protrusion_lifetime.share_seen_whole"
+  },
+  "column": "value",
+  "value": 1.0
+ },
+ {
+  "landscape": "ensemble_metrics",
+  "key": {
+   "group": "G",
+   "epoch": "all",
+   "reference": "",
+   "metric": "n13.variance_partition.track"
+  },
+  "column": "value",
+  "value": null
+ },
+ {
+  "landscape": "ensemble_metrics",
+  "key": {
+   "group": "G",
+   "epoch": "all",
+   "reference": "",
+   "metric": "n5.step_tail_exponent.mu"
+  },
+  "column": "value",
+  "value": null
+ },
+ {
+  "landscape": "physical_tracks",
+  "key": {
+   "track_id": "W_tip3",
+   "epoch": "all",
+   "reference": "soma",
+   "metric": "n8.subunit_addition_rate"
+  },
+  "column": "value",
+  "value": 1111.111111111111
+ },
+ {
+  "landscape": "physical_tracks",
+  "key": {
+   "track_id": "W_tip3",
+   "epoch": "all",
+   "reference": "soma",
+   "metric": "n8.implied_monomer_concentration"
+  },
+  "column": "value",
+  "value": 1.7171136653895274
+ },
+ {
+  "landscape": "physical_tracks",
+  "key": {
+   "track_id": "W_tip3",
+   "epoch": "all",
+   "reference": "soma",
+   "metric": "n8.ratchet_load"
+  },
+  "column": "value",
+  "value": 2.7677681276434756
+ },
+ {
+  "landscape": "physical_tracks",
+  "key": {
+   "track_id": "W_tip3",
+   "epoch": "all",
+   "reference": "soma",
+   "metric": "n8.rate_limiting_polymer.actin"
+  },
+  "column": "value",
+  "value": 0.1615926572296555
+ },
+ {
+  "landscape": "physical_tracks",
+  "key": {
+   "track_id": "W_tip3",
+   "epoch": "all",
+   "reference": "soma",
+   "metric": "n8.rate_limiting_polymer.microtubule"
+  },
+  "column": "value",
+  "value": 0.1875
+ },
+ {
+  "landscape": "physical_tracks",
+  "key": {
+   "track_id": "W_tip3",
+   "epoch": "all",
+   "reference": "soma",
+   "metric": "n8.catastrophe_capping_ratio"
+  },
+  "column": "value",
+  "value": 0.0
+ },
+ {
+  "landscape": "physical_tracks",
+  "key": {
+   "track_id": "W_tip3",
+   "epoch": "all",
+   "reference": "soma",
+   "metric": "n8.depolymerization_rate"
+  },
+  "column": "value",
+  "value": null
+ },
+ {
+  "landscape": "physical_tracks",
+  "key": {
+   "track_id": "W_tip3",
+   "epoch": "all",
+   "reference": "",
+   "metric": "n17.drag_force"
+  },
+  "column": "value",
+  "value": 0.00028839820559954296
+ },
+ {
+  "landscape": "physical_tracks",
+  "key": {
+   "track_id": "W_tip3",
+   "epoch": "all",
+   "reference": "",
+   "metric": "n17.reynolds_number"
+  },
+  "column": "value",
+  "value": 2.1176470588235293e-08
+ },
+ {
+  "landscape": "physical_tracks",
+  "key": {
+   "track_id": "W_tip3",
+   "epoch": "all",
+   "reference": "soma",
+   "metric": "n7.work_toward_target"
+  },
+  "column": "value",
+  "value": 1.0551153863397913
+ },
+ {
+  "landscape": "physical_tracks",
+  "key": {
+   "track_id": "W_tip3",
+   "epoch": "all",
+   "reference": "soma",
+   "metric": "n7.power_toward_target"
+  },
+  "column": "value",
+  "value": 0.21102307726795824
+ },
+ {
+  "landscape": "physical_tracks",
+  "key": {
+   "track_id": "W_tip3",
+   "epoch": "all",
+   "reference": "",
+   "metric": "n8.surveillance_energy_cost"
+  },
+  "column": "value",
+  "value": 1111.111111111111
+ },
+ {
+  "landscape": "physical_tracks",
+  "key": {
+   "track_id": "W_tip3",
+   "epoch": "all",
+   "reference": "soma",
+   "metric": "n20.damkohler_number"
+  },
+  "column": "value",
+  "value": 0.21289466635083967
+ },
+ {
+  "landscape": "physical_tracks",
+  "key": {
+   "track_id": "W_tip3",
+   "epoch": "all",
+   "reference": "soma",
+   "metric": "n8.advance_quantum"
+  },
+  "column": "value",
+  "value": null
+ },
+ {
+  "landscape": "physical_groups",
+  "key": {
+   "group": "G",
+   "epoch": "all",
+   "reference": "soma",
+   "metric": "n8.subunit_addition_rate"
+  },
+  "column": "value",
+  "value": 1851.8518518518517
+ },
+ {
+  "landscape": "physical_groups",
+  "key": {
+   "group": "constants",
+   "epoch": "all",
+   "reference": "",
+   "metric": "n8.atp_per_length"
+  },
+  "column": "value",
+  "value": 370.3703703703703
+ },
+ {
+  "landscape": "physical_groups",
+  "key": {
+   "group": "constants",
+   "epoch": "all",
+   "reference": "",
+   "metric": "n17.membrane_tension_load"
+  },
+  "column": "value",
+  "value": 7.997189288685059
+ },
+ {
+  "landscape": "physical_groups",
+  "key": {
+   "group": "constants",
+   "epoch": "all",
+   "reference": "",
+   "metric": "n8.min_filament_number"
+  },
+  "column": "value",
+  "value": 9.3803356968172
+ }
+]

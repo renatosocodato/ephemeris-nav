@@ -1,0 +1,25 @@
+genotype,field,substrate,date,directedness,orientation_angle_deg,experiment,group,cells,still_cells,recomputed_over_moving_cells,recomputed,difference
+wt,no field,grooves,2010-03-02,0.0977,70.873,wt_nofield_grooves_2010-03-02,"wt, grooves, no field",86,0,0.09765508034,0.09765508034,-4.491965807e-05
+wt,no field,flat,2010-03-02,-0.063,45.7742,wt_nofield_flat_2010-03-02,"wt, flat, no field",73,1,-0.06384307273,-0.06296851009,3.148990967e-05
+wt,no field,grooves,2010-02-25,0.1638,71.508,wt_nofield_grooves_2010-02-25,"wt, grooves, no field",76,0,0.163815363,0.163815363,1.536295379e-05
+wt,no field,flat,2010-02-25,0.1642,45.8774,wt_nofield_flat_2010-02-25,"wt, flat, no field",93,0,0.1641662264,0.1641662264,-3.377362287e-05
+wt,no field,grooves,2010-03-09,0.2305,58.9266,wt_nofield_grooves_2010-03-09,"wt, grooves, no field",81,0,0.230465754,0.230465754,-3.424602824e-05
+wt,no field,flat,2010-03-09,0.2624,42.8283,wt_nofield_flat_2010-03-09,"wt, flat, no field",80,0,0.2623530751,0.2623530751,-4.69248733e-05
+wt,field,grooves,2010-03-02,0.4677,50.5281,,,,,,,
+wt,field,flat,2010-03-02,0.7545,31.3776,wt_field_flat_2010-03-02,"wt, flat, field",66,0,0.7545458944,0.7545458944,4.589444743e-05
+wt,field,grooves,2010-02-25,0.5111,54.5035,,,,,,,
+wt,field,flat,2010-02-25,0.739,34.9584,wt_field_flat_2010-02-25,"wt, flat, field",70,0,0.7390142195,0.7390142195,1.421948459e-05
+wt,field,grooves,2010-03-09,0.7277,37.9357,,,,,,,
+wt,field,flat,2010-03-09,0.8293,27.8394,wt_field_flat_2010-03-09,"wt, flat, field",77,0,0.8293034561,0.8293034561,3.456096273e-06
+pax6,no field,grooves,2009-10-21,0.0935,56.2393,pax6_nofield_grooves_2009-10-21,"pax6, grooves, no field",57,0,0.09350136533,0.09350136533,1.365328727e-06
+pax6,no field,flat,2009-10-21,0.1978,44.478,pax6_nofield_flat_2009-10-21,"pax6, flat, no field",64,0,0.1977952714,0.1977952714,-4.728553541e-06
+pax6,no field,grooves,2009-10-17,0.2677,56.6424,pax6_nofield_grooves_2009-10-17,"pax6, grooves, no field",52,0,0.2676972435,0.2676972435,-2.756456538e-06
+pax6,no field,flat,2009-10-17,0.1993,42.2286,pax6_nofield_flat_2009-10-17,"pax6, flat, no field",57,0,0.1993269546,0.1993269546,2.695460442e-05
+pax6,no field,grooves,2009-11-07,0.1113,56.0723,pax6_nofield_grooves_2009-11-07,"pax6, grooves, no field",65,0,0.1113235285,0.1113235285,2.352851699e-05
+pax6,no field,flat,2009-11-07,-0.0528,41.1893,pax6_nofield_flat_2009-11-07,"pax6, flat, no field",61,0,-0.05278172558,-0.05278172558,1.827442178e-05
+pax6,field,grooves,2009-10-21,0.2616,44.5538,,,,,,,
+pax6,field,flat,2009-10-21,0.7104,35.4549,pax6_field_flat_2009-10-21,"pax6, flat, field",59,0,0.7103799749,0.7103799749,-2.002512561e-05
+pax6,field,grooves,2009-10-17,0.3811,52.6705,pax6_field_grooves_2009-10-17,"pax6, grooves, field",68,0,0.38106392,0.38106392,-3.608000302e-05
+pax6,field,flat,2009-10-17,0.386,47.1517,pax6_field_flat_2009-10-17,"pax6, flat, field",63,0,0.3860254552,0.3860254552,2.545517085e-05
+pax6,field,grooves,2009-11-07,0.3539,53.2425,pax6_field_grooves_2009-11-07,"pax6, grooves, field",64,0,0.3539011848,0.3539011848,1.184849923e-06
+pax6,field,flat,2009-11-07,0.6054,34.0538,pax6_field_flat_2009-11-07,"pax6, flat, field",60,0,0.6053771715,0.6053771715,-2.282848332e-05

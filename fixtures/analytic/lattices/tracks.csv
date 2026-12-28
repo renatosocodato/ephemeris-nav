@@ -1,0 +1,7 @@
+dataset_id,track_id,unit_id,subject_id,role,scope,label_original
+lattices,S1_soma,U_S1,S1,reference:soma,unit,S1_soma
+lattices,S2_soma,U_S2,S2,reference:soma,unit,S2_soma
+lattices,S1_tip,U_S1,S1,tip,track,S1_tip
+lattices,S2_tip,U_S2,S2,tip,track,S2_tip
+lattices,S3_tip,U_S3,S3,tip,track,S3_tip
+lattices,S4_tip,U_S4,S4,tip,track,S4_tip

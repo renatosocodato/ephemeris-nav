@@ -1,0 +1,118 @@
+[
+ {
+  "landscape": "landscape_fields",
+  "key": {
+   "group": "G",
+   "epoch": "all",
+   "reference": "soma",
+   "bin": 5
+  },
+  "column": "drift",
+  "value": 0.0
+ },
+ {
+  "landscape": "landscape_fields",
+  "key": {
+   "group": "G",
+   "epoch": "all",
+   "reference": "soma",
+   "bin": 5
+  },
+  "column": "drift_ci90_low",
+  "value": 0.0
+ },
+ {
+  "landscape": "landscape_fields",
+  "key": {
+   "group": "G",
+   "epoch": "all",
+   "reference": "soma",
+   "bin": 5
+  },
+  "column": "drift_ci90_high",
+  "value": 0.0
+ },
+ {
+  "landscape": "landscape_fields",
+  "key": {
+   "group": "G",
+   "epoch": "all",
+   "reference": "soma",
+   "bin": 5
+  },
+  "column": "diffusion",
+  "value": 0.5
+ },
+ {
+  "landscape": "landscape_fields",
+  "key": {
+   "group": "G",
+   "epoch": "all",
+   "reference": "soma",
+   "bin": 5
+  },
+  "column": "n_steps",
+  "value": 60
+ },
+ {
+  "landscape": "landscape_fields",
+  "key": {
+   "group": "G",
+   "epoch": "all",
+   "reference": "soma",
+   "bin": 5
+  },
+  "column": "n_tracks",
+  "value": 3
+ },
+ {
+  "landscape": "landscape_potential",
+  "key": {
+   "group": "G",
+   "epoch": "all",
+   "bin": 10
+  },
+  "column": "potential",
+  "value": 0.0
+ },
+ {
+  "landscape": "landscape_potential",
+  "key": {
+   "group": "G",
+   "epoch": "all",
+   "bin": 11
+  },
+  "column": "potential",
+  "value": 0.0
+ },
+ {
+  "landscape": "landscape_tracks",
+  "key": {
+   "track_id": "L_T1",
+   "epoch": "all",
+   "metric": "n7.tether_stiffness"
+  },
+  "column": "value",
+  "value": null
+ },
+ {
+  "landscape": "landscape_tracks",
+  "key": {
+   "track_id": "L_T4",
+   "epoch": "all",
+   "metric": "n7.tether_stiffness"
+  },
+  "column": "value",
+  "value": 0.020478046208003278
+ },
+ {
+  "landscape": "landscape_tracks",
+  "key": {
+   "track_id": "L_T4",
+   "epoch": "all",
+   "metric": "n7.tether_relaxation_time"
+  },
+  "column": "value",
+  "value": 48.83278364755216
+ }
+]

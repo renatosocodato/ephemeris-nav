@@ -1,0 +1,13 @@
+subject_id,epoch,group,cells,visited_cells,tissue_coverage,data_kind
+S1,baseline,Group A,4,123,0.0539438753067,in_silico
+S1,post,Group A,4,255,0.100541915186,in_silico
+S2,baseline,Group A,4,105,0.0272680092024,in_silico
+S2,post,Group A,4,244,0.0631544198079,in_silico
+S3,baseline,Group A,4,105,0.026019945504,in_silico
+S3,post,Group A,4,302,0.0779383924714,in_silico
+S4,baseline,Group B,4,150,0.0254863273459,in_silico
+S4,post,Group B,4,252,0.0408010187041,in_silico
+S5,baseline,Group B,4,113,0.0376256355474,in_silico
+S5,post,Group B,4,224,0.0776087513204,in_silico
+S6,baseline,Group B,4,126,0.0188676490106,in_silico
+S6,post,Group B,4,248,0.0351633138137,in_silico

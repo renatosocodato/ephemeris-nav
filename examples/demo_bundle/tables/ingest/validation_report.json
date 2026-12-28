@@ -1,0 +1,53 @@
+{
+ "status": "pass",
+ "dataset": "demo_dataset",
+ "contract_version": "0.1.0-rc3",
+ "navigator": "0.1.0rc3",
+ "n_errors": 0,
+ "n_warnings": 2,
+ "issues": [
+  {
+   "rule": "W01",
+   "level": "warning",
+   "text": "gaps inside a track (reported as a spectrum, never filled silently)",
+   "table": "observations",
+   "n": 64,
+   "examples": [
+    "S1_C1_T1",
+    "S1_C1_T2",
+    "S1_C2_T2",
+    "S1_C2_T3",
+    "S1_C3_T1"
+   ],
+   "detail": "gap spectrum (missing frames: count) {\"1\": 161, \"2\": 4}"
+  },
+  {
+   "rule": "W03",
+   "level": "warning",
+   "text": "coordinates on a lattice (quantisation step detected)",
+   "table": "observations",
+   "n": 1,
+   "examples": [
+    "step 0.142 um"
+   ],
+   "detail": "share on the lattice 1.000"
+  }
+ ],
+ "counts": {
+  "observations": 16225,
+  "tracks": 102,
+  "subjects": 6,
+  "events": 6,
+  "exclusions": 0,
+  "data_kind": [
+   "in_silico"
+  ]
+ },
+ "canonical_sha256": "989677e2aba26eb859ccf24f86b3032577ce71993a123cae389c604940f8c7cc",
+ "gap_spectrum": {
+  "1": 161,
+  "2": 4
+ },
+ "lattice_step": 0.1419999999999959,
+ "jumps": 0
+}

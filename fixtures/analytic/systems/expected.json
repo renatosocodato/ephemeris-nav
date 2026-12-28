@@ -1,0 +1,200 @@
+[
+ {
+  "landscape": "system_groups",
+  "column": "value",
+  "value": 0.2,
+  "key": {
+   "epoch": "all",
+   "reference": "",
+   "metric": "n18.optimal_pause_fraction.observed",
+   "group": "search"
+  }
+ },
+ {
+  "landscape": "system_groups",
+  "column": "value",
+  "value": 4.0,
+  "key": {
+   "epoch": "all",
+   "reference": "",
+   "metric": "n18.optimal_pause_fraction.mean_run",
+   "group": "search"
+  }
+ },
+ {
+  "landscape": "system_groups",
+  "column": "value",
+  "value": 4.0,
+  "key": {
+   "epoch": "all",
+   "reference": "",
+   "metric": "n18.optimal_pause_fraction.detection_rate_if_best",
+   "group": "search"
+  }
+ },
+ {
+  "landscape": "system_curves",
+  "column": "value",
+  "value": 0.3333333333333333,
+  "key": {
+   "metric": "n18.optimal_pause_fraction",
+   "group": "search",
+   "epoch": "all",
+   "lag": 6
+  }
+ },
+ {
+  "landscape": "system_groups",
+  "column": "value",
+  "value": 1.0,
+  "key": {
+   "epoch": "post",
+   "reference": "lesion",
+   "metric": "n19.control_gain",
+   "group": "answer"
+  }
+ },
+ {
+  "landscape": "system_groups",
+  "column": "value",
+  "value": 3.0,
+  "key": {
+   "epoch": "post",
+   "reference": "lesion",
+   "metric": "n19.response_delay",
+   "group": "answer"
+  }
+ },
+ {
+  "landscape": "system_groups",
+  "column": "value",
+  "value": 1.0046524639158383,
+  "key": {
+   "epoch": "post",
+   "reference": "lesion",
+   "metric": "n19.integral_feedback_signature.steady_share",
+   "group": "answer"
+  }
+ },
+ {
+  "landscape": "system_groups",
+  "column": "value",
+  "value": 0.1,
+  "key": {
+   "epoch": "post",
+   "reference": "lesion",
+   "metric": "n19.stability_margin.loop_rate",
+   "group": "loop"
+  }
+ },
+ {
+  "landscape": "system_groups",
+  "column": "value",
+  "value": 1.5,
+  "key": {
+   "epoch": "post",
+   "reference": "lesion",
+   "metric": "n19.stability_margin.loop_delay",
+   "group": "loop"
+  }
+ },
+ {
+  "landscape": "system_groups",
+  "column": "value",
+  "value": 1.4207963267948966,
+  "key": {
+   "epoch": "post",
+   "reference": "lesion",
+   "metric": "n19.stability_margin.phase",
+   "group": "loop"
+  }
+ },
+ {
+  "landscape": "system_groups",
+  "column": "value",
+  "value": 10.471975511965978,
+  "key": {
+   "epoch": "post",
+   "reference": "lesion",
+   "metric": "n19.stability_margin.gain",
+   "group": "loop"
+  }
+ },
+ {
+  "landscape": "system_units",
+  "column": "value",
+  "value": 5.0,
+  "key": {
+   "subject_id": "S_square",
+   "unit_id": "U_square",
+   "epoch": "all",
+   "metric": "n21.coverage_persistent_homology.connecting_radius"
+  }
+ },
+ {
+  "landscape": "system_units",
+  "column": "value",
+  "value": 1,
+  "key": {
+   "subject_id": "S_square",
+   "unit_id": "U_square",
+   "epoch": "all",
+   "metric": "n21.coverage_persistent_homology.holes"
+  }
+ },
+ {
+  "landscape": "system_units",
+  "column": "value",
+  "value": 7.0710678118654755,
+  "key": {
+   "subject_id": "S_square",
+   "unit_id": "U_square",
+   "epoch": "all",
+   "metric": "n21.coverage_persistent_homology.largest_hole_radius"
+  }
+ },
+ {
+  "landscape": "system_units",
+  "column": "value",
+  "value": 2.0710678118654755,
+  "key": {
+   "subject_id": "S_square",
+   "unit_id": "U_square",
+   "epoch": "all",
+   "metric": "n21.coverage_persistent_homology.largest_persistence"
+  }
+ },
+ {
+  "landscape": "system_units",
+  "column": "value",
+  "value": 2.0710678118654755,
+  "key": {
+   "subject_id": "S_square",
+   "unit_id": "U_square",
+   "epoch": "all",
+   "metric": "n21.coverage_persistent_homology.total_persistence"
+  }
+ },
+ {
+  "landscape": "system_holes",
+  "column": "appears",
+  "value": 5.0,
+  "key": {
+   "subject_id": "S_square",
+   "unit_id": "U_square",
+   "epoch": "all",
+   "rank": 1
+  }
+ },
+ {
+  "landscape": "system_holes",
+  "column": "filled",
+  "value": 7.0710678118654755,
+  "key": {
+   "subject_id": "S_square",
+   "unit_id": "U_square",
+   "epoch": "all",
+   "rank": 1
+  }
+ }
+]

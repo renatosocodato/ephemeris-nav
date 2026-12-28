@@ -1,0 +1,30 @@
+[
+ {
+  "track_id": "N_0",
+  "epoch": "all",
+  "reference": "direction",
+  "metric": "n6.approach_rate",
+  "value": 2.0
+ },
+ {
+  "track_id": "N_0",
+  "epoch": "all",
+  "reference": "direction",
+  "metric": "n6.chemotactic_index",
+  "value": 1.0
+ },
+ {
+  "track_id": "N_0",
+  "epoch": "all",
+  "reference": "direction",
+  "metric": "n6.forward_migration_index",
+  "value": 1.0
+ },
+ {
+  "track_id": "N_0",
+  "epoch": "all",
+  "reference": "direction",
+  "metric": "n6.taxis_index",
+  "value": 1.0
+ }
+]

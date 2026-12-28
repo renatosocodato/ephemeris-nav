@@ -1,0 +1,1066 @@
+track_id,epoch,reference,metric,value,unit,group,subject_id,unit_id,data_kind,causal_use
+S1_C1_T1,baseline,,n5.motion_model_class.weight_brownian,0.0875765535337,1,Group A,S1,S1_C1,in_silico,conditional on the five candidate walks
+S1_C1_T1,baseline,,n5.motion_model_class.weight_directed,0.00108888344695,1,Group A,S1,S1_C1,in_silico,conditional on the five candidate walks
+S1_C1_T1,baseline,,n5.motion_model_class.weight_confined,0.00138479520868,1,Group A,S1,S1_C1,in_silico,conditional on the five candidate walks
+S1_C1_T1,baseline,,n5.motion_model_class.weight_fractional,0.00955538537313,1,Group A,S1,S1_C1,in_silico,conditional on the five candidate walks
+S1_C1_T1,baseline,,n5.motion_model_class.weight_run_and_pause,0.900394382438,1,Group A,S1,S1_C1,in_silico,conditional on the five candidate walks
+S1_C1_T2,baseline,,n5.motion_model_class.weight_brownian,8.26001605779e-06,1,Group A,S1,S1_C1,in_silico,conditional on the five candidate walks
+S1_C1_T2,baseline,,n5.motion_model_class.weight_directed,9.46845680864e-08,1,Group A,S1,S1_C1,in_silico,conditional on the five candidate walks
+S1_C1_T2,baseline,,n5.motion_model_class.weight_confined,2.20791776912e-07,1,Group A,S1,S1_C1,in_silico,conditional on the five candidate walks
+S1_C1_T2,baseline,,n5.motion_model_class.weight_fractional,1.01509616224e-06,1,Group A,S1,S1_C1,in_silico,conditional on the five candidate walks
+S1_C1_T2,baseline,,n5.motion_model_class.weight_run_and_pause,0.999990409411,1,Group A,S1,S1_C1,in_silico,conditional on the five candidate walks
+S1_C2_T1,baseline,,n5.motion_model_class.weight_brownian,3.43695033177e-06,1,Group A,S1,S1_C2,in_silico,conditional on the five candidate walks
+S1_C2_T1,baseline,,n5.motion_model_class.weight_directed,5.19436245618e-08,1,Group A,S1,S1_C2,in_silico,conditional on the five candidate walks
+S1_C2_T1,baseline,,n5.motion_model_class.weight_confined,8.90148765367e-09,1,Group A,S1,S1_C2,in_silico,conditional on the five candidate walks
+S1_C2_T1,baseline,,n5.motion_model_class.weight_fractional,3.1639692384e-07,1,Group A,S1,S1_C2,in_silico,conditional on the five candidate walks
+S1_C2_T1,baseline,,n5.motion_model_class.weight_run_and_pause,0.999996185808,1,Group A,S1,S1_C2,in_silico,conditional on the five candidate walks
+S1_C2_T2,baseline,,n5.motion_model_class.weight_brownian,0.0620356593126,1,Group A,S1,S1_C2,in_silico,conditional on the five candidate walks
+S1_C2_T2,baseline,,n5.motion_model_class.weight_directed,0.000692345797066,1,Group A,S1,S1_C2,in_silico,conditional on the five candidate walks
+S1_C2_T2,baseline,,n5.motion_model_class.weight_confined,0.000150462920352,1,Group A,S1,S1_C2,in_silico,conditional on the five candidate walks
+S1_C2_T2,baseline,,n5.motion_model_class.weight_fractional,0.00799228667647,1,Group A,S1,S1_C2,in_silico,conditional on the five candidate walks
+S1_C2_T2,baseline,,n5.motion_model_class.weight_run_and_pause,0.929129245294,1,Group A,S1,S1_C2,in_silico,conditional on the five candidate walks
+S1_C2_T3,baseline,,n5.motion_model_class.weight_brownian,0.000338484373565,1,Group A,S1,S1_C2,in_silico,conditional on the five candidate walks
+S1_C2_T3,baseline,,n5.motion_model_class.weight_directed,6.87684739125e-06,1,Group A,S1,S1_C2,in_silico,conditional on the five candidate walks
+S1_C2_T3,baseline,,n5.motion_model_class.weight_confined,4.08450446863e-06,1,Group A,S1,S1_C2,in_silico,conditional on the five candidate walks
+S1_C2_T3,baseline,,n5.motion_model_class.weight_fractional,3.80598923239e-05,1,Group A,S1,S1_C2,in_silico,conditional on the five candidate walks
+S1_C2_T3,baseline,,n5.motion_model_class.weight_run_and_pause,0.999612494382,1,Group A,S1,S1_C2,in_silico,conditional on the five candidate walks
+S1_C3_T1,baseline,,n5.motion_model_class.weight_brownian,0.223797305635,1,Group A,S1,S1_C3,in_silico,conditional on the five candidate walks
+S1_C3_T1,baseline,,n5.motion_model_class.weight_directed,0.018765332728,1,Group A,S1,S1_C3,in_silico,conditional on the five candidate walks
+S1_C3_T1,baseline,,n5.motion_model_class.weight_confined,0.0150271168112,1,Group A,S1,S1_C3,in_silico,conditional on the five candidate walks
+S1_C3_T1,baseline,,n5.motion_model_class.weight_fractional,0.0341543590534,1,Group A,S1,S1_C3,in_silico,conditional on the five candidate walks
+S1_C3_T1,baseline,,n5.motion_model_class.weight_run_and_pause,0.708255885772,1,Group A,S1,S1_C3,in_silico,conditional on the five candidate walks
+S1_C3_T2,baseline,,n5.motion_model_class.weight_brownian,0.801260577099,1,Group A,S1,S1_C3,in_silico,conditional on the five candidate walks
+S1_C3_T2,baseline,,n5.motion_model_class.weight_directed,0.033443314074,1,Group A,S1,S1_C3,in_silico,conditional on the five candidate walks
+S1_C3_T2,baseline,,n5.motion_model_class.weight_confined,0.0130843719886,1,Group A,S1,S1_C3,in_silico,conditional on the five candidate walks
+S1_C3_T2,baseline,,n5.motion_model_class.weight_fractional,0.0971671174419,1,Group A,S1,S1_C3,in_silico,conditional on the five candidate walks
+S1_C3_T2,baseline,,n5.motion_model_class.weight_run_and_pause,0.0550446193962,1,Group A,S1,S1_C3,in_silico,conditional on the five candidate walks
+S1_C3_T3,baseline,,n5.motion_model_class.weight_brownian,0.0354774530274,1,Group A,S1,S1_C3,in_silico,conditional on the five candidate walks
+S1_C3_T3,baseline,,n5.motion_model_class.weight_directed,0.00823085607674,1,Group A,S1,S1_C3,in_silico,conditional on the five candidate walks
+S1_C3_T3,baseline,,n5.motion_model_class.weight_confined,0.00442588634033,1,Group A,S1,S1_C3,in_silico,conditional on the five candidate walks
+S1_C3_T3,baseline,,n5.motion_model_class.weight_fractional,0.00601759174325,1,Group A,S1,S1_C3,in_silico,conditional on the five candidate walks
+S1_C3_T3,baseline,,n5.motion_model_class.weight_run_and_pause,0.945848212812,1,Group A,S1,S1_C3,in_silico,conditional on the five candidate walks
+S1_C3_T4,baseline,,n5.motion_model_class.weight_brownian,1.00110822152e-05,1,Group A,S1,S1_C3,in_silico,conditional on the five candidate walks
+S1_C3_T4,baseline,,n5.motion_model_class.weight_directed,1.43279905898e-07,1,Group A,S1,S1_C3,in_silico,conditional on the five candidate walks
+S1_C3_T4,baseline,,n5.motion_model_class.weight_confined,9.4937887557e-08,1,Group A,S1,S1_C3,in_silico,conditional on the five candidate walks
+S1_C3_T4,baseline,,n5.motion_model_class.weight_fractional,1.84793447618e-06,1,Group A,S1,S1_C3,in_silico,conditional on the five candidate walks
+S1_C3_T4,baseline,,n5.motion_model_class.weight_run_and_pause,0.999987902766,1,Group A,S1,S1_C3,in_silico,conditional on the five candidate walks
+S1_C4_T1,baseline,,n5.motion_model_class.weight_brownian,0.00507832505723,1,Group A,S1,S1_C4,in_silico,conditional on the five candidate walks
+S1_C4_T1,baseline,,n5.motion_model_class.weight_directed,0.000134648310498,1,Group A,S1,S1_C4,in_silico,conditional on the five candidate walks
+S1_C4_T1,baseline,,n5.motion_model_class.weight_confined,0.00107452691147,1,Group A,S1,S1_C4,in_silico,conditional on the five candidate walks
+S1_C4_T1,baseline,,n5.motion_model_class.weight_fractional,0.000755043696885,1,Group A,S1,S1_C4,in_silico,conditional on the five candidate walks
+S1_C4_T1,baseline,,n5.motion_model_class.weight_run_and_pause,0.992957456024,1,Group A,S1,S1_C4,in_silico,conditional on the five candidate walks
+S1_C4_T2,baseline,,n5.motion_model_class.weight_brownian,2.06077990943e-05,1,Group A,S1,S1_C4,in_silico,conditional on the five candidate walks
+S1_C4_T2,baseline,,n5.motion_model_class.weight_directed,4.57989135636e-07,1,Group A,S1,S1_C4,in_silico,conditional on the five candidate walks
+S1_C4_T2,baseline,,n5.motion_model_class.weight_confined,7.80986332178e-08,1,Group A,S1,S1_C4,in_silico,conditional on the five candidate walks
+S1_C4_T2,baseline,,n5.motion_model_class.weight_fractional,2.61719310217e-06,1,Group A,S1,S1_C4,in_silico,conditional on the five candidate walks
+S1_C4_T2,baseline,,n5.motion_model_class.weight_run_and_pause,0.99997623892,1,Group A,S1,S1_C4,in_silico,conditional on the five candidate walks
+S1_C4_T3,baseline,,n5.motion_model_class.weight_brownian,0.444396250953,1,Group A,S1,S1_C4,in_silico,conditional on the five candidate walks
+S1_C4_T3,baseline,,n5.motion_model_class.weight_directed,0.0114432366137,1,Group A,S1,S1_C4,in_silico,conditional on the five candidate walks
+S1_C4_T3,baseline,,n5.motion_model_class.weight_confined,0.0115234500496,1,Group A,S1,S1_C4,in_silico,conditional on the five candidate walks
+S1_C4_T3,baseline,,n5.motion_model_class.weight_fractional,0.066130892251,1,Group A,S1,S1_C4,in_silico,conditional on the five candidate walks
+S1_C4_T3,baseline,,n5.motion_model_class.weight_run_and_pause,0.466506170132,1,Group A,S1,S1_C4,in_silico,conditional on the five candidate walks
+S1_C4_T4,baseline,,n5.motion_model_class.weight_brownian,0.721950771402,1,Group A,S1,S1_C4,in_silico,conditional on the five candidate walks
+S1_C4_T4,baseline,,n5.motion_model_class.weight_directed,0.0954076236291,1,Group A,S1,S1_C4,in_silico,conditional on the five candidate walks
+S1_C4_T4,baseline,,n5.motion_model_class.weight_confined,0.0121166672827,1,Group A,S1,S1_C4,in_silico,conditional on the five candidate walks
+S1_C4_T4,baseline,,n5.motion_model_class.weight_fractional,0.145179604941,1,Group A,S1,S1_C4,in_silico,conditional on the five candidate walks
+S1_C4_T4,baseline,,n5.motion_model_class.weight_run_and_pause,0.0253453327453,1,Group A,S1,S1_C4,in_silico,conditional on the five candidate walks
+S2_C1_T1,baseline,,n5.motion_model_class.weight_brownian,0.00283620543522,1,Group A,S2,S2_C1,in_silico,conditional on the five candidate walks
+S2_C1_T1,baseline,,n5.motion_model_class.weight_directed,2.65880163949e-05,1,Group A,S2,S2_C1,in_silico,conditional on the five candidate walks
+S2_C1_T1,baseline,,n5.motion_model_class.weight_confined,7.11200942884e-05,1,Group A,S2,S2_C1,in_silico,conditional on the five candidate walks
+S2_C1_T1,baseline,,n5.motion_model_class.weight_fractional,0.000261093873481,1,Group A,S2,S2_C1,in_silico,conditional on the five candidate walks
+S2_C1_T1,baseline,,n5.motion_model_class.weight_run_and_pause,0.996804992581,1,Group A,S2,S2_C1,in_silico,conditional on the five candidate walks
+S2_C1_T2,baseline,,n5.motion_model_class.weight_brownian,0.739916136926,1,Group A,S2,S2_C1,in_silico,conditional on the five candidate walks
+S2_C1_T2,baseline,,n5.motion_model_class.weight_directed,0.0108743065433,1,Group A,S2,S2_C1,in_silico,conditional on the five candidate walks
+S2_C1_T2,baseline,,n5.motion_model_class.weight_confined,0.00200084524908,1,Group A,S2,S2_C1,in_silico,conditional on the five candidate walks
+S2_C1_T2,baseline,,n5.motion_model_class.weight_fractional,0.0974184793246,1,Group A,S2,S2_C1,in_silico,conditional on the five candidate walks
+S2_C1_T2,baseline,,n5.motion_model_class.weight_run_and_pause,0.149790231957,1,Group A,S2,S2_C1,in_silico,conditional on the five candidate walks
+S2_C1_T3,baseline,,n5.motion_model_class.weight_brownian,0.0404987669055,1,Group A,S2,S2_C1,in_silico,conditional on the five candidate walks
+S2_C1_T3,baseline,,n5.motion_model_class.weight_directed,0.000434153196443,1,Group A,S2,S2_C1,in_silico,conditional on the five candidate walks
+S2_C1_T3,baseline,,n5.motion_model_class.weight_confined,0.000250618718972,1,Group A,S2,S2_C1,in_silico,conditional on the five candidate walks
+S2_C1_T3,baseline,,n5.motion_model_class.weight_fractional,0.0222002392349,1,Group A,S2,S2_C1,in_silico,conditional on the five candidate walks
+S2_C1_T3,baseline,,n5.motion_model_class.weight_run_and_pause,0.936616221944,1,Group A,S2,S2_C1,in_silico,conditional on the five candidate walks
+S2_C2_T1,baseline,,n5.motion_model_class.weight_brownian,0.0014081536155,1,Group A,S2,S2_C2,in_silico,conditional on the five candidate walks
+S2_C2_T1,baseline,,n5.motion_model_class.weight_directed,1.5227078556e-05,1,Group A,S2,S2_C2,in_silico,conditional on the five candidate walks
+S2_C2_T1,baseline,,n5.motion_model_class.weight_confined,9.31642289558e-05,1,Group A,S2,S2_C2,in_silico,conditional on the five candidate walks
+S2_C2_T1,baseline,,n5.motion_model_class.weight_fractional,0.000599544497807,1,Group A,S2,S2_C2,in_silico,conditional on the five candidate walks
+S2_C2_T1,baseline,,n5.motion_model_class.weight_run_and_pause,0.997883910579,1,Group A,S2,S2_C2,in_silico,conditional on the five candidate walks
+S2_C2_T2,baseline,,n5.motion_model_class.weight_brownian,3.46406945802e-06,1,Group A,S2,S2_C2,in_silico,conditional on the five candidate walks
+S2_C2_T2,baseline,,n5.motion_model_class.weight_directed,4.17390322728e-08,1,Group A,S2,S2_C2,in_silico,conditional on the five candidate walks
+S2_C2_T2,baseline,,n5.motion_model_class.weight_confined,2.36860005432e-06,1,Group A,S2,S2_C2,in_silico,conditional on the five candidate walks
+S2_C2_T2,baseline,,n5.motion_model_class.weight_fractional,8.88700097434e-06,1,Group A,S2,S2_C2,in_silico,conditional on the five candidate walks
+S2_C2_T2,baseline,,n5.motion_model_class.weight_run_and_pause,0.99998523859,1,Group A,S2,S2_C2,in_silico,conditional on the five candidate walks
+S2_C3_T1,baseline,,n5.motion_model_class.weight_brownian,0.816536345907,1,Group A,S2,S2_C3,in_silico,conditional on the five candidate walks
+S2_C3_T1,baseline,,n5.motion_model_class.weight_directed,0.0133301660092,1,Group A,S2,S2_C3,in_silico,conditional on the five candidate walks
+S2_C3_T1,baseline,,n5.motion_model_class.weight_confined,0.00597815047848,1,Group A,S2,S2_C3,in_silico,conditional on the five candidate walks
+S2_C3_T1,baseline,,n5.motion_model_class.weight_fractional,0.153465665161,1,Group A,S2,S2_C3,in_silico,conditional on the five candidate walks
+S2_C3_T1,baseline,,n5.motion_model_class.weight_run_and_pause,0.0106896724445,1,Group A,S2,S2_C3,in_silico,conditional on the five candidate walks
+S2_C3_T2,baseline,,n5.motion_model_class.weight_brownian,1.18494299292e-07,1,Group A,S2,S2_C3,in_silico,conditional on the five candidate walks
+S2_C3_T2,baseline,,n5.motion_model_class.weight_directed,1.49496355382e-09,1,Group A,S2,S2_C3,in_silico,conditional on the five candidate walks
+S2_C3_T2,baseline,,n5.motion_model_class.weight_confined,2.63958856367e-09,1,Group A,S2,S2_C3,in_silico,conditional on the five candidate walks
+S2_C3_T2,baseline,,n5.motion_model_class.weight_fractional,2.0175591505e-08,1,Group A,S2,S2_C3,in_silico,conditional on the five candidate walks
+S2_C3_T2,baseline,,n5.motion_model_class.weight_run_and_pause,0.999999857196,1,Group A,S2,S2_C3,in_silico,conditional on the five candidate walks
+S2_C3_T3,baseline,,n5.motion_model_class.weight_brownian,2.35200876908e-05,1,Group A,S2,S2_C3,in_silico,conditional on the five candidate walks
+S2_C3_T3,baseline,,n5.motion_model_class.weight_directed,2.47631117459e-07,1,Group A,S2,S2_C3,in_silico,conditional on the five candidate walks
+S2_C3_T3,baseline,,n5.motion_model_class.weight_confined,4.28134454179e-06,1,Group A,S2,S2_C3,in_silico,conditional on the five candidate walks
+S2_C3_T3,baseline,,n5.motion_model_class.weight_fractional,0.000113518805712,1,Group A,S2,S2_C3,in_silico,conditional on the five candidate walks
+S2_C3_T3,baseline,,n5.motion_model_class.weight_run_and_pause,0.999858432131,1,Group A,S2,S2_C3,in_silico,conditional on the five candidate walks
+S2_C3_T4,baseline,,n5.motion_model_class.weight_brownian,5.42174806399e-07,1,Group A,S2,S2_C3,in_silico,conditional on the five candidate walks
+S2_C3_T4,baseline,,n5.motion_model_class.weight_directed,8.2519357054e-09,1,Group A,S2,S2_C3,in_silico,conditional on the five candidate walks
+S2_C3_T4,baseline,,n5.motion_model_class.weight_confined,1.84298978403e-07,1,Group A,S2,S2_C3,in_silico,conditional on the five candidate walks
+S2_C3_T4,baseline,,n5.motion_model_class.weight_fractional,1.00504657857e-07,1,Group A,S2,S2_C3,in_silico,conditional on the five candidate walks
+S2_C3_T4,baseline,,n5.motion_model_class.weight_run_and_pause,0.99999916477,1,Group A,S2,S2_C3,in_silico,conditional on the five candidate walks
+S2_C4_T1,baseline,,n5.motion_model_class.weight_brownian,0.0282921420478,1,Group A,S2,S2_C4,in_silico,conditional on the five candidate walks
+S2_C4_T1,baseline,,n5.motion_model_class.weight_directed,0.000741269827962,1,Group A,S2,S2_C4,in_silico,conditional on the five candidate walks
+S2_C4_T1,baseline,,n5.motion_model_class.weight_confined,0.000595278614311,1,Group A,S2,S2_C4,in_silico,conditional on the five candidate walks
+S2_C4_T1,baseline,,n5.motion_model_class.weight_fractional,0.00400111309926,1,Group A,S2,S2_C4,in_silico,conditional on the five candidate walks
+S2_C4_T1,baseline,,n5.motion_model_class.weight_run_and_pause,0.966370196411,1,Group A,S2,S2_C4,in_silico,conditional on the five candidate walks
+S2_C4_T2,baseline,,n5.motion_model_class.weight_brownian,0.147256430099,1,Group A,S2,S2_C4,in_silico,conditional on the five candidate walks
+S2_C4_T2,baseline,,n5.motion_model_class.weight_directed,0.00195407895928,1,Group A,S2,S2_C4,in_silico,conditional on the five candidate walks
+S2_C4_T2,baseline,,n5.motion_model_class.weight_confined,0.00216268092927,1,Group A,S2,S2_C4,in_silico,conditional on the five candidate walks
+S2_C4_T2,baseline,,n5.motion_model_class.weight_fractional,0.024020519986,1,Group A,S2,S2_C4,in_silico,conditional on the five candidate walks
+S2_C4_T2,baseline,,n5.motion_model_class.weight_run_and_pause,0.824606290027,1,Group A,S2,S2_C4,in_silico,conditional on the five candidate walks
+S3_C1_T1,baseline,,n5.motion_model_class.weight_brownian,9.81692383601e-05,1,Group A,S3,S3_C1,in_silico,conditional on the five candidate walks
+S3_C1_T1,baseline,,n5.motion_model_class.weight_directed,8.7178527807e-07,1,Group A,S3,S3_C1,in_silico,conditional on the five candidate walks
+S3_C1_T1,baseline,,n5.motion_model_class.weight_confined,6.89791819678e-06,1,Group A,S3,S3_C1,in_silico,conditional on the five candidate walks
+S3_C1_T1,baseline,,n5.motion_model_class.weight_fractional,9.39040033702e-06,1,Group A,S3,S3_C1,in_silico,conditional on the five candidate walks
+S3_C1_T1,baseline,,n5.motion_model_class.weight_run_and_pause,0.999884670658,1,Group A,S3,S3_C1,in_silico,conditional on the five candidate walks
+S3_C1_T2,baseline,,n5.motion_model_class.weight_brownian,0.4466133459,1,Group A,S3,S3_C1,in_silico,conditional on the five candidate walks
+S3_C1_T2,baseline,,n5.motion_model_class.weight_directed,0.00755096288682,1,Group A,S3,S3_C1,in_silico,conditional on the five candidate walks
+S3_C1_T2,baseline,,n5.motion_model_class.weight_confined,0.00195047687663,1,Group A,S3,S3_C1,in_silico,conditional on the five candidate walks
+S3_C1_T2,baseline,,n5.motion_model_class.weight_fractional,0.195727275735,1,Group A,S3,S3_C1,in_silico,conditional on the five candidate walks
+S3_C1_T2,baseline,,n5.motion_model_class.weight_run_and_pause,0.348157938601,1,Group A,S3,S3_C1,in_silico,conditional on the five candidate walks
+S3_C2_T1,baseline,,n5.motion_model_class.weight_brownian,0.704306661442,1,Group A,S3,S3_C2,in_silico,conditional on the five candidate walks
+S3_C2_T1,baseline,,n5.motion_model_class.weight_directed,0.0812892093033,1,Group A,S3,S3_C2,in_silico,conditional on the five candidate walks
+S3_C2_T1,baseline,,n5.motion_model_class.weight_confined,0.0162697097676,1,Group A,S3,S3_C2,in_silico,conditional on the five candidate walks
+S3_C2_T1,baseline,,n5.motion_model_class.weight_fractional,0.11803793203,1,Group A,S3,S3_C2,in_silico,conditional on the five candidate walks
+S3_C2_T1,baseline,,n5.motion_model_class.weight_run_and_pause,0.0800964874565,1,Group A,S3,S3_C2,in_silico,conditional on the five candidate walks
+S3_C2_T2,baseline,,n5.motion_model_class.weight_brownian,3.58838934758e-06,1,Group A,S3,S3_C2,in_silico,conditional on the five candidate walks
+S3_C2_T2,baseline,,n5.motion_model_class.weight_directed,6.18794493136e-08,1,Group A,S3,S3_C2,in_silico,conditional on the five candidate walks
+S3_C2_T2,baseline,,n5.motion_model_class.weight_confined,2.13058612675e-07,1,Group A,S3,S3_C2,in_silico,conditional on the five candidate walks
+S3_C2_T2,baseline,,n5.motion_model_class.weight_fractional,7.18582690439e-07,1,Group A,S3,S3_C2,in_silico,conditional on the five candidate walks
+S3_C2_T2,baseline,,n5.motion_model_class.weight_run_and_pause,0.99999541809,1,Group A,S3,S3_C2,in_silico,conditional on the five candidate walks
+S3_C2_T3,baseline,,n5.motion_model_class.weight_brownian,0.569769810379,1,Group A,S3,S3_C2,in_silico,conditional on the five candidate walks
+S3_C2_T3,baseline,,n5.motion_model_class.weight_directed,0.0103174235476,1,Group A,S3,S3_C2,in_silico,conditional on the five candidate walks
+S3_C2_T3,baseline,,n5.motion_model_class.weight_confined,0.00331072412435,1,Group A,S3,S3_C2,in_silico,conditional on the five candidate walks
+S3_C2_T3,baseline,,n5.motion_model_class.weight_fractional,0.138944612749,1,Group A,S3,S3_C2,in_silico,conditional on the five candidate walks
+S3_C2_T3,baseline,,n5.motion_model_class.weight_run_and_pause,0.2776574292,1,Group A,S3,S3_C2,in_silico,conditional on the five candidate walks
+S3_C3_T1,baseline,,n5.motion_model_class.weight_brownian,0.605616549602,1,Group A,S3,S3_C3,in_silico,conditional on the five candidate walks
+S3_C3_T1,baseline,,n5.motion_model_class.weight_directed,0.0112684678767,1,Group A,S3,S3_C3,in_silico,conditional on the five candidate walks
+S3_C3_T1,baseline,,n5.motion_model_class.weight_confined,0.285122116076,1,Group A,S3,S3_C3,in_silico,conditional on the five candidate walks
+S3_C3_T1,baseline,,n5.motion_model_class.weight_fractional,0.073441794195,1,Group A,S3,S3_C3,in_silico,conditional on the five candidate walks
+S3_C3_T1,baseline,,n5.motion_model_class.weight_run_and_pause,0.0245510722499,1,Group A,S3,S3_C3,in_silico,conditional on the five candidate walks
+S3_C3_T2,baseline,,n5.motion_model_class.weight_brownian,2.50318243331e-11,1,Group A,S3,S3_C3,in_silico,conditional on the five candidate walks
+S3_C3_T2,baseline,,n5.motion_model_class.weight_directed,6.1191175505e-13,1,Group A,S3,S3_C3,in_silico,conditional on the five candidate walks
+S3_C3_T2,baseline,,n5.motion_model_class.weight_confined,7.07584681447e-13,1,Group A,S3,S3_C3,in_silico,conditional on the five candidate walks
+S3_C3_T2,baseline,,n5.motion_model_class.weight_fractional,3.03948203123e-12,1,Group A,S3,S3_C3,in_silico,conditional on the five candidate walks
+S3_C3_T2,baseline,,n5.motion_model_class.weight_run_and_pause,0.999999999971,1,Group A,S3,S3_C3,in_silico,conditional on the five candidate walks
+S3_C3_T3,baseline,,n5.motion_model_class.weight_brownian,0.460828379457,1,Group A,S3,S3_C3,in_silico,conditional on the five candidate walks
+S3_C3_T3,baseline,,n5.motion_model_class.weight_directed,0.0124932849272,1,Group A,S3,S3_C3,in_silico,conditional on the five candidate walks
+S3_C3_T3,baseline,,n5.motion_model_class.weight_confined,0.0237315312884,1,Group A,S3,S3_C3,in_silico,conditional on the five candidate walks
+S3_C3_T3,baseline,,n5.motion_model_class.weight_fractional,0.0713193295939,1,Group A,S3,S3_C3,in_silico,conditional on the five candidate walks
+S3_C3_T3,baseline,,n5.motion_model_class.weight_run_and_pause,0.431627474734,1,Group A,S3,S3_C3,in_silico,conditional on the five candidate walks
+S3_C4_T1,baseline,,n5.motion_model_class.weight_brownian,6.12143059251e-11,1,Group A,S3,S3_C4,in_silico,conditional on the five candidate walks
+S3_C4_T1,baseline,,n5.motion_model_class.weight_directed,7.79608550843e-13,1,Group A,S3,S3_C4,in_silico,conditional on the five candidate walks
+S3_C4_T1,baseline,,n5.motion_model_class.weight_confined,4.30454184622e-12,1,Group A,S3,S3_C4,in_silico,conditional on the five candidate walks
+S3_C4_T1,baseline,,n5.motion_model_class.weight_fractional,7.58139803592e-12,1,Group A,S3,S3_C4,in_silico,conditional on the five candidate walks
+S3_C4_T1,baseline,,n5.motion_model_class.weight_run_and_pause,0.999999999926,1,Group A,S3,S3_C4,in_silico,conditional on the five candidate walks
+S3_C4_T2,baseline,,n5.motion_model_class.weight_brownian,0.000614538155742,1,Group A,S3,S3_C4,in_silico,conditional on the five candidate walks
+S3_C4_T2,baseline,,n5.motion_model_class.weight_directed,9.36687735123e-06,1,Group A,S3,S3_C4,in_silico,conditional on the five candidate walks
+S3_C4_T2,baseline,,n5.motion_model_class.weight_confined,0.000665025951047,1,Group A,S3,S3_C4,in_silico,conditional on the five candidate walks
+S3_C4_T2,baseline,,n5.motion_model_class.weight_fractional,0.000351645206409,1,Group A,S3,S3_C4,in_silico,conditional on the five candidate walks
+S3_C4_T2,baseline,,n5.motion_model_class.weight_run_and_pause,0.998359423809,1,Group A,S3,S3_C4,in_silico,conditional on the five candidate walks
+S3_C4_T3,baseline,,n5.motion_model_class.weight_brownian,0.000260540347233,1,Group A,S3,S3_C4,in_silico,conditional on the five candidate walks
+S3_C4_T3,baseline,,n5.motion_model_class.weight_directed,1.21337573466e-05,1,Group A,S3,S3_C4,in_silico,conditional on the five candidate walks
+S3_C4_T3,baseline,,n5.motion_model_class.weight_confined,2.05003290774e-06,1,Group A,S3,S3_C4,in_silico,conditional on the five candidate walks
+S3_C4_T3,baseline,,n5.motion_model_class.weight_fractional,6.97406618058e-05,1,Group A,S3,S3_C4,in_silico,conditional on the five candidate walks
+S3_C4_T3,baseline,,n5.motion_model_class.weight_run_and_pause,0.999655535201,1,Group A,S3,S3_C4,in_silico,conditional on the five candidate walks
+S3_C4_T4,baseline,,n5.motion_model_class.weight_brownian,3.27800438797e-12,1,Group A,S3,S3_C4,in_silico,conditional on the five candidate walks
+S3_C4_T4,baseline,,n5.motion_model_class.weight_directed,4.25064519813e-14,1,Group A,S3,S3_C4,in_silico,conditional on the five candidate walks
+S3_C4_T4,baseline,,n5.motion_model_class.weight_confined,4.67435250798e-13,1,Group A,S3,S3_C4,in_silico,conditional on the five candidate walks
+S3_C4_T4,baseline,,n5.motion_model_class.weight_fractional,3.01764763692e-13,1,Group A,S3,S3_C4,in_silico,conditional on the five candidate walks
+S3_C4_T4,baseline,,n5.motion_model_class.weight_run_and_pause,0.999999999996,1,Group A,S3,S3_C4,in_silico,conditional on the five candidate walks
+S1_C1_T1,post,,n5.motion_model_class.weight_brownian,1.86476045236e-07,1,Group A,S1,S1_C1,in_silico,conditional on the five candidate walks
+S1_C1_T1,post,,n5.motion_model_class.weight_directed,1.7541709886e-09,1,Group A,S1,S1_C1,in_silico,conditional on the five candidate walks
+S1_C1_T1,post,,n5.motion_model_class.weight_confined,8.8250231033e-10,1,Group A,S1,S1_C1,in_silico,conditional on the five candidate walks
+S1_C1_T1,post,,n5.motion_model_class.weight_fractional,1.53282364968e-08,1,Group A,S1,S1_C1,in_silico,conditional on the five candidate walks
+S1_C1_T1,post,,n5.motion_model_class.weight_run_and_pause,0.999999795559,1,Group A,S1,S1_C1,in_silico,conditional on the five candidate walks
+S1_C1_T2,post,,n5.motion_model_class.weight_brownian,2.77556508e-14,1,Group A,S1,S1_C1,in_silico,conditional on the five candidate walks
+S1_C1_T2,post,,n5.motion_model_class.weight_directed,1.93422057792e-16,1,Group A,S1,S1_C1,in_silico,conditional on the five candidate walks
+S1_C1_T2,post,,n5.motion_model_class.weight_confined,3.53124141965e-16,1,Group A,S1,S1_C1,in_silico,conditional on the five candidate walks
+S1_C1_T2,post,,n5.motion_model_class.weight_fractional,1.96262088969e-15,1,Group A,S1,S1_C1,in_silico,conditional on the five candidate walks
+S1_C1_T2,post,,n5.motion_model_class.weight_run_and_pause,1,1,Group A,S1,S1_C1,in_silico,conditional on the five candidate walks
+S1_C2_T1,post,,n5.motion_model_class.weight_brownian,0.438589707384,1,Group A,S1,S1_C2,in_silico,conditional on the five candidate walks
+S1_C2_T1,post,,n5.motion_model_class.weight_directed,0.0950569758853,1,Group A,S1,S1_C2,in_silico,conditional on the five candidate walks
+S1_C2_T1,post,,n5.motion_model_class.weight_confined,0.0858067847405,1,Group A,S1,S1_C2,in_silico,conditional on the five candidate walks
+S1_C2_T1,post,,n5.motion_model_class.weight_fractional,0.342485664619,1,Group A,S1,S1_C2,in_silico,conditional on the five candidate walks
+S1_C2_T1,post,,n5.motion_model_class.weight_run_and_pause,0.0380608673718,1,Group A,S1,S1_C2,in_silico,conditional on the five candidate walks
+S1_C2_T2,post,,n5.motion_model_class.weight_brownian,4.58629737345e-05,1,Group A,S1,S1_C2,in_silico,conditional on the five candidate walks
+S1_C2_T2,post,,n5.motion_model_class.weight_directed,0.000212684156266,1,Group A,S1,S1_C2,in_silico,conditional on the five candidate walks
+S1_C2_T2,post,,n5.motion_model_class.weight_confined,6.25181405585e-05,1,Group A,S1,S1_C2,in_silico,conditional on the five candidate walks
+S1_C2_T2,post,,n5.motion_model_class.weight_fractional,5.34899105221e-05,1,Group A,S1,S1_C2,in_silico,conditional on the five candidate walks
+S1_C2_T2,post,,n5.motion_model_class.weight_run_and_pause,0.999625444819,1,Group A,S1,S1_C2,in_silico,conditional on the five candidate walks
+S1_C2_T3,post,,n5.motion_model_class.weight_brownian,0.000240200252297,1,Group A,S1,S1_C2,in_silico,conditional on the five candidate walks
+S1_C2_T3,post,,n5.motion_model_class.weight_directed,6.62735883775e-05,1,Group A,S1,S1_C2,in_silico,conditional on the five candidate walks
+S1_C2_T3,post,,n5.motion_model_class.weight_confined,6.97229351286e-05,1,Group A,S1,S1_C2,in_silico,conditional on the five candidate walks
+S1_C2_T3,post,,n5.motion_model_class.weight_fractional,6.02587306338e-05,1,Group A,S1,S1_C2,in_silico,conditional on the five candidate walks
+S1_C2_T3,post,,n5.motion_model_class.weight_run_and_pause,0.999563544494,1,Group A,S1,S1_C2,in_silico,conditional on the five candidate walks
+S1_C3_T1,post,,n5.motion_model_class.weight_brownian,5.26529443659e-12,1,Group A,S1,S1_C3,in_silico,conditional on the five candidate walks
+S1_C3_T1,post,,n5.motion_model_class.weight_directed,4.30716914672e-09,1,Group A,S1,S1_C3,in_silico,conditional on the five candidate walks
+S1_C3_T1,post,,n5.motion_model_class.weight_confined,3.39053387571e-09,1,Group A,S1,S1_C3,in_silico,conditional on the five candidate walks
+S1_C3_T1,post,,n5.motion_model_class.weight_fractional,1.7125719605e-11,1,Group A,S1,S1_C3,in_silico,conditional on the five candidate walks
+S1_C3_T1,post,,n5.motion_model_class.weight_run_and_pause,0.99999999228,1,Group A,S1,S1_C3,in_silico,conditional on the five candidate walks
+S1_C3_T2,post,,n5.motion_model_class.weight_brownian,4.42726295917e-07,1,Group A,S1,S1_C3,in_silico,conditional on the five candidate walks
+S1_C3_T2,post,,n5.motion_model_class.weight_directed,1.59910982624e-08,1,Group A,S1,S1_C3,in_silico,conditional on the five candidate walks
+S1_C3_T2,post,,n5.motion_model_class.weight_confined,1.91430566548e-09,1,Group A,S1,S1_C3,in_silico,conditional on the five candidate walks
+S1_C3_T2,post,,n5.motion_model_class.weight_fractional,4.66674491716e-08,1,Group A,S1,S1_C3,in_silico,conditional on the five candidate walks
+S1_C3_T2,post,,n5.motion_model_class.weight_run_and_pause,0.999999492701,1,Group A,S1,S1_C3,in_silico,conditional on the five candidate walks
+S1_C3_T4,post,,n5.motion_model_class.weight_brownian,0.180157520804,1,Group A,S1,S1_C3,in_silico,conditional on the five candidate walks
+S1_C3_T4,post,,n5.motion_model_class.weight_directed,0.00242165383838,1,Group A,S1,S1_C3,in_silico,conditional on the five candidate walks
+S1_C3_T4,post,,n5.motion_model_class.weight_confined,0.152989362339,1,Group A,S1,S1_C3,in_silico,conditional on the five candidate walks
+S1_C3_T4,post,,n5.motion_model_class.weight_fractional,0.0408566833124,1,Group A,S1,S1_C3,in_silico,conditional on the five candidate walks
+S1_C3_T4,post,,n5.motion_model_class.weight_run_and_pause,0.623574779706,1,Group A,S1,S1_C3,in_silico,conditional on the five candidate walks
+S1_C4_T1,post,,n5.motion_model_class.weight_brownian,9.42031508173e-16,1,Group A,S1,S1_C4,in_silico,conditional on the five candidate walks
+S1_C4_T1,post,,n5.motion_model_class.weight_directed,1.32562840271e-16,1,Group A,S1,S1_C4,in_silico,conditional on the five candidate walks
+S1_C4_T1,post,,n5.motion_model_class.weight_confined,4.37757842614e-17,1,Group A,S1,S1_C4,in_silico,conditional on the five candidate walks
+S1_C4_T1,post,,n5.motion_model_class.weight_fractional,1.34062963483e-16,1,Group A,S1,S1_C4,in_silico,conditional on the five candidate walks
+S1_C4_T1,post,,n5.motion_model_class.weight_run_and_pause,1,1,Group A,S1,S1_C4,in_silico,conditional on the five candidate walks
+S1_C4_T2,post,,n5.motion_model_class.weight_brownian,0.710897170404,1,Group A,S1,S1_C4,in_silico,conditional on the five candidate walks
+S1_C4_T2,post,,n5.motion_model_class.weight_directed,0.0241391454353,1,Group A,S1,S1_C4,in_silico,conditional on the five candidate walks
+S1_C4_T2,post,,n5.motion_model_class.weight_confined,0.0072240278659,1,Group A,S1,S1_C4,in_silico,conditional on the five candidate walks
+S1_C4_T2,post,,n5.motion_model_class.weight_fractional,0.0775652403502,1,Group A,S1,S1_C4,in_silico,conditional on the five candidate walks
+S1_C4_T2,post,,n5.motion_model_class.weight_run_and_pause,0.180174415945,1,Group A,S1,S1_C4,in_silico,conditional on the five candidate walks
+S1_C4_T3,post,,n5.motion_model_class.weight_brownian,9.3378599178e-20,1,Group A,S1,S1_C4,in_silico,conditional on the five candidate walks
+S1_C4_T3,post,,n5.motion_model_class.weight_directed,6.5173110965e-22,1,Group A,S1,S1_C4,in_silico,conditional on the five candidate walks
+S1_C4_T3,post,,n5.motion_model_class.weight_confined,1.12755106722e-20,1,Group A,S1,S1_C4,in_silico,conditional on the five candidate walks
+S1_C4_T3,post,,n5.motion_model_class.weight_fractional,1.32133928382e-20,1,Group A,S1,S1_C4,in_silico,conditional on the five candidate walks
+S1_C4_T3,post,,n5.motion_model_class.weight_run_and_pause,1,1,Group A,S1,S1_C4,in_silico,conditional on the five candidate walks
+S1_C4_T4,post,,n5.motion_model_class.weight_brownian,0.046195006157,1,Group A,S1,S1_C4,in_silico,conditional on the five candidate walks
+S1_C4_T4,post,,n5.motion_model_class.weight_directed,0.000544205686738,1,Group A,S1,S1_C4,in_silico,conditional on the five candidate walks
+S1_C4_T4,post,,n5.motion_model_class.weight_confined,0.000828059740832,1,Group A,S1,S1_C4,in_silico,conditional on the five candidate walks
+S1_C4_T4,post,,n5.motion_model_class.weight_fractional,0.00769507638226,1,Group A,S1,S1_C4,in_silico,conditional on the five candidate walks
+S1_C4_T4,post,,n5.motion_model_class.weight_run_and_pause,0.944737652033,1,Group A,S1,S1_C4,in_silico,conditional on the five candidate walks
+S2_C1_T1,post,,n5.motion_model_class.weight_brownian,0.0485193269312,1,Group A,S2,S2_C1,in_silico,conditional on the five candidate walks
+S2_C1_T1,post,,n5.motion_model_class.weight_directed,0.00545296692336,1,Group A,S2,S2_C1,in_silico,conditional on the five candidate walks
+S2_C1_T1,post,,n5.motion_model_class.weight_confined,0.0016947461156,1,Group A,S2,S2_C1,in_silico,conditional on the five candidate walks
+S2_C1_T1,post,,n5.motion_model_class.weight_fractional,0.00505848951275,1,Group A,S2,S2_C1,in_silico,conditional on the five candidate walks
+S2_C1_T1,post,,n5.motion_model_class.weight_run_and_pause,0.939274470517,1,Group A,S2,S2_C1,in_silico,conditional on the five candidate walks
+S2_C1_T2,post,,n5.motion_model_class.weight_brownian,0.0299914224766,1,Group A,S2,S2_C1,in_silico,conditional on the five candidate walks
+S2_C1_T2,post,,n5.motion_model_class.weight_directed,0.758358264182,1,Group A,S2,S2_C1,in_silico,conditional on the five candidate walks
+S2_C1_T2,post,,n5.motion_model_class.weight_confined,0.197564849986,1,Group A,S2,S2_C1,in_silico,conditional on the five candidate walks
+S2_C1_T2,post,,n5.motion_model_class.weight_fractional,0.0135683698643,1,Group A,S2,S2_C1,in_silico,conditional on the five candidate walks
+S2_C1_T2,post,,n5.motion_model_class.weight_run_and_pause,0.000517093490976,1,Group A,S2,S2_C1,in_silico,conditional on the five candidate walks
+S2_C1_T3,post,,n5.motion_model_class.weight_brownian,0.575167857771,1,Group A,S2,S2_C1,in_silico,conditional on the five candidate walks
+S2_C1_T3,post,,n5.motion_model_class.weight_directed,0.0079053836906,1,Group A,S2,S2_C1,in_silico,conditional on the five candidate walks
+S2_C1_T3,post,,n5.motion_model_class.weight_confined,0.00250698158023,1,Group A,S2,S2_C1,in_silico,conditional on the five candidate walks
+S2_C1_T3,post,,n5.motion_model_class.weight_fractional,0.392208165052,1,Group A,S2,S2_C1,in_silico,conditional on the five candidate walks
+S2_C1_T3,post,,n5.motion_model_class.weight_run_and_pause,0.0222116119053,1,Group A,S2,S2_C1,in_silico,conditional on the five candidate walks
+S2_C2_T1,post,,n5.motion_model_class.weight_brownian,1.53389018831e-06,1,Group A,S2,S2_C2,in_silico,conditional on the five candidate walks
+S2_C2_T1,post,,n5.motion_model_class.weight_directed,3.81751297079e-08,1,Group A,S2,S2_C2,in_silico,conditional on the five candidate walks
+S2_C2_T1,post,,n5.motion_model_class.weight_confined,2.28837171052e-07,1,Group A,S2,S2_C2,in_silico,conditional on the five candidate walks
+S2_C2_T1,post,,n5.motion_model_class.weight_fractional,1.85829080658e-07,1,Group A,S2,S2_C2,in_silico,conditional on the five candidate walks
+S2_C2_T1,post,,n5.motion_model_class.weight_run_and_pause,0.999998013268,1,Group A,S2,S2_C2,in_silico,conditional on the five candidate walks
+S2_C2_T2,post,,n5.motion_model_class.weight_brownian,2.99309517198e-06,1,Group A,S2,S2_C2,in_silico,conditional on the five candidate walks
+S2_C2_T2,post,,n5.motion_model_class.weight_directed,1.86489886399e-08,1,Group A,S2,S2_C2,in_silico,conditional on the five candidate walks
+S2_C2_T2,post,,n5.motion_model_class.weight_confined,6.45614813546e-08,1,Group A,S2,S2_C2,in_silico,conditional on the five candidate walks
+S2_C2_T2,post,,n5.motion_model_class.weight_fractional,5.61744838882e-07,1,Group A,S2,S2_C2,in_silico,conditional on the five candidate walks
+S2_C2_T2,post,,n5.motion_model_class.weight_run_and_pause,0.99999636195,1,Group A,S2,S2_C2,in_silico,conditional on the five candidate walks
+S2_C3_T1,post,,n5.motion_model_class.weight_brownian,0.0831831469871,1,Group A,S2,S2_C3,in_silico,conditional on the five candidate walks
+S2_C3_T1,post,,n5.motion_model_class.weight_directed,0.00053998272311,1,Group A,S2,S2_C3,in_silico,conditional on the five candidate walks
+S2_C3_T1,post,,n5.motion_model_class.weight_confined,0.00375738056025,1,Group A,S2,S2_C3,in_silico,conditional on the five candidate walks
+S2_C3_T1,post,,n5.motion_model_class.weight_fractional,0.00637985614012,1,Group A,S2,S2_C3,in_silico,conditional on the five candidate walks
+S2_C3_T1,post,,n5.motion_model_class.weight_run_and_pause,0.906139633589,1,Group A,S2,S2_C3,in_silico,conditional on the five candidate walks
+S2_C3_T2,post,,n5.motion_model_class.weight_brownian,1.52133089908e-07,1,Group A,S2,S2_C3,in_silico,conditional on the five candidate walks
+S2_C3_T2,post,,n5.motion_model_class.weight_directed,1.71813489317e-09,1,Group A,S2,S2_C3,in_silico,conditional on the five candidate walks
+S2_C3_T2,post,,n5.motion_model_class.weight_confined,8.88851937787e-09,1,Group A,S2,S2_C3,in_silico,conditional on the five candidate walks
+S2_C3_T2,post,,n5.motion_model_class.weight_fractional,1.36619547806e-08,1,Group A,S2,S2_C3,in_silico,conditional on the five candidate walks
+S2_C3_T2,post,,n5.motion_model_class.weight_run_and_pause,0.999999823598,1,Group A,S2,S2_C3,in_silico,conditional on the five candidate walks
+S2_C3_T3,post,,n5.motion_model_class.weight_brownian,0.00013751034204,1,Group A,S2,S2_C3,in_silico,conditional on the five candidate walks
+S2_C3_T3,post,,n5.motion_model_class.weight_directed,2.42625896856e-06,1,Group A,S2,S2_C3,in_silico,conditional on the five candidate walks
+S2_C3_T3,post,,n5.motion_model_class.weight_confined,2.65572285327e-07,1,Group A,S2,S2_C3,in_silico,conditional on the five candidate walks
+S2_C3_T3,post,,n5.motion_model_class.weight_fractional,0.000491388115387,1,Group A,S2,S2_C3,in_silico,conditional on the five candidate walks
+S2_C3_T3,post,,n5.motion_model_class.weight_run_and_pause,0.999368409711,1,Group A,S2,S2_C3,in_silico,conditional on the five candidate walks
+S2_C3_T4,post,,n5.motion_model_class.weight_brownian,2.39688062298e-08,1,Group A,S2,S2_C3,in_silico,conditional on the five candidate walks
+S2_C3_T4,post,,n5.motion_model_class.weight_directed,5.07561157332e-09,1,Group A,S2,S2_C3,in_silico,conditional on the five candidate walks
+S2_C3_T4,post,,n5.motion_model_class.weight_confined,6.96338273508e-09,1,Group A,S2,S2_C3,in_silico,conditional on the five candidate walks
+S2_C3_T4,post,,n5.motion_model_class.weight_fractional,3.44514966854e-09,1,Group A,S2,S2_C3,in_silico,conditional on the five candidate walks
+S2_C3_T4,post,,n5.motion_model_class.weight_run_and_pause,0.999999960547,1,Group A,S2,S2_C3,in_silico,conditional on the five candidate walks
+S2_C4_T1,post,,n5.motion_model_class.weight_brownian,2.46542110481e-05,1,Group A,S2,S2_C4,in_silico,conditional on the five candidate walks
+S2_C4_T1,post,,n5.motion_model_class.weight_directed,1.43869726068e-05,1,Group A,S2,S2_C4,in_silico,conditional on the five candidate walks
+S2_C4_T1,post,,n5.motion_model_class.weight_confined,6.00509636275e-06,1,Group A,S2,S2_C4,in_silico,conditional on the five candidate walks
+S2_C4_T1,post,,n5.motion_model_class.weight_fractional,3.65378702419e-06,1,Group A,S2,S2_C4,in_silico,conditional on the five candidate walks
+S2_C4_T1,post,,n5.motion_model_class.weight_run_and_pause,0.999951299933,1,Group A,S2,S2_C4,in_silico,conditional on the five candidate walks
+S2_C4_T2,post,,n5.motion_model_class.weight_brownian,7.29528675923e-07,1,Group A,S2,S2_C4,in_silico,conditional on the five candidate walks
+S2_C4_T2,post,,n5.motion_model_class.weight_directed,1.26591647461e-07,1,Group A,S2,S2_C4,in_silico,conditional on the five candidate walks
+S2_C4_T2,post,,n5.motion_model_class.weight_confined,1.182397153e-08,1,Group A,S2,S2_C4,in_silico,conditional on the five candidate walks
+S2_C4_T2,post,,n5.motion_model_class.weight_fractional,6.21016049755e-08,1,Group A,S2,S2_C4,in_silico,conditional on the five candidate walks
+S2_C4_T2,post,,n5.motion_model_class.weight_run_and_pause,0.999999069954,1,Group A,S2,S2_C4,in_silico,conditional on the five candidate walks
+S3_C1_T1,post,,n5.motion_model_class.weight_brownian,0.00647909833829,1,Group A,S3,S3_C1,in_silico,conditional on the five candidate walks
+S3_C1_T1,post,,n5.motion_model_class.weight_directed,0.272574395533,1,Group A,S3,S3_C1,in_silico,conditional on the five candidate walks
+S3_C1_T1,post,,n5.motion_model_class.weight_confined,0.698177656667,1,Group A,S3,S3_C1,in_silico,conditional on the five candidate walks
+S3_C1_T1,post,,n5.motion_model_class.weight_fractional,0.0159649606082,1,Group A,S3,S3_C1,in_silico,conditional on the five candidate walks
+S3_C1_T1,post,,n5.motion_model_class.weight_run_and_pause,0.00680388885312,1,Group A,S3,S3_C1,in_silico,conditional on the five candidate walks
+S3_C1_T2,post,,n5.motion_model_class.weight_brownian,0.812626003318,1,Group A,S3,S3_C1,in_silico,conditional on the five candidate walks
+S3_C1_T2,post,,n5.motion_model_class.weight_directed,0.0174144658362,1,Group A,S3,S3_C1,in_silico,conditional on the five candidate walks
+S3_C1_T2,post,,n5.motion_model_class.weight_confined,0.00609803196369,1,Group A,S3,S3_C1,in_silico,conditional on the five candidate walks
+S3_C1_T2,post,,n5.motion_model_class.weight_fractional,0.101904757844,1,Group A,S3,S3_C1,in_silico,conditional on the five candidate walks
+S3_C1_T2,post,,n5.motion_model_class.weight_run_and_pause,0.0619567410381,1,Group A,S3,S3_C1,in_silico,conditional on the five candidate walks
+S3_C2_T1,post,,n5.motion_model_class.weight_brownian,7.48548799554e-10,1,Group A,S3,S3_C2,in_silico,conditional on the five candidate walks
+S3_C2_T1,post,,n5.motion_model_class.weight_directed,9.85752638977e-09,1,Group A,S3,S3_C2,in_silico,conditional on the five candidate walks
+S3_C2_T1,post,,n5.motion_model_class.weight_confined,8.57369274251e-10,1,Group A,S3,S3_C2,in_silico,conditional on the five candidate walks
+S3_C2_T1,post,,n5.motion_model_class.weight_fractional,2.82598405686e-10,1,Group A,S3,S3_C2,in_silico,conditional on the five candidate walks
+S3_C2_T1,post,,n5.motion_model_class.weight_run_and_pause,0.999999988254,1,Group A,S3,S3_C2,in_silico,conditional on the five candidate walks
+S3_C2_T2,post,,n5.motion_model_class.weight_brownian,1.56887187857e-05,1,Group A,S3,S3_C2,in_silico,conditional on the five candidate walks
+S3_C2_T2,post,,n5.motion_model_class.weight_directed,2.82220806939e-07,1,Group A,S3,S3_C2,in_silico,conditional on the five candidate walks
+S3_C2_T2,post,,n5.motion_model_class.weight_confined,6.67106808796e-08,1,Group A,S3,S3_C2,in_silico,conditional on the five candidate walks
+S3_C2_T2,post,,n5.motion_model_class.weight_fractional,1.53840544677e-06,1,Group A,S3,S3_C2,in_silico,conditional on the five candidate walks
+S3_C2_T2,post,,n5.motion_model_class.weight_run_and_pause,0.999982423944,1,Group A,S3,S3_C2,in_silico,conditional on the five candidate walks
+S3_C2_T3,post,,n5.motion_model_class.weight_brownian,4.13220487774e-09,1,Group A,S3,S3_C2,in_silico,conditional on the five candidate walks
+S3_C2_T3,post,,n5.motion_model_class.weight_directed,4.90393398917e-09,1,Group A,S3,S3_C2,in_silico,conditional on the five candidate walks
+S3_C2_T3,post,,n5.motion_model_class.weight_confined,6.01122276627e-10,1,Group A,S3,S3_C2,in_silico,conditional on the five candidate walks
+S3_C2_T3,post,,n5.motion_model_class.weight_fractional,6.95991017338e-10,1,Group A,S3,S3_C2,in_silico,conditional on the five candidate walks
+S3_C2_T3,post,,n5.motion_model_class.weight_run_and_pause,0.999999989667,1,Group A,S3,S3_C2,in_silico,conditional on the five candidate walks
+S3_C3_T1,post,,n5.motion_model_class.weight_brownian,7.11861477839e-14,1,Group A,S3,S3_C3,in_silico,conditional on the five candidate walks
+S3_C3_T1,post,,n5.motion_model_class.weight_directed,2.60850222817e-15,1,Group A,S3,S3_C3,in_silico,conditional on the five candidate walks
+S3_C3_T1,post,,n5.motion_model_class.weight_confined,9.66787827838e-16,1,Group A,S3,S3_C3,in_silico,conditional on the five candidate walks
+S3_C3_T1,post,,n5.motion_model_class.weight_fractional,5.93217898199e-15,1,Group A,S3,S3_C3,in_silico,conditional on the five candidate walks
+S3_C3_T1,post,,n5.motion_model_class.weight_run_and_pause,1,1,Group A,S3,S3_C3,in_silico,conditional on the five candidate walks
+S3_C3_T2,post,,n5.motion_model_class.weight_brownian,9.15536542223e-09,1,Group A,S3,S3_C3,in_silico,conditional on the five candidate walks
+S3_C3_T2,post,,n5.motion_model_class.weight_directed,1.28764667893e-10,1,Group A,S3,S3_C3,in_silico,conditional on the five candidate walks
+S3_C3_T2,post,,n5.motion_model_class.weight_confined,1.78788709681e-10,1,Group A,S3,S3_C3,in_silico,conditional on the five candidate walks
+S3_C3_T2,post,,n5.motion_model_class.weight_fractional,9.8724844317e-10,1,Group A,S3,S3_C3,in_silico,conditional on the five candidate walks
+S3_C3_T2,post,,n5.motion_model_class.weight_run_and_pause,0.99999998955,1,Group A,S3,S3_C3,in_silico,conditional on the five candidate walks
+S3_C3_T3,post,,n5.motion_model_class.weight_brownian,2.9992155803e-05,1,Group A,S3,S3_C3,in_silico,conditional on the five candidate walks
+S3_C3_T3,post,,n5.motion_model_class.weight_directed,2.13024136328e-07,1,Group A,S3,S3_C3,in_silico,conditional on the five candidate walks
+S3_C3_T3,post,,n5.motion_model_class.weight_confined,1.09997574213e-07,1,Group A,S3,S3_C3,in_silico,conditional on the five candidate walks
+S3_C3_T3,post,,n5.motion_model_class.weight_fractional,1.94410270688e-06,1,Group A,S3,S3_C3,in_silico,conditional on the five candidate walks
+S3_C3_T3,post,,n5.motion_model_class.weight_run_and_pause,0.99996774072,1,Group A,S3,S3_C3,in_silico,conditional on the five candidate walks
+S3_C4_T1,post,,n5.motion_model_class.weight_brownian,0.000217184528106,1,Group A,S3,S3_C4,in_silico,conditional on the five candidate walks
+S3_C4_T1,post,,n5.motion_model_class.weight_directed,0.000142099239324,1,Group A,S3,S3_C4,in_silico,conditional on the five candidate walks
+S3_C4_T1,post,,n5.motion_model_class.weight_confined,1.90573906143e-05,1,Group A,S3,S3_C4,in_silico,conditional on the five candidate walks
+S3_C4_T1,post,,n5.motion_model_class.weight_fractional,2.60800230107e-05,1,Group A,S3,S3_C4,in_silico,conditional on the five candidate walks
+S3_C4_T1,post,,n5.motion_model_class.weight_run_and_pause,0.999595578819,1,Group A,S3,S3_C4,in_silico,conditional on the five candidate walks
+S3_C4_T2,post,,n5.motion_model_class.weight_brownian,0.643313850575,1,Group A,S3,S3_C4,in_silico,conditional on the five candidate walks
+S3_C4_T2,post,,n5.motion_model_class.weight_directed,0.096083816817,1,Group A,S3,S3_C4,in_silico,conditional on the five candidate walks
+S3_C4_T2,post,,n5.motion_model_class.weight_confined,0.0123377761531,1,Group A,S3,S3_C4,in_silico,conditional on the five candidate walks
+S3_C4_T2,post,,n5.motion_model_class.weight_fractional,0.079218591565,1,Group A,S3,S3_C4,in_silico,conditional on the five candidate walks
+S3_C4_T2,post,,n5.motion_model_class.weight_run_and_pause,0.16904596489,1,Group A,S3,S3_C4,in_silico,conditional on the five candidate walks
+S3_C4_T3,post,,n5.motion_model_class.weight_brownian,1.79603273334e-05,1,Group A,S3,S3_C4,in_silico,conditional on the five candidate walks
+S3_C4_T3,post,,n5.motion_model_class.weight_directed,2.64069376829e-07,1,Group A,S3,S3_C4,in_silico,conditional on the five candidate walks
+S3_C4_T3,post,,n5.motion_model_class.weight_confined,1.43841832892e-07,1,Group A,S3,S3_C4,in_silico,conditional on the five candidate walks
+S3_C4_T3,post,,n5.motion_model_class.weight_fractional,2.57956059692e-06,1,Group A,S3,S3_C4,in_silico,conditional on the five candidate walks
+S3_C4_T3,post,,n5.motion_model_class.weight_run_and_pause,0.999979052201,1,Group A,S3,S3_C4,in_silico,conditional on the five candidate walks
+S3_C4_T4,post,,n5.motion_model_class.weight_brownian,0.78573497052,1,Group A,S3,S3_C4,in_silico,conditional on the five candidate walks
+S3_C4_T4,post,,n5.motion_model_class.weight_directed,0.00905331524049,1,Group A,S3,S3_C4,in_silico,conditional on the five candidate walks
+S3_C4_T4,post,,n5.motion_model_class.weight_confined,0.00609140564085,1,Group A,S3,S3_C4,in_silico,conditional on the five candidate walks
+S3_C4_T4,post,,n5.motion_model_class.weight_fractional,0.102248641465,1,Group A,S3,S3_C4,in_silico,conditional on the five candidate walks
+S3_C4_T4,post,,n5.motion_model_class.weight_run_and_pause,0.0968716671334,1,Group A,S3,S3_C4,in_silico,conditional on the five candidate walks
+S4_C1_T1,baseline,,n5.motion_model_class.weight_brownian,7.48324451764e-10,1,Group B,S4,S4_C1,in_silico,conditional on the five candidate walks
+S4_C1_T1,baseline,,n5.motion_model_class.weight_directed,1.16094636904e-11,1,Group B,S4,S4_C1,in_silico,conditional on the five candidate walks
+S4_C1_T1,baseline,,n5.motion_model_class.weight_confined,8.31119609451e-12,1,Group B,S4,S4_C1,in_silico,conditional on the five candidate walks
+S4_C1_T1,baseline,,n5.motion_model_class.weight_fractional,9.71582696117e-11,1,Group B,S4,S4_C1,in_silico,conditional on the five candidate walks
+S4_C1_T1,baseline,,n5.motion_model_class.weight_run_and_pause,0.999999999135,1,Group B,S4,S4_C1,in_silico,conditional on the five candidate walks
+S4_C1_T2,baseline,,n5.motion_model_class.weight_brownian,0.0169644696694,1,Group B,S4,S4_C1,in_silico,conditional on the five candidate walks
+S4_C1_T2,baseline,,n5.motion_model_class.weight_directed,0.000173102403426,1,Group B,S4,S4_C1,in_silico,conditional on the five candidate walks
+S4_C1_T2,baseline,,n5.motion_model_class.weight_confined,0.0175412624708,1,Group B,S4,S4_C1,in_silico,conditional on the five candidate walks
+S4_C1_T2,baseline,,n5.motion_model_class.weight_fractional,0.0280072363556,1,Group B,S4,S4_C1,in_silico,conditional on the five candidate walks
+S4_C1_T2,baseline,,n5.motion_model_class.weight_run_and_pause,0.937313929101,1,Group B,S4,S4_C1,in_silico,conditional on the five candidate walks
+S4_C1_T3,baseline,,n5.motion_model_class.weight_brownian,1.89960184075e-08,1,Group B,S4,S4_C1,in_silico,conditional on the five candidate walks
+S4_C1_T3,baseline,,n5.motion_model_class.weight_directed,2.66129435567e-10,1,Group B,S4,S4_C1,in_silico,conditional on the five candidate walks
+S4_C1_T3,baseline,,n5.motion_model_class.weight_confined,2.96005777445e-10,1,Group B,S4,S4_C1,in_silico,conditional on the five candidate walks
+S4_C1_T3,baseline,,n5.motion_model_class.weight_fractional,2.17899275178e-09,1,Group B,S4,S4_C1,in_silico,conditional on the five candidate walks
+S4_C1_T3,baseline,,n5.motion_model_class.weight_run_and_pause,0.999999978263,1,Group B,S4,S4_C1,in_silico,conditional on the five candidate walks
+S4_C2_T1,baseline,,n5.motion_model_class.weight_brownian,0.000733735390388,1,Group B,S4,S4_C2,in_silico,conditional on the five candidate walks
+S4_C2_T1,baseline,,n5.motion_model_class.weight_directed,1.03254484841e-05,1,Group B,S4,S4_C2,in_silico,conditional on the five candidate walks
+S4_C2_T1,baseline,,n5.motion_model_class.weight_confined,1.01399919735e-05,1,Group B,S4,S4_C2,in_silico,conditional on the five candidate walks
+S4_C2_T1,baseline,,n5.motion_model_class.weight_fractional,8.20341105203e-05,1,Group B,S4,S4_C2,in_silico,conditional on the five candidate walks
+S4_C2_T1,baseline,,n5.motion_model_class.weight_run_and_pause,0.999163765059,1,Group B,S4,S4_C2,in_silico,conditional on the five candidate walks
+S4_C2_T2,baseline,,n5.motion_model_class.weight_brownian,0.759803641171,1,Group B,S4,S4_C2,in_silico,conditional on the five candidate walks
+S4_C2_T2,baseline,,n5.motion_model_class.weight_directed,0.0103185303087,1,Group B,S4,S4_C2,in_silico,conditional on the five candidate walks
+S4_C2_T2,baseline,,n5.motion_model_class.weight_confined,0.0468506368634,1,Group B,S4,S4_C2,in_silico,conditional on the five candidate walks
+S4_C2_T2,baseline,,n5.motion_model_class.weight_fractional,0.0699455946648,1,Group B,S4,S4_C2,in_silico,conditional on the five candidate walks
+S4_C2_T2,baseline,,n5.motion_model_class.weight_run_and_pause,0.113081596992,1,Group B,S4,S4_C2,in_silico,conditional on the five candidate walks
+S4_C2_T3,baseline,,n5.motion_model_class.weight_brownian,1.76880949123e-08,1,Group B,S4,S4_C2,in_silico,conditional on the five candidate walks
+S4_C2_T3,baseline,,n5.motion_model_class.weight_directed,2.55554823086e-10,1,Group B,S4,S4_C2,in_silico,conditional on the five candidate walks
+S4_C2_T3,baseline,,n5.motion_model_class.weight_confined,5.95108008788e-10,1,Group B,S4,S4_C2,in_silico,conditional on the five candidate walks
+S4_C2_T3,baseline,,n5.motion_model_class.weight_fractional,2.39648173701e-09,1,Group B,S4,S4_C2,in_silico,conditional on the five candidate walks
+S4_C2_T3,baseline,,n5.motion_model_class.weight_run_and_pause,0.999999979065,1,Group B,S4,S4_C2,in_silico,conditional on the five candidate walks
+S4_C3_T1,baseline,,n5.motion_model_class.weight_brownian,0.341222638087,1,Group B,S4,S4_C3,in_silico,conditional on the five candidate walks
+S4_C3_T1,baseline,,n5.motion_model_class.weight_directed,0.00944305259953,1,Group B,S4,S4_C3,in_silico,conditional on the five candidate walks
+S4_C3_T1,baseline,,n5.motion_model_class.weight_confined,0.0113159961809,1,Group B,S4,S4_C3,in_silico,conditional on the five candidate walks
+S4_C3_T1,baseline,,n5.motion_model_class.weight_fractional,0.0527368821493,1,Group B,S4,S4_C3,in_silico,conditional on the five candidate walks
+S4_C3_T1,baseline,,n5.motion_model_class.weight_run_and_pause,0.585281430983,1,Group B,S4,S4_C3,in_silico,conditional on the five candidate walks
+S4_C3_T2,baseline,,n5.motion_model_class.weight_brownian,3.93945187554e-08,1,Group B,S4,S4_C3,in_silico,conditional on the five candidate walks
+S4_C3_T2,baseline,,n5.motion_model_class.weight_directed,3.28549291218e-09,1,Group B,S4,S4_C3,in_silico,conditional on the five candidate walks
+S4_C3_T2,baseline,,n5.motion_model_class.weight_confined,3.3844750011e-08,1,Group B,S4,S4_C3,in_silico,conditional on the five candidate walks
+S4_C3_T2,baseline,,n5.motion_model_class.weight_fractional,4.82447032253e-09,1,Group B,S4,S4_C3,in_silico,conditional on the five candidate walks
+S4_C3_T2,baseline,,n5.motion_model_class.weight_run_and_pause,0.999999918651,1,Group B,S4,S4_C3,in_silico,conditional on the five candidate walks
+S4_C3_T3,baseline,,n5.motion_model_class.weight_brownian,0.00563330516405,1,Group B,S4,S4_C3,in_silico,conditional on the five candidate walks
+S4_C3_T3,baseline,,n5.motion_model_class.weight_directed,0.000168646923355,1,Group B,S4,S4_C3,in_silico,conditional on the five candidate walks
+S4_C3_T3,baseline,,n5.motion_model_class.weight_confined,3.94292760252e-05,1,Group B,S4,S4_C3,in_silico,conditional on the five candidate walks
+S4_C3_T3,baseline,,n5.motion_model_class.weight_fractional,0.000654858423644,1,Group B,S4,S4_C3,in_silico,conditional on the five candidate walks
+S4_C3_T3,baseline,,n5.motion_model_class.weight_run_and_pause,0.993503760213,1,Group B,S4,S4_C3,in_silico,conditional on the five candidate walks
+S4_C4_T1,baseline,,n5.motion_model_class.weight_brownian,8.49985006127e-09,1,Group B,S4,S4_C4,in_silico,conditional on the five candidate walks
+S4_C4_T1,baseline,,n5.motion_model_class.weight_directed,9.72336378964e-11,1,Group B,S4,S4_C4,in_silico,conditional on the five candidate walks
+S4_C4_T1,baseline,,n5.motion_model_class.weight_confined,9.14330250075e-11,1,Group B,S4,S4_C4,in_silico,conditional on the five candidate walks
+S4_C4_T1,baseline,,n5.motion_model_class.weight_fractional,7.82474622234e-10,1,Group B,S4,S4_C4,in_silico,conditional on the five candidate walks
+S4_C4_T1,baseline,,n5.motion_model_class.weight_run_and_pause,0.999999990529,1,Group B,S4,S4_C4,in_silico,conditional on the five candidate walks
+S4_C4_T2,baseline,,n5.motion_model_class.weight_brownian,0.00489022657238,1,Group B,S4,S4_C4,in_silico,conditional on the five candidate walks
+S4_C4_T2,baseline,,n5.motion_model_class.weight_directed,8.2552956141e-05,1,Group B,S4,S4_C4,in_silico,conditional on the five candidate walks
+S4_C4_T2,baseline,,n5.motion_model_class.weight_confined,0.000188010614069,1,Group B,S4,S4_C4,in_silico,conditional on the five candidate walks
+S4_C4_T2,baseline,,n5.motion_model_class.weight_fractional,0.00114014798978,1,Group B,S4,S4_C4,in_silico,conditional on the five candidate walks
+S4_C4_T2,baseline,,n5.motion_model_class.weight_run_and_pause,0.993699061868,1,Group B,S4,S4_C4,in_silico,conditional on the five candidate walks
+S4_C4_T3,baseline,,n5.motion_model_class.weight_brownian,1.52010868396e-06,1,Group B,S4,S4_C4,in_silico,conditional on the five candidate walks
+S4_C4_T3,baseline,,n5.motion_model_class.weight_directed,2.50448199077e-08,1,Group B,S4,S4_C4,in_silico,conditional on the five candidate walks
+S4_C4_T3,baseline,,n5.motion_model_class.weight_confined,1.20680872709e-06,1,Group B,S4,S4_C4,in_silico,conditional on the five candidate walks
+S4_C4_T3,baseline,,n5.motion_model_class.weight_fractional,2.61750351953e-07,1,Group B,S4,S4_C4,in_silico,conditional on the five candidate walks
+S4_C4_T3,baseline,,n5.motion_model_class.weight_run_and_pause,0.999996986287,1,Group B,S4,S4_C4,in_silico,conditional on the five candidate walks
+S4_C4_T4,baseline,,n5.motion_model_class.weight_brownian,1.39178857001e-05,1,Group B,S4,S4_C4,in_silico,conditional on the five candidate walks
+S4_C4_T4,baseline,,n5.motion_model_class.weight_directed,1.19854340885e-07,1,Group B,S4,S4_C4,in_silico,conditional on the five candidate walks
+S4_C4_T4,baseline,,n5.motion_model_class.weight_confined,3.46667440292e-08,1,Group B,S4,S4_C4,in_silico,conditional on the five candidate walks
+S4_C4_T4,baseline,,n5.motion_model_class.weight_fractional,1.17140571971e-05,1,Group B,S4,S4_C4,in_silico,conditional on the five candidate walks
+S4_C4_T4,baseline,,n5.motion_model_class.weight_run_and_pause,0.999974213536,1,Group B,S4,S4_C4,in_silico,conditional on the five candidate walks
+S5_C1_T1,baseline,,n5.motion_model_class.weight_brownian,1.82206634384e-19,1,Group B,S5,S5_C1,in_silico,conditional on the five candidate walks
+S5_C1_T1,baseline,,n5.motion_model_class.weight_directed,2.49064816303e-21,1,Group B,S5,S5_C1,in_silico,conditional on the five candidate walks
+S5_C1_T1,baseline,,n5.motion_model_class.weight_confined,2.57168166144e-21,1,Group B,S5,S5_C1,in_silico,conditional on the five candidate walks
+S5_C1_T1,baseline,,n5.motion_model_class.weight_fractional,1.67734802827e-20,1,Group B,S5,S5_C1,in_silico,conditional on the five candidate walks
+S5_C1_T1,baseline,,n5.motion_model_class.weight_run_and_pause,1,1,Group B,S5,S5_C1,in_silico,conditional on the five candidate walks
+S5_C1_T2,baseline,,n5.motion_model_class.weight_brownian,1.05338242841e-06,1,Group B,S5,S5_C1,in_silico,conditional on the five candidate walks
+S5_C1_T2,baseline,,n5.motion_model_class.weight_directed,1.22734232486e-08,1,Group B,S5,S5_C1,in_silico,conditional on the five candidate walks
+S5_C1_T2,baseline,,n5.motion_model_class.weight_confined,4.41288670786e-09,1,Group B,S5,S5_C1,in_silico,conditional on the five candidate walks
+S5_C1_T2,baseline,,n5.motion_model_class.weight_fractional,1.89122093408e-07,1,Group B,S5,S5_C1,in_silico,conditional on the five candidate walks
+S5_C1_T2,baseline,,n5.motion_model_class.weight_run_and_pause,0.999998740809,1,Group B,S5,S5_C1,in_silico,conditional on the five candidate walks
+S5_C2_T1,baseline,,n5.motion_model_class.weight_brownian,0.0277196266673,1,Group B,S5,S5_C2,in_silico,conditional on the five candidate walks
+S5_C2_T1,baseline,,n5.motion_model_class.weight_directed,0.000266781400499,1,Group B,S5,S5_C2,in_silico,conditional on the five candidate walks
+S5_C2_T1,baseline,,n5.motion_model_class.weight_confined,8.70755170125e-05,1,Group B,S5,S5_C2,in_silico,conditional on the five candidate walks
+S5_C2_T1,baseline,,n5.motion_model_class.weight_fractional,0.00259618090389,1,Group B,S5,S5_C2,in_silico,conditional on the five candidate walks
+S5_C2_T1,baseline,,n5.motion_model_class.weight_run_and_pause,0.969330335511,1,Group B,S5,S5_C2,in_silico,conditional on the five candidate walks
+S5_C2_T2,baseline,,n5.motion_model_class.weight_brownian,0.355997572044,1,Group B,S5,S5_C2,in_silico,conditional on the five candidate walks
+S5_C2_T2,baseline,,n5.motion_model_class.weight_directed,0.00437375401853,1,Group B,S5,S5_C2,in_silico,conditional on the five candidate walks
+S5_C2_T2,baseline,,n5.motion_model_class.weight_confined,0.00153901638223,1,Group B,S5,S5_C2,in_silico,conditional on the five candidate walks
+S5_C2_T2,baseline,,n5.motion_model_class.weight_fractional,0.0327722328857,1,Group B,S5,S5_C2,in_silico,conditional on the five candidate walks
+S5_C2_T2,baseline,,n5.motion_model_class.weight_run_and_pause,0.605317424669,1,Group B,S5,S5_C2,in_silico,conditional on the five candidate walks
+S5_C3_T1,baseline,,n5.motion_model_class.weight_brownian,1.68995648226e-09,1,Group B,S5,S5_C3,in_silico,conditional on the five candidate walks
+S5_C3_T1,baseline,,n5.motion_model_class.weight_directed,4.13401307315e-11,1,Group B,S5,S5_C3,in_silico,conditional on the five candidate walks
+S5_C3_T1,baseline,,n5.motion_model_class.weight_confined,7.46707161818e-12,1,Group B,S5,S5_C3,in_silico,conditional on the five candidate walks
+S5_C3_T1,baseline,,n5.motion_model_class.weight_fractional,1.76190142841e-10,1,Group B,S5,S5_C3,in_silico,conditional on the five candidate walks
+S5_C3_T1,baseline,,n5.motion_model_class.weight_run_and_pause,0.999999998085,1,Group B,S5,S5_C3,in_silico,conditional on the five candidate walks
+S5_C3_T2,baseline,,n5.motion_model_class.weight_brownian,0.000103985530093,1,Group B,S5,S5_C3,in_silico,conditional on the five candidate walks
+S5_C3_T2,baseline,,n5.motion_model_class.weight_directed,2.43734603228e-06,1,Group B,S5,S5_C3,in_silico,conditional on the five candidate walks
+S5_C3_T2,baseline,,n5.motion_model_class.weight_confined,3.86067948267e-06,1,Group B,S5,S5_C3,in_silico,conditional on the five candidate walks
+S5_C3_T2,baseline,,n5.motion_model_class.weight_fractional,1.36539690255e-05,1,Group B,S5,S5_C3,in_silico,conditional on the five candidate walks
+S5_C3_T2,baseline,,n5.motion_model_class.weight_run_and_pause,0.999876062475,1,Group B,S5,S5_C3,in_silico,conditional on the five candidate walks
+S5_C4_T1,baseline,,n5.motion_model_class.weight_brownian,1.20349397472e-07,1,Group B,S5,S5_C4,in_silico,conditional on the five candidate walks
+S5_C4_T1,baseline,,n5.motion_model_class.weight_directed,1.50557789763e-09,1,Group B,S5,S5_C4,in_silico,conditional on the five candidate walks
+S5_C4_T1,baseline,,n5.motion_model_class.weight_confined,1.48064543342e-09,1,Group B,S5,S5_C4,in_silico,conditional on the five candidate walks
+S5_C4_T1,baseline,,n5.motion_model_class.weight_fractional,1.14145293841e-08,1,Group B,S5,S5_C4,in_silico,conditional on the five candidate walks
+S5_C4_T1,baseline,,n5.motion_model_class.weight_run_and_pause,0.99999986525,1,Group B,S5,S5_C4,in_silico,conditional on the five candidate walks
+S5_C4_T2,baseline,,n5.motion_model_class.weight_brownian,0.629149910798,1,Group B,S5,S5_C4,in_silico,conditional on the five candidate walks
+S5_C4_T2,baseline,,n5.motion_model_class.weight_directed,0.0272860610714,1,Group B,S5,S5_C4,in_silico,conditional on the five candidate walks
+S5_C4_T2,baseline,,n5.motion_model_class.weight_confined,0.22647974624,1,Group B,S5,S5_C4,in_silico,conditional on the five candidate walks
+S5_C4_T2,baseline,,n5.motion_model_class.weight_fractional,0.0948479177728,1,Group B,S5,S5_C4,in_silico,conditional on the five candidate walks
+S5_C4_T2,baseline,,n5.motion_model_class.weight_run_and_pause,0.0222363641177,1,Group B,S5,S5_C4,in_silico,conditional on the five candidate walks
+S5_C4_T3,baseline,,n5.motion_model_class.weight_brownian,4.77227931485e-05,1,Group B,S5,S5_C4,in_silico,conditional on the five candidate walks
+S5_C4_T3,baseline,,n5.motion_model_class.weight_directed,1.24758696417e-06,1,Group B,S5,S5_C4,in_silico,conditional on the five candidate walks
+S5_C4_T3,baseline,,n5.motion_model_class.weight_confined,4.25497905152e-07,1,Group B,S5,S5_C4,in_silico,conditional on the five candidate walks
+S5_C4_T3,baseline,,n5.motion_model_class.weight_fractional,5.04542055131e-05,1,Group B,S5,S5_C4,in_silico,conditional on the five candidate walks
+S5_C4_T3,baseline,,n5.motion_model_class.weight_run_and_pause,0.999900149916,1,Group B,S5,S5_C4,in_silico,conditional on the five candidate walks
+S5_C4_T4,baseline,,n5.motion_model_class.weight_brownian,0.684440821607,1,Group B,S5,S5_C4,in_silico,conditional on the five candidate walks
+S5_C4_T4,baseline,,n5.motion_model_class.weight_directed,0.00727276279157,1,Group B,S5,S5_C4,in_silico,conditional on the five candidate walks
+S5_C4_T4,baseline,,n5.motion_model_class.weight_confined,0.135003555391,1,Group B,S5,S5_C4,in_silico,conditional on the five candidate walks
+S5_C4_T4,baseline,,n5.motion_model_class.weight_fractional,0.116009233948,1,Group B,S5,S5_C4,in_silico,conditional on the five candidate walks
+S5_C4_T4,baseline,,n5.motion_model_class.weight_run_and_pause,0.0572736262624,1,Group B,S5,S5_C4,in_silico,conditional on the five candidate walks
+S6_C1_T1,baseline,,n5.motion_model_class.weight_brownian,0.0267733098966,1,Group B,S6,S6_C1,in_silico,conditional on the five candidate walks
+S6_C1_T1,baseline,,n5.motion_model_class.weight_directed,0.000651173416991,1,Group B,S6,S6_C1,in_silico,conditional on the five candidate walks
+S6_C1_T1,baseline,,n5.motion_model_class.weight_confined,0.00206188926792,1,Group B,S6,S6_C1,in_silico,conditional on the five candidate walks
+S6_C1_T1,baseline,,n5.motion_model_class.weight_fractional,0.0034313622569,1,Group B,S6,S6_C1,in_silico,conditional on the five candidate walks
+S6_C1_T1,baseline,,n5.motion_model_class.weight_run_and_pause,0.967082265162,1,Group B,S6,S6_C1,in_silico,conditional on the five candidate walks
+S6_C1_T2,baseline,,n5.motion_model_class.weight_brownian,2.46324679897e-06,1,Group B,S6,S6_C1,in_silico,conditional on the five candidate walks
+S6_C1_T2,baseline,,n5.motion_model_class.weight_directed,3.40453879051e-07,1,Group B,S6,S6_C1,in_silico,conditional on the five candidate walks
+S6_C1_T2,baseline,,n5.motion_model_class.weight_confined,2.4474392086e-07,1,Group B,S6,S6_C1,in_silico,conditional on the five candidate walks
+S6_C1_T2,baseline,,n5.motion_model_class.weight_fractional,3.27025275361e-07,1,Group B,S6,S6_C1,in_silico,conditional on the five candidate walks
+S6_C1_T2,baseline,,n5.motion_model_class.weight_run_and_pause,0.99999662453,1,Group B,S6,S6_C1,in_silico,conditional on the five candidate walks
+S6_C1_T3,baseline,,n5.motion_model_class.weight_brownian,6.79660518386e-10,1,Group B,S6,S6_C1,in_silico,conditional on the five candidate walks
+S6_C1_T3,baseline,,n5.motion_model_class.weight_directed,3.01249129815e-11,1,Group B,S6,S6_C1,in_silico,conditional on the five candidate walks
+S6_C1_T3,baseline,,n5.motion_model_class.weight_confined,9.26845195878e-12,1,Group B,S6,S6_C1,in_silico,conditional on the five candidate walks
+S6_C1_T3,baseline,,n5.motion_model_class.weight_fractional,1.34852869586e-10,1,Group B,S6,S6_C1,in_silico,conditional on the five candidate walks
+S6_C1_T3,baseline,,n5.motion_model_class.weight_run_and_pause,0.999999999146,1,Group B,S6,S6_C1,in_silico,conditional on the five candidate walks
+S6_C1_T4,baseline,,n5.motion_model_class.weight_brownian,5.1831796525e-06,1,Group B,S6,S6_C1,in_silico,conditional on the five candidate walks
+S6_C1_T4,baseline,,n5.motion_model_class.weight_directed,4.74417975735e-08,1,Group B,S6,S6_C1,in_silico,conditional on the five candidate walks
+S6_C1_T4,baseline,,n5.motion_model_class.weight_confined,3.38098090793e-07,1,Group B,S6,S6_C1,in_silico,conditional on the five candidate walks
+S6_C1_T4,baseline,,n5.motion_model_class.weight_fractional,5.22620820819e-07,1,Group B,S6,S6_C1,in_silico,conditional on the five candidate walks
+S6_C1_T4,baseline,,n5.motion_model_class.weight_run_and_pause,0.99999390866,1,Group B,S6,S6_C1,in_silico,conditional on the five candidate walks
+S6_C2_T1,baseline,,n5.motion_model_class.weight_brownian,0.865547921172,1,Group B,S6,S6_C2,in_silico,conditional on the five candidate walks
+S6_C2_T1,baseline,,n5.motion_model_class.weight_directed,0.00980041122584,1,Group B,S6,S6_C2,in_silico,conditional on the five candidate walks
+S6_C2_T1,baseline,,n5.motion_model_class.weight_confined,0.0121239867186,1,Group B,S6,S6_C2,in_silico,conditional on the five candidate walks
+S6_C2_T1,baseline,,n5.motion_model_class.weight_fractional,0.0902396088107,1,Group B,S6,S6_C2,in_silico,conditional on the five candidate walks
+S6_C2_T1,baseline,,n5.motion_model_class.weight_run_and_pause,0.022288072073,1,Group B,S6,S6_C2,in_silico,conditional on the five candidate walks
+S6_C2_T2,baseline,,n5.motion_model_class.weight_brownian,0.0184020687549,1,Group B,S6,S6_C2,in_silico,conditional on the five candidate walks
+S6_C2_T2,baseline,,n5.motion_model_class.weight_directed,0.000227786926655,1,Group B,S6,S6_C2,in_silico,conditional on the five candidate walks
+S6_C2_T2,baseline,,n5.motion_model_class.weight_confined,0.000474019080354,1,Group B,S6,S6_C2,in_silico,conditional on the five candidate walks
+S6_C2_T2,baseline,,n5.motion_model_class.weight_fractional,0.00169404774126,1,Group B,S6,S6_C2,in_silico,conditional on the five candidate walks
+S6_C2_T2,baseline,,n5.motion_model_class.weight_run_and_pause,0.979202077497,1,Group B,S6,S6_C2,in_silico,conditional on the five candidate walks
+S6_C2_T3,baseline,,n5.motion_model_class.weight_brownian,0.000265948251247,1,Group B,S6,S6_C2,in_silico,conditional on the five candidate walks
+S6_C2_T3,baseline,,n5.motion_model_class.weight_directed,3.50203370287e-06,1,Group B,S6,S6_C2,in_silico,conditional on the five candidate walks
+S6_C2_T3,baseline,,n5.motion_model_class.weight_confined,3.88878430441e-05,1,Group B,S6,S6_C2,in_silico,conditional on the five candidate walks
+S6_C2_T3,baseline,,n5.motion_model_class.weight_fractional,9.5249190223e-05,1,Group B,S6,S6_C2,in_silico,conditional on the five candidate walks
+S6_C2_T3,baseline,,n5.motion_model_class.weight_run_and_pause,0.999596412682,1,Group B,S6,S6_C2,in_silico,conditional on the five candidate walks
+S6_C3_T1,baseline,,n5.motion_model_class.weight_brownian,2.37664578285e-07,1,Group B,S6,S6_C3,in_silico,conditional on the five candidate walks
+S6_C3_T1,baseline,,n5.motion_model_class.weight_directed,4.67339274619e-09,1,Group B,S6,S6_C3,in_silico,conditional on the five candidate walks
+S6_C3_T1,baseline,,n5.motion_model_class.weight_confined,2.56670798829e-08,1,Group B,S6,S6_C3,in_silico,conditional on the five candidate walks
+S6_C3_T1,baseline,,n5.motion_model_class.weight_fractional,3.95223960998e-08,1,Group B,S6,S6_C3,in_silico,conditional on the five candidate walks
+S6_C3_T1,baseline,,n5.motion_model_class.weight_run_and_pause,0.999999692473,1,Group B,S6,S6_C3,in_silico,conditional on the five candidate walks
+S6_C3_T2,baseline,,n5.motion_model_class.weight_brownian,0.705367651457,1,Group B,S6,S6_C3,in_silico,conditional on the five candidate walks
+S6_C3_T2,baseline,,n5.motion_model_class.weight_directed,0.013890404739,1,Group B,S6,S6_C3,in_silico,conditional on the five candidate walks
+S6_C3_T2,baseline,,n5.motion_model_class.weight_confined,0.007625409185,1,Group B,S6,S6_C3,in_silico,conditional on the five candidate walks
+S6_C3_T2,baseline,,n5.motion_model_class.weight_fractional,0.0836745300962,1,Group B,S6,S6_C3,in_silico,conditional on the five candidate walks
+S6_C3_T2,baseline,,n5.motion_model_class.weight_run_and_pause,0.189442004523,1,Group B,S6,S6_C3,in_silico,conditional on the five candidate walks
+S6_C3_T3,baseline,,n5.motion_model_class.weight_brownian,0.00492068319234,1,Group B,S6,S6_C3,in_silico,conditional on the five candidate walks
+S6_C3_T3,baseline,,n5.motion_model_class.weight_directed,6.91654495745e-05,1,Group B,S6,S6_C3,in_silico,conditional on the five candidate walks
+S6_C3_T3,baseline,,n5.motion_model_class.weight_confined,0.376284918228,1,Group B,S6,S6_C3,in_silico,conditional on the five candidate walks
+S6_C3_T3,baseline,,n5.motion_model_class.weight_fractional,0.00618305814559,1,Group B,S6,S6_C3,in_silico,conditional on the five candidate walks
+S6_C3_T3,baseline,,n5.motion_model_class.weight_run_and_pause,0.612542174984,1,Group B,S6,S6_C3,in_silico,conditional on the five candidate walks
+S6_C4_T1,baseline,,n5.motion_model_class.weight_brownian,0.424987839278,1,Group B,S6,S6_C4,in_silico,conditional on the five candidate walks
+S6_C4_T1,baseline,,n5.motion_model_class.weight_directed,0.0043071965556,1,Group B,S6,S6_C4,in_silico,conditional on the five candidate walks
+S6_C4_T1,baseline,,n5.motion_model_class.weight_confined,0.00887081749621,1,Group B,S6,S6_C4,in_silico,conditional on the five candidate walks
+S6_C4_T1,baseline,,n5.motion_model_class.weight_fractional,0.0589479611073,1,Group B,S6,S6_C4,in_silico,conditional on the five candidate walks
+S6_C4_T1,baseline,,n5.motion_model_class.weight_run_and_pause,0.502886185563,1,Group B,S6,S6_C4,in_silico,conditional on the five candidate walks
+S6_C4_T2,baseline,,n5.motion_model_class.weight_brownian,3.1165156038e-10,1,Group B,S6,S6_C4,in_silico,conditional on the five candidate walks
+S6_C4_T2,baseline,,n5.motion_model_class.weight_directed,3.83692641644e-12,1,Group B,S6,S6_C4,in_silico,conditional on the five candidate walks
+S6_C4_T2,baseline,,n5.motion_model_class.weight_confined,1.4912389794e-11,1,Group B,S6,S6_C4,in_silico,conditional on the five candidate walks
+S6_C4_T2,baseline,,n5.motion_model_class.weight_fractional,4.31726184627e-11,1,Group B,S6,S6_C4,in_silico,conditional on the five candidate walks
+S6_C4_T2,baseline,,n5.motion_model_class.weight_run_and_pause,0.999999999626,1,Group B,S6,S6_C4,in_silico,conditional on the five candidate walks
+S4_C1_T1,post,,n5.motion_model_class.weight_brownian,6.97526224779e-12,1,Group B,S4,S4_C1,in_silico,conditional on the five candidate walks
+S4_C1_T1,post,,n5.motion_model_class.weight_directed,1.23559413599e-13,1,Group B,S4,S4_C1,in_silico,conditional on the five candidate walks
+S4_C1_T1,post,,n5.motion_model_class.weight_confined,2.90158380128e-13,1,Group B,S4,S4_C1,in_silico,conditional on the five candidate walks
+S4_C1_T1,post,,n5.motion_model_class.weight_fractional,5.38153165849e-13,1,Group B,S4,S4_C1,in_silico,conditional on the five candidate walks
+S4_C1_T1,post,,n5.motion_model_class.weight_run_and_pause,0.999999999992,1,Group B,S4,S4_C1,in_silico,conditional on the five candidate walks
+S4_C1_T2,post,,n5.motion_model_class.weight_brownian,1.63893865828e-14,1,Group B,S4,S4_C1,in_silico,conditional on the five candidate walks
+S4_C1_T2,post,,n5.motion_model_class.weight_directed,7.06155635388e-17,1,Group B,S4,S4_C1,in_silico,conditional on the five candidate walks
+S4_C1_T2,post,,n5.motion_model_class.weight_confined,6.40957321673e-16,1,Group B,S4,S4_C1,in_silico,conditional on the five candidate walks
+S4_C1_T2,post,,n5.motion_model_class.weight_fractional,1.23411304243e-14,1,Group B,S4,S4_C1,in_silico,conditional on the five candidate walks
+S4_C1_T2,post,,n5.motion_model_class.weight_run_and_pause,1,1,Group B,S4,S4_C1,in_silico,conditional on the five candidate walks
+S4_C1_T3,post,,n5.motion_model_class.weight_brownian,0.00114285912718,1,Group B,S4,S4_C1,in_silico,conditional on the five candidate walks
+S4_C1_T3,post,,n5.motion_model_class.weight_directed,1.33860748353e-05,1,Group B,S4,S4_C1,in_silico,conditional on the five candidate walks
+S4_C1_T3,post,,n5.motion_model_class.weight_confined,0.000102361879094,1,Group B,S4,S4_C1,in_silico,conditional on the five candidate walks
+S4_C1_T3,post,,n5.motion_model_class.weight_fractional,0.000112457165448,1,Group B,S4,S4_C1,in_silico,conditional on the five candidate walks
+S4_C1_T3,post,,n5.motion_model_class.weight_run_and_pause,0.998628935753,1,Group B,S4,S4_C1,in_silico,conditional on the five candidate walks
+S4_C2_T2,post,,n5.motion_model_class.weight_brownian,3.77122559101e-05,1,Group B,S4,S4_C2,in_silico,conditional on the five candidate walks
+S4_C2_T2,post,,n5.motion_model_class.weight_directed,8.0461379367e-07,1,Group B,S4,S4_C2,in_silico,conditional on the five candidate walks
+S4_C2_T2,post,,n5.motion_model_class.weight_confined,8.04099671035e-07,1,Group B,S4,S4_C2,in_silico,conditional on the five candidate walks
+S4_C2_T2,post,,n5.motion_model_class.weight_fractional,5.32945171126e-06,1,Group B,S4,S4_C2,in_silico,conditional on the five candidate walks
+S4_C2_T2,post,,n5.motion_model_class.weight_run_and_pause,0.999955349579,1,Group B,S4,S4_C2,in_silico,conditional on the five candidate walks
+S4_C2_T3,post,,n5.motion_model_class.weight_brownian,0.00432256112725,1,Group B,S4,S4_C2,in_silico,conditional on the five candidate walks
+S4_C2_T3,post,,n5.motion_model_class.weight_directed,0.217564884437,1,Group B,S4,S4_C2,in_silico,conditional on the five candidate walks
+S4_C2_T3,post,,n5.motion_model_class.weight_confined,0.307478366978,1,Group B,S4,S4_C2,in_silico,conditional on the five candidate walks
+S4_C2_T3,post,,n5.motion_model_class.weight_fractional,0.00427653878969,1,Group B,S4,S4_C2,in_silico,conditional on the five candidate walks
+S4_C2_T3,post,,n5.motion_model_class.weight_run_and_pause,0.466357648667,1,Group B,S4,S4_C2,in_silico,conditional on the five candidate walks
+S4_C3_T1,post,,n5.motion_model_class.weight_brownian,0.0206677431154,1,Group B,S4,S4_C3,in_silico,conditional on the five candidate walks
+S4_C3_T1,post,,n5.motion_model_class.weight_directed,0.000259453990095,1,Group B,S4,S4_C3,in_silico,conditional on the five candidate walks
+S4_C3_T1,post,,n5.motion_model_class.weight_confined,0.000218154098572,1,Group B,S4,S4_C3,in_silico,conditional on the five candidate walks
+S4_C3_T1,post,,n5.motion_model_class.weight_fractional,0.0055859111035,1,Group B,S4,S4_C3,in_silico,conditional on the five candidate walks
+S4_C3_T1,post,,n5.motion_model_class.weight_run_and_pause,0.973268737692,1,Group B,S4,S4_C3,in_silico,conditional on the five candidate walks
+S4_C3_T2,post,,n5.motion_model_class.weight_brownian,1.9710395481e-11,1,Group B,S4,S4_C3,in_silico,conditional on the five candidate walks
+S4_C3_T2,post,,n5.motion_model_class.weight_directed,3.91502899412e-13,1,Group B,S4,S4_C3,in_silico,conditional on the five candidate walks
+S4_C3_T2,post,,n5.motion_model_class.weight_confined,1.15786161463e-13,1,Group B,S4,S4_C3,in_silico,conditional on the five candidate walks
+S4_C3_T2,post,,n5.motion_model_class.weight_fractional,2.12542660565e-12,1,Group B,S4,S4_C3,in_silico,conditional on the five candidate walks
+S4_C3_T2,post,,n5.motion_model_class.weight_run_and_pause,0.999999999978,1,Group B,S4,S4_C3,in_silico,conditional on the five candidate walks
+S4_C3_T3,post,,n5.motion_model_class.weight_brownian,0.627229148549,1,Group B,S4,S4_C3,in_silico,conditional on the five candidate walks
+S4_C3_T3,post,,n5.motion_model_class.weight_directed,0.015402628987,1,Group B,S4,S4_C3,in_silico,conditional on the five candidate walks
+S4_C3_T3,post,,n5.motion_model_class.weight_confined,0.0150347186521,1,Group B,S4,S4_C3,in_silico,conditional on the five candidate walks
+S4_C3_T3,post,,n5.motion_model_class.weight_fractional,0.0734430750081,1,Group B,S4,S4_C3,in_silico,conditional on the five candidate walks
+S4_C3_T3,post,,n5.motion_model_class.weight_run_and_pause,0.268890428804,1,Group B,S4,S4_C3,in_silico,conditional on the five candidate walks
+S4_C3_T4,post,,n5.motion_model_class.weight_brownian,9.3945686392e-06,1,Group B,S4,S4_C3,in_silico,conditional on the five candidate walks
+S4_C3_T4,post,,n5.motion_model_class.weight_directed,0.00536478075834,1,Group B,S4,S4_C3,in_silico,conditional on the five candidate walks
+S4_C3_T4,post,,n5.motion_model_class.weight_confined,0.0230459596164,1,Group B,S4,S4_C3,in_silico,conditional on the five candidate walks
+S4_C3_T4,post,,n5.motion_model_class.weight_fractional,0.00102806739274,1,Group B,S4,S4_C3,in_silico,conditional on the five candidate walks
+S4_C3_T4,post,,n5.motion_model_class.weight_run_and_pause,0.970551797664,1,Group B,S4,S4_C3,in_silico,conditional on the five candidate walks
+S4_C4_T1,post,,n5.motion_model_class.weight_brownian,1.81729617176e-14,1,Group B,S4,S4_C4,in_silico,conditional on the five candidate walks
+S4_C4_T1,post,,n5.motion_model_class.weight_directed,5.96746286873e-16,1,Group B,S4,S4_C4,in_silico,conditional on the five candidate walks
+S4_C4_T1,post,,n5.motion_model_class.weight_confined,1.60093031863e-16,1,Group B,S4,S4_C4,in_silico,conditional on the five candidate walks
+S4_C4_T1,post,,n5.motion_model_class.weight_fractional,1.29806869412e-15,1,Group B,S4,S4_C4,in_silico,conditional on the five candidate walks
+S4_C4_T1,post,,n5.motion_model_class.weight_run_and_pause,1,1,Group B,S4,S4_C4,in_silico,conditional on the five candidate walks
+S4_C4_T2,post,,n5.motion_model_class.weight_brownian,4.457406341e-14,1,Group B,S4,S4_C4,in_silico,conditional on the five candidate walks
+S4_C4_T2,post,,n5.motion_model_class.weight_directed,2.31713042814e-16,1,Group B,S4,S4_C4,in_silico,conditional on the five candidate walks
+S4_C4_T2,post,,n5.motion_model_class.weight_confined,9.25077719273e-17,1,Group B,S4,S4_C4,in_silico,conditional on the five candidate walks
+S4_C4_T2,post,,n5.motion_model_class.weight_fractional,3.59141298832e-15,1,Group B,S4,S4_C4,in_silico,conditional on the five candidate walks
+S4_C4_T2,post,,n5.motion_model_class.weight_run_and_pause,1,1,Group B,S4,S4_C4,in_silico,conditional on the five candidate walks
+S4_C4_T3,post,,n5.motion_model_class.weight_brownian,5.19040835459e-08,1,Group B,S4,S4_C4,in_silico,conditional on the five candidate walks
+S4_C4_T3,post,,n5.motion_model_class.weight_directed,2.55420231846e-10,1,Group B,S4,S4_C4,in_silico,conditional on the five candidate walks
+S4_C4_T3,post,,n5.motion_model_class.weight_confined,9.0399317437e-08,1,Group B,S4,S4_C4,in_silico,conditional on the five candidate walks
+S4_C4_T3,post,,n5.motion_model_class.weight_fractional,5.08652469389e-09,1,Group B,S4,S4_C4,in_silico,conditional on the five candidate walks
+S4_C4_T3,post,,n5.motion_model_class.weight_run_and_pause,0.999999852355,1,Group B,S4,S4_C4,in_silico,conditional on the five candidate walks
+S4_C4_T4,post,,n5.motion_model_class.weight_brownian,5.17213943789e-10,1,Group B,S4,S4_C4,in_silico,conditional on the five candidate walks
+S4_C4_T4,post,,n5.motion_model_class.weight_directed,9.80416859828e-12,1,Group B,S4,S4_C4,in_silico,conditional on the five candidate walks
+S4_C4_T4,post,,n5.motion_model_class.weight_confined,3.96100981806e-12,1,Group B,S4,S4_C4,in_silico,conditional on the five candidate walks
+S4_C4_T4,post,,n5.motion_model_class.weight_fractional,6.13124769756e-11,1,Group B,S4,S4_C4,in_silico,conditional on the five candidate walks
+S4_C4_T4,post,,n5.motion_model_class.weight_run_and_pause,0.999999999408,1,Group B,S4,S4_C4,in_silico,conditional on the five candidate walks
+S5_C1_T1,post,,n5.motion_model_class.weight_brownian,0.00181155532147,1,Group B,S5,S5_C1,in_silico,conditional on the five candidate walks
+S5_C1_T1,post,,n5.motion_model_class.weight_directed,0.075805487382,1,Group B,S5,S5_C1,in_silico,conditional on the five candidate walks
+S5_C1_T1,post,,n5.motion_model_class.weight_confined,0.0101136265057,1,Group B,S5,S5_C1,in_silico,conditional on the five candidate walks
+S5_C1_T1,post,,n5.motion_model_class.weight_fractional,0.00275929935445,1,Group B,S5,S5_C1,in_silico,conditional on the five candidate walks
+S5_C1_T1,post,,n5.motion_model_class.weight_run_and_pause,0.909510031436,1,Group B,S5,S5_C1,in_silico,conditional on the five candidate walks
+S5_C1_T2,post,,n5.motion_model_class.weight_brownian,1.09783555551e-11,1,Group B,S5,S5_C1,in_silico,conditional on the five candidate walks
+S5_C1_T2,post,,n5.motion_model_class.weight_directed,3.68946344588e-11,1,Group B,S5,S5_C1,in_silico,conditional on the five candidate walks
+S5_C1_T2,post,,n5.motion_model_class.weight_confined,8.52920265055e-11,1,Group B,S5,S5_C1,in_silico,conditional on the five candidate walks
+S5_C1_T2,post,,n5.motion_model_class.weight_fractional,3.61627754774e-12,1,Group B,S5,S5_C1,in_silico,conditional on the five candidate walks
+S5_C1_T2,post,,n5.motion_model_class.weight_run_and_pause,0.999999999863,1,Group B,S5,S5_C1,in_silico,conditional on the five candidate walks
+S5_C2_T1,post,,n5.motion_model_class.weight_brownian,6.06276682841e-06,1,Group B,S5,S5_C2,in_silico,conditional on the five candidate walks
+S5_C2_T1,post,,n5.motion_model_class.weight_directed,2.9463259425e-08,1,Group B,S5,S5_C2,in_silico,conditional on the five candidate walks
+S5_C2_T1,post,,n5.motion_model_class.weight_confined,7.64375046965e-07,1,Group B,S5,S5_C2,in_silico,conditional on the five candidate walks
+S5_C2_T1,post,,n5.motion_model_class.weight_fractional,6.88818904679e-07,1,Group B,S5,S5_C2,in_silico,conditional on the five candidate walks
+S5_C2_T1,post,,n5.motion_model_class.weight_run_and_pause,0.999992454576,1,Group B,S5,S5_C2,in_silico,conditional on the five candidate walks
+S5_C2_T2,post,,n5.motion_model_class.weight_brownian,1.89001696597e-06,1,Group B,S5,S5_C2,in_silico,conditional on the five candidate walks
+S5_C2_T2,post,,n5.motion_model_class.weight_directed,0.0149367269024,1,Group B,S5,S5_C2,in_silico,conditional on the five candidate walks
+S5_C2_T2,post,,n5.motion_model_class.weight_confined,0.975250425093,1,Group B,S5,S5_C2,in_silico,conditional on the five candidate walks
+S5_C2_T2,post,,n5.motion_model_class.weight_fractional,0.00304512701688,1,Group B,S5,S5_C2,in_silico,conditional on the five candidate walks
+S5_C2_T2,post,,n5.motion_model_class.weight_run_and_pause,0.00676583097046,1,Group B,S5,S5_C2,in_silico,conditional on the five candidate walks
+S5_C3_T1,post,,n5.motion_model_class.weight_brownian,5.25632276103e-09,1,Group B,S5,S5_C3,in_silico,conditional on the five candidate walks
+S5_C3_T1,post,,n5.motion_model_class.weight_directed,6.74021594358e-11,1,Group B,S5,S5_C3,in_silico,conditional on the five candidate walks
+S5_C3_T1,post,,n5.motion_model_class.weight_confined,2.86382262814e-10,1,Group B,S5,S5_C3,in_silico,conditional on the five candidate walks
+S5_C3_T1,post,,n5.motion_model_class.weight_fractional,1.33698782845e-09,1,Group B,S5,S5_C3,in_silico,conditional on the five candidate walks
+S5_C3_T1,post,,n5.motion_model_class.weight_run_and_pause,0.999999993053,1,Group B,S5,S5_C3,in_silico,conditional on the five candidate walks
+S5_C3_T2,post,,n5.motion_model_class.weight_brownian,5.13321644343e-23,1,Group B,S5,S5_C3,in_silico,conditional on the five candidate walks
+S5_C3_T2,post,,n5.motion_model_class.weight_directed,3.72151422436e-25,1,Group B,S5,S5_C3,in_silico,conditional on the five candidate walks
+S5_C3_T2,post,,n5.motion_model_class.weight_confined,1.37178352428e-24,1,Group B,S5,S5_C3,in_silico,conditional on the five candidate walks
+S5_C3_T2,post,,n5.motion_model_class.weight_fractional,5.99390450001e-24,1,Group B,S5,S5_C3,in_silico,conditional on the five candidate walks
+S5_C3_T2,post,,n5.motion_model_class.weight_run_and_pause,1,1,Group B,S5,S5_C3,in_silico,conditional on the five candidate walks
+S5_C4_T1,post,,n5.motion_model_class.weight_brownian,4.70562472629e-18,1,Group B,S5,S5_C4,in_silico,conditional on the five candidate walks
+S5_C4_T1,post,,n5.motion_model_class.weight_directed,9.32508116256e-20,1,Group B,S5,S5_C4,in_silico,conditional on the five candidate walks
+S5_C4_T1,post,,n5.motion_model_class.weight_confined,1.78909179928e-20,1,Group B,S5,S5_C4,in_silico,conditional on the five candidate walks
+S5_C4_T1,post,,n5.motion_model_class.weight_fractional,3.08939398593e-19,1,Group B,S5,S5_C4,in_silico,conditional on the five candidate walks
+S5_C4_T1,post,,n5.motion_model_class.weight_run_and_pause,1,1,Group B,S5,S5_C4,in_silico,conditional on the five candidate walks
+S5_C4_T2,post,,n5.motion_model_class.weight_brownian,2.66833976218e-08,1,Group B,S5,S5_C4,in_silico,conditional on the five candidate walks
+S5_C4_T2,post,,n5.motion_model_class.weight_directed,1.17003732955e-08,1,Group B,S5,S5_C4,in_silico,conditional on the five candidate walks
+S5_C4_T2,post,,n5.motion_model_class.weight_confined,8.22124919196e-08,1,Group B,S5,S5_C4,in_silico,conditional on the five candidate walks
+S5_C4_T2,post,,n5.motion_model_class.weight_fractional,9.11040607547e-09,1,Group B,S5,S5_C4,in_silico,conditional on the five candidate walks
+S5_C4_T2,post,,n5.motion_model_class.weight_run_and_pause,0.999999870293,1,Group B,S5,S5_C4,in_silico,conditional on the five candidate walks
+S5_C4_T3,post,,n5.motion_model_class.weight_brownian,1.41038698172e-10,1,Group B,S5,S5_C4,in_silico,conditional on the five candidate walks
+S5_C4_T3,post,,n5.motion_model_class.weight_directed,1.86091214181e-12,1,Group B,S5,S5_C4,in_silico,conditional on the five candidate walks
+S5_C4_T3,post,,n5.motion_model_class.weight_confined,3.77012853251e-12,1,Group B,S5,S5_C4,in_silico,conditional on the five candidate walks
+S5_C4_T3,post,,n5.motion_model_class.weight_fractional,1.18399188988e-11,1,Group B,S5,S5_C4,in_silico,conditional on the five candidate walks
+S5_C4_T3,post,,n5.motion_model_class.weight_run_and_pause,0.999999999841,1,Group B,S5,S5_C4,in_silico,conditional on the five candidate walks
+S5_C4_T4,post,,n5.motion_model_class.weight_brownian,2.96166667489e-05,1,Group B,S5,S5_C4,in_silico,conditional on the five candidate walks
+S5_C4_T4,post,,n5.motion_model_class.weight_directed,8.95355683905e-07,1,Group B,S5,S5_C4,in_silico,conditional on the five candidate walks
+S5_C4_T4,post,,n5.motion_model_class.weight_confined,3.34150824809e-07,1,Group B,S5,S5_C4,in_silico,conditional on the five candidate walks
+S5_C4_T4,post,,n5.motion_model_class.weight_fractional,3.91656013816e-06,1,Group B,S5,S5_C4,in_silico,conditional on the five candidate walks
+S5_C4_T4,post,,n5.motion_model_class.weight_run_and_pause,0.999965237267,1,Group B,S5,S5_C4,in_silico,conditional on the five candidate walks
+S6_C1_T1,post,,n5.motion_model_class.weight_brownian,0.00184615211561,1,Group B,S6,S6_C1,in_silico,conditional on the five candidate walks
+S6_C1_T1,post,,n5.motion_model_class.weight_directed,0.843873786184,1,Group B,S6,S6_C1,in_silico,conditional on the five candidate walks
+S6_C1_T1,post,,n5.motion_model_class.weight_confined,0.138947152205,1,Group B,S6,S6_C1,in_silico,conditional on the five candidate walks
+S6_C1_T1,post,,n5.motion_model_class.weight_fractional,0.00681871735771,1,Group B,S6,S6_C1,in_silico,conditional on the five candidate walks
+S6_C1_T1,post,,n5.motion_model_class.weight_run_and_pause,0.00851419213779,1,Group B,S6,S6_C1,in_silico,conditional on the five candidate walks
+S6_C1_T2,post,,n5.motion_model_class.weight_brownian,5.95182095721e-10,1,Group B,S6,S6_C1,in_silico,conditional on the five candidate walks
+S6_C1_T2,post,,n5.motion_model_class.weight_directed,4.27510681824e-12,1,Group B,S6,S6_C1,in_silico,conditional on the five candidate walks
+S6_C1_T2,post,,n5.motion_model_class.weight_confined,8.04818282563e-12,1,Group B,S6,S6_C1,in_silico,conditional on the five candidate walks
+S6_C1_T2,post,,n5.motion_model_class.weight_fractional,1.02675949225e-10,1,Group B,S6,S6_C1,in_silico,conditional on the five candidate walks
+S6_C1_T2,post,,n5.motion_model_class.weight_run_and_pause,0.99999999929,1,Group B,S6,S6_C1,in_silico,conditional on the five candidate walks
+S6_C1_T3,post,,n5.motion_model_class.weight_brownian,0.398835490255,1,Group B,S6,S6_C1,in_silico,conditional on the five candidate walks
+S6_C1_T3,post,,n5.motion_model_class.weight_directed,0.00577667357808,1,Group B,S6,S6_C1,in_silico,conditional on the five candidate walks
+S6_C1_T3,post,,n5.motion_model_class.weight_confined,0.0011657200669,1,Group B,S6,S6_C1,in_silico,conditional on the five candidate walks
+S6_C1_T3,post,,n5.motion_model_class.weight_fractional,0.126301227206,1,Group B,S6,S6_C1,in_silico,conditional on the five candidate walks
+S6_C1_T3,post,,n5.motion_model_class.weight_run_and_pause,0.467920888894,1,Group B,S6,S6_C1,in_silico,conditional on the five candidate walks
+S6_C1_T4,post,,n5.motion_model_class.weight_brownian,0.276634975535,1,Group B,S6,S6_C1,in_silico,conditional on the five candidate walks
+S6_C1_T4,post,,n5.motion_model_class.weight_directed,0.00503957579952,1,Group B,S6,S6_C1,in_silico,conditional on the five candidate walks
+S6_C1_T4,post,,n5.motion_model_class.weight_confined,0.0139550778293,1,Group B,S6,S6_C1,in_silico,conditional on the five candidate walks
+S6_C1_T4,post,,n5.motion_model_class.weight_fractional,0.0425488283609,1,Group B,S6,S6_C1,in_silico,conditional on the five candidate walks
+S6_C1_T4,post,,n5.motion_model_class.weight_run_and_pause,0.661821542475,1,Group B,S6,S6_C1,in_silico,conditional on the five candidate walks
+S6_C2_T1,post,,n5.motion_model_class.weight_brownian,1.46903134716e-08,1,Group B,S6,S6_C2,in_silico,conditional on the five candidate walks
+S6_C2_T1,post,,n5.motion_model_class.weight_directed,7.01039210881e-10,1,Group B,S6,S6_C2,in_silico,conditional on the five candidate walks
+S6_C2_T1,post,,n5.motion_model_class.weight_confined,1.77923952595e-09,1,Group B,S6,S6_C2,in_silico,conditional on the five candidate walks
+S6_C2_T1,post,,n5.motion_model_class.weight_fractional,1.58771063739e-09,1,Group B,S6,S6_C2,in_silico,conditional on the five candidate walks
+S6_C2_T1,post,,n5.motion_model_class.weight_run_and_pause,0.999999981242,1,Group B,S6,S6_C2,in_silico,conditional on the five candidate walks
+S6_C2_T2,post,,n5.motion_model_class.weight_brownian,1.79462835123e-14,1,Group B,S6,S6_C2,in_silico,conditional on the five candidate walks
+S6_C2_T2,post,,n5.motion_model_class.weight_directed,6.92086215382e-16,1,Group B,S6,S6_C2,in_silico,conditional on the five candidate walks
+S6_C2_T2,post,,n5.motion_model_class.weight_confined,1.64268670318e-16,1,Group B,S6,S6_C2,in_silico,conditional on the five candidate walks
+S6_C2_T2,post,,n5.motion_model_class.weight_fractional,2.8440664986e-15,1,Group B,S6,S6_C2,in_silico,conditional on the five candidate walks
+S6_C2_T2,post,,n5.motion_model_class.weight_run_and_pause,1,1,Group B,S6,S6_C2,in_silico,conditional on the five candidate walks
+S6_C2_T3,post,,n5.motion_model_class.weight_brownian,4.59203698567e-08,1,Group B,S6,S6_C2,in_silico,conditional on the five candidate walks
+S6_C2_T3,post,,n5.motion_model_class.weight_directed,4.00313071151e-09,1,Group B,S6,S6_C2,in_silico,conditional on the five candidate walks
+S6_C2_T3,post,,n5.motion_model_class.weight_confined,5.71196890486e-10,1,Group B,S6,S6_C2,in_silico,conditional on the five candidate walks
+S6_C2_T3,post,,n5.motion_model_class.weight_fractional,4.73632451063e-09,1,Group B,S6,S6_C2,in_silico,conditional on the five candidate walks
+S6_C2_T3,post,,n5.motion_model_class.weight_run_and_pause,0.999999944769,1,Group B,S6,S6_C2,in_silico,conditional on the five candidate walks
+S6_C3_T1,post,,n5.motion_model_class.weight_brownian,6.47976631767e-05,1,Group B,S6,S6_C3,in_silico,conditional on the five candidate walks
+S6_C3_T1,post,,n5.motion_model_class.weight_directed,8.33195462778e-07,1,Group B,S6,S6_C3,in_silico,conditional on the five candidate walks
+S6_C3_T1,post,,n5.motion_model_class.weight_confined,1.6561922408e-07,1,Group B,S6,S6_C3,in_silico,conditional on the five candidate walks
+S6_C3_T1,post,,n5.motion_model_class.weight_fractional,6.8295653768e-06,1,Group B,S6,S6_C3,in_silico,conditional on the five candidate walks
+S6_C3_T1,post,,n5.motion_model_class.weight_run_and_pause,0.999927373957,1,Group B,S6,S6_C3,in_silico,conditional on the five candidate walks
+S6_C3_T2,post,,n5.motion_model_class.weight_brownian,1.26767084167e-06,1,Group B,S6,S6_C3,in_silico,conditional on the five candidate walks
+S6_C3_T2,post,,n5.motion_model_class.weight_directed,9.75035260519e-09,1,Group B,S6,S6_C3,in_silico,conditional on the five candidate walks
+S6_C3_T2,post,,n5.motion_model_class.weight_confined,1.4684139536e-08,1,Group B,S6,S6_C3,in_silico,conditional on the five candidate walks
+S6_C3_T2,post,,n5.motion_model_class.weight_fractional,1.102197654e-07,1,Group B,S6,S6_C3,in_silico,conditional on the five candidate walks
+S6_C3_T2,post,,n5.motion_model_class.weight_run_and_pause,0.999998597675,1,Group B,S6,S6_C3,in_silico,conditional on the five candidate walks
+S6_C3_T3,post,,n5.motion_model_class.weight_brownian,1.26846638523e-07,1,Group B,S6,S6_C3,in_silico,conditional on the five candidate walks
+S6_C3_T3,post,,n5.motion_model_class.weight_directed,6.36620765417e-07,1,Group B,S6,S6_C3,in_silico,conditional on the five candidate walks
+S6_C3_T3,post,,n5.motion_model_class.weight_confined,1.13885399035e-06,1,Group B,S6,S6_C3,in_silico,conditional on the five candidate walks
+S6_C3_T3,post,,n5.motion_model_class.weight_fractional,4.01037929203e-08,1,Group B,S6,S6_C3,in_silico,conditional on the five candidate walks
+S6_C3_T3,post,,n5.motion_model_class.weight_run_and_pause,0.999998057575,1,Group B,S6,S6_C3,in_silico,conditional on the five candidate walks
+S6_C4_T1,post,,n5.motion_model_class.weight_brownian,0.0125256580212,1,Group B,S6,S6_C4,in_silico,conditional on the five candidate walks
+S6_C4_T1,post,,n5.motion_model_class.weight_directed,5.37719857513e-05,1,Group B,S6,S6_C4,in_silico,conditional on the five candidate walks
+S6_C4_T1,post,,n5.motion_model_class.weight_confined,0.000524064524293,1,Group B,S6,S6_C4,in_silico,conditional on the five candidate walks
+S6_C4_T1,post,,n5.motion_model_class.weight_fractional,0.000811917816925,1,Group B,S6,S6_C4,in_silico,conditional on the five candidate walks
+S6_C4_T1,post,,n5.motion_model_class.weight_run_and_pause,0.986084587652,1,Group B,S6,S6_C4,in_silico,conditional on the five candidate walks
+S6_C4_T2,post,,n5.motion_model_class.weight_brownian,8.48381217219e-06,1,Group B,S6,S6_C4,in_silico,conditional on the five candidate walks
+S6_C4_T2,post,,n5.motion_model_class.weight_directed,7.008125249e-08,1,Group B,S6,S6_C4,in_silico,conditional on the five candidate walks
+S6_C4_T2,post,,n5.motion_model_class.weight_confined,1.5729556118e-06,1,Group B,S6,S6_C4,in_silico,conditional on the five candidate walks
+S6_C4_T2,post,,n5.motion_model_class.weight_fractional,5.93985661067e-07,1,Group B,S6,S6_C4,in_silico,conditional on the five candidate walks
+S6_C4_T2,post,,n5.motion_model_class.weight_run_and_pause,0.999989279165,1,Group B,S6,S6_C4,in_silico,conditional on the five candidate walks
+S1_C1_T1,post,lesion,n12.counterfactual_effect.approach,18.126643175,um,Group A,S1,S1_C1,in_silico,conditional on the pre-event segment continued as a tethered walk
+S1_C1_T1,post,lesion,n12.counterfactual_effect.final_approach,26.9998655173,um,Group A,S1,S1_C1,in_silico,conditional on the pre-event segment continued as a tethered walk
+S1_C1_T1,post,lesion,n12.counterfactual_effect.final_in_sd,19.5756901323,1,Group A,S1,S1_C1,in_silico,conditional on the pre-event segment continued as a tethered walk
+S1_C1_T2,post,lesion,n12.counterfactual_effect.approach,1.1637288243,um,Group A,S1,S1_C1,in_silico,conditional on the pre-event segment continued as a tethered walk
+S1_C1_T2,post,lesion,n12.counterfactual_effect.final_approach,1.99913142628,um,Group A,S1,S1_C1,in_silico,conditional on the pre-event segment continued as a tethered walk
+S1_C1_T2,post,lesion,n12.counterfactual_effect.final_in_sd,1.39682381099,1,Group A,S1,S1_C1,in_silico,conditional on the pre-event segment continued as a tethered walk
+S1_C2_T1,post,lesion,n12.counterfactual_effect.approach,7.44548668403,um,Group A,S1,S1_C2,in_silico,conditional on the pre-event segment continued as a tethered walk
+S1_C2_T1,post,lesion,n12.counterfactual_effect.final_approach,10.4952899724,um,Group A,S1,S1_C2,in_silico,conditional on the pre-event segment continued as a tethered walk
+S1_C2_T1,post,lesion,n12.counterfactual_effect.final_in_sd,6.19925774885,1,Group A,S1,S1_C2,in_silico,conditional on the pre-event segment continued as a tethered walk
+S1_C2_T2,post,lesion,n12.counterfactual_effect.approach,16.8203517203,um,Group A,S1,S1_C2,in_silico,conditional on the pre-event segment continued as a tethered walk
+S1_C2_T2,post,lesion,n12.counterfactual_effect.final_approach,25.8033391262,um,Group A,S1,S1_C2,in_silico,conditional on the pre-event segment continued as a tethered walk
+S1_C2_T2,post,lesion,n12.counterfactual_effect.final_in_sd,10.6438013004,1,Group A,S1,S1_C2,in_silico,conditional on the pre-event segment continued as a tethered walk
+S1_C2_T3,post,lesion,n12.counterfactual_effect.approach,14.9765821309,um,Group A,S1,S1_C2,in_silico,conditional on the pre-event segment continued as a tethered walk
+S1_C2_T3,post,lesion,n12.counterfactual_effect.final_approach,24.4910316667,um,Group A,S1,S1_C2,in_silico,conditional on the pre-event segment continued as a tethered walk
+S1_C2_T3,post,lesion,n12.counterfactual_effect.final_in_sd,17.9390175831,1,Group A,S1,S1_C2,in_silico,conditional on the pre-event segment continued as a tethered walk
+S1_C3_T1,post,lesion,n12.counterfactual_effect.approach,24.6045350554,um,Group A,S1,S1_C3,in_silico,conditional on the pre-event segment continued as a tethered walk
+S1_C3_T1,post,lesion,n12.counterfactual_effect.final_approach,39.7095968119,um,Group A,S1,S1_C3,in_silico,conditional on the pre-event segment continued as a tethered walk
+S1_C3_T1,post,lesion,n12.counterfactual_effect.final_in_sd,32.237874925,1,Group A,S1,S1_C3,in_silico,conditional on the pre-event segment continued as a tethered walk
+S1_C3_T2,post,lesion,n12.counterfactual_effect.approach,0.983137582229,um,Group A,S1,S1_C3,in_silico,conditional on the pre-event segment continued as a tethered walk
+S1_C3_T2,post,lesion,n12.counterfactual_effect.final_approach,7.84771567701,um,Group A,S1,S1_C3,in_silico,conditional on the pre-event segment continued as a tethered walk
+S1_C3_T2,post,lesion,n12.counterfactual_effect.final_in_sd,3.73064649775,1,Group A,S1,S1_C3,in_silico,conditional on the pre-event segment continued as a tethered walk
+S1_C3_T3,post,lesion,n12.counterfactual_effect.approach,2.47954707332,um,Group A,S1,S1_C3,in_silico,conditional on the pre-event segment continued as a tethered walk
+S1_C3_T3,post,lesion,n12.counterfactual_effect.final_approach,3.51004483242,um,Group A,S1,S1_C3,in_silico,conditional on the pre-event segment continued as a tethered walk
+S1_C3_T3,post,lesion,n12.counterfactual_effect.final_in_sd,2.61139868701,1,Group A,S1,S1_C3,in_silico,conditional on the pre-event segment continued as a tethered walk
+S1_C3_T4,post,lesion,n12.counterfactual_effect.approach,1.14605285761,um,Group A,S1,S1_C3,in_silico,conditional on the pre-event segment continued as a tethered walk
+S1_C3_T4,post,lesion,n12.counterfactual_effect.final_approach,0.276904316417,um,Group A,S1,S1_C3,in_silico,conditional on the pre-event segment continued as a tethered walk
+S1_C3_T4,post,lesion,n12.counterfactual_effect.final_in_sd,0.193568960958,1,Group A,S1,S1_C3,in_silico,conditional on the pre-event segment continued as a tethered walk
+S1_C4_T1,post,lesion,n12.counterfactual_effect.approach,14.7491578223,um,Group A,S1,S1_C4,in_silico,conditional on the pre-event segment continued as a tethered walk
+S1_C4_T1,post,lesion,n12.counterfactual_effect.final_approach,24.306806968,um,Group A,S1,S1_C4,in_silico,conditional on the pre-event segment continued as a tethered walk
+S1_C4_T1,post,lesion,n12.counterfactual_effect.final_in_sd,24.1430227118,1,Group A,S1,S1_C4,in_silico,conditional on the pre-event segment continued as a tethered walk
+S1_C4_T2,post,lesion,n12.counterfactual_effect.approach,1.96638919573,um,Group A,S1,S1_C4,in_silico,conditional on the pre-event segment continued as a tethered walk
+S1_C4_T2,post,lesion,n12.counterfactual_effect.final_approach,-0.221154871538,um,Group A,S1,S1_C4,in_silico,conditional on the pre-event segment continued as a tethered walk
+S1_C4_T2,post,lesion,n12.counterfactual_effect.final_in_sd,-0.114503174821,1,Group A,S1,S1_C4,in_silico,conditional on the pre-event segment continued as a tethered walk
+S1_C4_T3,post,lesion,n12.counterfactual_effect.approach,2.36835776236,um,Group A,S1,S1_C4,in_silico,conditional on the pre-event segment continued as a tethered walk
+S1_C4_T3,post,lesion,n12.counterfactual_effect.final_approach,4.06986054071,um,Group A,S1,S1_C4,in_silico,conditional on the pre-event segment continued as a tethered walk
+S1_C4_T3,post,lesion,n12.counterfactual_effect.final_in_sd,3.12205070146,1,Group A,S1,S1_C4,in_silico,conditional on the pre-event segment continued as a tethered walk
+S1_C4_T4,post,lesion,n12.counterfactual_effect.approach,-4.2492654271,um,Group A,S1,S1_C4,in_silico,conditional on the pre-event segment continued as a tethered walk
+S1_C4_T4,post,lesion,n12.counterfactual_effect.final_approach,-3.86008271301,um,Group A,S1,S1_C4,in_silico,conditional on the pre-event segment continued as a tethered walk
+S1_C4_T4,post,lesion,n12.counterfactual_effect.final_in_sd,-2.1893367559,1,Group A,S1,S1_C4,in_silico,conditional on the pre-event segment continued as a tethered walk
+S2_C1_T1,post,lesion,n12.counterfactual_effect.approach,11.03743963,um,Group A,S2,S2_C1,in_silico,conditional on the pre-event segment continued as a tethered walk
+S2_C1_T1,post,lesion,n12.counterfactual_effect.final_approach,21.6507408576,um,Group A,S2,S2_C1,in_silico,conditional on the pre-event segment continued as a tethered walk
+S2_C1_T1,post,lesion,n12.counterfactual_effect.final_in_sd,13.1375740209,1,Group A,S2,S2_C1,in_silico,conditional on the pre-event segment continued as a tethered walk
+S2_C1_T2,post,lesion,n12.counterfactual_effect.approach,7.09639924054,um,Group A,S2,S2_C1,in_silico,conditional on the pre-event segment continued as a tethered walk
+S2_C1_T2,post,lesion,n12.counterfactual_effect.final_approach,13.5480040712,um,Group A,S2,S2_C1,in_silico,conditional on the pre-event segment continued as a tethered walk
+S2_C1_T2,post,lesion,n12.counterfactual_effect.final_in_sd,7.84385584515,1,Group A,S2,S2_C1,in_silico,conditional on the pre-event segment continued as a tethered walk
+S2_C1_T3,post,lesion,n12.counterfactual_effect.approach,-0.0827663364222,um,Group A,S2,S2_C1,in_silico,conditional on the pre-event segment continued as a tethered walk
+S2_C1_T3,post,lesion,n12.counterfactual_effect.final_approach,-1.72297696067,um,Group A,S2,S2_C1,in_silico,conditional on the pre-event segment continued as a tethered walk
+S2_C1_T3,post,lesion,n12.counterfactual_effect.final_in_sd,-1.05788142774,1,Group A,S2,S2_C1,in_silico,conditional on the pre-event segment continued as a tethered walk
+S2_C2_T1,post,lesion,n12.counterfactual_effect.approach,10.2656154946,um,Group A,S2,S2_C2,in_silico,conditional on the pre-event segment continued as a tethered walk
+S2_C2_T1,post,lesion,n12.counterfactual_effect.final_approach,19.7985296559,um,Group A,S2,S2_C2,in_silico,conditional on the pre-event segment continued as a tethered walk
+S2_C2_T1,post,lesion,n12.counterfactual_effect.final_in_sd,14.6011988532,1,Group A,S2,S2_C2,in_silico,conditional on the pre-event segment continued as a tethered walk
+S2_C2_T2,post,lesion,n12.counterfactual_effect.approach,-1.2525910048,um,Group A,S2,S2_C2,in_silico,conditional on the pre-event segment continued as a tethered walk
+S2_C2_T2,post,lesion,n12.counterfactual_effect.final_approach,0.558235381266,um,Group A,S2,S2_C2,in_silico,conditional on the pre-event segment continued as a tethered walk
+S2_C2_T2,post,lesion,n12.counterfactual_effect.final_in_sd,0.572839489376,1,Group A,S2,S2_C2,in_silico,conditional on the pre-event segment continued as a tethered walk
+S2_C3_T1,post,lesion,n12.counterfactual_effect.approach,0.167305475494,um,Group A,S2,S2_C3,in_silico,conditional on the pre-event segment continued as a tethered walk
+S2_C3_T1,post,lesion,n12.counterfactual_effect.final_approach,1.35836364079,um,Group A,S2,S2_C3,in_silico,conditional on the pre-event segment continued as a tethered walk
+S2_C3_T1,post,lesion,n12.counterfactual_effect.final_in_sd,0.570823344556,1,Group A,S2,S2_C3,in_silico,conditional on the pre-event segment continued as a tethered walk
+S2_C3_T2,post,lesion,n12.counterfactual_effect.approach,2.4099781978,um,Group A,S2,S2_C3,in_silico,conditional on the pre-event segment continued as a tethered walk
+S2_C3_T2,post,lesion,n12.counterfactual_effect.final_approach,4.72618186587,um,Group A,S2,S2_C3,in_silico,conditional on the pre-event segment continued as a tethered walk
+S2_C3_T2,post,lesion,n12.counterfactual_effect.final_in_sd,4.02060086056,1,Group A,S2,S2_C3,in_silico,conditional on the pre-event segment continued as a tethered walk
+S2_C3_T3,post,lesion,n12.counterfactual_effect.approach,1.76683336428,um,Group A,S2,S2_C3,in_silico,conditional on the pre-event segment continued as a tethered walk
+S2_C3_T3,post,lesion,n12.counterfactual_effect.final_approach,3.02610145378,um,Group A,S2,S2_C3,in_silico,conditional on the pre-event segment continued as a tethered walk
+S2_C3_T3,post,lesion,n12.counterfactual_effect.final_in_sd,3.16460765512,1,Group A,S2,S2_C3,in_silico,conditional on the pre-event segment continued as a tethered walk
+S2_C3_T4,post,lesion,n12.counterfactual_effect.approach,21.2827117768,um,Group A,S2,S2_C3,in_silico,conditional on the pre-event segment continued as a tethered walk
+S2_C3_T4,post,lesion,n12.counterfactual_effect.final_approach,34.2153205894,um,Group A,S2,S2_C3,in_silico,conditional on the pre-event segment continued as a tethered walk
+S2_C3_T4,post,lesion,n12.counterfactual_effect.final_in_sd,22.4956943027,1,Group A,S2,S2_C3,in_silico,conditional on the pre-event segment continued as a tethered walk
+S2_C4_T1,post,lesion,n12.counterfactual_effect.approach,12.9841670187,um,Group A,S2,S2_C4,in_silico,conditional on the pre-event segment continued as a tethered walk
+S2_C4_T1,post,lesion,n12.counterfactual_effect.final_approach,25.3475525784,um,Group A,S2,S2_C4,in_silico,conditional on the pre-event segment continued as a tethered walk
+S2_C4_T1,post,lesion,n12.counterfactual_effect.final_in_sd,15.2304419965,1,Group A,S2,S2_C4,in_silico,conditional on the pre-event segment continued as a tethered walk
+S2_C4_T2,post,lesion,n12.counterfactual_effect.approach,10.4325772593,um,Group A,S2,S2_C4,in_silico,conditional on the pre-event segment continued as a tethered walk
+S2_C4_T2,post,lesion,n12.counterfactual_effect.final_approach,19.8514507683,um,Group A,S2,S2_C4,in_silico,conditional on the pre-event segment continued as a tethered walk
+S2_C4_T2,post,lesion,n12.counterfactual_effect.final_in_sd,15.5621644179,1,Group A,S2,S2_C4,in_silico,conditional on the pre-event segment continued as a tethered walk
+S3_C1_T1,post,lesion,n12.counterfactual_effect.approach,23.7779175295,um,Group A,S3,S3_C1,in_silico,conditional on the pre-event segment continued as a tethered walk
+S3_C1_T1,post,lesion,n12.counterfactual_effect.final_approach,41.0302402328,um,Group A,S3,S3_C1,in_silico,conditional on the pre-event segment continued as a tethered walk
+S3_C1_T1,post,lesion,n12.counterfactual_effect.final_in_sd,33.0107706531,1,Group A,S3,S3_C1,in_silico,conditional on the pre-event segment continued as a tethered walk
+S3_C1_T2,post,lesion,n12.counterfactual_effect.approach,1.65436448287,um,Group A,S3,S3_C1,in_silico,conditional on the pre-event segment continued as a tethered walk
+S3_C1_T2,post,lesion,n12.counterfactual_effect.final_approach,5.55826622566,um,Group A,S3,S3_C1,in_silico,conditional on the pre-event segment continued as a tethered walk
+S3_C1_T2,post,lesion,n12.counterfactual_effect.final_in_sd,3.11579161322,1,Group A,S3,S3_C1,in_silico,conditional on the pre-event segment continued as a tethered walk
+S3_C2_T1,post,lesion,n12.counterfactual_effect.approach,15.0147309023,um,Group A,S3,S3_C2,in_silico,conditional on the pre-event segment continued as a tethered walk
+S3_C2_T1,post,lesion,n12.counterfactual_effect.final_approach,27.3982724187,um,Group A,S3,S3_C2,in_silico,conditional on the pre-event segment continued as a tethered walk
+S3_C2_T1,post,lesion,n12.counterfactual_effect.final_in_sd,17.1972605302,1,Group A,S3,S3_C2,in_silico,conditional on the pre-event segment continued as a tethered walk
+S3_C2_T2,post,lesion,n12.counterfactual_effect.approach,2.1228653439,um,Group A,S3,S3_C2,in_silico,conditional on the pre-event segment continued as a tethered walk
+S3_C2_T2,post,lesion,n12.counterfactual_effect.final_approach,3.78006006862,um,Group A,S3,S3_C2,in_silico,conditional on the pre-event segment continued as a tethered walk
+S3_C2_T2,post,lesion,n12.counterfactual_effect.final_in_sd,2.89219606227,1,Group A,S3,S3_C2,in_silico,conditional on the pre-event segment continued as a tethered walk
+S3_C2_T3,post,lesion,n12.counterfactual_effect.approach,16.2417965034,um,Group A,S3,S3_C2,in_silico,conditional on the pre-event segment continued as a tethered walk
+S3_C2_T3,post,lesion,n12.counterfactual_effect.final_approach,28.3054012673,um,Group A,S3,S3_C2,in_silico,conditional on the pre-event segment continued as a tethered walk
+S3_C2_T3,post,lesion,n12.counterfactual_effect.final_in_sd,19.3330818327,1,Group A,S3,S3_C2,in_silico,conditional on the pre-event segment continued as a tethered walk
+S3_C3_T1,post,lesion,n12.counterfactual_effect.approach,10.2543105644,um,Group A,S3,S3_C3,in_silico,conditional on the pre-event segment continued as a tethered walk
+S3_C3_T1,post,lesion,n12.counterfactual_effect.final_approach,18.7197774294,um,Group A,S3,S3_C3,in_silico,conditional on the pre-event segment continued as a tethered walk
+S3_C3_T1,post,lesion,n12.counterfactual_effect.final_in_sd,15.6968020611,1,Group A,S3,S3_C3,in_silico,conditional on the pre-event segment continued as a tethered walk
+S3_C3_T2,post,lesion,n12.counterfactual_effect.approach,15.4146290205,um,Group A,S3,S3_C3,in_silico,conditional on the pre-event segment continued as a tethered walk
+S3_C3_T2,post,lesion,n12.counterfactual_effect.final_approach,23.9575947872,um,Group A,S3,S3_C3,in_silico,conditional on the pre-event segment continued as a tethered walk
+S3_C3_T2,post,lesion,n12.counterfactual_effect.final_in_sd,10.6059354924,1,Group A,S3,S3_C3,in_silico,conditional on the pre-event segment continued as a tethered walk
+S3_C3_T3,post,lesion,n12.counterfactual_effect.approach,0.854420105131,um,Group A,S3,S3_C3,in_silico,conditional on the pre-event segment continued as a tethered walk
+S3_C3_T3,post,lesion,n12.counterfactual_effect.final_approach,3.87390069503,um,Group A,S3,S3_C3,in_silico,conditional on the pre-event segment continued as a tethered walk
+S3_C3_T3,post,lesion,n12.counterfactual_effect.final_in_sd,4.21882836546,1,Group A,S3,S3_C3,in_silico,conditional on the pre-event segment continued as a tethered walk
+S3_C4_T1,post,lesion,n12.counterfactual_effect.approach,22.5969413813,um,Group A,S3,S3_C4,in_silico,conditional on the pre-event segment continued as a tethered walk
+S3_C4_T1,post,lesion,n12.counterfactual_effect.final_approach,38.7156160789,um,Group A,S3,S3_C4,in_silico,conditional on the pre-event segment continued as a tethered walk
+S3_C4_T1,post,lesion,n12.counterfactual_effect.final_in_sd,27.1526089284,1,Group A,S3,S3_C4,in_silico,conditional on the pre-event segment continued as a tethered walk
+S3_C4_T2,post,lesion,n12.counterfactual_effect.approach,11.8678736451,um,Group A,S3,S3_C4,in_silico,conditional on the pre-event segment continued as a tethered walk
+S3_C4_T2,post,lesion,n12.counterfactual_effect.final_approach,23.1258025834,um,Group A,S3,S3_C4,in_silico,conditional on the pre-event segment continued as a tethered walk
+S3_C4_T2,post,lesion,n12.counterfactual_effect.final_in_sd,23.5778261565,1,Group A,S3,S3_C4,in_silico,conditional on the pre-event segment continued as a tethered walk
+S3_C4_T3,post,lesion,n12.counterfactual_effect.approach,-1.23204415495,um,Group A,S3,S3_C4,in_silico,conditional on the pre-event segment continued as a tethered walk
+S3_C4_T3,post,lesion,n12.counterfactual_effect.final_approach,-0.494778598546,um,Group A,S3,S3_C4,in_silico,conditional on the pre-event segment continued as a tethered walk
+S3_C4_T3,post,lesion,n12.counterfactual_effect.final_in_sd,-0.269173241144,1,Group A,S3,S3_C4,in_silico,conditional on the pre-event segment continued as a tethered walk
+S3_C4_T4,post,lesion,n12.counterfactual_effect.approach,-1.84800283482,um,Group A,S3,S3_C4,in_silico,conditional on the pre-event segment continued as a tethered walk
+S3_C4_T4,post,lesion,n12.counterfactual_effect.final_approach,-1.87525762328,um,Group A,S3,S3_C4,in_silico,conditional on the pre-event segment continued as a tethered walk
+S3_C4_T4,post,lesion,n12.counterfactual_effect.final_in_sd,-1.6067797391,1,Group A,S3,S3_C4,in_silico,conditional on the pre-event segment continued as a tethered walk
+S4_C1_T1,post,lesion,n12.counterfactual_effect.approach,9.45615960122,um,Group B,S4,S4_C1,in_silico,conditional on the pre-event segment continued as a tethered walk
+S4_C1_T1,post,lesion,n12.counterfactual_effect.final_approach,12.5999198885,um,Group B,S4,S4_C1,in_silico,conditional on the pre-event segment continued as a tethered walk
+S4_C1_T1,post,lesion,n12.counterfactual_effect.final_in_sd,8.07047807699,1,Group B,S4,S4_C1,in_silico,conditional on the pre-event segment continued as a tethered walk
+S4_C1_T2,post,lesion,n12.counterfactual_effect.approach,-0.286426645212,um,Group B,S4,S4_C1,in_silico,conditional on the pre-event segment continued as a tethered walk
+S4_C1_T2,post,lesion,n12.counterfactual_effect.final_approach,-1.99799261335,um,Group B,S4,S4_C1,in_silico,conditional on the pre-event segment continued as a tethered walk
+S4_C1_T2,post,lesion,n12.counterfactual_effect.final_in_sd,-2.07999646185,1,Group B,S4,S4_C1,in_silico,conditional on the pre-event segment continued as a tethered walk
+S4_C1_T3,post,lesion,n12.counterfactual_effect.approach,-5.20379861673,um,Group B,S4,S4_C1,in_silico,conditional on the pre-event segment continued as a tethered walk
+S4_C1_T3,post,lesion,n12.counterfactual_effect.final_approach,-8.13551823643,um,Group B,S4,S4_C1,in_silico,conditional on the pre-event segment continued as a tethered walk
+S4_C1_T3,post,lesion,n12.counterfactual_effect.final_in_sd,-4.57754622712,1,Group B,S4,S4_C1,in_silico,conditional on the pre-event segment continued as a tethered walk
+S4_C2_T1,post,lesion,n12.counterfactual_effect.approach,3.04270480091,um,Group B,S4,S4_C2,in_silico,conditional on the pre-event segment continued as a tethered walk
+S4_C2_T1,post,lesion,n12.counterfactual_effect.final_approach,6.45937846622,um,Group B,S4,S4_C2,in_silico,conditional on the pre-event segment continued as a tethered walk
+S4_C2_T1,post,lesion,n12.counterfactual_effect.final_in_sd,5.42406831382,1,Group B,S4,S4_C2,in_silico,conditional on the pre-event segment continued as a tethered walk
+S4_C2_T2,post,lesion,n12.counterfactual_effect.approach,-5.59768691425,um,Group B,S4,S4_C2,in_silico,conditional on the pre-event segment continued as a tethered walk
+S4_C2_T2,post,lesion,n12.counterfactual_effect.final_approach,-8.43947206316,um,Group B,S4,S4_C2,in_silico,conditional on the pre-event segment continued as a tethered walk
+S4_C2_T2,post,lesion,n12.counterfactual_effect.final_in_sd,-6.28464289609,1,Group B,S4,S4_C2,in_silico,conditional on the pre-event segment continued as a tethered walk
+S4_C2_T3,post,lesion,n12.counterfactual_effect.approach,8.77859039998,um,Group B,S4,S4_C2,in_silico,conditional on the pre-event segment continued as a tethered walk
+S4_C2_T3,post,lesion,n12.counterfactual_effect.final_approach,13.9575066707,um,Group B,S4,S4_C2,in_silico,conditional on the pre-event segment continued as a tethered walk
+S4_C2_T3,post,lesion,n12.counterfactual_effect.final_in_sd,9.22861794065,1,Group B,S4,S4_C2,in_silico,conditional on the pre-event segment continued as a tethered walk
+S4_C3_T1,post,lesion,n12.counterfactual_effect.approach,4.27388096952,um,Group B,S4,S4_C3,in_silico,conditional on the pre-event segment continued as a tethered walk
+S4_C3_T1,post,lesion,n12.counterfactual_effect.final_approach,5.35000538377,um,Group B,S4,S4_C3,in_silico,conditional on the pre-event segment continued as a tethered walk
+S4_C3_T1,post,lesion,n12.counterfactual_effect.final_in_sd,2.99364379251,1,Group B,S4,S4_C3,in_silico,conditional on the pre-event segment continued as a tethered walk
+S4_C3_T2,post,lesion,n12.counterfactual_effect.approach,-1.54789202151,um,Group B,S4,S4_C3,in_silico,conditional on the pre-event segment continued as a tethered walk
+S4_C3_T2,post,lesion,n12.counterfactual_effect.final_approach,-7.01598947248,um,Group B,S4,S4_C3,in_silico,conditional on the pre-event segment continued as a tethered walk
+S4_C3_T2,post,lesion,n12.counterfactual_effect.final_in_sd,-3.65287612512,1,Group B,S4,S4_C3,in_silico,conditional on the pre-event segment continued as a tethered walk
+S4_C3_T3,post,lesion,n12.counterfactual_effect.approach,14.4391374936,um,Group B,S4,S4_C3,in_silico,conditional on the pre-event segment continued as a tethered walk
+S4_C3_T3,post,lesion,n12.counterfactual_effect.final_approach,17.9264623216,um,Group B,S4,S4_C3,in_silico,conditional on the pre-event segment continued as a tethered walk
+S4_C3_T3,post,lesion,n12.counterfactual_effect.final_in_sd,9.20173313007,1,Group B,S4,S4_C3,in_silico,conditional on the pre-event segment continued as a tethered walk
+S4_C3_T4,post,lesion,n12.counterfactual_effect.approach,24.2645065674,um,Group B,S4,S4_C3,in_silico,conditional on the pre-event segment continued as a tethered walk
+S4_C3_T4,post,lesion,n12.counterfactual_effect.final_approach,27.6868413342,um,Group B,S4,S4_C3,in_silico,conditional on the pre-event segment continued as a tethered walk
+S4_C3_T4,post,lesion,n12.counterfactual_effect.final_in_sd,22.637088955,1,Group B,S4,S4_C3,in_silico,conditional on the pre-event segment continued as a tethered walk
+S4_C4_T1,post,lesion,n12.counterfactual_effect.approach,19.3081297695,um,Group B,S4,S4_C4,in_silico,conditional on the pre-event segment continued as a tethered walk
+S4_C4_T1,post,lesion,n12.counterfactual_effect.final_approach,27.9948793808,um,Group B,S4,S4_C4,in_silico,conditional on the pre-event segment continued as a tethered walk
+S4_C4_T1,post,lesion,n12.counterfactual_effect.final_in_sd,12.2902890282,1,Group B,S4,S4_C4,in_silico,conditional on the pre-event segment continued as a tethered walk
+S4_C4_T2,post,lesion,n12.counterfactual_effect.approach,-2.85547237427,um,Group B,S4,S4_C4,in_silico,conditional on the pre-event segment continued as a tethered walk
+S4_C4_T2,post,lesion,n12.counterfactual_effect.final_approach,3.13265393265,um,Group B,S4,S4_C4,in_silico,conditional on the pre-event segment continued as a tethered walk
+S4_C4_T2,post,lesion,n12.counterfactual_effect.final_in_sd,1.41867383559,1,Group B,S4,S4_C4,in_silico,conditional on the pre-event segment continued as a tethered walk
+S4_C4_T3,post,lesion,n12.counterfactual_effect.approach,2.63037047049,um,Group B,S4,S4_C4,in_silico,conditional on the pre-event segment continued as a tethered walk
+S4_C4_T3,post,lesion,n12.counterfactual_effect.final_approach,1.49883595094,um,Group B,S4,S4_C4,in_silico,conditional on the pre-event segment continued as a tethered walk
+S4_C4_T3,post,lesion,n12.counterfactual_effect.final_in_sd,0.998774677082,1,Group B,S4,S4_C4,in_silico,conditional on the pre-event segment continued as a tethered walk
+S4_C4_T4,post,lesion,n12.counterfactual_effect.approach,2.34984415964,um,Group B,S4,S4_C4,in_silico,conditional on the pre-event segment continued as a tethered walk
+S4_C4_T4,post,lesion,n12.counterfactual_effect.final_approach,1.25414229741,um,Group B,S4,S4_C4,in_silico,conditional on the pre-event segment continued as a tethered walk
+S4_C4_T4,post,lesion,n12.counterfactual_effect.final_in_sd,0.42803914593,1,Group B,S4,S4_C4,in_silico,conditional on the pre-event segment continued as a tethered walk
+S5_C1_T1,post,lesion,n12.counterfactual_effect.approach,23.1299373131,um,Group B,S5,S5_C1,in_silico,conditional on the pre-event segment continued as a tethered walk
+S5_C1_T1,post,lesion,n12.counterfactual_effect.final_approach,35.2386718453,um,Group B,S5,S5_C1,in_silico,conditional on the pre-event segment continued as a tethered walk
+S5_C1_T1,post,lesion,n12.counterfactual_effect.final_in_sd,26.8005754297,1,Group B,S5,S5_C1,in_silico,conditional on the pre-event segment continued as a tethered walk
+S5_C1_T2,post,lesion,n12.counterfactual_effect.approach,12.0731259321,um,Group B,S5,S5_C1,in_silico,conditional on the pre-event segment continued as a tethered walk
+S5_C1_T2,post,lesion,n12.counterfactual_effect.final_approach,19.4448745084,um,Group B,S5,S5_C1,in_silico,conditional on the pre-event segment continued as a tethered walk
+S5_C1_T2,post,lesion,n12.counterfactual_effect.final_in_sd,8.25016963234,1,Group B,S5,S5_C1,in_silico,conditional on the pre-event segment continued as a tethered walk
+S5_C2_T1,post,lesion,n12.counterfactual_effect.approach,2.24916924941,um,Group B,S5,S5_C2,in_silico,conditional on the pre-event segment continued as a tethered walk
+S5_C2_T1,post,lesion,n12.counterfactual_effect.final_approach,4.13759830733,um,Group B,S5,S5_C2,in_silico,conditional on the pre-event segment continued as a tethered walk
+S5_C2_T1,post,lesion,n12.counterfactual_effect.final_in_sd,2.14692806683,1,Group B,S5,S5_C2,in_silico,conditional on the pre-event segment continued as a tethered walk
+S5_C2_T2,post,lesion,n12.counterfactual_effect.approach,23.5237055738,um,Group B,S5,S5_C2,in_silico,conditional on the pre-event segment continued as a tethered walk
+S5_C2_T2,post,lesion,n12.counterfactual_effect.final_approach,33.9079975854,um,Group B,S5,S5_C2,in_silico,conditional on the pre-event segment continued as a tethered walk
+S5_C2_T2,post,lesion,n12.counterfactual_effect.final_in_sd,18.0214662599,1,Group B,S5,S5_C2,in_silico,conditional on the pre-event segment continued as a tethered walk
+S5_C3_T1,post,lesion,n12.counterfactual_effect.approach,5.47501060025,um,Group B,S5,S5_C3,in_silico,conditional on the pre-event segment continued as a tethered walk
+S5_C3_T1,post,lesion,n12.counterfactual_effect.final_approach,9.97612936977,um,Group B,S5,S5_C3,in_silico,conditional on the pre-event segment continued as a tethered walk
+S5_C3_T1,post,lesion,n12.counterfactual_effect.final_in_sd,4.02556256538,1,Group B,S5,S5_C3,in_silico,conditional on the pre-event segment continued as a tethered walk
+S5_C3_T2,post,lesion,n12.counterfactual_effect.approach,-1.08287725811,um,Group B,S5,S5_C3,in_silico,conditional on the pre-event segment continued as a tethered walk
+S5_C3_T2,post,lesion,n12.counterfactual_effect.final_approach,0.243927499555,um,Group B,S5,S5_C3,in_silico,conditional on the pre-event segment continued as a tethered walk
+S5_C3_T2,post,lesion,n12.counterfactual_effect.final_in_sd,0.14265685053,1,Group B,S5,S5_C3,in_silico,conditional on the pre-event segment continued as a tethered walk
+S5_C4_T1,post,lesion,n12.counterfactual_effect.approach,10.7972582835,um,Group B,S5,S5_C4,in_silico,conditional on the pre-event segment continued as a tethered walk
+S5_C4_T1,post,lesion,n12.counterfactual_effect.final_approach,17.1132922104,um,Group B,S5,S5_C4,in_silico,conditional on the pre-event segment continued as a tethered walk
+S5_C4_T1,post,lesion,n12.counterfactual_effect.final_in_sd,11.8658275841,1,Group B,S5,S5_C4,in_silico,conditional on the pre-event segment continued as a tethered walk
+S5_C4_T2,post,lesion,n12.counterfactual_effect.approach,13.8186104703,um,Group B,S5,S5_C4,in_silico,conditional on the pre-event segment continued as a tethered walk
+S5_C4_T2,post,lesion,n12.counterfactual_effect.final_approach,20.5141587,um,Group B,S5,S5_C4,in_silico,conditional on the pre-event segment continued as a tethered walk
+S5_C4_T2,post,lesion,n12.counterfactual_effect.final_in_sd,18.7386422923,1,Group B,S5,S5_C4,in_silico,conditional on the pre-event segment continued as a tethered walk
+S5_C4_T3,post,lesion,n12.counterfactual_effect.approach,0.0737360101179,um,Group B,S5,S5_C4,in_silico,conditional on the pre-event segment continued as a tethered walk
+S5_C4_T3,post,lesion,n12.counterfactual_effect.final_approach,0.681508705373,um,Group B,S5,S5_C4,in_silico,conditional on the pre-event segment continued as a tethered walk
+S5_C4_T3,post,lesion,n12.counterfactual_effect.final_in_sd,0.794977736907,1,Group B,S5,S5_C4,in_silico,conditional on the pre-event segment continued as a tethered walk
+S5_C4_T4,post,lesion,n12.counterfactual_effect.approach,3.90162619766,um,Group B,S5,S5_C4,in_silico,conditional on the pre-event segment continued as a tethered walk
+S5_C4_T4,post,lesion,n12.counterfactual_effect.final_approach,10.1528970199,um,Group B,S5,S5_C4,in_silico,conditional on the pre-event segment continued as a tethered walk
+S5_C4_T4,post,lesion,n12.counterfactual_effect.final_in_sd,6.63053156919,1,Group B,S5,S5_C4,in_silico,conditional on the pre-event segment continued as a tethered walk
+S6_C1_T1,post,lesion,n12.counterfactual_effect.approach,3.45720505625,um,Group B,S6,S6_C1,in_silico,conditional on the pre-event segment continued as a tethered walk
+S6_C1_T1,post,lesion,n12.counterfactual_effect.final_approach,7.79804385856,um,Group B,S6,S6_C1,in_silico,conditional on the pre-event segment continued as a tethered walk
+S6_C1_T1,post,lesion,n12.counterfactual_effect.final_in_sd,4.71473936354,1,Group B,S6,S6_C1,in_silico,conditional on the pre-event segment continued as a tethered walk
+S6_C1_T2,post,lesion,n12.counterfactual_effect.approach,13.5581951062,um,Group B,S6,S6_C1,in_silico,conditional on the pre-event segment continued as a tethered walk
+S6_C1_T2,post,lesion,n12.counterfactual_effect.final_approach,14.7563674151,um,Group B,S6,S6_C1,in_silico,conditional on the pre-event segment continued as a tethered walk
+S6_C1_T2,post,lesion,n12.counterfactual_effect.final_in_sd,7.95986960371,1,Group B,S6,S6_C1,in_silico,conditional on the pre-event segment continued as a tethered walk
+S6_C1_T3,post,lesion,n12.counterfactual_effect.approach,-5.21253681603,um,Group B,S6,S6_C1,in_silico,conditional on the pre-event segment continued as a tethered walk
+S6_C1_T3,post,lesion,n12.counterfactual_effect.final_approach,-9.79966951673,um,Group B,S6,S6_C1,in_silico,conditional on the pre-event segment continued as a tethered walk
+S6_C1_T3,post,lesion,n12.counterfactual_effect.final_in_sd,-4.82506776851,1,Group B,S6,S6_C1,in_silico,conditional on the pre-event segment continued as a tethered walk
+S6_C1_T4,post,lesion,n12.counterfactual_effect.approach,0.026666028447,um,Group B,S6,S6_C1,in_silico,conditional on the pre-event segment continued as a tethered walk
+S6_C1_T4,post,lesion,n12.counterfactual_effect.final_approach,1.3860463973,um,Group B,S6,S6_C1,in_silico,conditional on the pre-event segment continued as a tethered walk
+S6_C1_T4,post,lesion,n12.counterfactual_effect.final_in_sd,0.950011766251,1,Group B,S6,S6_C1,in_silico,conditional on the pre-event segment continued as a tethered walk
+S6_C2_T1,post,lesion,n12.counterfactual_effect.approach,18.9704165263,um,Group B,S6,S6_C2,in_silico,conditional on the pre-event segment continued as a tethered walk
+S6_C2_T1,post,lesion,n12.counterfactual_effect.final_approach,27.1928428129,um,Group B,S6,S6_C2,in_silico,conditional on the pre-event segment continued as a tethered walk
+S6_C2_T1,post,lesion,n12.counterfactual_effect.final_in_sd,18.6578720536,1,Group B,S6,S6_C2,in_silico,conditional on the pre-event segment continued as a tethered walk
+S6_C2_T2,post,lesion,n12.counterfactual_effect.approach,11.9727520499,um,Group B,S6,S6_C2,in_silico,conditional on the pre-event segment continued as a tethered walk
+S6_C2_T2,post,lesion,n12.counterfactual_effect.final_approach,19.406313114,um,Group B,S6,S6_C2,in_silico,conditional on the pre-event segment continued as a tethered walk
+S6_C2_T2,post,lesion,n12.counterfactual_effect.final_in_sd,12.860560813,1,Group B,S6,S6_C2,in_silico,conditional on the pre-event segment continued as a tethered walk
+S6_C2_T3,post,lesion,n12.counterfactual_effect.approach,-1.24370693079,um,Group B,S6,S6_C2,in_silico,conditional on the pre-event segment continued as a tethered walk
+S6_C2_T3,post,lesion,n12.counterfactual_effect.final_approach,-7.08092237785,um,Group B,S6,S6_C2,in_silico,conditional on the pre-event segment continued as a tethered walk
+S6_C2_T3,post,lesion,n12.counterfactual_effect.final_in_sd,-4.28930185239,1,Group B,S6,S6_C2,in_silico,conditional on the pre-event segment continued as a tethered walk
+S6_C3_T1,post,lesion,n12.counterfactual_effect.approach,2.1764468954,um,Group B,S6,S6_C3,in_silico,conditional on the pre-event segment continued as a tethered walk
+S6_C3_T1,post,lesion,n12.counterfactual_effect.final_approach,5.47235383288,um,Group B,S6,S6_C3,in_silico,conditional on the pre-event segment continued as a tethered walk
+S6_C3_T1,post,lesion,n12.counterfactual_effect.final_in_sd,3.06030178286,1,Group B,S6,S6_C3,in_silico,conditional on the pre-event segment continued as a tethered walk
+S6_C3_T2,post,lesion,n12.counterfactual_effect.approach,-0.274025938857,um,Group B,S6,S6_C3,in_silico,conditional on the pre-event segment continued as a tethered walk
+S6_C3_T2,post,lesion,n12.counterfactual_effect.final_approach,-2.06297713691,um,Group B,S6,S6_C3,in_silico,conditional on the pre-event segment continued as a tethered walk
+S6_C3_T2,post,lesion,n12.counterfactual_effect.final_in_sd,-0.965738409928,1,Group B,S6,S6_C3,in_silico,conditional on the pre-event segment continued as a tethered walk
+S6_C3_T3,post,lesion,n12.counterfactual_effect.approach,22.0559092881,um,Group B,S6,S6_C3,in_silico,conditional on the pre-event segment continued as a tethered walk
+S6_C3_T3,post,lesion,n12.counterfactual_effect.final_approach,29.7748070077,um,Group B,S6,S6_C3,in_silico,conditional on the pre-event segment continued as a tethered walk
+S6_C3_T3,post,lesion,n12.counterfactual_effect.final_in_sd,25.253025502,1,Group B,S6,S6_C3,in_silico,conditional on the pre-event segment continued as a tethered walk
+S6_C4_T1,post,lesion,n12.counterfactual_effect.approach,1.01363449874,um,Group B,S6,S6_C4,in_silico,conditional on the pre-event segment continued as a tethered walk
+S6_C4_T1,post,lesion,n12.counterfactual_effect.final_approach,-1.56161190935,um,Group B,S6,S6_C4,in_silico,conditional on the pre-event segment continued as a tethered walk
+S6_C4_T1,post,lesion,n12.counterfactual_effect.final_in_sd,-1.16122627128,1,Group B,S6,S6_C4,in_silico,conditional on the pre-event segment continued as a tethered walk
+S6_C4_T2,post,lesion,n12.counterfactual_effect.approach,7.49755792525,um,Group B,S6,S6_C4,in_silico,conditional on the pre-event segment continued as a tethered walk
+S6_C4_T2,post,lesion,n12.counterfactual_effect.final_approach,5.07493874444,um,Group B,S6,S6_C4,in_silico,conditional on the pre-event segment continued as a tethered walk
+S6_C4_T2,post,lesion,n12.counterfactual_effect.final_in_sd,3.27146706584,1,Group B,S6,S6_C4,in_silico,conditional on the pre-event segment continued as a tethered walk
+S1_C1_T1,baseline,,n13.behavioural_mixture.type,1,type,Group A,S1,S1_C1,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S1_C1_T2,baseline,,n13.behavioural_mixture.type,1,type,Group A,S1,S1_C1,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S1_C2_T1,baseline,,n13.behavioural_mixture.type,1,type,Group A,S1,S1_C2,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S1_C2_T2,baseline,,n13.behavioural_mixture.type,1,type,Group A,S1,S1_C2,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S1_C2_T3,baseline,,n13.behavioural_mixture.type,1,type,Group A,S1,S1_C2,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S1_C3_T1,baseline,,n13.behavioural_mixture.type,1,type,Group A,S1,S1_C3,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S1_C3_T2,baseline,,n13.behavioural_mixture.type,1,type,Group A,S1,S1_C3,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S1_C3_T3,baseline,,n13.behavioural_mixture.type,1,type,Group A,S1,S1_C3,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S1_C3_T4,baseline,,n13.behavioural_mixture.type,1,type,Group A,S1,S1_C3,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S1_C4_T1,baseline,,n13.behavioural_mixture.type,1,type,Group A,S1,S1_C4,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S1_C4_T2,baseline,,n13.behavioural_mixture.type,1,type,Group A,S1,S1_C4,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S1_C4_T3,baseline,,n13.behavioural_mixture.type,1,type,Group A,S1,S1_C4,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S1_C4_T4,baseline,,n13.behavioural_mixture.type,1,type,Group A,S1,S1_C4,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S2_C1_T1,baseline,,n13.behavioural_mixture.type,1,type,Group A,S2,S2_C1,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S2_C1_T2,baseline,,n13.behavioural_mixture.type,1,type,Group A,S2,S2_C1,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S2_C1_T3,baseline,,n13.behavioural_mixture.type,1,type,Group A,S2,S2_C1,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S2_C2_T1,baseline,,n13.behavioural_mixture.type,1,type,Group A,S2,S2_C2,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S2_C2_T2,baseline,,n13.behavioural_mixture.type,1,type,Group A,S2,S2_C2,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S2_C3_T1,baseline,,n13.behavioural_mixture.type,1,type,Group A,S2,S2_C3,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S2_C3_T2,baseline,,n13.behavioural_mixture.type,1,type,Group A,S2,S2_C3,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S2_C3_T3,baseline,,n13.behavioural_mixture.type,1,type,Group A,S2,S2_C3,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S2_C3_T4,baseline,,n13.behavioural_mixture.type,1,type,Group A,S2,S2_C3,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S2_C4_T1,baseline,,n13.behavioural_mixture.type,1,type,Group A,S2,S2_C4,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S2_C4_T2,baseline,,n13.behavioural_mixture.type,1,type,Group A,S2,S2_C4,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S3_C1_T1,baseline,,n13.behavioural_mixture.type,1,type,Group A,S3,S3_C1,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S3_C1_T2,baseline,,n13.behavioural_mixture.type,1,type,Group A,S3,S3_C1,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S3_C2_T1,baseline,,n13.behavioural_mixture.type,1,type,Group A,S3,S3_C2,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S3_C2_T2,baseline,,n13.behavioural_mixture.type,1,type,Group A,S3,S3_C2,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S3_C2_T3,baseline,,n13.behavioural_mixture.type,1,type,Group A,S3,S3_C2,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S3_C3_T1,baseline,,n13.behavioural_mixture.type,1,type,Group A,S3,S3_C3,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S3_C3_T2,baseline,,n13.behavioural_mixture.type,1,type,Group A,S3,S3_C3,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S3_C3_T3,baseline,,n13.behavioural_mixture.type,1,type,Group A,S3,S3_C3,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S3_C4_T1,baseline,,n13.behavioural_mixture.type,1,type,Group A,S3,S3_C4,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S3_C4_T2,baseline,,n13.behavioural_mixture.type,1,type,Group A,S3,S3_C4,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S3_C4_T3,baseline,,n13.behavioural_mixture.type,1,type,Group A,S3,S3_C4,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S3_C4_T4,baseline,,n13.behavioural_mixture.type,1,type,Group A,S3,S3_C4,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S4_C1_T1,baseline,,n13.behavioural_mixture.type,1,type,Group B,S4,S4_C1,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S4_C1_T2,baseline,,n13.behavioural_mixture.type,1,type,Group B,S4,S4_C1,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S4_C1_T3,baseline,,n13.behavioural_mixture.type,1,type,Group B,S4,S4_C1,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S4_C2_T1,baseline,,n13.behavioural_mixture.type,1,type,Group B,S4,S4_C2,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S4_C2_T2,baseline,,n13.behavioural_mixture.type,1,type,Group B,S4,S4_C2,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S4_C2_T3,baseline,,n13.behavioural_mixture.type,1,type,Group B,S4,S4_C2,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S4_C3_T1,baseline,,n13.behavioural_mixture.type,1,type,Group B,S4,S4_C3,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S4_C3_T2,baseline,,n13.behavioural_mixture.type,1,type,Group B,S4,S4_C3,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S4_C3_T3,baseline,,n13.behavioural_mixture.type,1,type,Group B,S4,S4_C3,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S4_C3_T4,baseline,,n13.behavioural_mixture.type,1,type,Group B,S4,S4_C3,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S4_C4_T1,baseline,,n13.behavioural_mixture.type,1,type,Group B,S4,S4_C4,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S4_C4_T2,baseline,,n13.behavioural_mixture.type,1,type,Group B,S4,S4_C4,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S4_C4_T3,baseline,,n13.behavioural_mixture.type,1,type,Group B,S4,S4_C4,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S4_C4_T4,baseline,,n13.behavioural_mixture.type,1,type,Group B,S4,S4_C4,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S5_C1_T1,baseline,,n13.behavioural_mixture.type,1,type,Group B,S5,S5_C1,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S5_C1_T2,baseline,,n13.behavioural_mixture.type,1,type,Group B,S5,S5_C1,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S5_C2_T1,baseline,,n13.behavioural_mixture.type,1,type,Group B,S5,S5_C2,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S5_C2_T2,baseline,,n13.behavioural_mixture.type,1,type,Group B,S5,S5_C2,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S5_C3_T1,baseline,,n13.behavioural_mixture.type,1,type,Group B,S5,S5_C3,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S5_C3_T2,baseline,,n13.behavioural_mixture.type,1,type,Group B,S5,S5_C3,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S5_C4_T1,baseline,,n13.behavioural_mixture.type,1,type,Group B,S5,S5_C4,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S5_C4_T2,baseline,,n13.behavioural_mixture.type,1,type,Group B,S5,S5_C4,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S5_C4_T3,baseline,,n13.behavioural_mixture.type,1,type,Group B,S5,S5_C4,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S5_C4_T4,baseline,,n13.behavioural_mixture.type,1,type,Group B,S5,S5_C4,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S6_C1_T1,baseline,,n13.behavioural_mixture.type,1,type,Group B,S6,S6_C1,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S6_C1_T2,baseline,,n13.behavioural_mixture.type,1,type,Group B,S6,S6_C1,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S6_C1_T3,baseline,,n13.behavioural_mixture.type,1,type,Group B,S6,S6_C1,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S6_C1_T4,baseline,,n13.behavioural_mixture.type,1,type,Group B,S6,S6_C1,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S6_C2_T1,baseline,,n13.behavioural_mixture.type,1,type,Group B,S6,S6_C2,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S6_C2_T2,baseline,,n13.behavioural_mixture.type,1,type,Group B,S6,S6_C2,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S6_C2_T3,baseline,,n13.behavioural_mixture.type,1,type,Group B,S6,S6_C2,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S6_C3_T1,baseline,,n13.behavioural_mixture.type,1,type,Group B,S6,S6_C3,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S6_C3_T2,baseline,,n13.behavioural_mixture.type,1,type,Group B,S6,S6_C3,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S6_C3_T3,baseline,,n13.behavioural_mixture.type,1,type,Group B,S6,S6_C3,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S6_C4_T1,baseline,,n13.behavioural_mixture.type,1,type,Group B,S6,S6_C4,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S6_C4_T2,baseline,,n13.behavioural_mixture.type,1,type,Group B,S6,S6_C4,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S1_C1_T1,post,,n13.behavioural_mixture.type,1,type,Group A,S1,S1_C1,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S1_C1_T2,post,,n13.behavioural_mixture.type,1,type,Group A,S1,S1_C1,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S1_C2_T1,post,,n13.behavioural_mixture.type,1,type,Group A,S1,S1_C2,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S1_C2_T2,post,,n13.behavioural_mixture.type,1,type,Group A,S1,S1_C2,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S1_C2_T3,post,,n13.behavioural_mixture.type,1,type,Group A,S1,S1_C2,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S1_C3_T1,post,,n13.behavioural_mixture.type,1,type,Group A,S1,S1_C3,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S1_C3_T2,post,,n13.behavioural_mixture.type,1,type,Group A,S1,S1_C3,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S1_C3_T3,post,,n13.behavioural_mixture.type,1,type,Group A,S1,S1_C3,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S1_C3_T4,post,,n13.behavioural_mixture.type,1,type,Group A,S1,S1_C3,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S1_C4_T1,post,,n13.behavioural_mixture.type,1,type,Group A,S1,S1_C4,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S1_C4_T2,post,,n13.behavioural_mixture.type,1,type,Group A,S1,S1_C4,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S1_C4_T3,post,,n13.behavioural_mixture.type,1,type,Group A,S1,S1_C4,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S1_C4_T4,post,,n13.behavioural_mixture.type,1,type,Group A,S1,S1_C4,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S2_C1_T1,post,,n13.behavioural_mixture.type,1,type,Group A,S2,S2_C1,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S2_C1_T2,post,,n13.behavioural_mixture.type,1,type,Group A,S2,S2_C1,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S2_C1_T3,post,,n13.behavioural_mixture.type,1,type,Group A,S2,S2_C1,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S2_C2_T1,post,,n13.behavioural_mixture.type,1,type,Group A,S2,S2_C2,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S2_C2_T2,post,,n13.behavioural_mixture.type,1,type,Group A,S2,S2_C2,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S2_C3_T1,post,,n13.behavioural_mixture.type,1,type,Group A,S2,S2_C3,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S2_C3_T2,post,,n13.behavioural_mixture.type,1,type,Group A,S2,S2_C3,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S2_C3_T3,post,,n13.behavioural_mixture.type,1,type,Group A,S2,S2_C3,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S2_C3_T4,post,,n13.behavioural_mixture.type,1,type,Group A,S2,S2_C3,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S2_C4_T1,post,,n13.behavioural_mixture.type,1,type,Group A,S2,S2_C4,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S2_C4_T2,post,,n13.behavioural_mixture.type,1,type,Group A,S2,S2_C4,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S3_C1_T1,post,,n13.behavioural_mixture.type,1,type,Group A,S3,S3_C1,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S3_C1_T2,post,,n13.behavioural_mixture.type,1,type,Group A,S3,S3_C1,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S3_C2_T1,post,,n13.behavioural_mixture.type,1,type,Group A,S3,S3_C2,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S3_C2_T2,post,,n13.behavioural_mixture.type,1,type,Group A,S3,S3_C2,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S3_C2_T3,post,,n13.behavioural_mixture.type,1,type,Group A,S3,S3_C2,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S3_C3_T1,post,,n13.behavioural_mixture.type,1,type,Group A,S3,S3_C3,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S3_C3_T2,post,,n13.behavioural_mixture.type,1,type,Group A,S3,S3_C3,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S3_C3_T3,post,,n13.behavioural_mixture.type,1,type,Group A,S3,S3_C3,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S3_C4_T1,post,,n13.behavioural_mixture.type,1,type,Group A,S3,S3_C4,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S3_C4_T2,post,,n13.behavioural_mixture.type,1,type,Group A,S3,S3_C4,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S3_C4_T3,post,,n13.behavioural_mixture.type,1,type,Group A,S3,S3_C4,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S3_C4_T4,post,,n13.behavioural_mixture.type,1,type,Group A,S3,S3_C4,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S4_C1_T1,post,,n13.behavioural_mixture.type,1,type,Group B,S4,S4_C1,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S4_C1_T2,post,,n13.behavioural_mixture.type,1,type,Group B,S4,S4_C1,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S4_C1_T3,post,,n13.behavioural_mixture.type,1,type,Group B,S4,S4_C1,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S4_C2_T1,post,,n13.behavioural_mixture.type,1,type,Group B,S4,S4_C2,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S4_C2_T2,post,,n13.behavioural_mixture.type,1,type,Group B,S4,S4_C2,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S4_C2_T3,post,,n13.behavioural_mixture.type,1,type,Group B,S4,S4_C2,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S4_C3_T1,post,,n13.behavioural_mixture.type,1,type,Group B,S4,S4_C3,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S4_C3_T2,post,,n13.behavioural_mixture.type,1,type,Group B,S4,S4_C3,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S4_C3_T3,post,,n13.behavioural_mixture.type,1,type,Group B,S4,S4_C3,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S4_C3_T4,post,,n13.behavioural_mixture.type,1,type,Group B,S4,S4_C3,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S4_C4_T1,post,,n13.behavioural_mixture.type,1,type,Group B,S4,S4_C4,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S4_C4_T2,post,,n13.behavioural_mixture.type,1,type,Group B,S4,S4_C4,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S4_C4_T3,post,,n13.behavioural_mixture.type,1,type,Group B,S4,S4_C4,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S4_C4_T4,post,,n13.behavioural_mixture.type,1,type,Group B,S4,S4_C4,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S5_C1_T1,post,,n13.behavioural_mixture.type,1,type,Group B,S5,S5_C1,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S5_C1_T2,post,,n13.behavioural_mixture.type,1,type,Group B,S5,S5_C1,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S5_C2_T1,post,,n13.behavioural_mixture.type,1,type,Group B,S5,S5_C2,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S5_C2_T2,post,,n13.behavioural_mixture.type,1,type,Group B,S5,S5_C2,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S5_C3_T1,post,,n13.behavioural_mixture.type,1,type,Group B,S5,S5_C3,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S5_C3_T2,post,,n13.behavioural_mixture.type,1,type,Group B,S5,S5_C3,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S5_C4_T1,post,,n13.behavioural_mixture.type,1,type,Group B,S5,S5_C4,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S5_C4_T2,post,,n13.behavioural_mixture.type,1,type,Group B,S5,S5_C4,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S5_C4_T3,post,,n13.behavioural_mixture.type,1,type,Group B,S5,S5_C4,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S5_C4_T4,post,,n13.behavioural_mixture.type,1,type,Group B,S5,S5_C4,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S6_C1_T1,post,,n13.behavioural_mixture.type,1,type,Group B,S6,S6_C1,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S6_C1_T2,post,,n13.behavioural_mixture.type,1,type,Group B,S6,S6_C1,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S6_C1_T3,post,,n13.behavioural_mixture.type,1,type,Group B,S6,S6_C1,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S6_C1_T4,post,,n13.behavioural_mixture.type,1,type,Group B,S6,S6_C1,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S6_C2_T1,post,,n13.behavioural_mixture.type,1,type,Group B,S6,S6_C2,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S6_C2_T2,post,,n13.behavioural_mixture.type,1,type,Group B,S6,S6_C2,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S6_C2_T3,post,,n13.behavioural_mixture.type,1,type,Group B,S6,S6_C2,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S6_C3_T1,post,,n13.behavioural_mixture.type,1,type,Group B,S6,S6_C3,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S6_C3_T2,post,,n13.behavioural_mixture.type,1,type,Group B,S6,S6_C3,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S6_C3_T3,post,,n13.behavioural_mixture.type,1,type,Group B,S6,S6_C3,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S6_C4_T1,post,,n13.behavioural_mixture.type,1,type,Group B,S6,S6_C4,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint
+S6_C4_T2,post,,n13.behavioural_mixture.type,1,type,Group B,S6,S6_C4,in_silico,conditional on a mixture of Gaussians on the two components of the fingerprint

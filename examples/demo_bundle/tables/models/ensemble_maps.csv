@@ -1,0 +1,409 @@
+metric,group,epoch,reference,bin1,low1,high1,bin2,low2,high2,value,n,unit,data_kind
+n10.response_surface,Group A,post,lesion,1,10,20,7,70,80,0.164645997178,7,um/min,in_silico
+n10.response_surface,Group A,post,lesion,1,10,20,8,80,90,0.177193774268,16,um/min,in_silico
+n10.response_surface,Group A,post,lesion,1,10,20,9,90,100,0.11020589643,19,um/min,in_silico
+n10.response_surface,Group A,post,lesion,1,10,20,10,100,110,-0.00508727725935,26,um/min,in_silico
+n10.response_surface,Group A,post,lesion,1,10,20,11,110,120,-0.0130463837581,10,um/min,in_silico
+n10.response_surface,Group A,post,lesion,2,20,30,3,30,40,0.261005913557,1,um/min,in_silico
+n10.response_surface,Group A,post,lesion,2,20,30,4,40,50,0.258914301137,10,um/min,in_silico
+n10.response_surface,Group A,post,lesion,2,20,30,5,50,60,0.246025702386,24,um/min,in_silico
+n10.response_surface,Group A,post,lesion,2,20,30,6,60,70,0.194904176008,37,um/min,in_silico
+n10.response_surface,Group A,post,lesion,2,20,30,7,70,80,0.203828118007,33,um/min,in_silico
+n10.response_surface,Group A,post,lesion,2,20,30,8,80,90,0.242990722739,32,um/min,in_silico
+n10.response_surface,Group A,post,lesion,2,20,30,9,90,100,0.184553966783,27,um/min,in_silico
+n10.response_surface,Group A,post,lesion,2,20,30,10,100,110,0.0938443314268,13,um/min,in_silico
+n10.response_surface,Group A,post,lesion,2,20,30,11,110,120,0.109963479604,25,um/min,in_silico
+n10.response_surface,Group A,post,lesion,3,30,40,0,0,10,0.263785969386,8,um/min,in_silico
+n10.response_surface,Group A,post,lesion,3,30,40,1,10,20,0.288885346178,17,um/min,in_silico
+n10.response_surface,Group A,post,lesion,3,30,40,2,20,30,0.309080479864,28,um/min,in_silico
+n10.response_surface,Group A,post,lesion,3,30,40,3,30,40,0.293803277828,43,um/min,in_silico
+n10.response_surface,Group A,post,lesion,3,30,40,4,40,50,0.231532872845,38,um/min,in_silico
+n10.response_surface,Group A,post,lesion,3,30,40,5,50,60,0.216673313278,26,um/min,in_silico
+n10.response_surface,Group A,post,lesion,3,30,40,6,60,70,0.244746205497,11,um/min,in_silico
+n10.response_surface,Group A,post,lesion,3,30,40,7,70,80,0.250442598607,17,um/min,in_silico
+n10.response_surface,Group A,post,lesion,3,30,40,8,80,90,0.20271742891,17,um/min,in_silico
+n10.response_surface,Group A,post,lesion,3,30,40,9,90,100,0.133784995048,20,um/min,in_silico
+n10.response_surface,Group A,post,lesion,3,30,40,10,100,110,0.13765008372,35,um/min,in_silico
+n10.response_surface,Group A,post,lesion,3,30,40,11,110,120,0.196410160669,36,um/min,in_silico
+n10.response_surface,Group A,post,lesion,4,40,50,0,0,10,0.352739567445,36,um/min,in_silico
+n10.response_surface,Group A,post,lesion,4,40,50,1,10,20,0.358508729951,43,um/min,in_silico
+n10.response_surface,Group A,post,lesion,4,40,50,2,20,30,0.344846128215,30,um/min,in_silico
+n10.response_surface,Group A,post,lesion,4,40,50,3,30,40,0.323773463956,14,um/min,in_silico
+n10.response_surface,Group A,post,lesion,4,40,50,4,40,50,0.238638314787,21,um/min,in_silico
+n10.response_surface,Group A,post,lesion,4,40,50,5,50,60,0.193920787771,37,um/min,in_silico
+n10.response_surface,Group A,post,lesion,4,40,50,6,60,70,0.265826336512,42,um/min,in_silico
+n10.response_surface,Group A,post,lesion,4,40,50,7,70,80,0.270610861975,49,um/min,in_silico
+n10.response_surface,Group A,post,lesion,4,40,50,8,80,90,0.157150064452,40,um/min,in_silico
+n10.response_surface,Group A,post,lesion,4,40,50,9,90,100,0.109221985023,45,um/min,in_silico
+n10.response_surface,Group A,post,lesion,4,40,50,10,100,110,0.155455022624,38,um/min,in_silico
+n10.response_surface,Group A,post,lesion,4,40,50,11,110,120,0.231960294812,30,um/min,in_silico
+n10.response_surface,Group A,post,lesion,5,50,60,0,0,10,0.288139738929,33,um/min,in_silico
+n10.response_surface,Group A,post,lesion,5,50,60,1,10,20,0.312354967137,30,um/min,in_silico
+n10.response_surface,Group A,post,lesion,5,50,60,2,20,30,0.325110468487,46,um/min,in_silico
+n10.response_surface,Group A,post,lesion,5,50,60,3,30,40,0.323980312249,50,um/min,in_silico
+n10.response_surface,Group A,post,lesion,5,50,60,4,40,50,0.294041772533,51,um/min,in_silico
+n10.response_surface,Group A,post,lesion,5,50,60,5,50,60,0.246564497118,58,um/min,in_silico
+n10.response_surface,Group A,post,lesion,5,50,60,6,60,70,0.269432887886,53,um/min,in_silico
+n10.response_surface,Group A,post,lesion,5,50,60,7,70,80,0.253381705085,25,um/min,in_silico
+n10.response_surface,Group A,post,lesion,5,50,60,8,80,90,0.150374581907,22,um/min,in_silico
+n10.response_surface,Group A,post,lesion,5,50,60,9,90,100,0.13779666543,18,um/min,in_silico
+n10.response_surface,Group A,post,lesion,5,50,60,10,100,110,0.181718117769,13,um/min,in_silico
+n10.response_surface,Group A,post,lesion,5,50,60,11,110,120,0.220723400117,10,um/min,in_silico
+n10.response_surface,Group A,post,lesion,6,60,70,0,0,10,0.255348246859,68,um/min,in_silico
+n10.response_surface,Group A,post,lesion,6,60,70,1,10,20,0.274845152451,72,um/min,in_silico
+n10.response_surface,Group A,post,lesion,6,60,70,2,20,30,0.299779853902,54,um/min,in_silico
+n10.response_surface,Group A,post,lesion,6,60,70,3,30,40,0.311329120023,38,um/min,in_silico
+n10.response_surface,Group A,post,lesion,6,60,70,4,40,50,0.336612687577,20,um/min,in_silico
+n10.response_surface,Group A,post,lesion,6,60,70,5,50,60,0.317127577486,3,um/min,in_silico
+n10.response_surface,Group A,post,lesion,6,60,70,6,60,70,0.270610418656,5,um/min,in_silico
+n10.response_surface,Group A,post,lesion,6,60,70,7,70,80,0.214014718922,10,um/min,in_silico
+n10.response_surface,Group A,post,lesion,6,60,70,8,80,90,0.124545339325,10,um/min,in_silico
+n10.response_surface,Group A,post,lesion,6,60,70,9,90,100,0.116273039909,10,um/min,in_silico
+n10.response_surface,Group A,post,lesion,6,60,70,10,100,110,0.159880793849,10,um/min,in_silico
+n10.response_surface,Group A,post,lesion,6,60,70,11,110,120,0.17267334516,17,um/min,in_silico
+n10.response_surface,Group A,post,lesion,7,70,80,0,0,10,0.266766680311,24,um/min,in_silico
+n10.response_surface,Group A,post,lesion,7,70,80,1,10,20,0.243398590482,10,um/min,in_silico
+n10.response_surface,Group A,post,lesion,7,70,80,2,20,30,0.192805385799,3,um/min,in_silico
+n10.response_surface,Group A,post,lesion,7,70,80,3,30,40,0.150590323394,5,um/min,in_silico
+n10.response_surface,Group A,post,lesion,7,70,80,4,40,50,0.158840620403,15,um/min,in_silico
+n10.response_surface,Group A,post,lesion,7,70,80,5,50,60,0.150119172453,19,um/min,in_silico
+n10.response_surface,Group A,post,lesion,7,70,80,6,60,70,0.118256702057,15,um/min,in_silico
+n10.response_surface,Group A,post,lesion,7,70,80,7,70,80,0.0838058800692,10,um/min,in_silico
+n10.response_surface,Group A,post,lesion,7,70,80,8,80,90,0.040043144769,10,um/min,in_silico
+n10.response_surface,Group A,post,lesion,7,70,80,9,90,100,0.0224340387328,10,um/min,in_silico
+n10.response_surface,Group A,post,lesion,7,70,80,10,100,110,0.0273482981805,10,um/min,in_silico
+n10.response_surface,Group A,post,lesion,8,80,90,0,0,10,0.153207295882,56,um/min,in_silico
+n10.response_surface,Group A,post,lesion,8,80,90,1,10,20,0.121230405219,58,um/min,in_silico
+n10.response_surface,Group A,post,lesion,8,80,90,2,20,30,0.0767570619782,63,um/min,in_silico
+n10.response_surface,Group A,post,lesion,8,80,90,3,30,40,0.0545858230207,65,um/min,in_silico
+n10.response_surface,Group A,post,lesion,8,80,90,4,40,50,0.0413196705757,54,um/min,in_silico
+n10.response_surface,Group A,post,lesion,8,80,90,5,50,60,0.0267667967595,44,um/min,in_silico
+n10.response_surface,Group A,post,lesion,8,80,90,6,60,70,0.0391988422951,30,um/min,in_silico
+n10.response_surface,Group A,post,lesion,8,80,90,7,70,80,0.0531395915657,35,um/min,in_silico
+n10.response_surface,Group A,post,lesion,8,80,90,8,80,90,0.0431854757346,46,um/min,in_silico
+n10.response_surface,Group A,post,lesion,8,80,90,9,90,100,0.0222141359986,48,um/min,in_silico
+n10.response_surface,Group A,post,lesion,8,80,90,10,100,110,0.0157011037656,44,um/min,in_silico
+n10.response_surface,Group A,post,lesion,8,80,90,11,110,120,0.0291345565111,51,um/min,in_silico
+n10.response_surface,Group A,post,lesion,9,90,100,0,0,10,0.035522793201,49,um/min,in_silico
+n10.response_surface,Group A,post,lesion,9,90,100,1,10,20,0.0313556703976,50,um/min,in_silico
+n10.response_surface,Group A,post,lesion,9,90,100,2,20,30,0.0382946001453,44,um/min,in_silico
+n10.response_surface,Group A,post,lesion,9,90,100,3,30,40,0.0527780711655,40,um/min,in_silico
+n10.response_surface,Group A,post,lesion,9,90,100,4,40,50,0.0270296705487,33,um/min,in_silico
+n10.response_surface,Group A,post,lesion,9,90,100,5,50,60,0.0120405506513,32,um/min,in_silico
+n10.response_surface,Group A,post,lesion,9,90,100,6,60,70,0.0296972856023,46,um/min,in_silico
+n10.response_surface,Group A,post,lesion,9,90,100,7,70,80,0.0491119534505,45,um/min,in_silico
+n10.response_surface,Group A,post,lesion,9,90,100,8,80,90,0.0778613442516,31,um/min,in_silico
+n10.response_surface,Group A,post,lesion,9,90,100,9,90,100,0.0714830264101,31,um/min,in_silico
+n10.response_surface,Group A,post,lesion,9,90,100,10,100,110,0.0573621410041,38,um/min,in_silico
+n10.response_surface,Group A,post,lesion,9,90,100,11,110,120,0.0561708791779,30,um/min,in_silico
+n10.response_surface,Group A,post,lesion,10,100,110,0,0,10,-0.0497130660557,36,um/min,in_silico
+n10.response_surface,Group A,post,lesion,10,100,110,1,10,20,-0.0286359646666,38,um/min,in_silico
+n10.response_surface,Group A,post,lesion,10,100,110,2,20,30,0.0198523464442,39,um/min,in_silico
+n10.response_surface,Group A,post,lesion,10,100,110,3,30,40,0.0466537377132,26,um/min,in_silico
+n10.response_surface,Group A,post,lesion,10,100,110,4,40,50,0.0345474165752,38,um/min,in_silico
+n10.response_surface,Group A,post,lesion,10,100,110,5,50,60,0.0571951002769,34,um/min,in_silico
+n10.response_surface,Group A,post,lesion,10,100,110,6,60,70,0.0317694589868,38,um/min,in_silico
+n10.response_surface,Group A,post,lesion,10,100,110,7,70,80,-0.00117659985745,34,um/min,in_silico
+n10.response_surface,Group A,post,lesion,10,100,110,8,80,90,0.0605700975749,30,um/min,in_silico
+n10.response_surface,Group A,post,lesion,10,100,110,9,90,100,0.111539863761,30,um/min,in_silico
+n10.response_surface,Group A,post,lesion,10,100,110,10,100,110,0.0944795897669,22,um/min,in_silico
+n10.response_surface,Group A,post,lesion,10,100,110,11,110,120,0.0540928505636,18,um/min,in_silico
+n10.response_surface,Group A,post,lesion,11,110,120,0,0,10,-0.0623171988231,20,um/min,in_silico
+n10.response_surface,Group A,post,lesion,11,110,120,1,10,20,-0.0253007334915,18,um/min,in_silico
+n10.response_surface,Group A,post,lesion,11,110,120,2,20,30,0.0179867163238,19,um/min,in_silico
+n10.response_surface,Group A,post,lesion,11,110,120,3,30,40,0.0171695630126,28,um/min,in_silico
+n10.response_surface,Group A,post,lesion,11,110,120,4,40,50,0.0402043200559,19,um/min,in_silico
+n10.response_surface,Group A,post,lesion,11,110,120,5,50,60,0.0873635087612,24,um/min,in_silico
+n10.response_surface,Group A,post,lesion,11,110,120,6,60,70,0.0206084110992,20,um/min,in_silico
+n10.response_surface,Group A,post,lesion,11,110,120,7,70,80,-0.0498146057436,24,um/min,in_silico
+n10.response_surface,Group A,post,lesion,11,110,120,8,80,90,0.0033712586197,19,um/min,in_silico
+n10.response_surface,Group A,post,lesion,11,110,120,9,90,100,0.0838735826264,18,um/min,in_silico
+n10.response_surface,Group A,post,lesion,11,110,120,10,100,110,0.0929715058208,15,um/min,in_silico
+n10.response_surface,Group A,post,lesion,11,110,120,11,110,120,0.0272316764795,7,um/min,in_silico
+n10.response_surface,Group A,post,lesion,12,120,130,0,0,10,-0.0145142768886,9,um/min,in_silico
+n10.response_surface,Group A,post,lesion,12,120,130,1,10,20,0.00631702281859,9,um/min,in_silico
+n10.response_surface,Group A,post,lesion,12,120,130,2,20,30,-0.0295227627258,10,um/min,in_silico
+n10.response_surface,Group A,post,lesion,12,120,130,3,30,40,-0.0389549246262,10,um/min,in_silico
+n10.response_surface,Group A,post,lesion,12,120,130,4,40,50,0.0273667142905,10,um/min,in_silico
+n10.response_surface,Group A,post,lesion,12,120,130,5,50,60,0.065840930868,10,um/min,in_silico
+n10.response_surface,Group A,post,lesion,12,120,130,6,60,70,0.0147104645281,10,um/min,in_silico
+n10.response_surface,Group A,post,lesion,12,120,130,7,70,80,-0.0248504090671,10,um/min,in_silico
+n10.response_surface,Group A,post,lesion,12,120,130,8,80,90,0.0118707881316,10,um/min,in_silico
+n10.response_surface,Group A,post,lesion,12,120,130,9,90,100,0.0729221043498,10,um/min,in_silico
+n10.response_surface,Group A,post,lesion,12,120,130,10,100,110,0.0847419659871,10,um/min,in_silico
+n10.response_surface,Group A,post,lesion,12,120,130,11,110,120,0.035746925275,9,um/min,in_silico
+n10.response_surface,Group B,post,lesion,2,20,30,4,40,50,2.41913948726e-05,8,um/min,in_silico
+n10.response_surface,Group B,post,lesion,2,20,30,5,50,60,-0.0952002442375,6,um/min,in_silico
+n10.response_surface,Group B,post,lesion,2,20,30,6,60,70,-0.0586499256227,6,um/min,in_silico
+n10.response_surface,Group B,post,lesion,2,20,30,7,70,80,0.0300877285005,4,um/min,in_silico
+n10.response_surface,Group B,post,lesion,2,20,30,8,80,90,0.0870413315975,2,um/min,in_silico
+n10.response_surface,Group B,post,lesion,2,20,30,9,90,100,0.0950908661049,6,um/min,in_silico
+n10.response_surface,Group B,post,lesion,2,20,30,10,100,110,0.0479576842682,10,um/min,in_silico
+n10.response_surface,Group B,post,lesion,2,20,30,11,110,120,0.0653541567542,9,um/min,in_silico
+n10.response_surface,Group B,post,lesion,3,30,40,0,0,10,-0.0676709798359,8,um/min,in_silico
+n10.response_surface,Group B,post,lesion,3,30,40,1,10,20,-0.0437357904763,10,um/min,in_silico
+n10.response_surface,Group B,post,lesion,3,30,40,2,20,30,0.10582102523,10,um/min,in_silico
+n10.response_surface,Group B,post,lesion,3,30,40,3,30,40,0.217019346762,8,um/min,in_silico
+n10.response_surface,Group B,post,lesion,3,30,40,4,40,50,0.136134927299,3,um/min,in_silico
+n10.response_surface,Group B,post,lesion,3,30,40,5,50,60,0.050507972128,3,um/min,in_silico
+n10.response_surface,Group B,post,lesion,3,30,40,6,60,70,0.147370949108,6,um/min,in_silico
+n10.response_surface,Group B,post,lesion,3,30,40,7,70,80,0.18544941245,16,um/min,in_silico
+n10.response_surface,Group B,post,lesion,3,30,40,8,80,90,0.149824451197,28,um/min,in_silico
+n10.response_surface,Group B,post,lesion,3,30,40,9,90,100,0.126081282606,22,um/min,in_silico
+n10.response_surface,Group B,post,lesion,3,30,40,10,100,110,0.0811872012237,17,um/min,in_silico
+n10.response_surface,Group B,post,lesion,3,30,40,11,110,120,0.0724653180261,9,um/min,in_silico
+n10.response_surface,Group B,post,lesion,4,40,50,1,10,20,0.260569317626,6,um/min,in_silico
+n10.response_surface,Group B,post,lesion,4,40,50,2,20,30,0.196610066014,10,um/min,in_silico
+n10.response_surface,Group B,post,lesion,4,40,50,3,30,40,0.178138756885,18,um/min,in_silico
+n10.response_surface,Group B,post,lesion,4,40,50,4,40,50,0.0732915466165,19,um/min,in_silico
+n10.response_surface,Group B,post,lesion,4,40,50,5,50,60,0.0448872921454,19,um/min,in_silico
+n10.response_surface,Group B,post,lesion,4,40,50,6,60,70,0.173326348949,15,um/min,in_silico
+n10.response_surface,Group B,post,lesion,4,40,50,7,70,80,0.211585621127,10,um/min,in_silico
+n10.response_surface,Group B,post,lesion,4,40,50,11,110,120,0.01945714233,1,um/min,in_silico
+n10.response_surface,Group B,post,lesion,5,50,60,0,0,10,0.550119017435,10,um/min,in_silico
+n10.response_surface,Group B,post,lesion,5,50,60,1,10,20,0.386371629945,13,um/min,in_silico
+n10.response_surface,Group B,post,lesion,5,50,60,2,20,30,0.249810760749,9,um/min,in_silico
+n10.response_surface,Group B,post,lesion,5,50,60,3,30,40,0.189590643765,10,um/min,in_silico
+n10.response_surface,Group B,post,lesion,5,50,60,4,40,50,0.0659638862821,15,um/min,in_silico
+n10.response_surface,Group B,post,lesion,5,50,60,5,50,60,0.00548633440354,19,um/min,in_silico
+n10.response_surface,Group B,post,lesion,5,50,60,6,60,70,0.0599823575848,28,um/min,in_silico
+n10.response_surface,Group B,post,lesion,5,50,60,7,70,80,0.109716944911,20,um/min,in_silico
+n10.response_surface,Group B,post,lesion,5,50,60,8,80,90,0.0854749220078,20,um/min,in_silico
+n10.response_surface,Group B,post,lesion,5,50,60,9,90,100,0.0351198647967,18,um/min,in_silico
+n10.response_surface,Group B,post,lesion,5,50,60,10,100,110,0.039767035436,20,um/min,in_silico
+n10.response_surface,Group B,post,lesion,5,50,60,11,110,120,0.0578888908537,15,um/min,in_silico
+n10.response_surface,Group B,post,lesion,6,60,70,0,0,10,0.384660041317,28,um/min,in_silico
+n10.response_surface,Group B,post,lesion,6,60,70,1,10,20,0.246124822641,20,um/min,in_silico
+n10.response_surface,Group B,post,lesion,6,60,70,2,20,30,0.162702256574,30,um/min,in_silico
+n10.response_surface,Group B,post,lesion,6,60,70,3,30,40,0.160769300816,23,um/min,in_silico
+n10.response_surface,Group B,post,lesion,6,60,70,4,40,50,0.143128380975,24,um/min,in_silico
+n10.response_surface,Group B,post,lesion,6,60,70,5,50,60,0.0660961441442,38,um/min,in_silico
+n10.response_surface,Group B,post,lesion,6,60,70,6,60,70,0.0489169123925,23,um/min,in_silico
+n10.response_surface,Group B,post,lesion,6,60,70,7,70,80,0.080821967988,25,um/min,in_silico
+n10.response_surface,Group B,post,lesion,6,60,70,8,80,90,0.0408779571829,26,um/min,in_silico
+n10.response_surface,Group B,post,lesion,6,60,70,9,90,100,0.0136198207277,29,um/min,in_silico
+n10.response_surface,Group B,post,lesion,6,60,70,10,100,110,0.0367484771808,39,um/min,in_silico
+n10.response_surface,Group B,post,lesion,6,60,70,11,110,120,0.0434138122707,36,um/min,in_silico
+n10.response_surface,Group B,post,lesion,7,70,80,0,0,10,0.359395841094,15,um/min,in_silico
+n10.response_surface,Group B,post,lesion,7,70,80,1,10,20,0.24923368895,67,um/min,in_silico
+n10.response_surface,Group B,post,lesion,7,70,80,2,20,30,0.140515124747,79,um/min,in_silico
+n10.response_surface,Group B,post,lesion,7,70,80,3,30,40,0.116603855552,74,um/min,in_silico
+n10.response_surface,Group B,post,lesion,7,70,80,4,40,50,0.140916073819,60,um/min,in_silico
+n10.response_surface,Group B,post,lesion,7,70,80,5,50,60,0.11232135206,53,um/min,in_silico
+n10.response_surface,Group B,post,lesion,7,70,80,6,60,70,0.100257101191,53,um/min,in_silico
+n10.response_surface,Group B,post,lesion,7,70,80,7,70,80,0.10208135806,57,um/min,in_silico
+n10.response_surface,Group B,post,lesion,7,70,80,8,80,90,0.038202753531,58,um/min,in_silico
+n10.response_surface,Group B,post,lesion,7,70,80,9,90,100,-0.00798776387329,50,um/min,in_silico
+n10.response_surface,Group B,post,lesion,7,70,80,10,100,110,0.00140146007868,36,um/min,in_silico
+n10.response_surface,Group B,post,lesion,7,70,80,11,110,120,0.022175344299,35,um/min,in_silico
+n10.response_surface,Group B,post,lesion,8,80,90,0,0,10,0.390505004773,113,um/min,in_silico
+n10.response_surface,Group B,post,lesion,8,80,90,1,10,20,0.297775829409,87,um/min,in_silico
+n10.response_surface,Group B,post,lesion,8,80,90,2,20,30,0.150462527275,54,um/min,in_silico
+n10.response_surface,Group B,post,lesion,8,80,90,3,30,40,0.105359545378,50,um/min,in_silico
+n10.response_surface,Group B,post,lesion,8,80,90,4,40,50,0.127535739373,68,um/min,in_silico
+n10.response_surface,Group B,post,lesion,8,80,90,5,50,60,0.108630343139,60,um/min,in_silico
+n10.response_surface,Group B,post,lesion,8,80,90,6,60,70,0.109762367372,56,um/min,in_silico
+n10.response_surface,Group B,post,lesion,8,80,90,7,70,80,0.119902126445,61,um/min,in_silico
+n10.response_surface,Group B,post,lesion,8,80,90,8,80,90,0.0779883759889,41,um/min,in_silico
+n10.response_surface,Group B,post,lesion,8,80,90,9,90,100,0.0171119558813,49,um/min,in_silico
+n10.response_surface,Group B,post,lesion,8,80,90,10,100,110,0.0100730299475,51,um/min,in_silico
+n10.response_surface,Group B,post,lesion,8,80,90,11,110,120,0.0353612649026,44,um/min,in_silico
+n10.response_surface,Group B,post,lesion,9,90,100,0,0,10,0.355984732741,59,um/min,in_silico
+n10.response_surface,Group B,post,lesion,9,90,100,1,10,20,0.2925081542,47,um/min,in_silico
+n10.response_surface,Group B,post,lesion,9,90,100,2,20,30,0.144540317456,43,um/min,in_silico
+n10.response_surface,Group B,post,lesion,9,90,100,3,30,40,0.0896903312696,40,um/min,in_silico
+n10.response_surface,Group B,post,lesion,9,90,100,4,40,50,0.0913589195039,31,um/min,in_silico
+n10.response_surface,Group B,post,lesion,9,90,100,5,50,60,0.0787945017206,30,um/min,in_silico
+n10.response_surface,Group B,post,lesion,9,90,100,6,60,70,0.1011976027,28,um/min,in_silico
+n10.response_surface,Group B,post,lesion,9,90,100,7,70,80,0.115658924529,18,um/min,in_silico
+n10.response_surface,Group B,post,lesion,9,90,100,8,80,90,0.11047895959,9,um/min,in_silico
+n10.response_surface,Group B,post,lesion,9,90,100,9,90,100,0.0591017830647,10,um/min,in_silico
+n10.response_surface,Group B,post,lesion,9,90,100,10,100,110,0.0164220232569,10,um/min,in_silico
+n10.response_surface,Group B,post,lesion,9,90,100,11,110,120,0.00802534806209,9,um/min,in_silico
+n10.response_surface,Group B,post,lesion,10,100,110,0,0,10,0.137654405907,46,um/min,in_silico
+n10.response_surface,Group B,post,lesion,10,100,110,1,10,20,0.112448996189,19,um/min,in_silico
+n10.response_surface,Group B,post,lesion,10,100,110,2,20,30,0.0814103860348,24,um/min,in_silico
+n10.response_surface,Group B,post,lesion,10,100,110,3,30,40,0.0522305169929,20,um/min,in_silico
+n10.response_surface,Group B,post,lesion,10,100,110,4,40,50,-0.000790507540958,22,um/min,in_silico
+n10.response_surface,Group B,post,lesion,10,100,110,5,50,60,-0.00526714917742,11,um/min,in_silico
+n10.response_surface,Group B,post,lesion,10,100,110,6,60,70,0.0126647692722,10,um/min,in_silico
+n10.response_surface,Group B,post,lesion,10,100,110,7,70,80,-0.047552567559,10,um/min,in_silico
+n10.response_surface,Group B,post,lesion,10,100,110,8,80,90,-0.0670749256147,12,um/min,in_silico
+n10.response_surface,Group B,post,lesion,11,110,120,0,0,10,-0.0327295490759,56,um/min,in_silico
+n10.response_surface,Group B,post,lesion,11,110,120,1,10,20,-0.00845675471988,62,um/min,in_silico
+n10.response_surface,Group B,post,lesion,11,110,120,2,20,30,0.0333680718086,55,um/min,in_silico
+n10.response_surface,Group B,post,lesion,11,110,120,3,30,40,0.0157144827625,48,um/min,in_silico
+n10.response_surface,Group B,post,lesion,11,110,120,4,40,50,-0.0264654161287,36,um/min,in_silico
+n10.response_surface,Group B,post,lesion,11,110,120,5,50,60,-0.0323101830985,42,um/min,in_silico
+n10.response_surface,Group B,post,lesion,11,110,120,6,60,70,-0.0483001528607,38,um/min,in_silico
+n10.response_surface,Group B,post,lesion,11,110,120,7,70,80,-0.0901732116069,39,um/min,in_silico
+n10.response_surface,Group B,post,lesion,11,110,120,8,80,90,-0.102901639464,38,um/min,in_silico
+n10.response_surface,Group B,post,lesion,11,110,120,9,90,100,-0.0671724152729,39,um/min,in_silico
+n10.response_surface,Group B,post,lesion,11,110,120,10,100,110,-0.078585667383,30,um/min,in_silico
+n10.response_surface,Group B,post,lesion,11,110,120,11,110,120,-0.137753210706,25,um/min,in_silico
+n10.response_surface,Group B,post,lesion,12,120,130,0,0,10,-0.07464445362,10,um/min,in_silico
+n10.response_surface,Group B,post,lesion,12,120,130,1,10,20,-0.00946405348115,17,um/min,in_silico
+n10.response_surface,Group B,post,lesion,12,120,130,2,20,30,0.026219942647,19,um/min,in_silico
+n10.response_surface,Group B,post,lesion,12,120,130,3,30,40,-0.0263882743284,18,um/min,in_silico
+n10.response_surface,Group B,post,lesion,12,120,130,4,40,50,-0.0266445330604,30,um/min,in_silico
+n10.response_surface,Group B,post,lesion,12,120,130,5,50,60,-1.64863686053e-05,27,um/min,in_silico
+n10.response_surface,Group B,post,lesion,12,120,130,6,60,70,-0.0188916846325,18,um/min,in_silico
+n10.response_surface,Group B,post,lesion,12,120,130,7,70,80,-0.0356711245742,19,um/min,in_silico
+n10.response_surface,Group B,post,lesion,12,120,130,8,80,90,-0.0765747050822,10,um/min,in_silico
+n10.response_surface,Group B,post,lesion,12,120,130,9,90,100,-0.0662996822295,11,um/min,in_silico
+n10.response_surface,Group B,post,lesion,12,120,130,10,100,110,-0.0430787156662,20,um/min,in_silico
+n10.response_surface,Group B,post,lesion,12,120,130,11,110,120,-0.0906769303272,18,um/min,in_silico
+n7.probability_current.lesion,Group A,post,lesion and soma,1,10,20,4,40,50,-2.09255045338e-05,59,1/(um*min),in_silico
+n7.probability_current.soma,Group A,post,lesion and soma,1,10,20,4,40,50,1.81816009817e-05,59,1/(um*min),in_silico
+n7.probability_current.lesion,Group A,post,lesion and soma,1,10,20,5,50,60,4.81634570463e-06,17,1/(um*min),in_silico
+n7.probability_current.soma,Group A,post,lesion and soma,1,10,20,5,50,60,-4.56845514751e-06,17,1/(um*min),in_silico
+n7.probability_current.lesion,Group A,post,lesion and soma,2,20,30,3,30,40,-5.45628418827e-05,96,1/(um*min),in_silico
+n7.probability_current.soma,Group A,post,lesion and soma,2,20,30,3,30,40,5.12236204711e-05,96,1/(um*min),in_silico
+n7.probability_current.lesion,Group A,post,lesion and soma,2,20,30,4,40,50,-4.5132948914e-05,73,1/(um*min),in_silico
+n7.probability_current.soma,Group A,post,lesion and soma,2,20,30,4,40,50,3.87995737986e-05,73,1/(um*min),in_silico
+n7.probability_current.lesion,Group A,post,lesion and soma,2,20,30,5,50,60,-2.22380192852e-05,40,1/(um*min),in_silico
+n7.probability_current.soma,Group A,post,lesion and soma,2,20,30,5,50,60,2.01359167068e-05,40,1/(um*min),in_silico
+n7.probability_current.lesion,Group A,post,lesion and soma,3,30,40,2,20,30,-4.63372347979e-05,64,1/(um*min),in_silico
+n7.probability_current.soma,Group A,post,lesion and soma,3,30,40,2,20,30,4.09808319092e-05,64,1/(um*min),in_silico
+n7.probability_current.lesion,Group A,post,lesion and soma,3,30,40,3,30,40,-5.50491833108e-05,98,1/(um*min),in_silico
+n7.probability_current.soma,Group A,post,lesion and soma,3,30,40,3,30,40,4.92010137029e-05,98,1/(um*min),in_silico
+n7.probability_current.lesion,Group A,post,lesion and soma,3,30,40,4,40,50,-7.86490554026e-05,132,1/(um*min),in_silico
+n7.probability_current.soma,Group A,post,lesion and soma,3,30,40,4,40,50,7.90867714392e-05,132,1/(um*min),in_silico
+n7.probability_current.lesion,Group A,post,lesion and soma,4,40,50,1,10,20,-1.81317616e-05,22,1/(um*min),in_silico
+n7.probability_current.soma,Group A,post,lesion and soma,4,40,50,1,10,20,1.13164278559e-05,22,1/(um*min),in_silico
+n7.probability_current.lesion,Group A,post,lesion and soma,4,40,50,2,20,30,-7.51678306891e-05,109,1/(um*min),in_silico
+n7.probability_current.soma,Group A,post,lesion and soma,4,40,50,2,20,30,6.0436986176e-05,109,1/(um*min),in_silico
+n7.probability_current.lesion,Group A,post,lesion and soma,4,40,50,3,30,40,-0.000170410183853,207,1/(um*min),in_silico
+n7.probability_current.soma,Group A,post,lesion and soma,4,40,50,3,30,40,0.000147218146263,207,1/(um*min),in_silico
+n7.probability_current.lesion,Group A,post,lesion and soma,4,40,50,4,40,50,-4.28473198849e-05,84,1/(um*min),in_silico
+n7.probability_current.soma,Group A,post,lesion and soma,4,40,50,4,40,50,4.69606660473e-05,84,1/(um*min),in_silico
+n7.probability_current.lesion,Group A,post,lesion and soma,5,50,60,1,10,20,-5.03542947866e-05,64,1/(um*min),in_silico
+n7.probability_current.soma,Group A,post,lesion and soma,5,50,60,1,10,20,3.60377002647e-05,64,1/(um*min),in_silico
+n7.probability_current.lesion,Group A,post,lesion and soma,5,50,60,2,20,30,-0.000120873296239,158,1/(um*min),in_silico
+n7.probability_current.soma,Group A,post,lesion and soma,5,50,60,2,20,30,0.000102130819264,158,1/(um*min),in_silico
+n7.probability_current.lesion,Group A,post,lesion and soma,5,50,60,3,30,40,-0.000116442359962,186,1/(um*min),in_silico
+n7.probability_current.soma,Group A,post,lesion and soma,5,50,60,3,30,40,0.000111512363941,186,1/(um*min),in_silico
+n7.probability_current.lesion,Group A,post,lesion and soma,6,60,70,1,10,20,-1.98422899525e-05,55,1/(um*min),in_silico
+n7.probability_current.soma,Group A,post,lesion and soma,6,60,70,1,10,20,1.14111138957e-05,55,1/(um*min),in_silico
+n7.probability_current.lesion,Group A,post,lesion and soma,6,60,70,2,20,30,-0.000154012771628,196,1/(um*min),in_silico
+n7.probability_current.soma,Group A,post,lesion and soma,6,60,70,2,20,30,8.57896237276e-05,196,1/(um*min),in_silico
+n7.probability_current.lesion,Group A,post,lesion and soma,6,60,70,4,40,50,-1.98353904852e-05,54,1/(um*min),in_silico
+n7.probability_current.soma,Group A,post,lesion and soma,6,60,70,4,40,50,1.85984710206e-05,54,1/(um*min),in_silico
+n7.probability_current.lesion,Group A,post,lesion and soma,7,70,80,1,10,20,-4.47458914071e-06,11,1/(um*min),in_silico
+n7.probability_current.soma,Group A,post,lesion and soma,7,70,80,1,10,20,-7.34943229625e-06,11,1/(um*min),in_silico
+n7.probability_current.lesion,Group A,post,lesion and soma,7,70,80,2,20,30,-5.44230449858e-05,28,1/(um*min),in_silico
+n7.probability_current.soma,Group A,post,lesion and soma,7,70,80,2,20,30,1.34481807095e-05,28,1/(um*min),in_silico
+n7.probability_current.lesion,Group A,post,lesion and soma,7,70,80,3,30,40,-4.81900428483e-05,94,1/(um*min),in_silico
+n7.probability_current.soma,Group A,post,lesion and soma,7,70,80,3,30,40,4.30179183406e-05,94,1/(um*min),in_silico
+n7.probability_current.lesion,Group A,post,lesion and soma,8,80,90,1,10,20,-3.7778591331e-05,392,1/(um*min),in_silico
+n7.probability_current.soma,Group A,post,lesion and soma,8,80,90,1,10,20,-2.23864343616e-05,392,1/(um*min),in_silico
+n7.probability_current.lesion,Group A,post,lesion and soma,8,80,90,2,20,30,-4.10130298785e-05,203,1/(um*min),in_silico
+n7.probability_current.soma,Group A,post,lesion and soma,8,80,90,2,20,30,2.29700894429e-05,203,1/(um*min),in_silico
+n7.probability_current.lesion,Group A,post,lesion and soma,9,90,100,1,10,20,-2.07375296935e-05,206,1/(um*min),in_silico
+n7.probability_current.soma,Group A,post,lesion and soma,9,90,100,1,10,20,-3.04552139541e-06,206,1/(um*min),in_silico
+n7.probability_current.lesion,Group A,post,lesion and soma,9,90,100,2,20,30,-2.36291906627e-05,258,1/(um*min),in_silico
+n7.probability_current.soma,Group A,post,lesion and soma,9,90,100,2,20,30,-2.20306167076e-05,258,1/(um*min),in_silico
+n7.probability_current.lesion,Group A,post,lesion and soma,10,100,110,1,10,20,-1.34154659503e-06,212,1/(um*min),in_silico
+n7.probability_current.soma,Group A,post,lesion and soma,10,100,110,1,10,20,3.89506088117e-06,212,1/(um*min),in_silico
+n7.probability_current.lesion,Group A,post,lesion and soma,10,100,110,2,20,30,-2.4472857878e-05,167,1/(um*min),in_silico
+n7.probability_current.soma,Group A,post,lesion and soma,10,100,110,2,20,30,-4.26796075139e-06,167,1/(um*min),in_silico
+n7.probability_current.lesion,Group A,post,lesion and soma,11,110,120,1,10,20,3.42635548632e-06,134,1/(um*min),in_silico
+n7.probability_current.soma,Group A,post,lesion and soma,11,110,120,1,10,20,5.89570197191e-06,134,1/(um*min),in_silico
+n7.probability_current.lesion,Group A,post,lesion and soma,11,110,120,2,20,30,-3.53626746984e-06,97,1/(um*min),in_silico
+n7.probability_current.soma,Group A,post,lesion and soma,11,110,120,2,20,30,-7.74307158703e-07,97,1/(um*min),in_silico
+n7.probability_current.lesion,Group A,post,lesion and soma,12,120,130,1,10,20,-2.75197092976e-06,117,1/(um*min),in_silico
+n7.probability_current.soma,Group A,post,lesion and soma,12,120,130,1,10,20,-5.10641091165e-06,117,1/(um*min),in_silico
+n7.probability_current.lesion,Group B,post,lesion and soma,2,20,30,3,30,40,-8.08835274644e-06,53,1/(um*min),in_silico
+n7.probability_current.soma,Group B,post,lesion and soma,2,20,30,3,30,40,5.90266533533e-06,53,1/(um*min),in_silico
+n7.probability_current.lesion,Group B,post,lesion and soma,3,30,40,2,20,30,-2.78690175006e-05,59,1/(um*min),in_silico
+n7.probability_current.soma,Group B,post,lesion and soma,3,30,40,2,20,30,2.53953028195e-05,59,1/(um*min),in_silico
+n7.probability_current.lesion,Group B,post,lesion and soma,3,30,40,3,30,40,-9.87563286841e-06,81,1/(um*min),in_silico
+n7.probability_current.soma,Group B,post,lesion and soma,3,30,40,3,30,40,7.06818317134e-06,81,1/(um*min),in_silico
+n7.probability_current.lesion,Group B,post,lesion and soma,4,40,50,1,10,20,-1.94092075023e-05,37,1/(um*min),in_silico
+n7.probability_current.soma,Group B,post,lesion and soma,4,40,50,1,10,20,7.77540828186e-06,37,1/(um*min),in_silico
+n7.probability_current.lesion,Group B,post,lesion and soma,4,40,50,2,20,30,-3.46869635576e-05,60,1/(um*min),in_silico
+n7.probability_current.soma,Group B,post,lesion and soma,4,40,50,2,20,30,2.89920795594e-05,60,1/(um*min),in_silico
+n7.probability_current.lesion,Group B,post,lesion and soma,5,50,60,1,10,20,-5.96832799461e-05,33,1/(um*min),in_silico
+n7.probability_current.soma,Group B,post,lesion and soma,5,50,60,1,10,20,-2.40971244606e-06,33,1/(um*min),in_silico
+n7.probability_current.lesion,Group B,post,lesion and soma,5,50,60,3,30,40,-1.04245680684e-05,132,1/(um*min),in_silico
+n7.probability_current.soma,Group B,post,lesion and soma,5,50,60,3,30,40,6.21463591769e-06,132,1/(um*min),in_silico
+n7.probability_current.lesion,Group B,post,lesion and soma,5,50,60,4,40,50,-1.33124556495e-05,37,1/(um*min),in_silico
+n7.probability_current.soma,Group B,post,lesion and soma,5,50,60,4,40,50,2.18058296611e-05,37,1/(um*min),in_silico
+n7.probability_current.lesion,Group B,post,lesion and soma,6,60,70,2,20,30,-7.81246451424e-05,186,1/(um*min),in_silico
+n7.probability_current.soma,Group B,post,lesion and soma,6,60,70,2,20,30,5.49807035468e-05,186,1/(um*min),in_silico
+n7.probability_current.lesion,Group B,post,lesion and soma,6,60,70,3,30,40,-6.23174625097e-05,124,1/(um*min),in_silico
+n7.probability_current.soma,Group B,post,lesion and soma,6,60,70,3,30,40,5.0156140883e-05,124,1/(um*min),in_silico
+n7.probability_current.lesion,Group B,post,lesion and soma,6,60,70,4,40,50,-7.45335939668e-06,24,1/(um*min),in_silico
+n7.probability_current.soma,Group B,post,lesion and soma,6,60,70,4,40,50,6.96745116103e-06,24,1/(um*min),in_silico
+n7.probability_current.lesion,Group B,post,lesion and soma,7,70,80,1,10,20,-3.19379920779e-05,179,1/(um*min),in_silico
+n7.probability_current.soma,Group B,post,lesion and soma,7,70,80,1,10,20,1.51313380006e-05,179,1/(um*min),in_silico
+n7.probability_current.lesion,Group B,post,lesion and soma,7,70,80,2,20,30,-0.000143375145225,364,1/(um*min),in_silico
+n7.probability_current.soma,Group B,post,lesion and soma,7,70,80,2,20,30,2.40990680253e-05,364,1/(um*min),in_silico
+n7.probability_current.lesion,Group B,post,lesion and soma,7,70,80,3,30,40,-3.94626316479e-05,103,1/(um*min),in_silico
+n7.probability_current.soma,Group B,post,lesion and soma,7,70,80,3,30,40,1.81621083441e-05,103,1/(um*min),in_silico
+n7.probability_current.lesion,Group B,post,lesion and soma,8,80,90,1,10,20,-2.94402053352e-05,83,1/(um*min),in_silico
+n7.probability_current.soma,Group B,post,lesion and soma,8,80,90,1,10,20,7.32357697646e-06,83,1/(um*min),in_silico
+n7.probability_current.lesion,Group B,post,lesion and soma,8,80,90,2,20,30,-0.000248348213125,553,1/(um*min),in_silico
+n7.probability_current.soma,Group B,post,lesion and soma,8,80,90,2,20,30,0.000117132873229,553,1/(um*min),in_silico
+n7.probability_current.lesion,Group B,post,lesion and soma,8,80,90,3,30,40,-3.27100609239e-05,91,1/(um*min),in_silico
+n7.probability_current.soma,Group B,post,lesion and soma,8,80,90,3,30,40,2.55617000969e-05,91,1/(um*min),in_silico
+n7.probability_current.lesion,Group B,post,lesion and soma,9,90,100,1,10,20,-6.60842108886e-05,256,1/(um*min),in_silico
+n7.probability_current.soma,Group B,post,lesion and soma,9,90,100,1,10,20,5.90253531307e-05,256,1/(um*min),in_silico
+n7.probability_current.lesion,Group B,post,lesion and soma,9,90,100,2,20,30,-7.21325051803e-05,76,1/(um*min),in_silico
+n7.probability_current.soma,Group B,post,lesion and soma,9,90,100,2,20,30,2.28897497143e-05,76,1/(um*min),in_silico
+n7.probability_current.lesion,Group B,post,lesion and soma,10,100,110,1,10,20,-8.67685156085e-06,110,1/(um*min),in_silico
+n7.probability_current.soma,Group B,post,lesion and soma,10,100,110,1,10,20,-8.97068225872e-06,110,1/(um*min),in_silico
+n7.probability_current.lesion,Group B,post,lesion and soma,10,100,110,2,20,30,-2.82405578069e-05,39,1/(um*min),in_silico
+n7.probability_current.soma,Group B,post,lesion and soma,10,100,110,2,20,30,8.45511744898e-06,39,1/(um*min),in_silico
+n7.probability_current.lesion,Group B,post,lesion and soma,10,100,110,3,30,40,-4.25841659727e-06,22,1/(um*min),in_silico
+n7.probability_current.soma,Group B,post,lesion and soma,10,100,110,3,30,40,-6.27495611643e-06,22,1/(um*min),in_silico
+n7.probability_current.lesion,Group B,post,lesion and soma,11,110,120,1,10,20,3.02998672622e-05,255,1/(um*min),in_silico
+n7.probability_current.soma,Group B,post,lesion and soma,11,110,120,1,10,20,1.95180606455e-05,255,1/(um*min),in_silico
+n7.probability_current.lesion,Group B,post,lesion and soma,11,110,120,2,20,30,5.3277875567e-05,248,1/(um*min),in_silico
+n7.probability_current.soma,Group B,post,lesion and soma,11,110,120,2,20,30,2.95284046531e-05,248,1/(um*min),in_silico
+n7.probability_current.lesion,Group B,post,lesion and soma,12,120,130,1,10,20,-1.29560450604e-07,74,1/(um*min),in_silico
+n7.probability_current.soma,Group B,post,lesion and soma,12,120,130,1,10,20,7.63396646136e-06,74,1/(um*min),in_silico
+n7.probability_current.lesion,Group B,post,lesion and soma,12,120,130,2,20,30,2.53339472882e-05,93,1/(um*min),in_silico
+n7.probability_current.soma,Group B,post,lesion and soma,12,120,130,2,20,30,1.38284372688e-05,93,1/(um*min),in_silico
+n7.probability_current.lesion,Group B,post,lesion and soma,12,120,130,3,30,40,-9.48196883944e-07,50,1/(um*min),in_silico
+n7.probability_current.soma,Group B,post,lesion and soma,12,120,130,3,30,40,2.77328133807e-06,50,1/(um*min),in_silico
+n10.tip_pair_correlation,Group A,baseline,,0,0,5,0,0,0,0.952507264582,59,1,in_silico
+n10.tip_pair_correlation,Group A,baseline,,1,5,10,0,0,0,0.947125867607,176,1,in_silico
+n10.tip_pair_correlation,Group A,baseline,,2,10,15,0,0,0,0.665140666115,206,1,in_silico
+n10.tip_pair_correlation,Group A,baseline,,3,15,20,0,0,0,0.634236072058,275,1,in_silico
+n10.tip_pair_correlation,Group A,baseline,,4,20,25,0,0,0,0.430511758003,240,1,in_silico
+n10.tip_pair_correlation,Group A,baseline,,5,25,30,0,0,0,0.604673332832,412,1,in_silico
+n10.tip_pair_correlation,Group A,baseline,,6,30,35,0,0,0,0.561321099858,452,1,in_silico
+n10.tip_pair_correlation,Group A,baseline,,7,35,40,0,0,0,0.500469918679,465,1,in_silico
+n10.tip_pair_correlation,Group A,baseline,,8,40,45,0,0,0,0.314336893895,331,1,in_silico
+n10.tip_pair_correlation,Group A,baseline,,9,45,50,0,0,0,0.172487934621,203,1,in_silico
+n10.tip_pair_correlation,Group A,post,,0,0,5,0,0,0,1.81376050936,194,1,in_silico
+n10.tip_pair_correlation,Group A,post,,1,5,10,0,0,0,1.34006360657,430,1,in_silico
+n10.tip_pair_correlation,Group A,post,,2,10,15,0,0,0,0.865743418387,463,1,in_silico
+n10.tip_pair_correlation,Group A,post,,3,15,20,0,0,0,0.344587784548,258,1,in_silico
+n10.tip_pair_correlation,Group A,post,,4,20,25,0,0,0,0.359427913081,346,1,in_silico
+n10.tip_pair_correlation,Group A,post,,5,25,30,0,0,0,0.25158065172,296,1,in_silico
+n10.tip_pair_correlation,Group A,post,,6,30,35,0,0,0,0.364621958068,507,1,in_silico
+n10.tip_pair_correlation,Group A,post,,7,35,40,0,0,0,0.34405353992,552,1,in_silico
+n10.tip_pair_correlation,Group A,post,,8,40,45,0,0,0,0.347023311525,631,1,in_silico
+n10.tip_pair_correlation,Group A,post,,9,45,50,0,0,0,0.357240946771,726,1,in_silico
+n10.tip_pair_correlation,Group B,baseline,,0,0,5,0,0,0,1.44336694646,56,1,in_silico
+n10.tip_pair_correlation,Group B,baseline,,1,5,10,0,0,0,1.56364752534,182,1,in_silico
+n10.tip_pair_correlation,Group B,baseline,,2,10,15,0,0,0,0.84024575812,163,1,in_silico
+n10.tip_pair_correlation,Group B,baseline,,3,15,20,0,0,0,0.699591122011,190,1,in_silico
+n10.tip_pair_correlation,Group B,baseline,,4,20,25,0,0,0,1.08252520985,378,1,in_silico
+n10.tip_pair_correlation,Group B,baseline,,5,25,30,0,0,0,0.405361171653,173,1,in_silico
+n10.tip_pair_correlation,Group B,baseline,,6,30,35,0,0,0,0.420321143751,212,1,in_silico
+n10.tip_pair_correlation,Group B,baseline,,7,35,40,0,0,0,0.443319847843,258,1,in_silico
+n10.tip_pair_correlation,Group B,baseline,,8,40,45,0,0,0,0.4654555174,307,1,in_silico
+n10.tip_pair_correlation,Group B,baseline,,9,45,50,0,0,0,0.217047661122,160,1,in_silico
+n10.tip_pair_correlation,Group B,post,,0,0,5,0,0,0,3.4381779506,222,1,in_silico
+n10.tip_pair_correlation,Group B,post,,1,5,10,0,0,0,2.19919490534,426,1,in_silico
+n10.tip_pair_correlation,Group B,post,,2,10,15,0,0,0,1.07172033415,346,1,in_silico
+n10.tip_pair_correlation,Group B,post,,3,15,20,0,0,0,0.201334744855,91,1,in_silico
+n10.tip_pair_correlation,Group B,post,,4,20,25,0,0,0,0.178964217649,104,1,in_silico
+n10.tip_pair_correlation,Group B,post,,5,25,30,0,0,0,0.385774266365,274,1,in_silico
+n10.tip_pair_correlation,Group B,post,,6,30,35,0,0,0,0.476531940485,400,1,in_silico
+n10.tip_pair_correlation,Group B,post,,7,35,40,0,0,0,0.566834743206,549,1,in_silico
+n10.tip_pair_correlation,Group B,post,,8,40,45,0,0,0,0.392648303314,431,1,in_silico
+n10.tip_pair_correlation,Group B,post,,9,45,50,0,0,0,0.390442683342,479,1,in_silico

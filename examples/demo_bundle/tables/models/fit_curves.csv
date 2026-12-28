@@ -1,0 +1,77 @@
+metric,group,epoch,coordinate,lag,lag_time,value,ci90_low,ci90_high,unit,n,data_kind,causal_use
+n7.memory_kernel,Group A,baseline,,0,0,0.995680863212,0.968217835397,1.02158895307,1/min^2,36,in_silico,conditional on a linear memory of the velocity (discrete-time generalised Langevin equation)
+n7.memory_kernel,Group A,baseline,,1,1,-0.0199921392722,-0.0475733573736,0.0102011053032,1/min^2,36,in_silico,conditional on a linear memory of the velocity (discrete-time generalised Langevin equation)
+n7.memory_kernel,Group A,baseline,,2,2,0.0149063518879,-0.0120488398209,0.0431072034361,1/min^2,36,in_silico,conditional on a linear memory of the velocity (discrete-time generalised Langevin equation)
+n7.memory_kernel,Group A,baseline,,3,3,0.0290646307172,-0.000456583970259,0.0579247825723,1/min^2,36,in_silico,conditional on a linear memory of the velocity (discrete-time generalised Langevin equation)
+n7.memory_kernel,Group A,baseline,,4,4,0.0411468586019,0.00731801724648,0.072710530863,1/min^2,36,in_silico,conditional on a linear memory of the velocity (discrete-time generalised Langevin equation)
+n7.memory_kernel,Group A,baseline,,5,5,0.0384842720053,0.0073595022748,0.0718876520453,1/min^2,36,in_silico,conditional on a linear memory of the velocity (discrete-time generalised Langevin equation)
+n7.memory_kernel,Group A,baseline,,6,6,0.0359989415706,0.0114785770228,0.0616302859752,1/min^2,36,in_silico,conditional on a linear memory of the velocity (discrete-time generalised Langevin equation)
+n7.memory_kernel,Group A,baseline,,7,7,0.0313058807152,0.00158805900756,0.0579822671887,1/min^2,36,in_silico,conditional on a linear memory of the velocity (discrete-time generalised Langevin equation)
+n7.memory_kernel,Group A,baseline,,8,8,-0.00389801215253,-0.0309298759014,0.0210027468486,1/min^2,36,in_silico,conditional on a linear memory of the velocity (discrete-time generalised Langevin equation)
+n7.memory_kernel,Group A,baseline,,9,9,-0.00100387046724,-0.0341864943112,0.0313029974718,1/min^2,36,in_silico,conditional on a linear memory of the velocity (discrete-time generalised Langevin equation)
+n7.memory_kernel,Group A,baseline,,10,10,0.0291257177884,-0.00170771069135,0.0598765830463,1/min^2,36,in_silico,conditional on a linear memory of the velocity (discrete-time generalised Langevin equation)
+n7.memory_kernel,Group A,post,,0,0,0.954211346421,0.939770932906,0.969788746479,1/min^2,36,in_silico,conditional on a linear memory of the velocity (discrete-time generalised Langevin equation)
+n7.memory_kernel,Group A,post,,1,1,-0.0172899939995,-0.0414267379834,0.00673564141755,1/min^2,36,in_silico,conditional on a linear memory of the velocity (discrete-time generalised Langevin equation)
+n7.memory_kernel,Group A,post,,2,2,-0.00352917443753,-0.0268105139176,0.0227754139559,1/min^2,36,in_silico,conditional on a linear memory of the velocity (discrete-time generalised Langevin equation)
+n7.memory_kernel,Group A,post,,3,3,-0.0106534534882,-0.0331519814888,0.0129160985356,1/min^2,36,in_silico,conditional on a linear memory of the velocity (discrete-time generalised Langevin equation)
+n7.memory_kernel,Group A,post,,4,4,-0.0217330044394,-0.0426740712684,-0.00104186436259,1/min^2,36,in_silico,conditional on a linear memory of the velocity (discrete-time generalised Langevin equation)
+n7.memory_kernel,Group A,post,,5,5,-0.000574624865633,-0.0300089132841,0.0282334661503,1/min^2,36,in_silico,conditional on a linear memory of the velocity (discrete-time generalised Langevin equation)
+n7.memory_kernel,Group A,post,,6,6,-0.00891997364502,-0.0299632547305,0.0132937513617,1/min^2,36,in_silico,conditional on a linear memory of the velocity (discrete-time generalised Langevin equation)
+n7.memory_kernel,Group A,post,,7,7,-0.0132945564152,-0.0323560650132,0.00617735040011,1/min^2,36,in_silico,conditional on a linear memory of the velocity (discrete-time generalised Langevin equation)
+n7.memory_kernel,Group A,post,,8,8,-0.00542272861792,-0.029003549765,0.0207095460273,1/min^2,36,in_silico,conditional on a linear memory of the velocity (discrete-time generalised Langevin equation)
+n7.memory_kernel,Group A,post,,9,9,-0.0141648779131,-0.0368334950805,0.0118575269209,1/min^2,36,in_silico,conditional on a linear memory of the velocity (discrete-time generalised Langevin equation)
+n7.memory_kernel,Group A,post,,10,10,-0.0151031935188,-0.041584152921,0.0118328812516,1/min^2,36,in_silico,conditional on a linear memory of the velocity (discrete-time generalised Langevin equation)
+n7.memory_kernel,Group B,baseline,,0,0,1.01443175469,0.993374547612,1.03581250948,1/min^2,36,in_silico,conditional on a linear memory of the velocity (discrete-time generalised Langevin equation)
+n7.memory_kernel,Group B,baseline,,1,1,-0.00762641249347,-0.0357409671172,0.0177295723161,1/min^2,36,in_silico,conditional on a linear memory of the velocity (discrete-time generalised Langevin equation)
+n7.memory_kernel,Group B,baseline,,2,2,0.00275452686761,-0.033554681141,0.0368946396979,1/min^2,36,in_silico,conditional on a linear memory of the velocity (discrete-time generalised Langevin equation)
+n7.memory_kernel,Group B,baseline,,3,3,0.0071444634712,-0.0243373632159,0.0383306243076,1/min^2,36,in_silico,conditional on a linear memory of the velocity (discrete-time generalised Langevin equation)
+n7.memory_kernel,Group B,baseline,,4,4,0.0225311032208,-0.00731643847425,0.0504048487454,1/min^2,36,in_silico,conditional on a linear memory of the velocity (discrete-time generalised Langevin equation)
+n7.memory_kernel,Group B,baseline,,5,5,0.00712929580592,-0.0184025233794,0.035869206074,1/min^2,36,in_silico,conditional on a linear memory of the velocity (discrete-time generalised Langevin equation)
+n7.memory_kernel,Group B,baseline,,6,6,-0.00659258052168,-0.0374871476599,0.024224963792,1/min^2,36,in_silico,conditional on a linear memory of the velocity (discrete-time generalised Langevin equation)
+n7.memory_kernel,Group B,baseline,,7,7,0.0126488403575,-0.0198495364905,0.0456016600513,1/min^2,36,in_silico,conditional on a linear memory of the velocity (discrete-time generalised Langevin equation)
+n7.memory_kernel,Group B,baseline,,8,8,0.0253681672949,-0.00423685610824,0.0551371201969,1/min^2,36,in_silico,conditional on a linear memory of the velocity (discrete-time generalised Langevin equation)
+n7.memory_kernel,Group B,baseline,,9,9,0.00671908011394,-0.0250343799193,0.0419864854877,1/min^2,36,in_silico,conditional on a linear memory of the velocity (discrete-time generalised Langevin equation)
+n7.memory_kernel,Group B,baseline,,10,10,-0.00853963948077,-0.0362636181727,0.0203475165167,1/min^2,36,in_silico,conditional on a linear memory of the velocity (discrete-time generalised Langevin equation)
+n7.memory_kernel,Group B,post,,0,0,0.961424531346,0.93755303165,0.985219612366,1/min^2,36,in_silico,conditional on a linear memory of the velocity (discrete-time generalised Langevin equation)
+n7.memory_kernel,Group B,post,,1,1,-0.0173043322399,-0.0390261126911,0.0061848762874,1/min^2,36,in_silico,conditional on a linear memory of the velocity (discrete-time generalised Langevin equation)
+n7.memory_kernel,Group B,post,,2,2,-0.0264285547075,-0.0518669037015,0.00192560300788,1/min^2,36,in_silico,conditional on a linear memory of the velocity (discrete-time generalised Langevin equation)
+n7.memory_kernel,Group B,post,,3,3,-0.0250796458579,-0.0487628700386,0.00241947362393,1/min^2,36,in_silico,conditional on a linear memory of the velocity (discrete-time generalised Langevin equation)
+n7.memory_kernel,Group B,post,,4,4,-0.0590402569478,-0.0770100734857,-0.0391310093047,1/min^2,36,in_silico,conditional on a linear memory of the velocity (discrete-time generalised Langevin equation)
+n7.memory_kernel,Group B,post,,5,5,-0.0302203329663,-0.0556527966787,-0.00330886291377,1/min^2,36,in_silico,conditional on a linear memory of the velocity (discrete-time generalised Langevin equation)
+n7.memory_kernel,Group B,post,,6,6,-0.0329561722774,-0.0521171264357,-0.0134991452552,1/min^2,36,in_silico,conditional on a linear memory of the velocity (discrete-time generalised Langevin equation)
+n7.memory_kernel,Group B,post,,7,7,-0.0055197782673,-0.0274079460722,0.0169928032229,1/min^2,36,in_silico,conditional on a linear memory of the velocity (discrete-time generalised Langevin equation)
+n7.memory_kernel,Group B,post,,8,8,-0.0156826397511,-0.0400000327898,0.00790472512613,1/min^2,36,in_silico,conditional on a linear memory of the velocity (discrete-time generalised Langevin equation)
+n7.memory_kernel,Group B,post,,9,9,-0.0157875465334,-0.0339464910266,0.00592506566461,1/min^2,36,in_silico,conditional on a linear memory of the velocity (discrete-time generalised Langevin equation)
+n7.memory_kernel,Group B,post,,10,10,-0.00920204150817,-0.0294327415312,0.0131500477915,1/min^2,36,in_silico,conditional on a linear memory of the velocity (discrete-time generalised Langevin equation)
+n13.condition_transport_map.mean,Group B minus Group A,baseline,n3.mean_speed,0,0,0.54707433097,,,1,72,in_silico,conditional on Gaussian clouds of standardised metrics
+n13.condition_transport_map.share,Group B minus Group A,baseline,n3.mean_speed,0,0,0.278945515586,,,1,72,in_silico,conditional on Gaussian clouds of standardised metrics
+n13.condition_transport_map.mean,Group B minus Group A,baseline,n3.speed_cv,0,0,0.0582602365208,,,1,72,in_silico,conditional on Gaussian clouds of standardised metrics
+n13.condition_transport_map.share,Group B minus Group A,baseline,n3.speed_cv,0,0,-0.0554844673114,,,1,72,in_silico,conditional on Gaussian clouds of standardised metrics
+n13.condition_transport_map.mean,Group B minus Group A,baseline,n3.pause_fraction,0,0,0.262660488911,,,1,72,in_silico,conditional on Gaussian clouds of standardised metrics
+n13.condition_transport_map.share,Group B minus Group A,baseline,n3.pause_fraction,0,0,0.249735436336,,,1,72,in_silico,conditional on Gaussian clouds of standardised metrics
+n13.condition_transport_map.mean,Group B minus Group A,baseline,n5.anomalous_exponent,0,0,-0.135740147082,,,1,72,in_silico,conditional on Gaussian clouds of standardised metrics
+n13.condition_transport_map.share,Group B minus Group A,baseline,n5.anomalous_exponent,0,0,0.0123784216025,,,1,72,in_silico,conditional on Gaussian clouds of standardised metrics
+n13.condition_transport_map.mean,Group B minus Group A,baseline,n2.radius_of_gyration,0,0,0.394723432542,,,1,72,in_silico,conditional on Gaussian clouds of standardised metrics
+n13.condition_transport_map.share,Group B minus Group A,baseline,n2.radius_of_gyration,0,0,0.201543546651,,,1,72,in_silico,conditional on Gaussian clouds of standardised metrics
+n13.condition_transport_map.mean,Group B minus Group A,baseline,n4.radial_persistence@soma,0,0,-0.425943409883,,,1,72,in_silico,conditional on Gaussian clouds of standardised metrics
+n13.condition_transport_map.share,Group B minus Group A,baseline,n4.radial_persistence@soma,0,0,0.176425789914,,,1,72,in_silico,conditional on Gaussian clouds of standardised metrics
+n13.condition_transport_map.mean,Group B minus Group A,baseline,n6.approach_rate@soma,0,0,0.109013280944,,,1,72,in_silico,conditional on Gaussian clouds of standardised metrics
+n13.condition_transport_map.share,Group B minus Group A,baseline,n6.approach_rate@soma,0,0,0.0836115094161,,,1,72,in_silico,conditional on Gaussian clouds of standardised metrics
+n13.condition_transport_map.mean,Group B minus Group A,baseline,n4.entropy_rate@soma,0,0,0.218128619284,,,1,72,in_silico,conditional on Gaussian clouds of standardised metrics
+n13.condition_transport_map.share,Group B minus Group A,baseline,n4.entropy_rate@soma,0,0,0.052844247806,,,1,72,in_silico,conditional on Gaussian clouds of standardised metrics
+n13.condition_transport_map.mean,Group B minus Group A,post,n3.mean_speed,0,0,0.0565525439865,,,1,72,in_silico,conditional on Gaussian clouds of standardised metrics
+n13.condition_transport_map.share,Group B minus Group A,post,n3.mean_speed,0,0,0.0467581615813,,,1,72,in_silico,conditional on Gaussian clouds of standardised metrics
+n13.condition_transport_map.mean,Group B minus Group A,post,n3.speed_cv,0,0,0.116250631689,,,1,72,in_silico,conditional on Gaussian clouds of standardised metrics
+n13.condition_transport_map.share,Group B minus Group A,post,n3.speed_cv,0,0,0.13836634045,,,1,72,in_silico,conditional on Gaussian clouds of standardised metrics
+n13.condition_transport_map.mean,Group B minus Group A,post,n3.pause_fraction,0,0,0.206697804547,,,1,72,in_silico,conditional on Gaussian clouds of standardised metrics
+n13.condition_transport_map.share,Group B minus Group A,post,n3.pause_fraction,0,0,0.0255708801794,,,1,72,in_silico,conditional on Gaussian clouds of standardised metrics
+n13.condition_transport_map.mean,Group B minus Group A,post,n5.anomalous_exponent,0,0,0.105882482074,,,1,72,in_silico,conditional on Gaussian clouds of standardised metrics
+n13.condition_transport_map.share,Group B minus Group A,post,n5.anomalous_exponent,0,0,0.131223858721,,,1,72,in_silico,conditional on Gaussian clouds of standardised metrics
+n13.condition_transport_map.mean,Group B minus Group A,post,n2.radius_of_gyration,0,0,-0.230022792242,,,1,72,in_silico,conditional on Gaussian clouds of standardised metrics
+n13.condition_transport_map.share,Group B minus Group A,post,n2.radius_of_gyration,0,0,0.170420158188,,,1,72,in_silico,conditional on Gaussian clouds of standardised metrics
+n13.condition_transport_map.mean,Group B minus Group A,post,n4.radial_persistence@soma,0,0,-0.29862581345,,,1,72,in_silico,conditional on Gaussian clouds of standardised metrics
+n13.condition_transport_map.share,Group B minus Group A,post,n4.radial_persistence@soma,0,0,0.242548306707,,,1,72,in_silico,conditional on Gaussian clouds of standardised metrics
+n13.condition_transport_map.mean,Group B minus Group A,post,n6.approach_rate@soma,0,0,0.347790046061,,,1,72,in_silico,conditional on Gaussian clouds of standardised metrics
+n13.condition_transport_map.share,Group B minus Group A,post,n6.approach_rate@soma,0,0,0.184967547762,,,1,72,in_silico,conditional on Gaussian clouds of standardised metrics
+n13.condition_transport_map.mean,Group B minus Group A,post,n4.entropy_rate@soma,0,0,-0.0142529873005,,,1,72,in_silico,conditional on Gaussian clouds of standardised metrics
+n13.condition_transport_map.share,Group B minus Group A,post,n4.entropy_rate@soma,0,0,0.0601447464103,,,1,72,in_silico,conditional on Gaussian clouds of standardised metrics

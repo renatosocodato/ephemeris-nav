@@ -1,0 +1,56 @@
+[
+ {
+  "landscape": "metrology",
+  "key": {
+   "quantity": "n0.recording_lattice",
+   "reference": "S1"
+  },
+  "column": "value",
+  "value": 0.2
+ },
+ {
+  "landscape": "metrology",
+  "key": {
+   "quantity": "n0.recording_lattice",
+   "reference": "S2"
+  },
+  "column": "value",
+  "value": 0.5
+ },
+ {
+  "landscape": "metrology",
+  "key": {
+   "quantity": "n0.recording_lattice",
+   "reference": "S3"
+  },
+  "column": "value",
+  "value": 0.0
+ },
+ {
+  "landscape": "metrology",
+  "key": {
+   "quantity": "n0.recording_lattice",
+   "reference": "S4"
+  },
+  "column": "value",
+  "value": 0.2
+ },
+ {
+  "landscape": "metrology",
+  "key": {
+   "quantity": "n0.reference_jitter.unmoved_by_chance",
+   "reference": "soma"
+  },
+  "column": "value",
+  "value": 0.7
+ },
+ {
+  "landscape": "metrology",
+  "key": {
+   "quantity": "n0.quantization_step",
+   "reference": ""
+  },
+  "column": "value",
+  "value": 0.2
+ }
+]

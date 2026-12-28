@@ -1,0 +1,51 @@
+[
+ {
+  "subject_id": "S1",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n10.velocity_divergence",
+  "value": -0.56
+ },
+ {
+  "subject_id": "S1",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n10.territory_overlap",
+  "value": 0.0
+ },
+ {
+  "subject_id": "S1",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n10.speed_spatial_autocorrelation",
+  "value": null
+ },
+ {
+  "track_id": "H_T1",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n18.search_efficiency",
+  "value": 4.0
+ },
+ {
+  "track_id": "H_T1",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n18.revisit_rate",
+  "value": 0.5
+ },
+ {
+  "unit_id": "U1",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n10.full_surveillance_time",
+  "value": 0.0
+ },
+ {
+  "unit_id": "U1",
+  "epoch": "all",
+  "reference": "",
+  "metric": "n10.territory_coverage",
+  "value": null
+ }
+]

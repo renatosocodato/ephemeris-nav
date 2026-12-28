@@ -1,0 +1,6 @@
+dataset_id,subject_id,group
+fits,S_decay,decay
+fits,S_back,back
+fits,S_ahead,ahead
+fits,S_blocks,blocks
+fits,S_event,event

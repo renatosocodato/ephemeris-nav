@@ -1,0 +1,4 @@
+dataset_id,track_id,unit_id,subject_id,role,scope,label_original
+tests,I_soma,U1,S1,reference:soma,unit,I_soma
+tests,I_T1,U1,S1,tip,track,I_T1
+tests,I_T2,U1,S1,tip,track,I_T2
