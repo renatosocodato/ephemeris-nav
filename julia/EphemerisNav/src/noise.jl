@@ -54,9 +54,9 @@ function noise_quality(ds, res; replicates::Int=20, seed::Float64=RNG_SEED)
             if rs <= tol && abs(rm - v) <= tol
                 dis = stab = und = true; rec = "yes"
             else
-                dis = fs > tol ? abs(v - fm) > Z_FLOOR * fs : abs(v - fm) > tol
+                dis = abs(v - fm) > (fs > tol ? Z_FLOOR * fs : 0.0) + tol
                 if isfinite(sp) && sp > 0
-                    stab = rs <= TAU * sp; und = abs(rm - v) <= TAU * sp; rec = dis && stab && und ? "yes" : "no"
+                    stab = rs <= TAU * sp + tol; und = abs(rm - v) <= TAU * sp + tol; rec = dis && stab && und ? "yes" : "no"
                 end
             end
         end

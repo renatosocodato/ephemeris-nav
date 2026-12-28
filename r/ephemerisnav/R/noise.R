@@ -30,7 +30,7 @@ nav_noise <- function(ds, res, replicates = 20L, seed = NAV_RNG_SEED) {
   sp <- unname(tapply(v, g, function(x) { x <- x[!is.na(x)]; if (length(x) > 1) stats::sd(x) else NaN })[g]); sp[is.na(sp)] <- NaN
   tol <- 1e-9 * pmax(1, abs(v)); use <- known & is.finite(v) & f$n >= 2 & d$n >= 2; immune <- use & d$sd <= tol & abs(d$mean - v) <= tol; w <- use & !immune; hs <- w & is.finite(sp) & sp > 0
   dis <- stab <- und <- rep(NA, length(v)); dis[immune] <- stab[immune] <- und[immune] <- TRUE
-  dis[w] <- ifelse(f$sd[w] > tol[w], abs(v[w] - f$mean[w]) > NAV_Z_FLOOR * f$sd[w], abs(v[w] - f$mean[w]) > tol[w]); stab[hs] <- d$sd[hs] <= NAV_TAU * sp[hs]; und[hs] <- abs(d$mean[hs] - v[hs]) <= NAV_TAU * sp[hs]
+  dis[w] <- abs(v[w] - f$mean[w]) > ifelse(f$sd[w] > tol[w], NAV_Z_FLOOR * f$sd[w], 0) + tol[w]; stab[hs] <- d$sd[hs] <= NAV_TAU * sp[hs] + tol[hs]; und[hs] <- abs(d$mean[hs] - v[hs]) <= NAV_TAU * sp[hs] + tol[hs]
   rec <- ifelse(is.na(stab), "unknown", ifelse(dis & stab & und, "yes", "no"))
   p <- T_$metric == NAV_PATH; one <- stats::setNames(rec[p], paste(T_$entity[p], T_$epoch[p], sep = "\r")); via <- rep(NA, length(v))
   for (i in which(T_$metric %in% NAV_BUILT_ON_PATH)) {

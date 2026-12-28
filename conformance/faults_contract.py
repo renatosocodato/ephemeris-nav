@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """A data set that would give a wrong number is stopped by the engine of every language, with the same message.
 
-Usage: python3 conformance/faults_contract.py
+Usage: python3 conformance/faults_contract.py [--only python]
 """
 import json
 import os
@@ -85,9 +85,9 @@ def main():
     tmp = tempfile.mkdtemp(prefix='nav_faults_'); bad = []; engines = ['python']
     try:
         D = {n: write(n, c, tmp) for n, (c, _) in CASES.items()}; cmds = {}
-        if shutil.which('Rscript'):
+        if shutil.which('Rscript') and '--only' not in sys.argv:        # `--only python`: a machine may hold R or Julia without their packages
             cmds['r'] = ['Rscript', os.path.join(HERE, 'r', 'run_navigator.R')]
-        if shutil.which('julia'):
+        if shutil.which('julia') and '--only' not in sys.argv:
             cmds['julia'] = ['julia', '--project=' + os.path.join(HERE, 'julia', 'EphemerisNav'), os.path.join(HERE, 'julia', 'run_navigator.jl')]
         for lang in cmds:
             for n in D:
@@ -103,7 +103,7 @@ def main():
             except ValueError as e:
                 got['python'] = str(e)
             for lang in cmds:
-                p = os.path.join(tmp, lang, n, 'error.txt'); got[lang] = open(p, encoding='utf-8').read().strip() if os.path.exists(p) else 'accepted'
+                p = os.path.join(tmp, lang, n, 'error.txt'); got[lang] = open(p, encoding='utf-8').read().strip() if os.path.exists(p) else 'accepted' if not ran[lang].returncode else 'no message; ' + ran[lang].stderr.strip()[-160:]
             bad += ['%s in %s: %s' % (n, k, v[:200]) for k, v in got.items() if want not in v]
         for lang, r in ran.items():
             engines.append(lang)

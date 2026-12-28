@@ -79,9 +79,9 @@ def quality(ds, res, par):
             elif rs <= tol and abs(rm - v) <= tol:
                 dis = stab = still = True; rec = 'yes'                       # immune to marking error
             else:
-                dis = bool(abs(v - fm) > Z_FLOOR * fs) if fs > tol else bool(abs(v - fm) > tol)
-                stab = bool(rs <= TAU * sp) if np.isfinite(sp) and sp > 0 else None
-                still = bool(abs(rm - v) <= TAU * sp) if stab is not None else None
+                dis = bool(abs(v - fm) > (Z_FLOOR * fs if fs > tol else 0) + tol)     # a tie is not decided by rounding: tol on every limit
+                stab = bool(rs <= TAU * sp + tol) if np.isfinite(sp) and sp > 0 else None
+                still = bool(abs(rm - v) <= TAU * sp + tol) if stab is not None else None
                 rec = 'unknown' if stab is None else ('yes' if dis and stab and still else 'no')
             rows.append(dict(table=tab, entity=str(k_), epoch=e, reference=r, metric=m, value=v, floor_mean=fm, floor_sd=fs, n_floor=len(f),
                              renoise_mean=rm, renoise_sd=rs, n_renoise=len(n_), between_sd=sp, distinguishable=dis, stable=stab, undrifted=still, recoverable=rec))

@@ -52,6 +52,6 @@ def run(ds, res=None):
             m = np.sort(np.median(v[core.boot_indices(len(v), 6)], axis=1)); lo, hi = core.qtl(m, 0.05), core.qtl(m, 0.95)
         sc = Sb[(Sb['group'] == g) & (Sb['epoch'] == ep)]
         G.append(dict(group=g, epoch=ep, n_cells=int(len(v)), n_subjects=int(len(sc)), redundancy_median=float(np.median(v)) if len(v) else np.nan,
-                      redundancy_ci90_low=lo, redundancy_ci90_high=hi, coverage_median=float(sc['tissue_coverage'].median()) if len(sc) else np.nan, data_kind=kind,
+                      redundancy_ci90_low=lo, redundancy_ci90_high=hi, coverage_median=float(sc['tissue_coverage'].dropna().median()) if len(sc) else np.nan, data_kind=kind,
                       causal_use='overlap of territories between neighbouring cells; the unit of inference is the cell for redundancy and the subject for coverage'))
     return dict(cells=C, subjects=Sb, groups=pd.DataFrame(G))
