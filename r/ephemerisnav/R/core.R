@@ -31,7 +31,10 @@ nav_stop <- function(tb, acq) {
   o <- tb$observations; tr <- tb$tracks; s <- tb$subjects$subject_id
   no(!nrow(o), "observations.csv has no rows")
   for (t in c("observations", "events")) no(!is.null(tb[[t]]) && nrow(tb[[t]]) > 0 && !all(grepl("^-?[0-9]+$", tb[[t]]$frame)), "%s.csv: a frame is not an integer", t)
-  for (k in c("x", "y")) no(!all(is.finite(suppressWarnings(as.numeric(o[[k]])))), "observations.csv: a value of %s is not a finite number", k)
+  nd <- acq$n_dim; no(!is.numeric(nd) || length(nd) != 1 || !nd %in% c(2, 3), "acquisition.json: n_dim must be 2 or 3")
+  no(nd == 3 && !"z" %in% names(o), "observations.csv lacks the column z, and n_dim is 3")
+  no(nd == 2 && "z" %in% names(o) && any(!is.na(o$z) & o$z != ""), "observations.csv holds z and n_dim is 2: declare n_dim 3, or leave z out")
+  for (k in c("x", "y", "z")[seq_len(nd)]) no(!all(is.finite(suppressWarnings(as.numeric(o[[k]])))), "observations.csv: a value of %s is not a finite number", k)
   no(any(duplicated(o[, c("track_id", "frame")])), "duplicate key (track_id, frame) in observations")
   no(any(duplicated(tr$track_id)), "duplicate track_id in tracks")
   no(any(duplicated(s)), "duplicate subject_id in subjects")
@@ -47,7 +50,7 @@ nav_read <- function(path) {
   ev <- if (file.exists(file.path(path, "events.csv"))) rd("events.csv") else data.frame()
   acq <- jsonlite::fromJSON(file.path(path, "acquisition.json"))
   nav_stop(list(observations = obs, tracks = tracks, subjects = subjects, events = ev), acq)
-  obs$x <- as.numeric(obs$x); obs$y <- as.numeric(obs$y); obs$frame <- as.integer(obs$frame)
+  obs$x <- as.numeric(obs$x); obs$y <- as.numeric(obs$y); obs$frame <- as.integer(obs$frame); if (acq$n_dim == 3) obs$z <- as.numeric(obs$z)
   if (nrow(ev)) ev$frame <- as.integer(ev$frame)
   list(obs = obs, tracks = tracks, subjects = subjects, events = ev, acq = acq)
 }
@@ -90,6 +93,7 @@ NAV_EPS_ZERO <- 1e-9   # numerical zero of a range rate, in data units: exact fl
 nav_compute <- function(ds, eps = NAV_EPS_ZERO, summaries = TRUE) {
   obs <- ds$obs; tracks <- ds$tracks; dt <- as.numeric(ds$acq$frame_interval)
   L <- ds$acq$length_unit; Tm <- ds$acq$time_unit; LT <- paste0(L, "/", Tm)
+  nd <- nav_ndim(ds$acq); d3 <- nd == 3L; AX <- nav_axes(ds$acq); IS <- "not_defined_in_space"; hand <- if (d3) nav_handedness(ds$acq) else 1; into <- if (identical(ds$acq$z_orientation, "out_of_sample")) -1 else 1      # in the plane z is 0 throughout
   dsid <- if (is.null(ds$acq$dataset_id)) "" else ds$acq$dataset_id
   pos <- split(obs, obs$track_id); pos <- lapply(pos, function(g) g[order(g$frame), , drop = FALSE])
   refs <- tracks[startsWith(tracks$role, "reference:"), , drop = FALSE]
@@ -105,6 +109,7 @@ nav_compute <- function(ds, eps = NAV_EPS_ZERO, summaries = TRUE) {
       na_reason = if (is.nan(v)) reason else "", mode = "standard", data_kind = row$data_kind, stringsAsFactors = FALSE)
   }
   add2 <- function(tid, row, epoch, ref, metric, value, unit, n, need = 1) {
+    if (d3 && metric %in% NAV_PLANE_ONLY) return(add(tid, row, epoch, ref, metric, NaN, unit, n, IS))
     v <- if (is.null(value) || length(value) == 0 || is.na(value)) NaN else as.numeric(value)
     add(tid, row, epoch, ref, metric, v, unit, n, if (!is.nan(v)) "" else if (n < need) "too_few_steps" else "not_defined_for_epoch")
   }
@@ -119,31 +124,33 @@ nav_compute <- function(ds, eps = NAV_EPS_ZERO, summaries = TRUE) {
       epoch <- ep[[1]]; f_lo <- ep[[2]]; f_hi <- ep[[3]]
       e <- g[g$frame >= f_lo & g$frame <= f_hi, , drop = FALSE]
       n_obs <- nrow(e); if (n_obs == 0) next
-      fr <- e$frame; x <- e$x; y <- e$y
+      fr <- e$frame; x <- e$x; y <- e$y; zc <- if (d3) e$z else numeric(n_obs)
       consec <- if (n_obs > 1) which(diff(fr) == 1L) else integer(0)
       ns <- length(consec)
-      dx <- x[consec + 1L] - x[consec]; dy <- y[consec + 1L] - y[consec]
-      ln <- sqrt(dx^2 + dy^2); sp <- ln / dt
+      dx <- x[consec + 1L] - x[consec]; dy <- y[consec + 1L] - y[consec]; dz <- zc[consec + 1L] - zc[consec]; U <- cbind(dx, dy, dz, deparse.level = 0)
+      ln <- sqrt(dx^2 + dy^2 + dz^2); sp <- ln / dt
       hd <- ifelse(ln > 0, atan2(dy, dx), NaN)
       turn <- rep(NaN, ns)
-      if (ns > 1) for (j in seq_len(ns - 1L))
+      if (d3 && ns > 1) { j <- which(diff(consec) == 1L & ln[-ns] > 0 & ln[-1] > 0); turn[j] <- nav_angle(U[j, , drop = FALSE], U[j + 1L, , drop = FALSE]) }
+      else if (ns > 1) for (j in seq_len(ns - 1L))
         if (consec[j + 1L] == consec[j] + 1L && ln[j] > 0 && ln[j + 1L] > 0) turn[j] <- nav_wrap(hd[j + 1L] - hd[j])
       if (ns) steps[[length(steps) + 1L]] <- data.frame(track_id = tid, epoch = epoch, frame0 = fr[consec], dx = dx, dy = dy, planar_speed = sp,
                                                        heading = hd, turning_angle = turn, nav_card_steps(dx, dy, consec, turn, ln, dt), data_kind = row$data_kind, stringsAsFactors = FALSE)
+      if (d3 && ns) { z_ <- nav_card_steps(dz, dz, consec, turn, ln, dt); steps[[length(steps)]] <- cbind(steps[[length(steps)]], data.frame(dz = dz, elevation = ifelse(ln > 0, atan2(dz, sqrt(dx^2 + dy^2)), NaN), acceleration_z = z_$acceleration_x, jerk_z = z_$jerk_x)) }
       span <- fr[n_obs] - fr[1] + 1L
       has_gap <- n_obs >= 2 && span != n_obs
       add(tid, row, epoch, "", "n0.gap_fraction", (span - n_obs) / span, "1", ns)
       add(tid, row, epoch, "", "n0.track_completeness", n_obs / (f_hi - f_lo + 1L), "1", ns)
       path <- if (ns) sum(ln) else NaN
-      net <- if (n_obs >= 2) sqrt((x[n_obs] - x[1])^2 + (y[n_obs] - y[1])^2) else NaN
+      net <- if (n_obs >= 2) sqrt((x[n_obs] - x[1])^2 + (y[n_obs] - y[1])^2 + (zc[n_obs] - zc[1])^2) else NaN
       add(tid, row, epoch, "", "n2.path_length", path, L, ns)
       add(tid, row, epoch, "", "n2.net_displacement", net, L, ns)
       add(tid, row, epoch, "", "n2.global_velocity", if (n_obs >= 2) net / ((fr[n_obs] - fr[1]) * dt) else NaN, LT, ns)
       if (has_gap) add(tid, row, epoch, "", "n2.straightness", NaN, "1", ns, "gap_policy")
       else add(tid, row, epoch, "", "n2.straightness", if (ns && path > 0) net / path else NaN, "1", ns)
       if (n_obs >= 2) {
-        dmax <- max(stats::dist(cbind(x, y)))
-        rg <- sqrt(mean((x - mean(x))^2 + (y - mean(y))^2)); if (rg <= NAV_EPS_ZERO) rg <- 0      # a point that never moves has none
+        dmax <- max(stats::dist(cbind(x, y, if (d3) zc)))
+        rg <- sqrt(mean((x - mean(x))^2 + (y - mean(y))^2 + (zc - mean(zc))^2)); if (rg <= NAV_EPS_ZERO) rg <- 0      # a point that never moves has none
       } else { dmax <- NaN; rg <- NaN }
       add(tid, row, epoch, "", "n2.amplitude", dmax, L, ns)
       add(tid, row, epoch, "", "n2.radius_of_gyration", rg, L, ns)
@@ -155,9 +162,16 @@ nav_compute <- function(ds, eps = NAV_EPS_ZERO, summaries = TRUE) {
       pj <- if (ns > 1) which(consec[-1] == consec[-ns] + 1L) else integer(0)
       if (has_gap) add(tid, row, epoch, "", "n2.tortuosity", NaN, "1", ns, "gap_policy")
       else add2(tid, row, epoch, "", "n2.tortuosity", if (ns && !is.nan(net) && net > 0) path / net else NaN, "1", ns)
-      hl <- if (n_obs >= 2) nav_hull(x, y) else c(NaN, NaN)
+      H3 <- if (d3 && n_obs >= 2) nav_hull3(cbind(x, y, zc, deparse.level = 0)); hl <- if (!is.null(H3)) c(H3$area, NaN) else if (n_obs >= 2) nav_hull(x, y) else c(NaN, NaN)
       add(tid, row, epoch, "", "n2.convex_hull_area", hl[1], paste0(L, "^2"), ns)
-      add(tid, row, epoch, "", "n2.convex_hull_perimeter", hl[2], L, ns)
+      add(tid, row, epoch, "", "n2.convex_hull_perimeter", hl[2], L, ns, if (d3) IS else "")
+      if (d3) {
+        dur_ <- (fr[n_obs] - fr[1]) * dt
+        add(tid, row, epoch, "", "n2.convex_hull_volume", if (is.null(H3)) NaN else H3$volume, paste0(L, "^3"), ns)
+        add2(tid, row, epoch, "", "n2.explored_volume_rate", if (dur_ > 0) nav_explored_volume(cbind(x, y, zc, deparse.level = 0)) / dur_ else NaN, paste0(L, "^3/", Tm), ns)
+        add(tid, row, epoch, "", "n21.tip_depth.mean", into * mean(zc), L, ns)
+        add2(tid, row, epoch, "", "n21.tip_depth.rate", if (ns) into * mean(dz) / dt else NaN, LT, ns)
+      }
       add2(tid, row, epoch, "", "n3.fano_factor", if (ns >= 2 && mean(ln) > 0) stats::var(ln) / mean(ln) else NaN, L, ns, 2)
       add2(tid, row, epoch, "", "n3.duty_cycle", if (ns) mean(sp > 0) else NaN, "1", ns)
       rl <- if (ns) nav_runs(sp > 0, chain0) else list()
@@ -166,26 +180,29 @@ nav_compute <- function(ds, eps = NAV_EPS_ZERO, summaries = TRUE) {
       tirr <- NaN
       if (length(pj)) { dsp <- sp[pj + 1L] - sp[pj]; m2 <- mean(dsp^2); if (m2 > NAV_EPS2) tirr <- mean(dsp^3) / m2^1.5 }
       add2(tid, row, epoch, "", "n3.time_irreversibility", tirr, "1", ns, 2)
-      add2(tid, row, epoch, "", "n5.drift_velocity", if (ns) sqrt(mean(dx)^2 + mean(dy)^2) / dt else NaN, LT, ns)
+      add2(tid, row, epoch, "", "n5.drift_velocity", if (ns) sqrt(mean(dx)^2 + mean(dy)^2 + mean(dz)^2) / dt else NaN, LT, ns)
       msd <- vapply(1:4, function(k) { j <- match(fr + k, fr); ok2 <- !is.na(j)
-        if (any(ok2)) mean((x[j[ok2]] - x[ok2])^2 + (y[j[ok2]] - y[ok2])^2) else NaN }, numeric(1))
+        if (any(ok2)) mean((x[j[ok2]] - x[ok2])^2 + (y[j[ok2]] - y[ok2])^2 + (zc[j[ok2]] - zc[ok2])^2) else NaN }, numeric(1))
       add2(tid, row, epoch, "", "n5.msd.lag1", msd[1], paste0(L, "^2"), ns)
       alpha <- NaN
       if (all(!is.nan(msd)) && all(msd > 0)) { lx <- log(c(1, 2, 3, 4)); ly <- log(msd)
         alpha <- sum((lx - mean(lx)) * (ly - mean(ly))) / sum((lx - mean(lx))^2) }
       add2(tid, row, epoch, "", "n5.anomalous_exponent", alpha, "1", ns)
-      for (r_ in c(nav_card_kinematic(x, y, fr, consec, sp, dt, L, Tm), nav_card_kinematic2(x, y, fr, consec, ln, turn, dt, L, Tm))) add2(tid, row, epoch, "", r_$metric, r_$value, r_$unit, r_$n, r_$need)
+      for (r_ in c(nav_card_kinematic(x, y, fr, consec, sp, dt, L, Tm, if (d3) zc), nav_card_kinematic2(x, y, fr, consec, ln, turn, dt, L, Tm, if (d3) zc))) add2(tid, row, epoch, "", r_$metric, r_$value, r_$unit, r_$n, r_$need)
       den <- if (ns) mean(ln^2) else 0
-      add2(tid, row, epoch, "", "n5.velocity_autocorrelation.lag1", if (length(pj) && den > 0) mean(dx[pj] * dx[pj + 1L] + dy[pj] * dy[pj + 1L]) / den else NaN, "1", ns, 2)
+      add2(tid, row, epoch, "", "n5.velocity_autocorrelation.lag1", if (length(pj) && den > 0) mean(dx[pj] * dx[pj + 1L] + dy[pj] * dy[pj + 1L] + dz[pj] * dz[pj + 1L]) / den else NaN, "1", ns, 2)
       tn <- turn[!is.nan(turn)]
       add2(tid, row, epoch, "", "n5.turning_angle_distribution.mean_cosine", if (length(tn)) mean(cos(tn)) else NaN, "1", ns, 2)
       ngp <- NaN
-      if (ns >= 2) { r2 <- (dx - mean(dx))^2 + (dy - mean(dy))^2; if (mean(r2) > NAV_EPS2) ngp <- mean(r2^2) / (2 * mean(r2)^2) - 1 }
+      if (ns >= 2) { r2 <- (dx - mean(dx))^2 + (dy - mean(dy))^2 + (dz - mean(dz))^2; if (mean(r2) > NAV_EPS2) ngp <- mean(r2^2) / ((if (d3) 5 / 3 else 2) * mean(r2)^2) - 1 }
       add2(tid, row, epoch, "", "n5.non_gaussian_parameter", ngp, "1", ns, 2)
       hh <- hd[!is.nan(hd)]
-      add2(tid, row, epoch, "", "n16.rotational_isotropy.resultant_length", if (length(hh)) sqrt(mean(cos(hh))^2 + mean(sin(hh))^2) else NaN, "1", ns)
-      skew <- NaN
-      if (length(tn) >= 3) { c0 <- tn - mean(tn); v2 <- mean(c0^2); if (v2 > NAV_EPS2) skew <- mean(c0^3) / v2^1.5 }
+      add2(tid, row, epoch, "", "n16.rotational_isotropy.resultant_length", if (length(hh) && d3) nav_norm3(colMeans(U[ln > 0, , drop = FALSE] / ln[ln > 0])) else if (length(hh)) sqrt(mean(cos(hh))^2 + mean(sin(hh))^2) else NaN, "1", ns)
+      skew <- NaN; tm <- tn
+      if (d3) {                                     # the signed angle of a path in space is its torsion
+        j <- if (ns > 2) which(consec[-(1:2)] == consec[seq_len(ns - 2L)] + 2L) else integer(0); tm <- if (length(j)) nav_torsion(U[j, , drop = FALSE], U[j + 1L, , drop = FALSE], U[j + 2L, , drop = FALSE]) else numeric(0)
+        tm <- hand * tm[!is.nan(tm)]; if (length(tm) >= 3) tm <- c(tm, ifelse(abs(tm) >= pi, -tm, tm)) }      # half a turn has no sign: it counts half on each side
+      if (length(tm) >= 3) { c0 <- tm - mean(tm); v2 <- mean(c0^2); if (v2 > NAV_EPS2) skew <- mean(c0^3) / v2^1.5 }
       add2(tid, row, epoch, "", "n16.mirror_asymmetry", skew, "1", ns, 3)
       mv <- ln[ln > 0]; sinu <- NaN
       if (length(mv) >= 2 && length(tn) >= 1) { pbar <- mean(mv); bcv <- stats::sd(mv) / pbar; cbar <- mean(cos(tn))
@@ -222,30 +239,31 @@ nav_compute <- function(ds, eps = NAV_EPS_ZERO, summaries = TRUE) {
       pent <- NaN
       if (length(pat)) { pp <- as.numeric(table(pat)) / length(pat); pent <- -sum(pp * log(pp)) / log(6) }
       add2(tid, row, epoch, "", "n3.permutation_entropy", pent, "1", ns, 3)
-      if (has_gap) { add(tid, row, epoch, "", "n15.hull_perimeter_ratio", NaN, "1", ns, "gap_policy"); add(tid, row, epoch, "", "n15.hull_area_ratio", NaN, "1", ns, "gap_policy") }
-      else { hpr <- NaN; har <- NaN
-        if (ns >= 2) { s2v <- mean(ln^2) / 2
-          if (s2v > NAV_EPS2) { hpr <- hl[2] / (sqrt(2 * pi) * sqrt(s2v) * sum((1:ns)^-0.5))
+      if (has_gap) { add(tid, row, epoch, "", "n15.hull_perimeter_ratio", NaN, "1", ns, if (d3) IS else "gap_policy"); add(tid, row, epoch, "", "n15.hull_area_ratio", NaN, "1", ns, "gap_policy"); if (d3) add(tid, row, epoch, "", "n15.hull_volume_ratio", NaN, "1", ns, "gap_policy") }
+      else { hpr <- NaN; har <- NaN; hvr <- NaN
+        if (ns >= 2) { s2v <- mean(ln^2) / nd
+          if (d3 && s2v > NAV_EPS2) { q_ <- nav_hull_ratios(H3, s2v, ns); har <- q_[1]; hvr <- q_[2] }
+          else if (s2v > NAV_EPS2) { hpr <- hl[2] / (sqrt(2 * pi) * sqrt(s2v) * sum((1:ns)^-0.5))
             dsum <- 0; for (i in 1:ns) if (ns - i >= 1) dsum <- dsum + sum(1 / sqrt(i * (1:(ns - i))))
             har <- hl[1] / (s2v / 2 * dsum) } }
-        add2(tid, row, epoch, "", "n15.hull_perimeter_ratio", hpr, "1", ns, 2); add2(tid, row, epoch, "", "n15.hull_area_ratio", har, "1", ns, 2) }
-      cellk <- paste(as.integer(floor(x / NAV_GRID)), as.integer(floor(y / NAV_GRID)))
-      if (has_gap) add(tid, row, epoch, "", "n18.search_efficiency", NaN, L, ns, "gap_policy")
-      else add2(tid, row, epoch, "", "n18.search_efficiency", if (ns && path > 0) length(unique(cellk)) * NAV_GRID^2 / path else NaN, L, ns)
+        add2(tid, row, epoch, "", "n15.hull_perimeter_ratio", hpr, "1", ns, 2); add2(tid, row, epoch, "", "n15.hull_area_ratio", har, "1", ns, 2); if (d3) add2(tid, row, epoch, "", "n15.hull_volume_ratio", hvr, "1", ns, 3) }
+      cellk <- paste(as.integer(floor(x / NAV_GRID)), as.integer(floor(y / NAV_GRID))); if (d3) cellk <- paste(cellk, as.integer(floor(zc / NAV_GRID)))
+      if (has_gap) add(tid, row, epoch, "", "n18.search_efficiency", NaN, if (d3) paste0(L, "^2") else L, ns, "gap_policy")
+      else add2(tid, row, epoch, "", "n18.search_efficiency", if (ns && path > 0) length(unique(cellk)) * NAV_GRID^nd / path else NaN, if (d3) paste0(L, "^2") else L, ns)
       rev <- 0L
       if (n_obs > 1) for (i in 2:n_obs) if (fr[i] - fr[i - 1L] == 1L && cellk[i] %in% cellk[seq_len(i - 1L)]) rev <- rev + 1L
       add2(tid, row, epoch, "", "n18.revisit_rate", if (ns) rev / ns else NaN, "1", ns)
       cl <- integer(0); cv <- numeric(0); cn <- integer(0)
       for (k in 1:NAV_MAX_LAG) { j2 <- match(fr + k, fr); okk <- !is.na(j2)
-        if (any(okk)) { cl <- c(cl, k); cv <- c(cv, mean((x[j2[okk]] - x[okk])^2 + (y[j2[okk]] - y[okk])^2)); cn <- c(cn, sum(okk)) } }
+        if (any(okk)) { cl <- c(cl, k); cv <- c(cv, mean((x[j2[okk]] - x[okk])^2 + (y[j2[okk]] - y[okk])^2 + (zc[j2[okk]] - zc[okk])^2)); cn <- c(cn, sum(okk)) } }
       if (length(cl)) curves[[length(curves) + 1L]] <- data.frame(track_id = tid, epoch = epoch, curve = "n5.msd", lag = cl, value = cv, n_pairs = cn, unit = paste0(L, "^2"), data_kind = row$data_kind, stringsAsFactors = FALSE)
       cl <- integer(0); cv <- numeric(0); cn <- integer(0); sf0 <- fr[consec]
       if (ns) for (k in 0:NAV_MAX_LAG) { j2 <- match(sf0 + k, sf0); okk <- !is.na(j2)
-        if (any(okk)) { cl <- c(cl, k); cv <- c(cv, mean(dx[okk] * dx[j2[okk]] + dy[okk] * dy[j2[okk]]) / dt^2); cn <- c(cn, sum(okk)) } }
+        if (any(okk)) { cl <- c(cl, k); cv <- c(cv, mean(dx[okk] * dx[j2[okk]] + dy[okk] * dy[j2[okk]] + dz[okk] * dz[j2[okk]]) / dt^2); cn <- c(cn, sum(okk)) } }
       if (length(cl)) curves[[length(curves) + 1L]] <- data.frame(track_id = tid, epoch = epoch, curve = "n5.velocity_autocorrelation", lag = cl, value = cv, n_pairs = cn, unit = paste0(L, "^2/", Tm, "^2"), data_kind = row$data_kind, stringsAsFactors = FALSE)
       # ---- distributions of a track, counted per subject and epoch
       for (k in NAV_DIST_LAGS) { j2 <- match(fr + k, fr); okk <- !is.na(j2)
-        if (any(okk)) dadd(row$subject_id, epoch, "", sprintf("n5.displacement_distribution.lag%d", k), floor((sqrt((x[j2[okk]] - x[okk])^2 + (y[j2[okk]] - y[okk])^2) + eps) / NAV_BIN_L), row$data_kind) }
+        if (any(okk)) dadd(row$subject_id, epoch, "", sprintf("n5.displacement_distribution.lag%d", k), floor((sqrt((x[j2[okk]] - x[okk])^2 + (y[j2[okk]] - y[okk])^2 + (zc[j2[okk]] - zc[okk])^2) + eps) / NAV_BIN_L), row$data_kind) }
       dadd(row$subject_id, epoch, "", "n5.turning_angle_distribution", abin(tn), row$data_kind)
       if (n_obs > 1) { gl <- diff(fr); dadd(row$subject_id, epoch, "", "n0.gap_length_spectrum", gl[gl > 1L] - 1L, row$data_kind) }
       commit <- list()
@@ -256,14 +274,16 @@ nav_compute <- function(ds, eps = NAV_EPS_ZERO, summaries = TRUE) {
         name <- sub("^reference:", "", rf$role)
         m <- match(fr, q$frame); have <- !is.na(m)
         if (!any(have)) next
-        qx <- q$x[m]; qy <- q$y[m]
-        d <- sqrt((x - qx)^2 + (y - qy)^2)
+        qx <- q$x[m]; qy <- q$y[m]; qz <- if (d3) q$z[m] else numeric(n_obs); rv <- cbind(x - qx, y - qy, zc - qz, deparse.level = 0)
+        d <- sqrt((x - qx)^2 + (y - qy)^2 + (zc - qz)^2)
         ok <- if (ns) have[consec] & have[consec + 1L] else logical(0)
         idx <- consec[ok]; nr <- length(idx)
         rho <- (d[idx + 1L] - d[idx]) / dt
-        ux <- dx[ok]; uy <- dy[ok]; ll <- ln[ok]
+        ux <- dx[ok]; uy <- dy[ok]; uz <- dz[ok]; ll <- ln[ok]
         tang <- rep(NaN, nr); cosv <- rep(NaN, nr); bear <- rep(NaN, nr); hdk <- hd[ok]
-        for (j in seq_len(nr)) {
+        if (d3 && nr) { uv_ <- U[ok, , drop = FALSE]; j <- which(d[idx] > 0); i <- idx[j]; tang[j] <- nav_norm3(nav_cross(rv[i, , drop = FALSE] / d[i], uv_[j, , drop = FALSE])) / dt
+          j <- j[ll[j] > 0]; i <- idx[j]; w_ <- 0 - rv[i, , drop = FALSE]; cosv[j] <- nav_dot3(uv_[j, , drop = FALSE], w_) / (ll[j] * d[i]); bear[j] <- nav_angle(uv_[j, , drop = FALSE], w_) }
+        else for (j in seq_len(nr)) {
           i <- idx[j]
           if (d[i] > 0) {
             erx <- (x[i] - qx[i]) / d[i]; ery <- (y[i] - qy[i]) / d[i]
@@ -274,16 +294,18 @@ nav_compute <- function(ds, eps = NAV_EPS_ZERO, summaries = TRUE) {
         }
         cls <- ifelse(rho > eps, 1L, ifelse(rho < -eps, -1L, 0L))
         beta <- ifelse(d > 0, atan2(y - qy, x - qx), NaN); side <- rep(NaN, n_obs)
-        if (nrow(mine) == 2) {                      # side of the axis from the first reference (alphabetical) to the second
+        if (nrow(mine) == 2 && !d3) {                      # side of the axis from the first reference (alphabetical) to the second
           a_ <- lapply(mine$track_id[nav_order(mine$role)], function(t) { p_ <- obs[obs$track_id == t, ]; p_[match(fr, p_$frame), c("x", "y")] })
           cr_ <- (a_[[2]]$x - a_[[1]]$x) * (y - a_[[1]]$y) - (a_[[2]]$y - a_[[1]]$y) * (x - a_[[1]]$x); side <- ifelse(is.na(cr_), NaN, (cr_ > eps) - (cr_ < -eps)) }
-        if (nr) { held <- sqrt((x[idx + 1L] - qx[idx])^2 + (y[idx + 1L] - qy[idx])^2); nshare[[name]] <- rbind(nshare[[name]], cbind(rho, (d[idx + 1L] - held) / dt)) } else nshare[[name]] <- rbind(nshare[[name]], matrix(numeric(0), 0, 2))
+        if (nr) { held <- sqrt((x[idx + 1L] - qx[idx])^2 + (y[idx + 1L] - qy[idx])^2 + (zc[idx + 1L] - qz[idx])^2); nshare[[name]] <- rbind(nshare[[name]], cbind(rho, (d[idx + 1L] - held) / dt)) } else nshare[[name]] <- rbind(nshare[[name]], matrix(numeric(0), 0, 2))
         follow <- if (nr) c(diff(idx) == 1L, FALSE) else logical(0); racc <- ifelse(follow, (c(rho[-1], NA) - rho) / dt, NaN)
-        omg <- vapply(idx, function(i) if (d[i] > 0 && d[i + 1L] > 0) nav_wrap(beta[i + 1L] - beta[i]) / dt else NaN, 0)
+        omg <- if (d3) { w_ <- nav_angle(rv[idx, , drop = FALSE], rv[idx + 1L, , drop = FALSE]) / dt; w_[!(d[idx] > 0 & d[idx + 1L] > 0)] <- NaN; w_ } else vapply(idx, function(i) if (d[i] > 0 && d[i + 1L] > 0) nav_wrap(beta[i + 1L] - beta[i]) / dt else NaN, 0)
         if (nr) sref[[length(sref) + 1L]] <- data.frame(track_id = tid, epoch = epoch, reference = name, frame0 = fr[idx], range0 = d[idx], range1 = d[idx + 1L],
           range_rate = rho, tangential_rate = tang, directional_cosine = cosv, bearing = bear, radial_class = c("inward", "zero", "outward")[cls + 2L],
           relative_dx = ux - (qx[idx + 1L] - qx[idx]), relative_dy = uy - (qy[idx + 1L] - qy[idx]), radial_acceleration = racc, angular_velocity = omg, axis_side = side[idx],
           data_kind = row$data_kind, stringsAsFactors = FALSE)
+        if (d3 && nr) { w_ <- 0 - rv[idx, , drop = FALSE]; far <- d[idx] > 0; sref[[length(sref)]] <- cbind(sref[[length(sref)]], data.frame(relative_dz = uz - (qz[idx + 1L] - qz[idx]),
+          target_azimuth = ifelse(far, atan2(w_[, 2], w_[, 1]), NaN), target_elevation = ifelse(far, atan2(w_[, 3], sqrt(w_[, 1]^2 + w_[, 2]^2)), NaN))) }
         pa <- if (nr > 1) which(idx[-1] == idx[-nr] + 1L) else integer(0)       # pair (pa, pa + 1)
         add(tid, row, epoch, name, "n4.zero_rate_fraction", if (nr) mean(cls == 0L) else NaN, "1", nr)
         add(tid, row, epoch, name, "n4.radial_persistence", if (length(pa)) 1 - mean(cls[pa] != cls[pa + 1L]) else NaN, "1", nr)
@@ -333,7 +355,7 @@ nav_compute <- function(ds, eps = NAV_EPS_ZERO, summaries = TRUE) {
         if (has_gap) add(tid, row, epoch, name, "n6.forward_migration_index", NaN, "1", nr, "gap_policy")
         else {
           fmi <- NaN
-          if (have[1] && ns && path > 0 && d[1] > 0) { ex <- (qx[1] - x[1]) / d[1]; ey <- (qy[1] - y[1]) / d[1]; fmi <- sum(dx * ex + dy * ey) / path }
+          if (have[1] && ns && path > 0 && d[1] > 0) { ex <- (qx[1] - x[1]) / d[1]; ey <- (qy[1] - y[1]) / d[1]; ez <- (qz[1] - zc[1]) / d[1]; fmi <- sum(dx * ex + dy * ey + dz * ez) / path }
           add2(tid, row, epoch, name, "n6.forward_migration_index", fmi, "1", nr)
         }
         ortho <- NaN
@@ -394,15 +416,17 @@ nav_compute <- function(ds, eps = NAV_EPS_ZERO, summaries = TRUE) {
           if (rl < 0.53) kap <- 2 * rl + rl^3 + 5 * rl^5 / 6
           else if (rl < 0.85) kap <- -0.4 + 1.39 * rl + 0.43 / (1 - rl)
           else if (1 - rl > 1e-9) kap <- 1 / (rl^3 - 4 * rl^2 + 3 * rl)
-          pvt <- stats::pnorm(-cb * sqrt(2 * length(bb))) }
+          pvt <- stats::pnorm(-cb * sqrt(2 * length(bb)))
+          if (d3) { rl <- abs(cb); kap <- nav_vmf_kappa(rl); pvt <- stats::pnorm(-cb * sqrt(3 * length(bb))) } }      # about the direction of the reference, in space
         add2(tid, row, epoch, name, "n6.angular_concentration", kap, "1", nr, 3)
         add2(tid, row, epoch, name, "n6.angular_concentration.resultant_length", rl, "1", nr, 3)
         add2(tid, row, epoch, name, "n6.angular_concentration.v_test_p", pvt, "1", nr, 3)
-        for (r_ in nav_card_radial(cls, rchain, kap, nr)) add2(tid, row, epoch, name, r_$metric, r_$value, r_$unit, r_$n, r_$need)
+        for (r_ in nav_card_radial(cls, rchain, kap, nr, d3)) add2(tid, row, epoch, name, r_$metric, r_$value, r_$unit, r_$n, r_$need)
         if (nr) dadd(row$subject_id, epoch, name, "n1.range_rate", floor((d[idx + 1L] - d[idx] + eps) / NAV_BIN_L), row$data_kind)
         dadd(row$subject_id, epoch, name, "n1.bearing_to_reference", abin(bb), row$data_kind)
         am <- NaN; wn <- NaN; sw <- NaN
-        if (nr) {
+        if (nr && d3) { am <- nav_norm3(colMeans(nav_cross(rv[idx, , drop = FALSE], uv_))) / dt; wn <- nav_winding(rv, idx); sw <- 0.5 * nav_norm3(colSums(nav_cross(rv[idx, , drop = FALSE], rv[idx + 1L, , drop = FALSE]))) }
+        else if (nr) {
           am <- mean(((x[idx] - qx[idx]) * uy - (y[idx] - qy[idx]) * ux) / dt)
           b0 <- atan2(y[idx] - qy[idx], x[idx] - qx[idx]); b1 <- atan2(y[idx + 1L] - qy[idx + 1L], x[idx + 1L] - qx[idx + 1L])
           wn <- sum(vapply(b1 - b0, nav_wrap, numeric(1))) / (2 * pi)
@@ -412,6 +436,7 @@ nav_compute <- function(ds, eps = NAV_EPS_ZERO, summaries = TRUE) {
         add2(tid, row, epoch, name, "n16.winding_number", wn, "turns", nr)
         add2(tid, row, epoch, name, "n16.signed_swept_area", sw, paste0(L, "^2"), nr)
         tt <- tang[!is.nan(tang)]; npos <- sum(tt > eps); nneg <- sum(tt < -eps)
+        if (d3) { h_ <- nav_chirality(rv, idx); if (hand < 0) h_ <- rev(h_); npos <- h_[1]; nneg <- h_[2] }
         add2(tid, row, epoch, name, "n16.handedness_index", if (npos + nneg) (npos - nneg) / (npos + nneg) else NaN, "1", nr)
         lab3 <- c("outward", "zero", "inward")
         for (a in 1:3) { na <- sum(cnt[a, ]); for (b in 1:3)
@@ -427,7 +452,7 @@ nav_compute <- function(ds, eps = NAV_EPS_ZERO, summaries = TRUE) {
         if (nr >= 3) { d_r <- stats::var(rho) * dt / 2; if (d_r > NAV_EPS2) pe <- abs(mean(rho)) * mean(dd) / d_r }
         add2(tid, row, epoch, name, "n20.peclet_number", pe, "1", nr, 3)
         qe <- q[q$frame >= f_lo & q$frame <= f_hi, , drop = FALSE]
-        rser[[name]] <- list(scope = rf$scope, have = have, qx = qx, qy = qy, d = d, f0 = fr[idx], rho = rho, cls = cls, qf = qe$frame, qfx = qe$x, qfy = qe$y)
+        rser[[name]] <- list(scope = rf$scope, have = have, qx = qx, qy = qy, qz = qz, d = d, f0 = fr[idx], rho = rho, cls = cls, qf = qe$frame, qfx = qe$x, qfy = qe$y, qfz = if (d3) qe$z else numeric(nrow(qe)))
       }
       # ---- two references: anchor of scope unit, target of wider scope
       anchors <- nav_sort(names(rser)[vapply(rser, function(z) z$scope == "unit", logical(1))])
@@ -436,11 +461,12 @@ nav_compute <- function(ds, eps = NAV_EPS_ZERO, summaries = TRUE) {
         A <- rser[[an]]; B <- rser[[tg]]; ys <- numeric(0); zs <- numeric(0); tw <- numeric(0)
         for (i in consec) {
           if (!(A$have[i] && A$have[i + 1L] && B$have[i] && B$have[i + 1L])) next
-          axx <- B$qx[i + 1L] - A$qx[i + 1L]; axy <- B$qy[i + 1L] - A$qy[i + 1L]; la <- sqrt(axx^2 + axy^2)
+          axx <- B$qx[i + 1L] - A$qx[i + 1L]; axy <- B$qy[i + 1L] - A$qy[i + 1L]; axz <- B$qz[i + 1L] - A$qz[i + 1L]; la <- sqrt(axx^2 + axy^2 + axz^2)
           if (la == 0) next
           ex <- axx / la; ey <- axy / la
           wx <- (x[i + 1L] - A$qx[i + 1L]) - (x[i] - A$qx[i]); wy <- (y[i + 1L] - A$qy[i + 1L]) - (y[i] - A$qy[i])
-          ys <- c(ys, (wx * ex + wy * ey) / dt); zs <- c(zs, abs(ex * wy - ey * wx) / dt)
+          if (d3) { ew <- c(ex, ey, axz / la); wv <- c(wx, wy, (zc[i + 1L] - A$qz[i + 1L]) - (zc[i] - A$qz[i])); ys <- c(ys, sum(wv * ew) / dt); zs <- c(zs, nav_norm3(nav_cross(ew, wv)) / dt) }
+          else { ys <- c(ys, (wx * ex + wy * ey) / dt); zs <- c(zs, abs(ex * wy - ey * wx) / dt) }
           ra <- (A$d[i + 1L] - A$d[i]) / dt; rb <- (B$d[i + 1L] - B$d[i]) / dt
           if (abs(ra) + abs(rb) > eps) tw <- c(tw, (ra + rb) / (abs(ra) + abs(rb)))
         }
@@ -451,8 +477,8 @@ nav_compute <- function(ds, eps = NAV_EPS_ZERO, summaries = TRUE) {
       }
       key <- paste(tr$subject_id, tr$unit_id, epoch, sep = "\r")
       if (is.null(store[[key]])) store[[key]] <- list(subject_id = tr$subject_id, unit_id = tr$unit_id, epoch = epoch, f_lo = f_lo, f_hi = f_hi, tips = list())
-      store[[key]]$tips[[tid]] <- list(tid = tid, fr = fr, x = x, y = y, sf = fr[consec], sdx = dx, sdy = dy, ssp = sp, refs = rser, kind = row$data_kind,
-        cellk = cellk, ms = if (ns) mean(sp) else NaN, commit = commit, sx = x[consec], sy = y[consec])
+      store[[key]]$tips[[tid]] <- list(tid = tid, fr = fr, x = x, y = y, z = zc, sf = fr[consec], sdx = dx, sdy = dy, sdz = dz, ssp = sp, refs = rser, kind = row$data_kind,
+        cellk = cellk, ms = if (ns) mean(sp) else NaN, commit = commit, sx = x[consec], sy = y[consec], sz = zc[consec])
     }
   }
   # ------------------------------------------------------------ metrics of a unit (level N9)
@@ -475,9 +501,10 @@ nav_compute <- function(ds, eps = NAV_EPS_ZERO, summaries = TRUE) {
     for (an in anchors) {
       gx <- list()
       for (t in tl) { r <- t$refs[[an]]; if (is.null(r)) next
-        for (i in seq_along(t$fr)) if (r$have[i] && r$d[i] > 0) { kf <- as.character(t$fr[i]); gx[[kf]] <- rbind(gx[[kf]], c(t$x[i] - r$qx[i], t$y[i] - r$qy[i], r$d[i])) } }
+        for (i in seq_along(t$fr)) if (r$have[i] && r$d[i] > 0) { kf <- as.character(t$fr[i]); gx[[kf]] <- rbind(gx[[kf]], c(t$x[i] - r$qx[i], t$y[i] - r$qy[i], r$d[i], t$z[i] - r$qz[i])) } }
       pol <- numeric(0); ord <- numeric(0); cov <- numeric(0)
       for (kf in as.character(sort(as.integer(names(gx))))) { g <- gx[[kf]]; if (nrow(g) < 2) next
+        if (d3) { v <- g[, c(1, 2, 4), drop = FALSE]; pol <- c(pol, nav_norm3(colSums(v)) / sum(g[, 3])); v <- v / g[, 3]; ord <- c(ord, nav_norm3(colMeans(v))); cov <- c(cov, (1 + cos(nav_empty_cap(v))) / 2); next }
         pol <- c(pol, sqrt(sum(g[, 1])^2 + sum(g[, 2])^2) / sum(g[, 3]))
         ang <- sort(atan2(g[, 2], g[, 1])); ord <- c(ord, sqrt(mean(cos(ang))^2 + mean(sin(ang))^2))
         cov <- c(cov, 1 - max(c(diff(ang), 2 * pi - (ang[length(ang)] - ang[1]))) / (2 * pi)) }
@@ -506,7 +533,8 @@ nav_compute <- function(ds, eps = NAV_EPS_ZERO, summaries = TRUE) {
       for (f in FF) { i0 <- match(f, rq$qf); i1 <- match(f + 1L, rq$qf); if (is.na(i0) || is.na(i1)) next
         mx <- mean(unlist(lapply(tl, function(t) { j <- match(f, t$sf); if (is.na(j)) NULL else t$sdx[j] })))
         my <- mean(unlist(lapply(tl, function(t) { j <- match(f, t$sf); if (is.na(j)) NULL else t$sdy[j] })))
-        num <- num + (rq$qfx[i1] - rq$qfx[i0]) * mx + (rq$qfy[i1] - rq$qfy[i0]) * my; den_s <- den_s + mx^2 + my^2; nf <- nf + 1L }
+        mz <- if (d3) mean(unlist(lapply(tl, function(t) { j <- match(f, t$sf); if (is.na(j)) NULL else t$sdz[j] }))) else 0
+        num <- num + (rq$qfx[i1] - rq$qfx[i0]) * mx + (rq$qfy[i1] - rq$qfy[i0]) * my + (rq$qfz[i1] - rq$qfz[i0]) * mz; den_s <- den_s + mx^2 + my^2 + mz^2; nf <- nf + 1L }
       addu(st, an, "n9.soma_tip_coupling", if (nf && den_s > NAV_EPS2) num / den_s else NaN, "1", nf, kind)
     }
   }
@@ -522,8 +550,8 @@ nav_compute <- function(ds, eps = NAV_EPS_ZERO, summaries = TRUE) {
     tl <- st$tips[nav_order(names(st$tips))]; kind <- tl[[1]]$kind
     af <- unlist(lapply(tl, function(t) t$fr)); ac <- unlist(lapply(tl, function(t) t$cellk)); allc <- unique(ac)
     px <- unlist(lapply(tl, function(t) t$x)); py <- unlist(lapply(tl, function(t) t$y))
-    ha_u <- if (length(px) >= 2) nav_hull(px, py)[1] else NaN
-    addu(st, "", "n10.territory_coverage", if (!is.nan(ha_u) && ha_u > NAV_EPS2) length(allc) * NAV_GRID^2 / ha_u else NaN, "1", length(px), kind)
+    ha_u <- if (length(px) >= 2) { if (d3) nav_hull3(cbind(px, py, unlist(lapply(tl, function(t) t$z)), deparse.level = 0))$volume else nav_hull(px, py)[1] } else NaN
+    addu(st, "", "n10.territory_coverage", if (!is.nan(ha_u) && ha_u > NAV_EPS2) length(allc) * NAV_GRID^nd / ha_u else NaN, "1", length(px), kind)
     tsv <- NaN; acc <- character(0)
     for (f in sort(unique(af))) { acc <- union(acc, ac[af == f]); if (length(acc) >= NAV_HALF * length(allc) - 1e-12) { tsv <- (f - st$f_lo) * dt; break } }
     addu(st, "", "n10.full_surveillance_time", tsv, Tm, length(allc), kind)
@@ -538,12 +566,14 @@ nav_compute <- function(ds, eps = NAV_EPS_ZERO, summaries = TRUE) {
     if (nu >= 2) for (a in 1:(nu - 1L)) for (b in (a + 1L):nu) ov <- c(ov, length(intersect(us[[a]]$allc, us[[b]]$allc)) / length(union(us[[a]]$allc, us[[b]]$allc)))
     addf(fd$subject, fd$epoch, "", "n10.territory_overlap", if (length(ov)) mean(ov) else NaN, "1", length(ov), kind)
     mt <- Filter(function(t) !is.nan(t$ms), tips_); mor <- NaN
-    if (length(mt) >= 3) { z <- vapply(mt, function(t) t$ms, 0); z <- z - mean(z); cx <- vapply(mt, function(t) mean(t$x), 0); cy <- vapply(mt, function(t) mean(t$y), 0)
-      dm <- sqrt(outer(cx, cx, "-")^2 + outer(cy, cy, "-")^2); w <- ifelse(dm > NAV_EPS_ZERO, 1 / dm, 0); diag(w) <- 0
+    if (length(mt) >= 3) { z <- vapply(mt, function(t) t$ms, 0); z <- z - mean(z); cx <- vapply(mt, function(t) mean(t$x), 0); cy <- vapply(mt, function(t) mean(t$y), 0); cz <- vapply(mt, function(t) mean(t$z), 0)
+      dm <- sqrt(outer(cx, cx, "-")^2 + outer(cy, cy, "-")^2 + outer(cz, cz, "-")^2); w <- ifelse(dm > NAV_EPS_ZERO, 1 / dm, 0); diag(w) <- 0
       if (sum(z^2) > NAV_EPS2 && sum(w) > 0) mor <- (length(mt) / sum(w)) * sum(w * outer(z, z)) / sum(z^2) }
     addf(fd$subject, fd$epoch, "", "n10.speed_spatial_autocorrelation", mor, "1", length(mt), kind, 3)
     X <- unlist(lapply(tips_, function(t) t$sx)); Y <- unlist(lapply(tips_, function(t) t$sy)); DX <- unlist(lapply(tips_, function(t) t$sdx)); DY <- unlist(lapply(tips_, function(t) t$sdy)); div <- NaN
-    if (length(X) >= 3) { xc <- X - mean(X); yc <- Y - mean(Y); sxx <- sum(xc^2); syy <- sum(yc^2); sxy <- sum(xc * yc); det <- sxx * syy - sxy^2
+    if (d3 && length(X) >= 4) { P_ <- cbind(X, Y, unlist(lapply(tips_, function(t) t$sz)), deparse.level = 0); P_ <- sweep(P_, 2, colMeans(P_)); G_ <- crossprod(P_); H_ <- crossprod(P_, cbind(DX, DY, unlist(lapply(tips_, function(t) t$sdz)), deparse.level = 0))
+      a_ <- lapply(1:3, function(k) nav_solve3(G_, H_[, k])); if (!is.null(a_[[1]])) div <- (a_[[1]][1] + a_[[2]][2] + a_[[3]][3]) / dt }
+    else if (!d3 && length(X) >= 3) { xc <- X - mean(X); yc <- Y - mean(Y); sxx <- sum(xc^2); syy <- sum(yc^2); sxy <- sum(xc * yc); det <- sxx * syy - sxy^2
       if (sxx > NAV_EPS2 && syy > NAV_EPS2 && det > 1e-9 * sxx * syy) div <- ((syy * sum(xc * DX) - sxy * sum(yc * DX)) / det + (sxx * sum(yc * DY) - sxy * sum(xc * DY)) / det) / dt }
     addf(fd$subject, fd$epoch, "", "n10.velocity_divergence", div, paste0("1/", Tm), length(X), kind, 3)
     rns <- nav_sort(unique(unlist(lapply(tips_, function(t) names(t$commit)[vapply(t$commit, function(c) c$scope != "unit", logical(1))]))))
@@ -575,10 +605,24 @@ nav_compute <- function(ds, eps = NAV_EPS_ZERO, summaries = TRUE) {
     mrow[[length(mrow) + 1L]] <- data.frame(quantity = "n0.recording_lattice", reference = s, value = lat[[s]], unit = L, n = length(v), stringsAsFactors = FALSE)
   }
   qs <- unname(lat[od$subject_id]); qs[qs == 0] <- q_
+  if (d3) {                                         # the spacing of the planes is a lattice of its own
+    ddz <- c(NA, abs(diff(od$z))); w <- ddz[same]; w <- w[w > eps]; qz_ <- if (length(w)) min(w) else NaN; latz <- numeric(0)
+    mrow[[length(mrow) + 1L]] <- data.frame(quantity = "n0.quantization_step.z", reference = "", value = qz_, unit = L, n = length(w), stringsAsFactors = FALSE)
+    for (s in nav_sort(unique(od$subject_id))) { at <- od$subject_id == s; w <- ddz[same & at]; w <- w[w > eps]; latz[s] <- nav_recording_lattice(od$z[at], if (length(w)) min(w) else NaN, qz_)
+      mrow[[length(mrow) + 1L]] <- data.frame(quantity = "n0.recording_lattice.z", reference = s, value = latz[[s]], unit = L, n = sum(at), stringsAsFactors = FALSE) }
+    qsz <- unname(latz[od$subject_id]); qsz[qsz == 0] <- qz_; qsz[is.nan(qsz)] <- 0
+  }
   for (role in nav_sort(unique(od$role[startsWith(od$role, "reference:")]))) {
     sel <- same & od$role == role; stp <- sqrt(ddx[sel]^2 + ddy[sel]^2); nm <- sub("^reference:", "", role); u_ <- sort(unique(qs[sel][is.finite(qs[sel])]))
     pc <- vapply(u_, function(u) { z <- stp[qs[sel] == u]; c(length(z), nav_chance_unmoved(sqrt(mean(z^2)), u)) }, numeric(2)); pc <- matrix(pc, nrow = 2); ok <- !is.nan(pc[2, ])
     chance <- if (any(ok)) sum((pc[1, ] * pc[2, ])[ok]) / sum(pc[1, ]) else NaN
+    if (d3) {                                       # plane and z are unmoved together; the rows below are of the steps in space
+      sz <- ddz[sel]; for (k in 1:2) mrow[[length(mrow) + 1L]] <- data.frame(quantity = paste0("n0.reference_jitter.rms_step_", c("plane", "z")[k]), reference = nm, value = if (length(stp)) sqrt(mean(list(stp, sz)[[k]]^2)) else NaN, unit = L, n = length(stp), stringsAsFactors = FALSE)
+      k <- pc <- 0; fin <- is.finite(qs[sel])
+      for (i in split(which(fin), paste(match(qs[sel], u_), match(qsz[sel], unique(qsz[sel])))[fin])) { c1 <- nav_chance_unmoved(sqrt(mean(stp[i]^2)), qs[sel][i[1]]); rz <- sqrt(mean(sz[i]^2))
+        c2 <- if (rz <= eps) 1 else sqrt(nav_chance_unmoved(rz * sqrt(2), qsz[sel][i[1]])); k <- k + length(i); if (!is.nan(c1)) pc <- pc + length(i) * c1 * c2 }
+      chance <- if (k > 0 && !is.nan(chance)) pc / k else NaN; stp <- sqrt(stp^2 + sz^2)
+    }
     mrow[[length(mrow) + 1L]] <- data.frame(quantity = "n0.reference_jitter.rms_step", reference = nm, value = if (length(stp)) sqrt(mean(stp^2)) else NaN, unit = L, n = length(stp), stringsAsFactors = FALSE)
     mrow[[length(mrow) + 1L]] <- data.frame(quantity = "n0.reference_jitter.share_of_steps_moved", reference = nm, value = if (length(stp)) mean(stp > eps) else NaN, unit = "1", n = length(stp), stringsAsFactors = FALSE)
     mrow[[length(mrow) + 1L]] <- data.frame(quantity = "n0.reference_jitter.unmoved_by_chance", reference = nm, value = chance, unit = "1", n = length(stp), stringsAsFactors = FALSE)
@@ -586,7 +630,7 @@ nav_compute <- function(ds, eps = NAV_EPS_ZERO, summaries = TRUE) {
   mq <- function(q, ref, v, unit, n) mrow[[length(mrow) + 1L]] <<- data.frame(quantity = q, reference = ref, value = v, unit = unit, n = as.integer(n), stringsAsFactors = FALSE)
   pv <- function(v) mean((v - mean(v))^2)
   if (length(nshare)) for (nm in nav_sort(names(nshare))) { z_ <- nshare[[nm]]; mq("n0.reference_noise_share.range_rate", nm, if (nrow(z_) >= 2 && pv(z_[, 1]) > NAV_EPS2) pv(z_[, 2]) / pv(z_[, 1]) else NaN, "1", nrow(z_)) }
-  fd_ <- nav_card_drift(obs, dt); mq("n0.field_drift.rms_speed", "", fd_[1], LT, fd_[3]); mq("n0.field_drift.net_speed", "", fd_[2], LT, fd_[3])
+  fd_ <- nav_card_drift(obs, dt, AX); mq("n0.field_drift.rms_speed", "", fd_[1], LT, fd_[3]); mq("n0.field_drift.net_speed", "", fd_[2], LT, fd_[3])
   tg <- (c(NA, diff(od$frame))[c(FALSE, od$track_id[-1] == od$track_id[-nrow(od)]) & od$role == "tip"]); mq("n0.effective_temporal_resolution", "", if (length(tg)) 2 * dt * mean(tg) else NaN, Tm, length(tg))
   bind <- function(l) if (length(l)) do.call(rbind, l) else data.frame()
   S <- bind(steps); R <- bind(sref); M <- bind(met)
@@ -786,21 +830,28 @@ nav_infer <- function(tables, subjects, contrasts = NULL) {
 # ------------------------------------------------------------------ the instrument twin (see python/ephemeris_nav/twin.py for the definition)
 nav_twin <- function(ds, params = list()) {
   old <- nav_collate(); on.exit(Sys.setlocale("LC_COLLATE", old))
-  p <- utils::modifyList(list(frame_step = 1, sigma = 0, sigma_reference = NULL, quantum = 0, p_gap = 0, seed = 12345, replicate = 0), params)
+  d3 <- nav_ndim(ds$acq) == 3L; known <- list(frame_step = 1, sigma = 0, sigma_reference = NULL, quantum = 0, p_gap = 0, seed = 12345, replicate = 0)
+  if (d3) known <- c(known, list(sigma_z = NULL, sigma_z_reference = NULL, quantum_z = 0))      # without a sigma_z the error of z is that of the plane
+  odd <- setdiff(names(params), names(known)); if (length(odd)) stop("the instrument twin has no parameter ", paste(nav_sort(odd), collapse = ", "), "; it has ", paste(names(known), collapse = ", "), call. = FALSE)
+  p <- utils::modifyList(known, params)
   k <- as.integer(p$frame_step); s <- as.numeric(p$seed); r <- as.numeric(p$replicate)
   sig_t <- as.numeric(p$sigma); sig_r <- if (is.null(p$sigma_reference)) sig_t else as.numeric(p$sigma_reference)
   many <- is.list(p$quantum); pg <- as.numeric(p$p_gap)
+  if (d3) { zt <- if (is.null(p[["sigma_z"]])) sig_t else as.numeric(p[["sigma_z"]]); zr <- if (!is.null(p[["sigma_z_reference"]])) as.numeric(p[["sigma_z_reference"]]) else if (is.null(p[["sigma_reference"]])) zt else sig_r; manyz <- is.list(p$quantum_z) }
+  nu <- if (d3) 5 else 3                            # draws per mark: two more for z
   obs <- ds$obs; f0 <- min(obs$frame); out <- list()
   ids <- nav_sort(unique(obs$track_id))
   for (i in seq_along(ids)) {
     g <- obs[obs$track_id == ids[i], , drop = FALSE]; g <- g[order(g$frame), , drop = FALSE]; g <- g[(g$frame - f0) %% k == 0, , drop = FALSE]
     if (!nrow(g)) next
     q <- if (many) { z <- p$quantum[[g$subject_id[1]]]; if (is.null(z)) 0 else as.numeric(z) } else as.numeric(p$quantum)
-    u <- nav_mrg32k3a(c(s + r, s + i, s, s + 7, s + r, s + i), 20 + 3 * nrow(g))[-(1:20)] * NAV_MRG_NORM
-    u1 <- u[seq(1, by = 3, length.out = nrow(g))]; u2 <- u[seq(2, by = 3, length.out = nrow(g))]; u3 <- u[seq(3, by = 3, length.out = nrow(g))]
+    u <- nav_mrg32k3a(c(s + r, s + i, s, s + 7, s + r, s + i), 20 + nu * nrow(g))[-(1:20)] * NAV_MRG_NORM
+    u1 <- u[seq(1, by = nu, length.out = nrow(g))]; u2 <- u[seq(2, by = nu, length.out = nrow(g))]; u3 <- u[seq(3, by = nu, length.out = nrow(g))]
     rad <- sqrt(-2 * log(u1)); sd <- ifelse(g$role == "tip", sig_t, sig_r)
     x <- g$x + sd * rad * cos(2 * pi * u2); y <- g$y + sd * rad * sin(2 * pi * u2)
     if (q > 0) { x <- q * floor(x / q + 0.5); y <- q * floor(y / q + 0.5) }
+    if (d3) { u4 <- u[seq(4, by = nu, length.out = nrow(g))]; u5 <- u[seq(5, by = nu, length.out = nrow(g))]; z <- g$z + ifelse(g$role == "tip", zt, zr) * sqrt(-2 * log(u4)) * cos(2 * pi * u5)
+      qk <- if (manyz) { w <- p$quantum_z[[g$subject_id[1]]]; if (is.null(w)) 0 else as.numeric(w) } else as.numeric(p$quantum_z); g$z <- if (qk > 0) qk * floor(z / qk + 0.5) else z }
     g$x <- x; g$y <- y; g$frame <- as.integer(f0 + (g$frame - f0) %/% k); g$data_kind <- "in_silico"
     out[[length(out) + 1L]] <- g[!(g$role == "tip" & u3 < pg), , drop = FALSE]
   }
@@ -809,6 +860,7 @@ nav_twin <- function(ds, params = list()) {
   if (!is.null(ev) && nrow(ev)) ev$frame <- as.integer(f0 + ceiling((ev$frame - f0) / k))
   acq <- ds$acq; acq$frame_interval <- as.numeric(acq$frame_interval) * k; acq$data_kind <- "in_silico"
   acq$twin <- list(frame_step = k, sigma = sig_t, sigma_reference = sig_r, quantum = p$quantum, p_gap = pg, seed = s, replicate = r)
+  if (d3) acq$twin <- c(acq$twin, list(sigma_z = zt, sigma_z_reference = zr, quantum_z = p$quantum_z))
   list(obs = o, tracks = ds$tracks, subjects = ds$subjects, events = ev, acq = acq)
 }
 nav_twin_write <- function(tw, out) {

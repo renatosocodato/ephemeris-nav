@@ -13,12 +13,13 @@ bundle <- commandArgs(trailingOnly = TRUE)[1]
 d <- nav_table(file.path(bundle, "tables", "models", "tissue_cells.csv"))
 d$epoch <- factor(d$epoch, levels = intersect(c("baseline", "post", "all"), unique(d$epoch)))
 groups <- sort(unique(d$group)); GC <- stats::setNames(unlist(TH$semantic$groups)[seq_along(groups)], groups)
+D3 <- identical(as.integer(jsonlite::fromJSON(file.path(bundle, "tables", "ingest", "acquisition.json"))$n_dim), 3L)      # in space few tips a cell share no cube
 m <- stats::aggregate(neighbour_redundancy ~ group + epoch, d, stats::median)
 p <- ggplot(d, aes(group, neighbour_redundancy, colour = group)) + geom_point(position = position_jitter(width = 0.15, height = 0, seed = 1), size = 0.9, alpha = 0.6) +
   geom_crossbar(data = m, aes(ymin = neighbour_redundancy, ymax = neighbour_redundancy), width = 0.5, linewidth = 0.4) +
   scale_colour_manual(values = GC, guide = "none") + facet_wrap(~epoch, nrow = 1) + scale_y_continuous(labels = function(x) paste0(round(100 * x), "%")) +
-  labs(title = "Territory shared with other cells", subtitle = "Each point a cell; bars mark medians. Low when territories tile, high when they overlap",
-       x = NULL, y = "Visited area also visited by another cell (%)") +
+  labs(title = "Territory shared with other cells", subtitle = if (D3) "Each point a cell; bars mark medians. With few tips a cell, 0% is expected with and without tiling" else "Each point a cell; bars mark medians. Low when territories tile, high when they overlap",
+       x = NULL, y = sprintf("Visited %s also visited by another cell (%%)", if (D3) "volume" else "area")) +
   theme_cb() + theme(plot.title = element_text(size = CB$sizes$title, hjust = 0, margin = margin(b = 1, l = 11)),
                      plot.subtitle = element_text(size = CB$sizes$legend, hjust = 0, colour = TH$colours$muted, margin = margin(b = 3, l = 11)),
                      strip.background = element_blank(), strip.text = element_text(size = CB$sizes$legend, hjust = 0))

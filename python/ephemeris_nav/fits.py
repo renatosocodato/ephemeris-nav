@@ -11,7 +11,7 @@ import math
 import numpy as np
 import pandas as pd
 
-from . import core
+from . import core, space
 from .ensemble import FINGER
 
 NAN = float('nan'); LAGS = 10
@@ -58,18 +58,18 @@ def fgn_chol(n, H):
 
 def walk_weights(xy, quantum):
     """BIC weights of the five classes for one gap-free path; likelihoods of the increments given the first position."""
-    u = np.diff(xy, axis=0); n = len(u); N = 2 * n; g = lambda ss, k: -n * (math.log(2 * math.pi * ss / N) + 1); s0 = float((u ** 2).sum())
+    u = np.diff(xy, axis=0); n = len(u); q_ = xy.shape[1]; N = q_ * n; g = lambda ss, k: -0.5 * N * (math.log(2 * math.pi * ss / N) + 1); s0 = float((u ** 2).sum())
     if n < 20 or s0 <= 1e-12:
         return None
-    ll = [(g(s0, 1), 1)]; d = u - u.mean(axis=0); ll.append((g(max(float((d ** 2).sum()), 1e-12 * s0), 1), 3))
-    a, b = xy[:-1], xy[1:]; ac, bc = a - a.mean(axis=0), b - b.mean(axis=0); phi = min(max(float((ac * bc).sum() / (ac ** 2).sum()), 1e-6), 1 - 1e-6); ll.append((g(max(float(((bc - phi * ac) ** 2).sum()), 1e-12 * s0), 1), 4))
+    ll = [(g(s0, 1), 1)]; d = u - u.mean(axis=0); ll.append((g(max(float((d ** 2).sum()), 1e-12 * s0), 1), 1 + q_))
+    a, b = xy[:-1], xy[1:]; ac, bc = a - a.mean(axis=0), b - b.mean(axis=0); phi = min(max(float((ac * bc).sum() / (ac ** 2).sum()), 1e-6), 1 - 1e-6); ll.append((g(max(float(((bc - phi * ac) ** 2).sum()), 1e-12 * s0), 1), 2 + q_))
     best = -np.inf
     for H in HURST:
-        C = fgn_chol(n, H); z = np.linalg.solve(C, u); best = max(best, g(float((z ** 2).sum()), 1) - 2 * float(np.log(np.diag(C)).sum()))
+        C = fgn_chol(n, H); z = np.linalg.solve(C, u); best = max(best, g(float((z ** 2).sum()), 1) - q_ * float(np.log(np.diag(C)).sum()))
     ll.append((best, 2))
-    r2 = (u ** 2).sum(axis=1); m = s0 / N; lo = max(quantum ** 2 / 12, 1e-4 * m); v1, v2, w = max(0.05 * m, lo), 1.5 * m, 0.3; f = lambda v: np.exp(-r2 / (2 * v)) / (2 * math.pi * v)
+    r2 = (u ** 2).sum(axis=1); m = s0 / N; lo = max(quantum ** 2 / 12, 1e-4 * m); v1, v2, w = max(0.05 * m, lo), 1.5 * m, 0.3; f = lambda v: np.exp(-r2 / (2 * v)) / (2 * math.pi * v) ** (q_ / 2)
     for _ in range(200):
-        p, q = w * f(v1), (1 - w) * f(v2); t = p / (p + q + 1e-300); st = float(t.sum()); w = min(max(st / n, 1e-6), 1 - 1e-6); v1 = max(float((t * r2).sum()) / (2 * st + 1e-12), lo); v2 = max(float(((1 - t) * r2).sum()) / (2 * (n - st) + 1e-12), lo)
+        p, q = w * f(v1), (1 - w) * f(v2); t = p / (p + q + 1e-300); st = float(t.sum()); w = min(max(st / n, 1e-6), 1 - 1e-6); v1 = max(float((t * r2).sum()) / (q_ * st + 1e-12), lo); v2 = max(float(((1 - t) * r2).sum()) / (q_ * (n - st) + 1e-12), lo)
     ll.append((float(np.log(w * f(v1) + (1 - w) * f(v2) + 1e-300).sum()), 3))
     b = np.array([-2 * l + k * math.log(N) for l, k in ll]); w = np.exp(-(b - b.min()) / 2)
     return w / w.sum()
@@ -143,18 +143,29 @@ def sigma_of(ds, Q):
     m = core.reference_marks(Q).get('soma'); q = float(Q[Q['quantity'] == 'n0.quantization_step']['value'].iloc[0]); u = sorted(set(core.recording_lattices(Q).values()) - {0.0})
     if len(u) > 1:                                              # several lattices: their root mean square over the recordings that have one
         q = math.sqrt(np.mean([v * v for v in core.recording_lattices(Q).values() if v > 0]))
-    s = m['rms'] / 2 if m and m['usable'] else 0.0
+    pl = Q[(Q['quantity'] == 'n0.reference_jitter.rms_step_plane') & (Q['reference'] == 'soma')]['value']      # positions with z: the steps of the soma in the plane alone
+    s = (float(pl.iloc[0]) if len(pl) else m['rms']) / 2 if m and m['usable'] else 0.0
     return max(s, (0.0 if math.isnan(q) else q) / math.sqrt(12), 1e-6)
 
 
+def sigma_z_of(ds, Q, sig):
+    """Marking error along z: declared, else from the steps of the soma along z, at least that of the lattice of the planes; that of the plane when neither is known."""
+    s = ds['acq'].get('localization_error_z')
+    if s is not None:
+        return float(s)
+    m = core.reference_marks(Q).get('soma'); v = Q[(Q['quantity'] == 'n0.reference_jitter.rms_step_z') & (Q['reference'] == 'soma')]['value']; q = float(Q[Q['quantity'] == 'n0.quantization_step.z']['value'].iloc[0])
+    s = max(float(v.iloc[0]) / math.sqrt(2) if m and m['usable'] and len(v) else 0.0, 0.0 if math.isnan(q) else q / math.sqrt(12))
+    return s if s > 1e-6 else sig
+
+
 def run(ds, res):
-    A = ds['acq']; S, R, M, Qm = res['steps'], res['steps_reference'], res['track_metrics_long'], res['metrology']
+    A = ds['acq']; AX = space.axes(ds); d3 = len(AX) == 3; S, R, M, Qm = res['steps'], res['steps_reference'], res['track_metrics_long'], res['metrology']
     if not len(S):
         return {}
     dt = float(A['frame_interval']); L, T = A['length_unit'], A['time_unit']; kind = A.get('data_kind', 'empirical')
     gcol = [c for c in ds['subjects'].columns if c not in ('dataset_id', 'subject_id')][0]; sg = dict(zip(ds['subjects']['subject_id'], ds['subjects'][gcol].astype(str)))
     tp = ds['tracks'][(ds['tracks']['role'] == 'tip') & ds['tracks']['subject_id'].isin(sg)]; ts = dict(zip(tp['track_id'], tp['subject_id'])); tu = dict(zip(tp['track_id'], tp['unit_id'])); tg = {t: sg[s] for t, s in ts.items()}
-    qz = float(Qm[Qm['quantity'] == 'n0.quantization_step']['value'].iloc[0]); qz = 0.0 if math.isnan(qz) else qz; sig = sigma_of(ds, Qm); lat = core.recording_lattices(Qm)
+    qz = float(Qm[Qm['quantity'] == 'n0.quantization_step']['value'].iloc[0]); qz = 0.0 if math.isnan(qz) else qz; sig = sigma_of(ds, Qm); lat = core.recording_lattices(Qm); sgz = sigma_z_of(ds, Qm, sig) if d3 else sig
     val = {(t, e, r or '', m): v for t, e, r, m, v in zip(M['track_id'], M['epoch'], M['reference'], M['metric'], M['value']) if not math.isnan(v)}
     G, C, K_, P_ = [], [], [], []; none = (NAN, NAN)
 
@@ -179,10 +190,10 @@ def run(ds, res):
                 grp(g, ep, '', 'n4.speed_state_hmm.mean_speed_' + nm[k], float((gg[:, k] * a).sum() / gg[:, k].sum()), none, L + '/' + T, n, 'steps', hc); grp(g, ep, '', 'n4.speed_state_hmm.occupancy_' + nm[k], gg[:, k].mean(), none, '1', n, 'steps', hc)
                 grp(g, ep, '', 'n4.speed_state_hmm.dwell_' + nm[k], dt / max(1 - Pm[k, k], 1e-9), none, T, n, 'steps', hc)
             for (t, f), q in zip(key, gam):
-                P_ += [dict(track_id=t, epoch=ep, frame=int(a), quantity='probability_fast', x=float(b), y=NAN, vx=NAN, vy=NAN, sd=NAN, data_kind=kind) for a, b in zip(f, q[:, o[1]])]
+                P_ += [dict(track_id=t, epoch=ep, frame=int(a), quantity='probability_fast', x=float(b), y=NAN, vx=NAN, vy=NAN, sd=NAN, **(dict(z=NAN, vz=NAN, sd_z=NAN) if d3 else {}), data_kind=kind) for a, b in zip(f, q[:, o[1]])]
         num = np.zeros((z['track_id'].nunique(), LAGS + 2)); cnt = np.zeros_like(num)                                  # memory kernel
         for i, (t, q) in enumerate(z.groupby('track_id', sort=True)):
-            f = q['frame0'].to_numpy(); u = q[['dx', 'dy']].to_numpy(float) / dt
+            f = q['frame0'].to_numpy(); u = q[['d' + c for c in AX]].to_numpy(float) / dt
             for k in range(LAGS + 2):
                 a, b = np.searchsorted(f, f + k), np.arange(len(f)); ok = a < len(f); ok[ok] = f[a[ok]] == f[b[ok]] + k; num[i, k] = float((u[a[ok]] * u[b[ok]]).sum()); cnt[i, k] = ok.sum()
 
@@ -192,7 +203,7 @@ def run(ds, res):
                 return np.full(LAGS + 1, NAN)
             a = s / c
             if A.get('localization_error') is not None:
-                e = 2 * float(A['localization_error']) ** 2 / dt ** 2; a[0] -= 2 * e; a[1] += e
+                e = (2 * float(A['localization_error']) ** 2 + (sgz ** 2 if d3 else 0.0)) / dt ** 2; a[0] -= 2 * e; a[1] += e
             om = []
             for k in range(LAGS + 1):
                 om.append((a[k + 1] - sum(om[j] * a[k - j] for j in range(k))) / a[0])
@@ -204,15 +215,15 @@ def run(ds, res):
                 b = np.sort(B[np.isfinite(B[:, k]), k]); C.append(dict(metric='n7.memory_kernel', group=g, epoch=ep, coordinate='', lag=k, lag_time=k * dt, value=kv[k], ci90_low=core.qtl(b, 0.05), ci90_high=core.qtl(b, 0.95), unit='1/%s^2' % T, n=len(num), data_kind=kind, causal_use='conditional on a linear memory of the velocity (discrete-time generalised Langevin equation)'))
         ws = []                                                                                                        # class of walk
         for t in sorted(z['track_id'].unique()):
-            e = next(e for e in ep_of[ts[t]] if e[0] == ep); p = pos[t]; p = p[(p['frame'] >= e[1]) & (p['frame'] <= e[2])]; f = p['frame'].to_numpy(); xy = p[['x', 'y']].to_numpy(float); c = chains(f, np.arange(len(f))); c = max(c, key=len); w = walk_weights(xy[c], lat.get(str(ts[t]), 0.0) or qz)
+            e = next(e for e in ep_of[ts[t]] if e[0] == ep); p = pos[t]; p = p[(p['frame'] >= e[1]) & (p['frame'] <= e[2])]; f = p['frame'].to_numpy(); xy = p[AX].to_numpy(float); c = chains(f, np.arange(len(f))); c = max(c, key=len); w = walk_weights(xy[c], lat.get(str(ts[t]), 0.0) or qz)
             if w is not None:
                 ws.append(w)
                 for k, v in zip(CLASSES, w):
                     trk(t, ep, '', 'n5.motion_model_class.weight_' + k, v, '1', 'the five candidate walks')
-            st = kalman(xy[c], sig, dt) if len(c) >= 5 else None                                                       # smoothed state
+            st = kalman(xy[c][:, :2], sig, dt) if len(c) >= 5 else None; sz = kalman(xy[c][:, 2:], sgz, dt)[1] if st and d3 else None                                                       # smoothed state
             if st:
-                for a, (X, V) in zip(f[c], st[1]):
-                    P_.append(dict(track_id=t, epoch=ep, frame=int(a), quantity='smoothed_state', x=X[0, 0], y=X[0, 1], vx=X[1, 0], vy=X[1, 1], sd=math.sqrt(max(V[0, 0], 0)), data_kind=kind))
+                for i, (a, (X, V)) in enumerate(zip(f[c], st[1])):
+                    P_.append(dict(track_id=t, epoch=ep, frame=int(a), quantity='smoothed_state', x=X[0, 0], y=X[0, 1], vx=X[1, 0], vy=X[1, 1], sd=math.sqrt(max(V[0, 0], 0)), **(dict(z=sz[i][0][0, 0], vz=sz[i][0][1, 0], sd_z=math.sqrt(max(sz[i][1][0, 0], 0))) if d3 else {}), data_kind=kind))
         ws = np.array(ws).reshape(-1, len(CLASSES))
         for k, nm_ in enumerate(CLASSES):
             sh = (ws.argmax(axis=1) == k).astype(float) if len(ws) else ws[:, 0]; grp(g, ep, '', 'n5.motion_model_class.share_' + nm_, sh.mean() if len(sh) else NAN, core.boot_ci(np.sort(sh)), '1', len(sh), 'tracks', 'the five candidate walks')
@@ -231,7 +242,7 @@ def run(ds, res):
                     e = wald(x); B = np.array([wald(x[ix]) for ix in core.boot_indices(len(x), 12)[:200]])
                     for k, (m, u) in enumerate((('n11.decision_drift_rate', '1/%s' % T), ('n11.decision_bound', '1'), ('n11.non_decision_time', T))):
                         b = np.sort(B[np.isfinite(B[:, k]), k]); grp(g, ep, ref, m, e[k] if k else e[0], (core.qtl(b, 0.05), core.qtl(b, 0.95)) if len(b) else none, u, len(x), 'tracks', 'a drift-diffusion to one bound with unit noise per square root of time')
-    les = ds['obs'][ds['obs']['role'] == 'reference:lesion']; lp = {(s, f): (x, y) for s, f, x, y in zip(les['subject_id'], les['frame'], les['x'], les['y'])}                                          # against the forecast
+    les = ds['obs'][ds['obs']['role'] == 'reference:lesion']; lp = {(s, f): v for s, f, v in zip(les['subject_id'], les['frame'], les[AX].to_numpy(float))}                                          # against the forecast
     for t in sorted(tg):
         e = ep_of[ts[t]]
         if len(e) < 2 or t not in pos:
@@ -239,8 +250,8 @@ def run(ds, res):
         p = pos[t]; a = p[p['frame'] < e[1][1]]; b = p[p['frame'] >= e[1][1]]; b = b[[(ts[t], f) in lp for f in b['frame']]]
         if len(a) < 20 or len(b) < 10:
             continue
-        X = a[['x', 'y']].to_numpy(float); f = a['frame'].to_numpy(); c = X.mean(axis=0); Z = X - c; i = np.flatnonzero(np.diff(f) == 1); phi = min(max(float((Z[i] * Z[i + 1]).sum() / max(float((Z[i] ** 2).sum()), 1e-300)), 0.0), 1 - 1e-6); s2 = float((Z ** 2).mean())
-        h = b['frame'].to_numpy() - f[-1]; F = c + np.outer(phi ** h, Z[-1]); q = np.array([lp[(ts[t], k)] for k in b['frame']]); Y = b[['x', 'y']].to_numpy(float); ap = np.hypot(*(F - q).T) - np.hypot(*(Y - q).T); sd = math.sqrt(max(s2 * (1 - phi ** (2 * h[-1])), 1e-300)); cs = 'the pre-event segment continued as a tethered walk'
+        X = a[AX].to_numpy(float); f = a['frame'].to_numpy(); c = X.mean(axis=0); Z = X - c; i = np.flatnonzero(np.diff(f) == 1); phi = min(max(float((Z[i] * Z[i + 1]).sum() / max(float((Z[i] ** 2).sum()), 1e-300)), 0.0), 1 - 1e-6); s2 = float((Z ** 2).mean())
+        h = b['frame'].to_numpy() - f[-1]; F = c + np.outer(phi ** h, Z[-1]); q = np.array([lp[(ts[t], k)] for k in b['frame']]); Y = b[AX].to_numpy(float); ap = space.norm(F - q) - space.norm(Y - q); sd = math.sqrt(max(s2 * (1 - phi ** (2 * h[-1])), 1e-300)); cs = 'the pre-event segment continued as a tethered walk'
         trk(t, 'post', 'lesion', 'n12.counterfactual_effect.approach', ap.mean(), L, cs); trk(t, 'post', 'lesion', 'n12.counterfactual_effect.final_approach', ap[-1], L, cs); trk(t, 'post', 'lesion', 'n12.counterfactual_effect.final_in_sd', ap[-1] / sd if s2 > core.EPS2 else NAN, '1', cs)
     KT = pd.DataFrame(K_)
     for (g, m), z in (KT[KT['metric'].str.startswith('n12.')].groupby(['group', 'metric'], sort=True) if len(KT) else []):

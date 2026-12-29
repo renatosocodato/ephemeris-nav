@@ -1,0 +1,13 @@
+frame_interval,sigma,n_fields,n_cells,replicates,tiling_median,tiling_q05,tiling_q95,independent_median,independent_q05,independent_q95,tiling_called,false_call,data_kind,causal_use
+1,0,1,27,100,0,0,0,0,0,0.004414942884,0.03,0.02,in_silico,resolution of tiling against independent territories; conditional on the rung-6 model and the twin
+1,0,2,54,100,0,0,0,0,0,0.004052914768,0.07,0.02,in_silico,resolution of tiling against independent territories; conditional on the rung-6 model and the twin
+1,0,4,108,100,0,0,0,0,0,0.00384103951,0,0,in_silico,resolution of tiling against independent territories; conditional on the rung-6 model and the twin
+1,0.3,1,27,100,0,0,0.003584229391,0,0,0.004510960487,0.07,0.13,in_silico,resolution of tiling against independent territories; conditional on the rung-6 model and the twin
+1,0.3,2,54,100,0,0,0,0,0,0.004282968793,0.07,0.07,in_silico,resolution of tiling against independent territories; conditional on the rung-6 model and the twin
+1,0.3,4,108,100,0,0,0,0,0,0.003932376011,0,0.03,in_silico,resolution of tiling against independent territories; conditional on the rung-6 model and the twin
+2,0,1,27,100,0,0,0,0,0,0,0,0,in_silico,resolution of tiling against independent territories; conditional on the rung-6 model and the twin
+2,0,2,54,100,0,0,0,0,0,0,0,0,in_silico,resolution of tiling against independent territories; conditional on the rung-6 model and the twin
+2,0,4,108,100,0,0,0,0,0,0,0,0,in_silico,resolution of tiling against independent territories; conditional on the rung-6 model and the twin
+2,0.3,1,27,100,0,0,0,0,0,0.006229568486,0,0,in_silico,resolution of tiling against independent territories; conditional on the rung-6 model and the twin
+2,0.3,2,54,100,0,0,0,0,0,0,0,0,in_silico,resolution of tiling against independent territories; conditional on the rung-6 model and the twin
+2,0.3,4,108,100,0,0,0,0,0,0,0,0,in_silico,resolution of tiling against independent territories; conditional on the rung-6 model and the twin

@@ -14,6 +14,8 @@ Truths, with S^2 the mean square speed, P the persistence time, D the diffusion 
   tether      lag-1 autocorrelation of range increments: -(1 - exp(-k dt)) / 2, to first order in the fluctuation over r0
               (n15.increment_autocorrelation, soma); radius of gyration sqrt(2 D / k) for a long track (n2.radius_of_gyration)
   biased      approach rate to a distant lesion: the drift u (n6.approach_rate, lesion)
+In space (--space) the mean speed is sqrt(8 MSD(dt) / (3 pi)) / dt and the radius of gyration of the tether sqrt(3 D / k); the marking
+error of the designs is the same on the three axes.
 A metric is unbiased at a design when |bias| <= 10% of |truth| (its group means can be trusted), precise when the RMSE of one
 track is <= 25% of |truth| (one track can be read alone), and recovered when it is both.
 """
@@ -29,7 +31,7 @@ import pandas as pd
 
 from . import core, twin
 
-from .paths import ROOT as HERE
+from .paths import ROOT as HERE, model, model_dim
 H = 0.25                                         # fine output step of the simulators, min
 PARAMS = dict(S=1.0, P=2.0, u=0.3, k=0.3, D=0.3, r0=20.0, v=1.2, tau_run=3.0, tau_pause=2.0)
 DESIGN = dict(frame_interval=[0.5, 1.0, 2.0, 4.0], sigma=[0.0, 0.05, 0.1, 0.2, 0.4], n_frames=[15, 30, 60])
@@ -41,31 +43,32 @@ def msd(t, S, P):
     return 2 * S * S * P * (t - P * (1 - math.exp(-t / P)))
 
 
-def truths(model, p, dt):
+def truths(name, p, dt):
     """{(metric, reference): truth} for one model at frame interval dt."""
-    if model == 'persistent':
+    nd = model_dim()
+    if name == 'persistent':
         S, P = p['S'], p['P']; m1 = msd(dt, S, P); e = math.exp(-dt / P)
         lk = np.log([1.0, 2.0, 3.0, 4.0]); lm = np.log([msd(k * dt, S, P) for k in (1, 2, 3, 4)])
         alpha = float(((lk - lk.mean()) * (lm - lm.mean())).sum() / ((lk - lk.mean()) ** 2).sum())
         return {('n5.msd.lag1', ''): m1, ('n5.anomalous_exponent', ''): alpha, ('n5.velocity_autocorrelation.lag1', ''): P * (1 - e) ** 2 / (2 * (dt - P * (1 - e))),
-                ('n3.mean_speed', ''): math.sqrt(math.pi * m1 / 4) / dt}
-    if model == 'run_pause':
+                ('n3.mean_speed', ''): math.sqrt(8 * m1 / (3 * math.pi) if nd == 3 else math.pi * m1 / 4) / dt}
+    if name == 'run_pause':
         return {('n3.pause_fraction', ''): p['tau_pause'] / (p['tau_run'] + p['tau_pause']) * math.exp(-dt / p['tau_pause'])}
-    if model == 'tether':
-        return {('n15.increment_autocorrelation', 'soma'): -(1 - math.exp(-p['k'] * dt)) / 2, ('n2.radius_of_gyration', ''): math.sqrt(2 * p['D'] / p['k'])}
-    if model == 'biased':
+    if name == 'tether':
+        return {('n15.increment_autocorrelation', 'soma'): -(1 - math.exp(-p['k'] * dt)) / 2, ('n2.radius_of_gyration', ''): math.sqrt(nd * p['D'] / p['k'])}
+    if name == 'biased':
         return {('n6.approach_rate', 'lesion'): p['u']}
-    raise ValueError(model)
+    raise ValueError(name)
 
 
-def simulate(model, out, n_out, seed=4242):
+def simulate(name, out, n_out, seed=4242):
     pj = os.path.join(out, 'params.json')
-    json.dump(dict(PARAMS, n_tracks=N_TRACKS, n_out=n_out, h=H, seed=seed), open(pj, 'w', encoding='utf-8', newline='\n'))
-    r = subprocess.run(['julia', '--project=' + os.path.join(HERE, 'julia', 'EphemerisNav'), os.path.join(HERE, 'julia', 'run_simulator.jl'), model, os.path.join(out, model), pj],
+    json.dump(dict(PARAMS, **model(), n_tracks=N_TRACKS, n_out=n_out, h=H, seed=seed), open(pj, 'w', encoding='utf-8', newline='\n'))
+    r = subprocess.run(['julia', '--project=' + os.path.join(HERE, 'julia', 'EphemerisNav'), os.path.join(HERE, 'julia', 'run_simulator.jl'), name, os.path.join(out, name), pj],
                        capture_output=True, text=True, encoding='utf-8', errors='replace')
     if r.returncode:
         raise RuntimeError(r.stderr[-1500:])
-    return core.read_dataset(os.path.join(out, model))
+    return core.read_dataset(os.path.join(out, name))
 
 
 def curves(models=('persistent', 'run_pause', 'tether', 'biased'), design=DESIGN, log=print):
@@ -102,7 +105,7 @@ DESIGN2 = dict(frame_interval=[0.5, 1.0, 2.0, 4.0], sigma=[0.0, 0.05, 0.1, 0.2, 
 
 def simulate2(out, n_subjects=10, n_units=30, n_out=961, seed=5150):
     pj = os.path.join(out, 'params2.json')
-    json.dump(dict(PARAMS2, n_subjects=n_subjects, n_units=n_units, n_out=n_out, h=H, seed=seed), open(pj, 'w', encoding='utf-8', newline='\n'))
+    json.dump(dict(PARAMS2, **model(), n_subjects=n_subjects, n_units=n_units, n_out=n_out, h=H, seed=seed), open(pj, 'w', encoding='utf-8', newline='\n'))
     r = subprocess.run(['julia', '--project=' + os.path.join(HERE, 'julia', 'EphemerisNav'), os.path.join(HERE, 'julia', 'run_simulator.jl'), 'two_centre', os.path.join(out, 'two_centre'), pj],
                        capture_output=True, text=True, encoding='utf-8', errors='replace')
     if r.returncode:
@@ -126,7 +129,7 @@ def curves2(design=DESIGN2, log=print):
     """Recovery of the rung-2 landscape through the twin, one row per metric and design."""
     from . import landscape as ls
     tmp = tempfile.mkdtemp(prefix='nav_sim2_'); fine = simulate2(tmp); p = PARAMS2; rows = []
-    k_eff = p['k'] + p['D'] / p['r0'] ** 2
+    nd = model_dim(); k_eff = p['k'] + (nd - 1) * p['D'] / p['r0'] ** 2
     for dt in design['frame_interval']:
         k = int(round(dt / H))
         clean = twin.observe(fine, dict(frame_step=k, sigma=0.0)); rc = core.compute(clean, summaries=False)
@@ -148,7 +151,7 @@ def curves2(design=DESIGN2, log=print):
                              rel_bias=float((kk.mean() - k_eff) / k_eff) if len(kk) else np.nan, rel_error=float(np.sqrt(((kk - k_eff) ** 2).mean()) / k_eff) if len(kk) else np.nan, n_units=len(kk)))
             P = L['potential']; q = P[P['epoch'] == 'baseline']
             if len(q):
-                c = (q['range_low'] + q['range_high']).to_numpy() / 2; Ut = p['k'] * (c - p['r0']) ** 2 / (2 * p['D']) - np.log(c); Ut = Ut - Ut.min()
+                c = (q['range_low'] + q['range_high']).to_numpy() / 2; Ut = p['k'] * (c - p['r0']) ** 2 / (2 * p['D']) - (nd - 1) * np.log(c); Ut = Ut - Ut.min()
                 Ue = q['potential'].to_numpy(); Ue = Ue - Ue.min(); sc = math.sqrt((Ut ** 2).mean())
                 rows.append(dict(base, metric='n7.effective_potential', reference='soma', epoch='baseline', truth=np.nan, estimate=np.nan,
                                  rel_bias=float((Ue - Ut).mean() / sc), rel_error=float(math.sqrt(((Ue - Ut) ** 2).mean()) / sc), n_units=len(q)))
@@ -178,7 +181,7 @@ POOL3, REP3 = 600, 100
 
 def simulate3(variant, out, n_out=961, seed=808):
     pj = os.path.join(out, 'params3.json')
-    json.dump(dict(PARAMS3, n_tracks=POOL3, n_out=n_out, h=H, seed=seed), open(pj, 'w', encoding='utf-8', newline='\n'))
+    json.dump(dict(PARAMS3, **model(), n_tracks=POOL3, n_out=n_out, h=H, seed=seed), open(pj, 'w', encoding='utf-8', newline='\n'))
     r = subprocess.run(['julia', '--project=' + os.path.join(HERE, 'julia', 'EphemerisNav'), os.path.join(HERE, 'julia', 'run_simulator.jl'), 'protrusion_' + variant, os.path.join(out, variant), pj],
                        capture_output=True, text=True, encoding='utf-8', errors='replace')
     if r.returncode:
@@ -228,7 +231,7 @@ REP4 = 100
 
 def simulate4(out, tau_i, n_subjects=10, n_units=40, n_out=961, seed=444):
     pj = os.path.join(out, 'params4_%g.json' % tau_i)
-    json.dump(dict(PARAMS4, tauI=tau_i, n_subjects=n_subjects, n_units=n_units, n_out=n_out, h=H, seed=seed), open(pj, 'w', encoding='utf-8', newline='\n'))
+    json.dump(dict(PARAMS4, **model(), tauI=tau_i, n_subjects=n_subjects, n_units=n_units, n_out=n_out, h=H, seed=seed), open(pj, 'w', encoding='utf-8', newline='\n'))
     d = os.path.join(out, 'signalling_%g' % tau_i)
     r = subprocess.run(['julia', '--project=' + os.path.join(HERE, 'julia', 'EphemerisNav'), os.path.join(HERE, 'julia', 'run_simulator.jl'), 'signalling', d, pj], capture_output=True, text=True, encoding='utf-8', errors='replace')
     if r.returncode:
@@ -271,7 +274,7 @@ POOL5, REP5 = 200, 100
 
 def simulate5(out, pool, n_out=481, seed=555):
     pj = os.path.join(out, 'params5_%g.json' % pool)
-    json.dump(dict(PARAMS5, pool=pool, n_cells=POOL5, n_out=n_out, h=H, seed=seed), open(pj, 'w', encoding='utf-8', newline='\n'))
+    json.dump(dict(PARAMS5, **model(), pool=pool, n_cells=POOL5, n_out=n_out, h=H, seed=seed), open(pj, 'w', encoding='utf-8', newline='\n'))
     d = os.path.join(out, 'pool_%g' % pool)
     r = subprocess.run(['julia', '--project=' + os.path.join(HERE, 'julia', 'EphemerisNav'), os.path.join(HERE, 'julia', 'run_simulator.jl'), 'pool', d, pj], capture_output=True, text=True, encoding='utf-8', errors='replace')
     if r.returncode:
@@ -314,9 +317,12 @@ DESIGN6 = dict(frame_interval=[1.0, 2.0], sigma=[0.0, 0.3], n_fields=[1, 2, 4])
 POOL6, REP6 = 24, 100
 
 
-def simulate6(out, f_r, n_out=481, seed=666):
+DESIGN6_TIPS = dict(frame_interval=[2.0], sigma=[0.3], n_fields=[1, 2, 4])
+
+
+def simulate6(out, f_r, n_out=481, seed=666, tips=None, pool=None):
     pj = os.path.join(out, 'params6_%g.json' % f_r)
-    json.dump(dict(PARAMS6, f_r=f_r, n_fields=POOL6, n_out=n_out, h=H, seed=seed), open(pj, 'w', encoding='utf-8', newline='\n'))
+    json.dump(dict(dict(PARAMS6, **model('tissue')), f_r=f_r, tips=tips or PARAMS6['tips'], n_fields=pool or POOL6, n_out=n_out, h=H, seed=seed), open(pj, 'w', encoding='utf-8', newline='\n'))
     d = os.path.join(out, 'tissue_%g' % f_r)
     r = subprocess.run(['julia', '--project=' + os.path.join(HERE, 'julia', 'EphemerisNav'), os.path.join(HERE, 'julia', 'run_simulator.jl'), 'tissue', d, pj], capture_output=True, text=True, encoding='utf-8', errors='replace')
     if r.returncode:
@@ -330,12 +336,12 @@ def _red(C, fields):
     return float(np.median(v)), core.qtl(m, 0.05), core.qtl(m, 0.95)
 
 
-def curves6(design=DESIGN6, log=print):
-    """Neighbour redundancy of data sets of n fields (16 cells each): a tiling tissue against an independent one, and two independent
+def curves6(design=DESIGN6, log=print, tips=None, pool=None):
+    """Neighbour redundancy of data sets of n fields (16 cells each, 27 in space): a tiling tissue against an independent one, and two independent
     data sets against each other (the false call)."""
     from . import tissue as ts
     tmp = tempfile.mkdtemp(prefix='nav_sim6_'); rng = np.random.default_rng(6060); rows = []
-    fine = {mod: simulate6(tmp, fr) for mod, fr in (('tiling', 2.0), ('independent', 0.0))}
+    fine = {mod: simulate6(tmp, fr, tips=tips, pool=pool) for mod, fr in (('tiling', 2.0), ('independent', 0.0))}
     for dt in design['frame_interval']:
         k = int(round(dt / H))
         for si, sig in enumerate(design['sigma']):
@@ -349,13 +355,22 @@ def curves6(design=DESIGN6, log=print):
                     ra, rb, rc = _red(C['tiling'], a), _red(C['independent'], b), _red(C['independent'], c)
                     til.append(ra[0]); ind.append(rb[0]); hit.append(ra[2] < rb[1]); false.append(rc[2] < rb[1] or rb[2] < rc[1])
                 til, ind = np.array(til), np.array(ind)
-                rows.append(dict(frame_interval=dt, sigma=sig, n_fields=n, n_cells=n * PARAMS6['m'] ** 2, replicates=REP6,
+                rows.append(dict(frame_interval=dt, sigma=sig, n_fields=n, n_cells=n * dict(PARAMS6, **model('tissue'))['m'] ** model_dim(), replicates=REP6,
                                  tiling_median=float(np.median(til)), tiling_q05=float(np.quantile(til, 0.05)), tiling_q95=float(np.quantile(til, 0.95)),
                                  independent_median=float(np.median(ind)), independent_q05=float(np.quantile(ind, 0.05)), independent_q95=float(np.quantile(ind, 0.95)),
                                  tiling_called=float(np.mean(hit)), false_call=float(np.mean(false))))
             log('  frame interval %g, marking error %g done' % (dt, sig))
     R = pd.DataFrame(rows); R['data_kind'] = 'in_silico'; R['causal_use'] = 'resolution of tiling against independent territories; conditional on the rung-6 model and the twin'
     return R
+
+
+def curves6_tips(tips=(10, 30), log=print):
+    """The same study with more tips per cell, at 2 min and a marking error of 0.3: in space three tips per cell almost never enter
+    a grid cell that a neighbour visited, and the overlap is 0 with and without avoidance. Eight simulated fields of each kind."""
+    out = []
+    for n in tips:
+        R = curves6(DESIGN6_TIPS, log=log, tips=n, pool=8); R.insert(0, 'tips_per_cell', n); out.append(R)
+    return pd.concat(out, ignore_index=True)
 
 
 # ------------------------------------------------------------------ rung 7: filaments, coarse-graining and the emulator
@@ -367,7 +382,7 @@ TEST7, TIPS7, TRAIN_TIPS7 = 80, 50, 30                                    # held
 
 def simulate7(out, name, sets, n_tips, seed, n_out=481):
     pj = os.path.join(out, 'params7_%s.json' % name)
-    json.dump(dict(PARAMS7, sets=[list(map(float, s)) for s in sets], n_tips=n_tips, n_out=n_out, h=H, seed=seed), open(pj, 'w', encoding='utf-8', newline='\n'))
+    json.dump(dict(PARAMS7, **model(), sets=[list(map(float, s)) for s in sets], n_tips=n_tips, n_out=n_out, h=H, seed=seed), open(pj, 'w', encoding='utf-8', newline='\n'))
     d = os.path.join(out, 'fil_%s' % name)
     r = subprocess.run(['julia', '--project=' + os.path.join(HERE, 'julia', 'EphemerisNav'), os.path.join(HERE, 'julia', 'run_simulator.jl'), 'filaments', d, pj], capture_output=True, text=True, encoding='utf-8', errors='replace')
     if r.returncode:

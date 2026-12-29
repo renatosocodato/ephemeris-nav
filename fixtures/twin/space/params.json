@@ -1,0 +1,10 @@
+{
+ "dataset": "fixtures/analytic/helix",
+ "params": {
+  "sigma": 0.5,
+  "sigma_z": 0.8,
+  "quantum": 0.2,
+  "quantum_z": 0.7
+ },
+ "note": "marking error and lattice of z apart from those of the plane"
+}

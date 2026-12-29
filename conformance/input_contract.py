@@ -351,13 +351,17 @@ def main():
             ok = rule in g and (rr['status'] == 'fail') == rule.startswith('E')
             check('%s caught: %s' % (rule, what), ok, 'found %s' % sorted(g))
         d = copy(tmp, 'dim3'); f = os.path.join(d, 'acquisition.json'); A = json.load(open(f, encoding='utf-8')); json.dump(dict(A, n_dim=3), open(f, 'w', encoding='utf-8', newline='\n')); rr, g = rules(d)
-        check('E02 caught: a data set in three dimensions', 'E02' in g and rr['status'] == 'fail', 'found %s' % sorted(g))
+        check('E01 caught: n_dim 3 and no column z', 'E01' in g and rr['status'] == 'fail', 'found %s' % sorted(g))
+        O = rd(d, 'observations'); O['z'] = '0'; wr(d, 'observations', O); rr, g = rules(d)
+        check('W12 and W13: neither the direction of z nor its marking error is known', {'W12', 'W13'} <= g and rr['status'] == 'pass', 'found %s' % sorted(g))
+        O.loc[7, 'z'] = ''; wr(d, 'observations', O); check('E04 caught: a mark without its z', 'E04' in rules(d)[1])
+        acq(d, lambda A: A.update(n_dim=4)); check('E02 caught: four dimensions', 'E02' in rules(d)[1])
         for key, val, say in (('time_unit', 's', '0.0166667'), ('length_unit', 'px', 'pixel size')):
             d = copy(tmp, 'unit_' + key); f = os.path.join(d, 'acquisition.json'); A = json.load(open(f, encoding='utf-8')); json.dump(dict(A, **{key: val}), open(f, 'w', encoding='utf-8', newline='\n')); rr, g = rules(d)
             check('E02 caught: %s %s, with the way to correct it' % (key, val), rr['status'] == 'fail' and any(say in i['detail'] for i in rr['issues'] if i['rule'] == 'E02'), str(rr['issues'][:1]))
         for c in 'tz':
             d = copy(tmp, 'col_' + c); O = rd(d, 'observations'); O[c] = '1.5'; wr(d, 'observations', O); rr, g = rules(d)
-            check('E02 caught: a filled column %s, which this version does not use' % c, 'E02' in g and rr['status'] == 'fail', 'found %s' % sorted(g))
+            check('E02 caught: a filled column %s that the data set does not declare' % c, 'E02' in g and rr['status'] == 'fail', 'found %s' % sorted(g))
         from ephemeris_nav import core, sbi, twin
         X = pd.DataFrame({'speed|baseline': [1.0, 1.0], 'speed|post': [2.0, np.nan]}, index=['both', 'before only']); Y = pd.DataFrame({'speed|all': [1.0]}, index=['no event'])
         check('inference by simulation: a model with an event needs both epochs', list(sbi._both_epochs(X).index) == ['both'] and not len(sbi._both_epochs(Y)))
@@ -384,7 +388,7 @@ def main():
         bad_workbooks(tmp, files)
         long_tables(tmp)
         covered = {c[0] for c in CASES}
-        missing = sorted(k for k in ingest.RULES if k not in covered and k not in ('W01', 'W03'))
+        missing = sorted(k for k in ingest.RULES if k not in covered and k not in ('W01', 'W03', 'W12', 'W13'))                 # W12 and W13 above, with z
         check('every rule has a test (W01 and W03 by the demonstration)', not missing, str(missing))
         g = rules(DEMO)[1]; check('W01 and W03 found on the demonstration (gaps, lattice)', {'W01', 'W03'} <= g, str(sorted(g)))
     finally:

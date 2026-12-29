@@ -16,7 +16,7 @@ Why a number of this software can be believed, and how to check it yourself.
 
 ## The laws and their sources
 
-35 of the 240 cards take a formula, a law or a constant from the literature. `spec/verification.yaml` gives each a verdict, the statement checked, its conditions and its citations, 82 works in all; four more cards have an entry for context.
+36 of the 243 cards take a formula, a law or a constant from the literature. `spec/verification.yaml` gives each a verdict, the statement checked, its conditions and its citations, 82 works in all; four more cards have an entry for context.
 
 | verdict | cards | meaning |
 |---|---|---|

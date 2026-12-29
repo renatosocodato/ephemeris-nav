@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Write the parts of docs/ that come from the software itself; --check exits 1 when one is stale or names what does not exist.
 
-docs/MODELS.md: the tables between `<!-- table: name -->` and `<!-- end -->`, from reference/.   docs/API.md: the Python functions, from their
+docs/MODELS.md and docs/THREE_DIMENSIONS.md: the tables between `<!-- table: name -->` and `<!-- end -->`, from reference/.   docs/API.md: the Python functions, from their
 signatures and docstrings.   docs/OUTPUTS.md is only checked: every table and column it names is in the demonstration bundle."""
 import glob, importlib, inspect, os, re, sys
 import pandas as pd
@@ -68,6 +68,25 @@ def rung6():
     return md(['cells', 'tiling cells called', 'false calls'], [[n, span(r.iloc[:2]), span(r.iloc[2:])] for n, r in d.iterrows()])
 
 
+def space_designs():
+    """The same studies in the plane and in space, one line per question."""
+    two = lambda f, *k: (ref('recovery', f), ref('space', 'recovery', f)); L = []; n = names(); lo = lambda x: '%s to %s' % (pct(min(x)), pct(max(x))) if pct(min(x)) != pct(max(x)) else pct(min(x))
+    def row(q, F, *T): L.append([q] + [F(t) for t in T])
+    c = two('recovery_curves.csv'); at = lambda m, s: lambda d: signed(d.query('frame_interval == 1 and n_frames == 60 and model == "persistent"').query('metric == "%s" and sigma == %s' % (m, s)).rel_bias.iloc[0])
+    for m in ('n3.mean_speed', 'n5.msd.lag1'): row('bias of %s, σ 0.1 µm' % n(m).lower(), at(m, 0.1), *c)
+    row('90% interval holds the truth, stiffness and diffusion of the tether, marking error known', lambda d: lo(d[d.scenario == 'marking error known'].coverage_90), *two('sbc_summary.csv'))
+    row('one of two equal groups marked with twice the error: 90% interval of their difference holds zero, 36 tracks a group', lambda d: lo(d.query('n_per_group == 36 and scenario == "doubled_error"').coverage_ci90), *two('false_positive_at_zero.csv'))
+    for v in ('supply', 'load'): row('rung 3: %s named as the limit, 40 protrusions, 1 min, σ 0.1 µm' % v, lambda d: pct(d[d.variant == v].query('n_tracks == 40 and frame_interval == 1 and sigma == 0.1').correct.iloc[0]), *two('rung3_resolution.csv'))
+    row('rung 4: diffusivity of the cue read over the true one, tip that adapts', lambda d: '%.1f' % (d[(d.module == 'adapting') & d.pool].D_cue_median.median() / 20), *two('rung4_recovery.csv'))
+    row('rung 5: one shared pool called, 20 cells', lambda d: lo(d[(d.n_cells == 20) & (d.module == 'shared pool')].coupling_interval_below_zero), *two('rung5_recovery.csv'))
+    row('rung 6: tiling called, 4 fields, 3 tips a cell', lambda d: lo(d[d.n_fields == 4].tiling_called), *two('rung6_recovery.csv'))
+    t = ref('space', 'recovery', 'rung6_tips.csv')
+    for k in sorted(t.tips_per_cell.unique()): g = t[t.tips_per_cell == k]; L.append(['the same, %d tips a cell (1 to 4 fields); false calls' % k, 'not run', '%s; %s' % (lo(g.tiling_called), lo(g.false_call))])
+    s = [pd.concat([ref(*p, 'rung%d_sbc_summary.csv' % k) for k in range(2, 8)]) for p in (('sbi',), ('space', 'sbi'))]
+    row('models fitted by simulation, rungs 2 to 7: 90% interval holds the truth', lambda d: lo(d.coverage90), *s)
+    return md(['question', 'in the plane', 'in space'], L)
+
+
 def models(s):
     return re.sub(r'<!-- table: (\w+) -->\n.*?<!-- end -->', lambda m: '<!-- table: %s -->\n%s\n<!-- end -->' % (m.group(1), globals()[m.group(1)]()), s, flags=re.S)
 
@@ -98,7 +117,7 @@ def outputs():
 
 if __name__ == '__main__':
     bad = outputs()
-    for f, make in (('MODELS.md', models), ('API.md', api)):
+    for f, make in (('MODELS.md', models), ('THREE_DIMENSIONS.md', models), ('API.md', api)):
         old = open(doc(f), encoding='utf-8').read(); new = make(old)
         if '--check' in sys.argv:
             bad += [] if old == new else ['%s is stale, run tools/make_docs.py' % f]

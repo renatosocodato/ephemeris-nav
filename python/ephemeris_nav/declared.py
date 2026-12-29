@@ -10,7 +10,7 @@ import math
 import numpy as np
 import pandas as pd
 
-from . import core
+from . import core, space
 
 NAN = float('nan')
 CAUSAL = 'conditional on the declared %s'
@@ -42,6 +42,8 @@ def hull_vertices(p):
 def detection(f, xy, a, dt):
     """Targets on a lattice of side a / 2 inside the convex hull of the marks: restricted mean time to the first mark within a (a target
     never reached counts the whole epoch), the share found, and the number of targets."""
+    if xy.shape[1] == 3:
+        return detection3(f, xy, a, dt)
     V = hull_vertices(xy); h = a / 2; t = (f - f.min()) * dt; end = float(t.max())
     if len(V) < 3 or end <= 0:
         return NAN, NAN, 0
@@ -56,6 +58,23 @@ def detection(f, xy, a, dt):
     for s, (x, y) in zip(t, xy):
         near = (X - x) ** 2 + (Y - y) ** 2 <= a * a + 1e-9; best[near] = np.minimum(best[near], s)
     return float(np.minimum(best, end).mean()), float(np.isfinite(best).mean()), len(X)
+
+
+def detection3(f, p, a, dt):
+    """detection in space: a cubic lattice of side a / 2 in the volume of the hull, and a target is found within a ball of radius a."""
+    H = space.hull3(p); h = a / 2; t = (f - f.min()) * dt; end = float(t.max())
+    if H['N'] is None or end <= 0:
+        return NAN, NAN, 0
+    g = [(np.arange(math.floor(p[:, k].min() / h), math.floor(p[:, k].max() / h) + 1) + 0.5) * h for k in (0, 1, 2)]; T = []
+    for x in g[0]:                                  # plane by plane: a large volume does not have to fit in memory
+        G = np.column_stack([np.full(len(g[1]) * len(g[2]), x), np.repeat(g[1], len(g[2])), np.tile(g[2], len(g[1]))]); T.append(G[(G @ H['N'].T - H['c']).max(axis=1) <= 1e-9])
+    T = np.vstack(T)
+    if len(T) < 10:
+        return NAN, NAN, len(T)
+    best = np.full(len(T), np.inf)
+    for s, q in zip(t, p):
+        near = ((T - q) ** 2).sum(axis=1) <= a * a + 1e-9; best[near] = np.minimum(best[near], s)
+    return float(np.minimum(best, end).mean()), float(np.isfinite(best).mean()), len(T)
 
 
 def equivalence(C, acq):
@@ -102,7 +121,7 @@ def run(ds, res):
                 q = z[(z['frame'] >= lo) & (z['frame'] <= hi)]
                 if len(q) < 3:
                     continue
-                m, sh, n = detection(q['frame'].to_numpy(), q[['x', 'y']].to_numpy(float), a, dt)
+                m, sh, n = detection(q['frame'].to_numpy(), q[space.axes(ds)].to_numpy(float), a, dt)
                 rows.append(dict(unit_id=u, epoch=ep, detection_radius=a, detection_time=m, share_found=sh, targets=n, follow_up=float((q['frame'].max() - q['frame'].min()) * dt), unit=T, group=sg[s], subject_id=s, data_kind=kind))
         out['units'] = P = pd.DataFrame(rows)
         for (g, ep), z in (P.groupby(['group', 'epoch'], sort=True) if len(P) else []):

@@ -115,8 +115,10 @@ levels:
       - {id: gyration_anisotropy, name: Gyration anisotropy, formula: "(l1 - l2)^2 / (l1 + l2)^2 with l1 >= l2 the eigenvalues of the gyration tensor", unit: "1"}
       - {id: convex_hull_area, name: Convex hull area, formula: "area of the convex hull of the positions", unit: L^2}
       - {id: convex_hull_perimeter, name: Convex hull perimeter, formula: "perimeter of the convex hull of the positions", unit: L}
+      - {id: convex_hull_volume, name: Convex hull volume, formula: "volume of the convex hull of the positions; positions with z only", unit: L^3}
       - {id: path_fractal_dimension, name: Path fractal dimension, formula: "divider method: strides of k steps have mean length eps(k) and there are N ~ 1 / k of them; the slope of log N against log(1 / eps) over k = 1 to 4, held between 1 (straight) and 2 (the plane)", unit: "1"}
       - {id: explored_area_rate, name: Explored area rate, formula: "area of the union of discs of radius r = 2 length units around visited positions (counted on a lattice of side 0.2) / duration", unit: L^2/T}
+      - {id: explored_volume_rate, name: Explored volume rate, formula: "volume of the union of balls of radius r = 2 length units around visited positions (counted on a lattice of side 0.25) / duration; positions with z only", unit: L^3/T}
       - {id: outreach_ratio, name: Outreach ratio, formula: "max_i d[i] / mean_i d[i]", unit: "1", refs: 1}
 
   - id: N3
@@ -412,6 +414,7 @@ levels:
       - {id: increment_autocorrelation, name: Lag-1 autocorrelation of range increments, formula: "r1 = sum_i (rho[i] - m)(rho[i+1] - m) / sum_i (rho[i] - m)^2", unit: "1", src: definition of the author}
       - {id: maximum_excursion, name: Maximum excursion, formula: "signed maximum max_i (d[i] - d[first]) / sigma, against E[M_n] = (1 / sqrt(2 * pi)) * sum_{k=1..n} k^(-0.5) for n Gaussian steps of SD sigma, and against the sign-flip null", unit: "1", literature: true}
       - {id: hull_perimeter_ratio, name: Convex hull perimeter ratio, formula: "convex_hull_perimeter / (sqrt(2 * pi) * sigma * sum_{k=1..n} k^(-0.5)), the expectation for n isotropic Gaussian steps of per-axis SD sigma", unit: "1", refs: 0, literature: true}
+      - {id: hull_volume_ratio, name: Convex hull volume ratio, formula: "convex_hull_volume / ((sigma^3 / 6) * E|det G| * sum_{i+j+k<=n} (i * j * k)^(-0.5)), E|det G| = 2 * sqrt(2 / pi), the expectation for n isotropic Gaussian steps of per-axis SD sigma; positions with z only", unit: "1", refs: 0, literature: true}
       - {id: hull_area_ratio, name: Convex hull area ratio, formula: "convex_hull_area / ((sigma^2 / 2) * sum_{i=1..n} sum_{j=1..n-i} (i * j)^(-0.5)), the expectation for n isotropic Gaussian steps of per-axis SD sigma", unit: "1", refs: 0, literature: true}
 
   - id: N16
@@ -520,6 +523,6 @@ levels:
       - {id: arbor_path_length, name: Path length along the process, formula: "length along the process from soma to tip", unit: L}
       - {id: tree_aware_range_rate, name: Range rate along the process, formula: "rate of change of arbor_path_length", unit: L/T}
       - {id: branch_order, name: Branch order, formula: "number of branch points between soma and tip", unit: count}
-      - {id: tip_depth, name: Tip depth, formula: "z of the tip and its rate", unit: L, refs: 0}
+      - {id: tip_depth, name: Tip depth, formula: "mean z of the tip and its mean rate, positive into the sample; positions with z only", unit: L, refs: 0}
       - {id: tip_shape_descriptor, name: Tip shape descriptor, formula: "width, area and curvature of the tip outline", unit: L, refs: 0}
       - {id: coverage_persistent_homology, name: Persistent homology of coverage, formula: "persistence diagram of the union of discs of one radius around the marks of a unit: radius at which it becomes one piece, and radius at which each hole appears and is filled, from the distance to the nearest mark on a lattice of 80 cells along the longer side (holes shorter-lived than two cells are left out)", unit: L, refs: 0, agg: unit}

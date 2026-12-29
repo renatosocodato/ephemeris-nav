@@ -32,16 +32,17 @@ nav_card_changes <- function(s) {       # indices (from 1) of the first step of 
   out <- integer(0); t <- n; while (prev[t + 1] > 0) { t <- prev[t + 1]; out <- c(t + 1L, out) }
   out
 }
-nav_card_kinematic <- function(x, y, fr, consec, sp, dt, L, Tm) {
+nav_card_kinematic <- function(x, y, fr, consec, sp, dt, L, Tm, z = NULL) {      # z: positions along z, NULL in the plane
+  d3 <- !is.null(z); if (!d3) z <- numeric(length(x))
   rows <- list(); n_obs <- length(fr); ns <- length(consec); v <- NaN
   if (n_obs >= 2) { cx <- x - mean(x); cy <- y - mean(y); sxx <- mean(cx^2); syy <- mean(cy^2); sxy <- mean(cx * cy)
-    if (sxx + syy > NAV_CARD_SMALL) v <- ((sxx - syy)^2 + 4 * sxy^2) / (sxx + syy)^2 }
+    if (d3) v <- nav_gyration3(cbind(x, y, z, deparse.level = 0)) else if (sxx + syy > NAV_CARD_SMALL) v <- ((sxx - syy)^2 + 4 * sxy^2) / (sxx + syy)^2 }
   rows[[1]] <- nav_card_row("n2.gyration_anisotropy", v, "1", ns, 1)
   mom <- matrix(NaN, 3, 4)
-  for (k in 1:4) { j <- match(fr + k, fr); i <- which(!is.na(j)); if (length(i)) { r2 <- (x[j[i]] - x[i])^2 + (y[j[i]] - y[i])^2
+  for (k in 1:4) { j <- match(fr + k, fr); i <- which(!is.na(j)); if (length(i)) { r2 <- (x[j[i]] - x[i])^2 + (y[j[i]] - y[i])^2 + (z[j[i]] - z[i])^2
     for (q in 1:3) mom[q, k] <- mean(r2^(NAV_CARD_QS[q] / 2)) } }
   ok <- !anyNA(mom[2, ]) && all(mom[2, ] > 0); lk <- log(1:4); K <- NaN
-  if (ok) { al <- nav_card_slope(lk, log(mom[2, ])); K <- exp(mean(log(mom[2, ])) - al * mean(lk + log(dt))) / 4 }
+  if (ok) { al <- nav_card_slope(lk, log(mom[2, ])); K <- exp(mean(log(mom[2, ])) - al * mean(lk + log(dt))) / (if (d3) 6 else 4) }
   rows[[2]] <- nav_card_row("n5.generalized_diffusion_coefficient", K, paste0(L, "^2/", Tm, "^alpha"), ns, 4)
   for (q in 1:3) rows[[2 + q]] <- nav_card_row(paste0("n5.moment_scaling_spectrum.q", NAV_CARD_QS[q]), if (ok) nav_card_slope(lk, log(mom[q, ])) else NaN, "1", ns, 4)
   ix <- nav_card_longest(consec); s <- sp[ix]; n <- length(s)
@@ -69,14 +70,15 @@ nav_card_explored <- function(x, y) {
     (i + o[w[, 1]]) * 4194304 + (j + o[w[, 2]]) })
   length(unique(unlist(cells))) * h^2
 }
-nav_card_kinematic2 <- function(x, y, fr, consec, ln, turn, dt, L, Tm) {
+nav_card_kinematic2 <- function(x, y, fr, consec, ln, turn, dt, L, Tm, zc = NULL) {
+  d3 <- !is.null(zc); if (!d3) zc <- numeric(length(x)); top <- if (d3) 3 else 2
   ns <- length(consec); n_obs <- length(fr); m1 <- m2 <- rep(NaN, 4)
-  for (k in 1:4) { j <- match(fr + k, fr); i <- which(!is.na(j)); if (length(i)) { r2 <- (x[j[i]] - x[i])^2 + (y[j[i]] - y[i])^2; m1[k] <- mean(sqrt(r2)); m2[k] <- mean(r2) } }
-  D <- NaN; if (!anyNA(m1) && all(m1 > 0)) { z <- nav_card_slope(log(1:4), log(m1)); D <- if (z > 1e-9) min(max(1 / z, 1), 2) else 2 }
-  dur <- (fr[n_obs] - fr[1]) * dt; p <- nav_card_persistence(m2[1], m2[2], m2[3], dt); rg <- sqrt(mean((x - mean(x))^2 + (y - mean(y))^2))
+  for (k in 1:4) { j <- match(fr + k, fr); i <- which(!is.na(j)); if (length(i)) { r2 <- (x[j[i]] - x[i])^2 + (y[j[i]] - y[i])^2 + (zc[j[i]] - zc[i])^2; m1[k] <- mean(sqrt(r2)); m2[k] <- mean(r2) } }
+  D <- NaN; if (!anyNA(m1) && all(m1 > 0)) { z <- nav_card_slope(log(1:4), log(m1)); D <- if (z > 1e-9) min(max(1 / z, 1), top) else top }
+  dur <- (fr[n_obs] - fr[1]) * dt; p <- nav_card_persistence(m2[1], m2[2], m2[3], dt); rg <- sqrt(mean((x - mean(x))^2 + (y - mean(y))^2 + (zc - mean(zc))^2))
   small <- !is.nan(turn) & cos(turn) > 1e-9; run <- if (ns) small | c(FALSE, small[-ns]) else logical(0)
-  ct <- cos(turn[!is.nan(turn)]); mc <- if (length(ct)) mean(ct) else NaN; lp <- if (is.nan(mc) || mc >= 1 - 1e-9) NaN else if (mc <= 1e-9) 0 else -mean(ln[ln > 0]) / (2 * log(mc))
-  list(nav_card_row("n2.path_fractal_dimension", D, "1", ns, 4), nav_card_row("n2.explored_area_rate", if (dur > 0) nav_card_explored(x, y) / dur else NaN, paste0(L, "^2/", Tm), ns, 1),
+  ct <- cos(turn[!is.nan(turn)]); mc <- if (length(ct)) mean(ct) else NaN; lp <- if (is.nan(mc) || mc >= 1 - 1e-9) NaN else if (mc <= 1e-9) 0 else -mean(ln[ln > 0]) / ((if (d3) 1 else 2) * log(mc))
+  list(nav_card_row("n2.path_fractal_dimension", D, "1", ns, 4), nav_card_row("n2.explored_area_rate", if (dur > 0 && !d3) nav_card_explored(x, y) / dur else NaN, paste0(L, "^2/", Tm), ns, 1),
        nav_card_row("n5.persistence_time", p[1], Tm, ns, 3), nav_card_row("n5.persistence_length", p[2], L, ns, 3),
        nav_card_row("n20.persistence_number", if (rg > 1e-9) p[2] / rg else NaN, "1", ns, 3), nav_card_row("n20.observation_deborah_number", if (dur > 0) p[1] / dur else NaN, "1", ns, 3),
        nav_card_row("n20.activity_ratio", if (ns) sum(run) / ns else NaN, "1", ns, 2), nav_card_row("n17.bundle_persistence_length", lp, L, ns, 2))
@@ -88,13 +90,13 @@ nav_card_steps <- function(dx, dy, consec, turn, ln, dt) {
   jx <- pick((sh(ax) - ax) / dt); jy <- pick((sh(ay) - ay) / dt); jx[is.na(jx)] <- NaN; jy[is.na(jy)] <- NaN
   data.frame(acceleration_x = ax, acceleration_y = ay, jerk_x = jx, jerk_y = jy, path_curvature = k)
 }
-nav_card_drift <- function(obs, dt) {
+nav_card_drift <- function(obs, dt, AX = c("x", "y")) {
   v <- net <- numeric(0)
   for (s in sort(unique(obs$subject_id), method = "radix")) { g <- obs[obs$subject_id == s, ]; g <- g[order(g$track_id, g$frame, method = "radix"), ]; n <- nrow(g)
     if (n < 2) next
     ok <- g$track_id[-1] == g$track_id[-n] & diff(g$frame) == 1L; if (!any(ok)) next
-    f <- g$frame[-n][ok]; k <- tapply(f, f, length); mx <- tapply(diff(g$x)[ok], f, mean)[k >= 3]; my <- tapply(diff(g$y)[ok], f, mean)[k >= 3]
-    if (length(mx)) { v <- c(v, (mx^2 + my^2) / dt^2); net <- c(net, sqrt(mean(mx)^2 + mean(my)^2) / dt) } }
+    f <- g$frame[-n][ok]; k <- tapply(f, f, length); mx <- tapply(diff(g$x)[ok], f, mean)[k >= 3]; my <- tapply(diff(g$y)[ok], f, mean)[k >= 3]; mz <- if ("z" %in% AX) tapply(diff(g$z)[ok], f, mean)[k >= 3] else 0
+    if (length(mx)) { v <- c(v, (mx^2 + my^2 + mz^2) / dt^2); net <- c(net, sqrt(mean(mx)^2 + mean(my)^2 + mean(mz)^2) / dt) } }
   if (length(v)) c(sqrt(mean(v)), mean(net), length(v)) else c(NaN, NaN, 0)
 }
 nav_card_stationary <- function(cnt) {
@@ -105,7 +107,7 @@ nav_card_stationary <- function(cnt) {
   else for (r in list(c(1, 2, 3), c(2, 3, 1), c(3, 1, 2))) { i <- r[1]; j <- r[2]; k <- r[3]; w[i] <- P[j, i] * P[k, i] + P[j, i] * P[k, j] + P[j, k] * P[k, i] }
   if (sum(w) > 0) w / sum(w) else NULL
 }
-nav_card_radial <- function(cls, chain, kappa, nr) {
+nav_card_radial <- function(cls, chain, kappa, nr, d3 = FALSE) {
   code <- function(v) 2L - as.integer(v); cnt <- matrix(0, 3, 3); at_risk <- left <- matrix(0, 3, 2); age <- 0L
   for (j in seq_len(nr)) {
     if (chain[j]) age <- 0L else if (cls[j] != cls[j - 1]) age <- 1L else if (age > 0L) age <- age + 1L
@@ -121,6 +123,6 @@ nav_card_radial <- function(cls, chain, kappa, nr) {
   n <- sum(cnt); H <- function(c) { c <- c[c > 0]; q <- c / n; -sum(q * log(q)) + (length(c) - 1) / (2 * n) }
   rows[[5]] <- nav_card_row("n11.predictive_information", if (n >= NAV_CARD_MIN[["pairs"]]) (H(rowSums(cnt)) + H(colSums(cnt)) - H(as.numeric(cnt))) / log(2) else NaN,
                             "bits", nr, NAV_CARD_MIN[["pairs"]] + 1)
-  rows[[6]] <- nav_card_row("n11.direction_fisher_information", if (is.nan(kappa)) NaN else kappa * besselI(kappa, 1, TRUE) / besselI(kappa, 0, TRUE), "1/rad^2", nr, 3)
+  rows[[6]] <- nav_card_row("n11.direction_fisher_information", if (is.nan(kappa)) NaN else if (d3) kappa * nav_langevin(kappa) else kappa * besselI(kappa, 1, TRUE) / besselI(kappa, 0, TRUE), "1/rad^2", nr, 3)
   rows
 }

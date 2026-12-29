@@ -8,8 +8,10 @@ acquisition:
   time_unit: min                 # REQUIRED  min: the constants of the software are stated in minutes (30 s is frame_interval: 0.5)
   frame_interval_source: ""      # REQUIRED  where the value comes from and how certain it is (e.g. "acquisition protocol, confirmed by the operator")
   length_unit: ""                # REQUIRED  um: the coordinates must be in micrometres (pixels: multiply them by the pixel size first; ImageJ files: see imagej)
-  n_dim: 2                       # REQUIRED  2: the metrics are defined in the plane
+  n_dim: 2                       # REQUIRED  2 for positions x, y; 3 for positions x, y, z (a stack at every frame)
   axis_orientation: y_down       # REQUIRED  y_down for image coordinates, y_up otherwise
+  z_orientation: ""              # n_dim 3   into_sample when z grows away from the objective's first slice, out_of_sample otherwise; it sets the sign of handedness and depth
+  z: ""                          # n_dim 2   project: the source holds z and the projection on the plane is what is wanted; without it such a source is stopped
   tracking_method: ""            # REQUIRED  manual or automatic, and the software (e.g. "manual, Fiji MTrackJ")
   causal_use: ""                 # REQUIRED  what readings the data set supports and the aliases of its design
   data_kind: empirical           # empirical | hybrid | in_silico | re_estimated
@@ -18,6 +20,7 @@ acquisition:
   scale_to_pixels: null          # optional  pixels per length unit, for overlays on the movies
   localization_error: null       # optional  marking error: SD per axis of repeated marks of one point (length unit), used for the noise floors;
                                  #           empty: estimated from the most static reference marked anew in every frame, else not known (W10)
+  localization_error_z: null     # optional  n_dim 3: the same along z, usually larger; empty: estimated from a reference that moves along z, else that of the plane (W13)
   response_min_rate: null        # optional  smallest approach rate that counts as a response; empty: a tenth of the median speed of the tips
   response_near_radius: null     # optional  distance to the target inside which the approach is over (length unit); empty: 15
   reference_tolerance: 1.0e-6    # optional  largest disagreement allowed between units for a subject-scope reference (length unit)
@@ -46,6 +49,7 @@ labels:
 # Such a file holds no animal, cell or role, and nothing is guessed: a track without a role stops the reader.
 imagej: {}
   # pixel_size: 0.25                    length units per pixel; needed when the file is in pixels (always for MTrackJ)
+  # slice_spacing: 1.0                   n_dim 3: length units between two slices; needed when z is a number of slices (always for MTrackJ)
   # coordinates: calibrated               calibrated | pixels; only for a TrackMate table without its row of units (before version 7)
   # file_pattern: '(?P<subject>S\d+)_(?P<unit>Cell\d+)'      subject and unit from the file name, when every name follows one rule
   # tracks: {"1": cell center}            roles that hold in every file; the key is the number of the track (TrackMate TRACK_ID, or the name typed there)
@@ -60,7 +64,7 @@ imagej: {}
 # only for a table with one row per mark: the name of your column for each field. `label` says what was marked: cell center (the soma), protrusion <k>
 # (a tip), Laser Injury center (the lesion), or a name given a role under `labels`
 long_table:
-  columns: {subject: subject, unit: unit, label: label, frame: frame, x: x, y: y}
+  columns: {subject: subject, unit: unit, label: label, frame: frame, x: x, y: y}      # and z: z with n_dim 3
   # separator: ";"       optional  the character between columns of a CSV file; default a comma
   # decimal: ","         optional  the decimal sign; default a point. Excel writes ; and , where the comma is the decimal sign
 

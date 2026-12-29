@@ -15,7 +15,7 @@ import pandas as pd
 import scipy.special as _sp
 import yaml
 
-from . import core
+from . import core, space
 
 from .paths import ROOT as HERE
 
@@ -54,8 +54,14 @@ def sensing_cos(c):
     return math.sqrt(math.pi * y / 2) * float(_sp.ive(0, y) + _sp.ive(1, y))
 
 
+def sensing_cos3(c):
+    """The same mean cosine for a direction read in space: a gradient estimate with the noise of sensing_cos on each of three axes."""
+    y = 3 * math.pi * c['cue_diffusion_um2_min'] * c['tip_radius_um'] ** 3 * c['sensing_time_min'] * c['cue_uM'] * AVOGADRO * c['cue_gradient_per_um'] ** 2; r = math.sqrt(4 * y)
+    return (1 - 1 / (r * r)) * math.erf(r / math.sqrt(2)) + math.sqrt(2 / math.pi) * math.exp(-r * r / 2) / r if r > 1e-2 else 2 * math.sqrt(2) * r / (3 * math.sqrt(math.pi))
+
+
 def run(ds, res, spec_dir=None):
-    A = ds['acq']; fl, ft = TO_UM.get(str(A['length_unit'])), TO_MIN.get(str(A['time_unit'])); S, R, M = res['steps'], res['steps_reference'], res['track_metrics_long']
+    A = ds['acq']; d3 = space.n_dim(ds) == 3; fl, ft = TO_UM.get(str(A['length_unit'])), TO_MIN.get(str(A['time_unit'])); S, R, M = res['steps'], res['steps_reference'], res['track_metrics_long']
     if fl is None or ft is None or not len(S):
         return {}
     c, _, over = resolve(A, spec_dir); dt = float(A['frame_interval']) * ft; kind = A.get('data_kind', 'empirical'); kind = 'hybrid' if kind == 'empirical' else kind
@@ -77,7 +83,7 @@ def run(ds, res, spec_dir=None):
         sp = g('n3.mean_speed') * fl / ft; path = g('n2.path_length') * fl; z = st.get((q.track_id, q.epoch)); dur = len(z) * dt if z is not None else 0.0
         cost = N * path / (c['delta_um'] * dur) if dur > 0 else NAN
         add(q, '', 'n8.surveillance_energy_cost', cost, 'ATP/min', ENERGY)
-        add(q, '', 'n18.coverage_per_energy', g('n2.explored_area_rate') * fl * fl / ft / cost if cost > 0 else NAN, 'um^2/ATP', ENERGY)
+        add(q, '', 'n18.coverage_per_energy', (g('n2.explored_volume_rate') * fl if d3 else g('n2.explored_area_rate')) * fl * fl / ft / cost if cost > 0 else NAN, 'um^3/ATP' if d3 else 'um^2/ATP', ENERGY)
         add(q, '', 'n17.drag_force', gam * sp, 'pN', DRAG); add(q, '', 'n17.reynolds_number', c['density_kg_m3'] * sp * 1e-6 / 60 * a * 1e-6 / (c['viscosity_mPa_s'] * 1e-3), '1', DRAG)
         add(q, '', 'n8.pause_gtpase_ratio', g('n3.pause_durations.mean') * ft / c['gtpase_cycle_min'], '1', 'conditional on pauses timed by a GTPase cycle')
         for r in refs:
@@ -102,13 +108,13 @@ def run(ds, res, spec_dir=None):
     for (g, ep, ref, m), z in T.groupby(['group', 'epoch', 'reference', 'metric'], sort=True):
         v = np.sort(z['value'].dropna().to_numpy()); grp(g, ep, ref, m, v.mean() if len(v) else NAN, core.boot_ci(v), z['unit'].iloc[0], len(v), 'tracks', z['causal_use'].iloc[0])
     if len(R):
-        h = R.merge(S[['track_id', 'epoch', 'frame0', 'heading', 'planar_speed']], on=['track_id', 'epoch', 'frame0']); sub = dict(zip(who['track_id'], who['subject_id'])); h = h[h['track_id'].map(lambda t: sub.get(t) in sg)]; h['group'] = h['track_id'].map(lambda t: sg[sub[t]])
+        h = R.merge(S[['track_id', 'epoch', 'frame0', 'heading', 'planar_speed'] + ['elevation'] * d3], on=['track_id', 'epoch', 'frame0']); sub = dict(zip(who['track_id'], who['subject_id'])); h = h[h['track_id'].map(lambda t: sub.get(t) in sg)]; h['group'] = h['track_id'].map(lambda t: sg[sub[t]])
         sec = lambda x: ((np.mod(x + math.pi, 2 * math.pi) + 1e-9) / (2 * math.pi / SECTORS)).astype(int) % SECTORS
         for (g, ep, ref), z in h.groupby(['group', 'epoch', 'reference'], sort=True):
             z = z[(z['planar_speed'] > 0) & z['bearing'].notna()]; n = len(z); b = NAN
             cost = T[(T['group'] == g) & (T['epoch'] == ep) & (T['metric'] == 'n8.surveillance_energy_cost')]['value'].mean()
             if n >= 2 * SECTORS ** 2 and cost > 0:
-                x = z['heading'].to_numpy(float); y = np.mod(x + z['bearing'].to_numpy(float) + math.pi, 2 * math.pi) - math.pi; q = np.bincount(sec(x) * SECTORS + sec(y), minlength=SECTORS ** 2).reshape(SECTORS, SECTORS).astype(float)
+                x = z['heading'].to_numpy(float); y = np.mod(x + z['bearing'].to_numpy(float) + math.pi, 2 * math.pi) - math.pi; u, w = (space.octant(x, z['elevation']), space.octant(z['target_azimuth'], z['target_elevation'])) if d3 else (sec(x), sec(y)); q = np.bincount(u * SECTORS + w, minlength=SECTORS ** 2).reshape(SECTORS, SECTORS).astype(float)
 
                 def H(k):
                     k = k[k > 0]; p = k / n
@@ -118,7 +124,7 @@ def run(ds, res, spec_dir=None):
             if ref == 'lesion':
                 r = NAN
                 if n and all(c[k] is not None for k in ('cue_uM', 'cue_diffusion_um2_min', 'cue_gradient_per_um', 'sensing_time_min')):
-                    ob, best = float(np.cos(z['bearing']).mean()), sensing_cos(c); r = 0.0 if ob >= 1 - 1e-12 else (math.sqrt(math.log(ob) / math.log(best)) if ob > 0 and 0 < best < 1 else NAN)
+                    ob, best = float(np.cos(z['bearing']).mean()), sensing_cos3(c) if d3 else sensing_cos(c); r = 0.0 if ob >= 1 - 1e-12 else (math.sqrt(math.log(ob) / math.log(best)) if ob > 0 and 0 < best < 1 else NAN)
                 grp(g, ep, ref, 'n11.sensing_limit_ratio', r, none, '1', n, 'steps', 'conditional on a perfect absorber of the tip radius and the declared cue')
     f1 = kd * math.log(c['free_actin_uM'] / c['critical_uM'])
     for m, v, u, k in (('n8.atp_per_length', N / c['delta_um'], 'ATP/um', ENERGY), ('n8.min_filament_number', c['tube_force_pN'] / (c['load_sharing'] * f1), 'count', 'filaments that hold the membrane tube force; ' + RATCHET),

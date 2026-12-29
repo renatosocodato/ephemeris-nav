@@ -28,7 +28,7 @@ import pandas as pd
 
 from . import core, mechsum, twin
 
-from .paths import ROOT as HERE
+from .paths import ROOT as HERE, model
 H = 0.25
 ACCEPT = 0.10
 LEVEL = 0.90
@@ -106,7 +106,7 @@ def simulate(rung, theta, seed0, out):
         draws = [dict(sets=[[float(t[0]), float(t[1]), float(t[2])]], seed=float(seed0 + i)) for i, t in enumerate(theta)]
     else:
         draws = [dict({k: float(v) for k, v in zip(names, t)}, seed=float(seed0 + i)) for i, t in enumerate(theta)]
-    pj = os.path.join(out, 'batch.json'); json.dump(dict(base=dict(cfg['base'], h=H), draws=draws), open(pj, 'w', encoding='utf-8', newline='\n'))
+    pj = os.path.join(out, 'batch.json'); json.dump(dict(base=dict(dict(cfg['base'], **model(cfg['model'])), h=H), draws=draws), open(pj, 'w', encoding='utf-8', newline='\n'))
     r = subprocess.run(['julia', '--project=' + os.path.join(HERE, 'julia', 'EphemerisNav'), os.path.join(HERE, 'julia', 'run_batch.jl'), cfg['model'], os.path.join(out, 'o'), pj],
                        capture_output=True, text=True, encoding='utf-8', errors='replace')
     if r.returncode:

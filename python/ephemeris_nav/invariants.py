@@ -37,7 +37,7 @@ import numpy as np
 import pandas as pd
 import yaml
 
-from . import core, physical
+from . import core, physical, space
 
 from .paths import ROOT as HERE, TEXT
 TO_UM = {'um': 1.0, 'µm': 1.0, 'micrometre': 1.0, 'micrometer': 1.0, 'nm': 1e-3, 'mm': 1e3}
@@ -87,7 +87,7 @@ def run(bundle, spec_dir=None):
     acq = json.load(open(os.path.join(T, 'ingest', 'acquisition.json'), encoding='utf-8'))
     K_ = constants(bundle, spec_dir); C, MC, PEND, over = K_['constants'], K_['model_constants'], K_['pending'], K_['overridden']
     dt = float(acq['frame_interval']); tu = acq['time_unit']; lu = acq['length_unit']; f_um = TO_UM.get(str(lu))
-    S = _read(T, 'ingest', 'subjects'); K = _read(T, 'ingest', 'tracks'); O = _read(T, 'ingest', 'observations')
+    S = _read(T, 'ingest', 'subjects'); K = _read(T, 'ingest', 'tracks'); O = _read(T, 'ingest', 'observations'); d3 = acq.get('n_dim') == 3; AX = ['x', 'y', 'z'] if d3 else ['x', 'y']
     gcol = [c for c in S.columns if c not in ('dataset_id', 'subject_id')][0]
     grp = dict(zip(S['subject_id'], S[gcol].astype(str))); groups = list(dict.fromkeys(grp.values()))
     tips = K[K['role'] == 'tip'][['track_id', 'unit_id', 'subject_id']].copy(); tips['group'] = tips['subject_id'].map(grp)
@@ -140,9 +140,9 @@ def run(bundle, spec_dir=None):
 
     # 2. information within cost
     if ST is not None:
-        J_ = SR.merge(ST[['track_id', 'epoch', 'frame0', 'heading', 'planar_speed']], on=['track_id', 'epoch', 'frame0'])
+        J_ = SR.merge(ST[['track_id', 'epoch', 'frame0', 'heading', 'planar_speed'] + ['elevation'] * d3], on=['track_id', 'epoch', 'frame0'])
         J_ = J_[(J_['planar_speed'] > 0) & J_['heading'].notna() & J_['bearing'].notna()]
-        k = int(C['heading_sectors'])
+        k = 8 if d3 else int(C['heading_sectors'])          # in space: the eight octants
         for g, ep, rf in keys:
             z = J_[(J_['group'] == g) & (J_['epoch'] == ep) & (J_['reference'] == rf)]
             cause = 'conditional on the sectors, on the information per step standing for the learning rate of the cited bound, and on the ATP power of the energy check as the dissipation available'
@@ -153,7 +153,7 @@ def run(bundle, spec_dir=None):
                     'not_computable', 'fewer than %d steps' % (2 * k * k) if P is not None else 'no ATP power for this group, epoch and reference', inp, cause); continue
             h = z['heading'].to_numpy(float); tgt = np.mod(h + z['bearing'].to_numpy(float) + math.pi, 2 * math.pi) - math.pi
             sec = lambda a: ((np.mod(a + math.pi, 2 * math.pi) + 1e-9) / (2 * math.pi / k)).astype(int) % k      # a direction on the edge of two sectors (positions on a lattice) goes to the upper one
-            x, y = sec(h), sec(tgt); n = len(x)
+            x, y = (space.octant(h, z['elevation']), space.octant(z['target_azimuth'], z['target_elevation'])) if d3 else (sec(h), sec(tgt)); n = len(x)
             def H(c):
                 c = c[c > 0]; p = c / n
                 return float(-(p * np.log(p)).sum() + (len(c) - 1) / (2 * n))
@@ -216,21 +216,21 @@ def run(bundle, spec_dir=None):
     inp = 'ingest/observations, primitives/steps_reference'
     cause = 'arithmetic of the positions: no model'
     R_ = O[O['role'].astype(str).str.startswith('reference:')].copy(); R_['name'] = R_['role'].str.split(':').str[1]
-    Tp = O[O['track_id'].isin(tgroup)][['track_id', 'subject_id', 'unit_id', 'frame', 'x', 'y']]
+    Tp = O[O['track_id'].isin(tgroup)][['track_id', 'subject_id', 'unit_id', 'frame'] + AX]
     pos = {}
     for rf in sorted(SR['reference'].unique()):
         q = R_[R_['name'] == rf]
         sub = (q['unit_id'].fillna('') == '').all()
         on = ['subject_id', 'frame'] if sub else ['unit_id', 'frame']
-        pos[rf] = Tp.merge(q[on + ['x', 'y']].rename(columns={'x': 'qx', 'y': 'qy'}), on=on)
+        pos[rf] = Tp.merge(q[on + AX].rename(columns={c: 'q' + c for c in AX}), on=on)
     for g, ep, rf in keys:
         z = SR[(SR['group'] == g) & (SR['epoch'] == ep) & (SR['reference'] == rf)][['track_id', 'frame0', 'range0', 'range1']]
-        P0 = pos[rf][['track_id', 'frame', 'x', 'y', 'qx', 'qy']]
+        P0 = pos[rf][['track_id', 'frame'] + AX + ['q' + c for c in AX]]
         a = z.merge(P0.rename(columns={'frame': 'frame0'}), on=['track_id', 'frame0'])
         a = a.merge(P0.assign(frame0=P0['frame'] - 1).drop(columns='frame'), on=['track_id', 'frame0'], suffixes=('', '_1'))
         if not len(a):
             continue
-        w = np.hypot((a['x_1'] - a['qx_1']) - (a['x'] - a['qx']), (a['y_1'] - a['qy_1']) - (a['y'] - a['qy']))
+        w = pd.Series(space.norm(np.column_stack([(a[c + '_1'] - a['q' + c + '_1']) - (a[c] - a['q' + c]) for c in AX])), index=a.index)
         ex = float(((a['range1'] - a['range0']).abs() - w).max()); sc = core.qtl(np.sort(w[w > 0].to_numpy(float)), 0.5) if (w > 0).any() else 1.0
         tol = 1e-9 * max(1.0, float(a['range0'].abs().max()))
         mg = (tol - ex) / sc
@@ -240,12 +240,12 @@ def run(bundle, spec_dir=None):
     for i in range(len(refs)):
         for j in range(i + 1, len(refs)):
             r1, r2 = refs[i], refs[j]
-            m_ = pos[r1].merge(pos[r2], on=['track_id', 'subject_id', 'unit_id', 'frame', 'x', 'y'], suffixes=('1', '2'))
+            m_ = pos[r1].merge(pos[r2], on=['track_id', 'subject_id', 'unit_id', 'frame'] + AX, suffixes=('1', '2'))
             if not len(m_):
                 continue
             m_['group'] = m_['track_id'].map(tgroup)
-            d1 = np.hypot(m_['x'] - m_['qx1'], m_['y'] - m_['qy1']); d2 = np.hypot(m_['x'] - m_['qx2'], m_['y'] - m_['qy2'])
-            D = np.hypot(m_['qx1'] - m_['qx2'], m_['qy1'] - m_['qy2'])
+            gap = lambda a, b: pd.Series(space.norm(np.column_stack([m_[a % c] - m_[b % c] for c in AX])), index=m_.index); d1, d2 = gap('%s', 'q%s1'), gap('%s', 'q%s2')
+            D = gap('q%s1', 'q%s2')
             m_['ex'] = np.maximum((d1 - d2).abs() - D, D - (d1 + d2)); m_['sc'] = D
             for g, gg in m_.groupby('group', sort=False):
                 ex = float(gg['ex'].max()); sc = core.qtl(np.sort(gg['sc'].to_numpy(float)), 0.5) or 1.0; tol = 1e-9 * max(1.0, float(gg['sc'].max()))

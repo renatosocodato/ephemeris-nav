@@ -140,14 +140,14 @@ def twin_conformance(cases, dirs, runs):
         evs = {n: (list(pd.read_csv(os.path.join(o, 'events.csv'))['frame']) if os.path.exists(os.path.join(o, 'events.csv')) else []) for n, o in outs.items()}
         ep = os.path.join(HERE, 'fixtures', 'twin', case, 'expected.json')
         if os.path.exists(ep):
-            E = json.load(open(ep, encoding='utf-8')); exp = {(m['track_id'], m['frame']): (m['x'], m['y']) for m in E['marks']}
+            E = json.load(open(ep, encoding='utf-8')); exp = {(m['track_id'], m['frame']): tuple(m[c] for c in 'xyz' if c in m) for m in E['marks']}
             for n, t in tabs.items():
-                got = {(r.track_id, int(r.frame)): (r.x, r.y) for r in t.itertuples()}
+                got = {(r.track_id, int(r.frame)): tuple(getattr(r, c) for c in 'xyz' if c in t) for r in t.itertuples()}
                 n_exp += len(exp) + 2
                 if set(got) != set(exp):
                     fail.append('twin %s %s: marks differ %s' % (n, case, sorted(set(got) ^ set(exp))[:4]))
                 for k_, v in exp.items():
-                    if k_ in got and not (same(got[k_][0], v[0]) and same(got[k_][1], v[1])):
+                    if k_ in got and not (len(got[k_]) == len(v) and all(same(a, b) for a, b in zip(got[k_], v))):
                         fail.append('twin %s %s %s: %s against %s' % (n, case, k_, got[k_], v))
                 if not same(acqs[n]['frame_interval'], E['frame_interval']):
                     fail.append('twin %s %s: frame interval' % (n, case))
@@ -158,7 +158,9 @@ def twin_conformance(cases, dirs, runs):
             a_, b_ = tabs[names[0]], tabs[n]
             if len(a_) != len(b_) or list(a_['track_id']) != list(b_['track_id']) or list(a_['frame']) != list(b_['frame']):
                 fail.append('twin %s vs %s, %s: different marks' % (names[0], n, case)); continue
-            for c_ in ('x', 'y'):
+            if ('z' in a_) != ('z' in b_):
+                fail.append('twin %s vs %s, %s: z in one only' % (names[0], n, case)); continue
+            for c_ in [c for c in 'xyz' if c in a_]:
                 for i_, (u_, v_) in enumerate(zip(a_[c_], b_[c_])):
                     n_cross += 1
                     if not same(u_, v_):
@@ -185,7 +187,7 @@ def main():
         A_ = json.load(open(os.path.join(decl, 'acquisition.json'), encoding='utf-8')); A_['contrasts'] = [dict(first='Group C', second='Group A')]
         json.dump(A_, open(os.path.join(decl, 'acquisition.json'), 'w', encoding='utf-8', newline='\n'), indent=1); sets.append(decl)
     if os.path.exists(demo):                                                  # correct but awkward: names 001, accents, a byte-order mark, rows out of order
-        aw = tempfile.mkdtemp(prefix='nav_awk_'); sets += [awkward.make(k, os.path.join(aw, k)) for k in (('awkward', 'short') if '--no-demo' not in sys.argv else ('short',))]
+        aw = tempfile.mkdtemp(prefix='nav_awk_'); sets += [awkward.make(k, os.path.join(aw, k)) for k in (('awkward', 'short', 'space', 'space_told') if '--no-demo' not in sys.argv else ('short', 'space'))]
     if '--also' in sys.argv:                                                  # one more data set, of the reader's own
         sets.append(os.path.abspath(sys.argv[sys.argv.index('--also') + 1]))
     quick = sys.argv[sys.argv.index('--sets') + 1].split(',') if '--sets' in sys.argv else None                 # some data sets only, engines only: a first look, not a pass
@@ -203,7 +205,7 @@ def main():
         for k in range(parts):
             mine = [x for d, o in list(zip(sets, dirs[name]))[::-1][k::parts] for x in (d, o)]; cmds['engine %s%s' % (name, k or '')] = ENGINE[name] + mine if mine else [sys.executable, '-c', '']
         cmds['twin ' + name] = TWIN[name] + ta if ta else [sys.executable, '-c', '']
-    suites = [('input contract', 'input_contract.py'), ('ordinary mistakes', 'mistakes_contract.py'), ('ImageJ readers', 'imagej_contract.py'), ('faults stopped by the engines', 'faults_contract.py')]
+    suites = [('input contract', 'input_contract.py'), ('ordinary mistakes', 'mistakes_contract.py'), ('positions in space', 'space_contract.py'), ('ImageJ readers', 'imagej_contract.py'), ('faults stopped by the engines', 'faults_contract.py')]
     if os.path.exists(os.path.join(HERE, 'examples', 'demo_bundle', 'tables')):
         suites += [('invariants', 'invariants_contract.py'), ('warehouse', 'warehouse_contract.py'), ('literature', 'literature_contract.py'), *([] if os.name == 'nt' else [('tutorials', 'tutorials_contract.py')]), ('package', 'package_contract.py')]
     if 'r' in impls:

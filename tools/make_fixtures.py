@@ -15,14 +15,15 @@ def write(name, tracks, events, expected, note, groups=None, physics=None, decla
     rows, trows = [], []
     for t in tracks:
         trows.append(dict(dataset_id=name, track_id=t['id'], unit_id=t.get('unit', ''), subject_id=t.get('subject', 'S1'), role=t['role'], scope=t['scope'], label_original=t['id']))
-        for f, (x, y) in t['pos'].items():
-            rows.append(dict(dataset_id=name, subject_id=t.get('subject', 'S1'), unit_id=t.get('unit', ''), track_id=t['id'], role=t['role'], frame=f, x=x, y=y, data_kind='in_silico'))
-    for fn, cols, data in (('observations.csv', OBS, rows), ('tracks.csv', ['dataset_id', 'track_id', 'unit_id', 'subject_id', 'role', 'scope', 'label_original'], trows),
+        for f, p in t['pos'].items():
+            rows.append(dict(dataset_id=name, subject_id=t.get('subject', 'S1'), unit_id=t.get('unit', ''), track_id=t['id'], role=t['role'], frame=f, **dict(zip('xyz', p)), data_kind='in_silico'))
+    space = 'z' in rows[0]
+    for fn, cols, data in (('observations.csv', [*OBS[:8], 'z', OBS[8]] if space else OBS, rows), ('tracks.csv', ['dataset_id', 'track_id', 'unit_id', 'subject_id', 'role', 'scope', 'label_original'], trows),
                            ('subjects.csv', ['dataset_id', 'subject_id', 'group'], [dict(dataset_id=name, subject_id=k, group=v) for k, v in (groups or {'S1': 'G'}).items()]),
                            ('events.csv', ['dataset_id', 'event_id', 'name', 'scope', 'scope_id', 'frame', 'reference_track_id', 'boundary_policy'], events)):
         with open(os.path.join(d, fn), 'w', newline='', encoding='utf-8') as fh:
             w = csv.DictWriter(fh, fieldnames=cols); w.writeheader(); w.writerows(data)
-    json.dump(dict(dataset_id=name, frame_interval=1.0, time_unit='min', length_unit='um', n_dim=2, axis_orientation='y_up',
+    json.dump(dict(dataset_id=name, frame_interval=1.0, time_unit='min', length_unit='um', n_dim=3 if space else 2, axis_orientation='y_up', **({'z_orientation': 'into_sample'} if space else {}),
                    tracking_method='synthetic', causal_use='conformance fixture with analytic values', note=note, **({'physics': physics} if physics else {}), **({'declared': declared} if declared else {})),
               open(os.path.join(d, 'acquisition.json'), 'w', encoding='utf-8', newline='\n'), indent=1)
     json.dump(expected, open(os.path.join(d, 'expected.json'), 'w', encoding='utf-8', newline='\n'), indent=1)
@@ -545,4 +546,22 @@ LT_ += [dict(id='%s_tip' % s, role='tip', scope='track', unit='U_' + s, subject=
 write('lattices', LT_, [], sum((EL('metrology', 'value', v, quantity='n0.recording_lattice', reference=s) for s, v in (('S1', 0.2), ('S2', 0.5), ('S3', 0.0), ('S4', 0.2))), [])
       + EL('metrology', 'value', 0.7, quantity='n0.reference_jitter.unmoved_by_chance', reference='soma') + EL('metrology', 'value', 0.2, quantity='n0.quantization_step', reference=''),
       'recordings with lattices of their own', groups={'S1': 'G1', 'S2': 'G1', 'S3': 'G2', 'S4': 'G2'})
+# ============================== positions with z ==============================
+# Quarter turns that climb: (2,0,0), (0,2,1), (-2,0,2), (0,-2,3), (2,0,4) about a soma at the origin.
+#   every step is (+-2, +-2, 1), of length 3; two successive steps have the product 4 - 4 + 1 = 1, so the turning angle has the cosine 1/9.
+#   path 12, net displacement 4 in 4 minutes. MSD at lags 1 to 4: 9, |(-4,0,2)|^2 = 20, |(-2,-2,3)|^2 = 17, 16.
+#   centroid (0.4, 0, 2), mean squared position (12 + 8 + 30) / 5 = 10: gyration sqrt(10 - 0.16 - 4) = sqrt(5.84).
+#   hull: the segment from the first to the last mark (length 4) with the marks between them, two tetrahedra of volume 1/3 * 4 * 4: 32/3.
+#     faces: two through that segment, 1/2 * 4 * sqrt(8) each; two of 1/2 * |(4,0,8)| = 2 sqrt(5); two of 1/2 * |(4,8,8)| = 6.
+#   about the soma p x p' = (0,-2,4), (4,-2,4), (4,6,4), (-8,6,4): mean (0,2,4), length sqrt(20); half of the sum has the length 2 sqrt(20).
+#   r . (r' x r'') = 8, 16, 24, all positive. Seen through the objective x points right, y up and z away from the eye: these axes are left-handed
+#   (right-handed ones have z toward the eye), so the climb is a left-handed screw and the index is -1. z rises by 1 per minute from 0 to 4: mean depth 2.
+#   range to the soma from 2 to sqrt(20) in 4 minutes.
+HX = [dict(id='H_soma', role='reference:soma', scope='unit', unit='U1', pos={f: (0.0, 0.0, 0.0) for f in range(1, 6)}),
+      dict(id='H_tip', role='tip', scope='track', unit='U1', pos={1: (2.0, 0.0, 0.0), 2: (0.0, 2.0, 1.0), 3: (-2.0, 0.0, 2.0), 4: (0.0, -2.0, 3.0), 5: (2.0, 0.0, 4.0)})]
+expH = (E('H_tip', 'all', '', n2__path_length=12.0, n2__net_displacement=4.0, n2__global_velocity=1.0, n2__straightness=1 / 3, n3__mean_speed=3.0, n3__speed_cv=0.0,
+          n2__radius_of_gyration=5.84 ** 0.5, n2__convex_hull_volume=32 / 3, n2__convex_hull_area=8 * s2 + 4 * 5 ** 0.5 + 12, n21__tip_depth__mean=2.0, n21__tip_depth__rate=1.0)
+        + E('H_tip', 'all', 'soma', n16__angular_momentum=20 ** 0.5, n16__signed_swept_area=2 * 20 ** 0.5, n16__handedness_index=-1.0, n6__approach_rate=-(20 ** 0.5 - 2) / 4)
+        + sum((EC('H_tip', 'all', 'n5.msd', k, v) for k, v in ((1, 9.0), (2, 20.0), (3, 17.0), (4, 16.0))), []))
+write('helix', HX, [], expH, 'positions with z: quarter turns that climb')
 print('fixtures written:', sorted(os.listdir(os.path.join(HERE, 'fixtures', 'analytic'))))

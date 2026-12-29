@@ -86,6 +86,7 @@ figures:
       - {panel: heading and bearing roses, figure: N1_roses}
     N2:
       - {panel: trajectories with references, figure: N2_trajectory_map}
+      - {panel: trajectories seen from the side (positions with z), figure: N2_trajectory_depth, space: true}
       - {panel: straightness against path length, figure: N2_straightness_path}
       - {panel: hull and gyration, figure: N2_hull_gyration}
     N3:

@@ -24,7 +24,7 @@ p_map <- function(sid, title = "Tip paths around one lesion") {
     if (!length(k)) return(NULL)
     data.frame(track_id = d$track_id[k], frame = d$frame[k], x = d$x[k], y = d$y[k], xend = d$x[k + 1L], yend = d$y[k + 1L])
   }))
-  if (is.null(seg)) return(NULL); if (is.null(les)) title <- "Tip paths of one subject"
+  if (is.null(seg)) return(NULL); if (is.null(les)) title <- "Tip paths of one subject"; if (D3) title <- paste0(title, ", seen along z")
   ends <- do.call(rbind, lapply(split(tips, tips$track_id), function(d) d[nrow(d), c("track_id", "x", "y")]))
   panel_source("N2", "atlas", "A", seg); panel_source("N2", "N2_trajectory_map", "A", seg)
   ramp <- cb_lerp_lab(cb_lab(TH$colours$navy_tint), cb_lab(TH$colours$navy), 64)
@@ -182,7 +182,8 @@ p_dist <- function(distribution, reference = "", title, xlab, level, fig, epochs
   panel_source(level, fig, "A", d[, c("group", "epoch", "reference", "bin", "lower", "upper", "unit", "count", "n_total", "share")])
   st <- do.call(rbind, lapply(split(d, list(d$group, d$epoch), drop = TRUE), function(z) { z <- z[order(z$lower), ]
     data.frame(group = z$group[1], epoch = z$epoch[1], x = c(rbind(z$lower, z$upper)), y = rep(z$share, each = 2)) }))
-  p <- ggplot(st, aes(x, y, colour = group)) + geom_line(linewidth = 0.6, lineend = "round", linejoin = "round") +
+  chance <- if (angle && D3 && min(d$lower) >= -1e-9) do.call(rbind, lapply(levels(d$epoch), function(e) { z <- unique(d[d$epoch == e, c("lower", "upper")]); z <- z[order(z$lower), ]; data.frame(epoch = factor(e, levels = levels(d$epoch)), x = c(rbind(z$lower, z$upper)), y = rep((cos(z$lower) - cos(pmin(z$upper, pi))) / 2, each = 2)) }))    # in space angles near a right angle are the most common by chance
+  p <- ggplot(st, aes(x, y, colour = group)) + (if (!is.null(chance)) geom_line(data = chance, aes(x, y), inherit.aes = FALSE, linewidth = CB$line$hair, colour = TH$colours$muted, linetype = "22")) + geom_line(linewidth = 0.6, lineend = "round", linejoin = "round") +
     scale_colour_manual(values = GC) + key_groups + facet_wrap(~epoch, nrow = 1) + scale_y_continuous(expand = expansion(mult = c(0, 0.06)), limits = c(0, NA)) +
     labs(title = title, x = xlab, y = "Share of counts") + base
   if (angle) p <- p + scale_x_continuous(breaks = c(-pi, -pi / 2, 0, pi / 2, pi), labels = c("−π", "−π/2", "0", "π/2", "π"))

@@ -106,6 +106,8 @@ function run_lengths(flags::Vector, chain_start::Vector{Bool})
     return out
 end
 
+include("space.jl")
+
 const NEEDED = ("observations" => ("subject_id", "unit_id", "track_id", "role", "frame", "x", "y"), "tracks" => ("track_id", "unit_id", "subject_id", "role", "scope"),
                 "subjects" => ("subject_id",), "events" => ("scope", "scope_id", "frame", "reference_track_id", "boundary_policy"))
 
@@ -127,7 +129,11 @@ function stop_on_faults(T, acq)
     for t in ("observations", "events")
         no(nrow(T[t]) > 0 && !all(occursin.(r"^-?[0-9]+$", T[t].frame)), "$t.csv: a frame is not an integer")
     end
-    for c in ("x", "y")
+    d3 = acq["n_dim"] == 3; hasz = "z" in names(O)
+    no(!(acq["n_dim"] in (2, 3)), "acquisition.json: n_dim must be 2 or 3")
+    no(d3 && !hasz, "observations.csv lacks the column z, and n_dim is 3")
+    no(!d3 && hasz && any(!=(""), O.z), "observations.csv holds z and n_dim is 2: declare n_dim 3, or leave z out")
+    for c in (d3 ? ("x", "y", "z") : ("x", "y"))
         no(!all(v -> (z = tryparse(Float64, v); z !== nothing && isfinite(z)), O[!, c]), "observations.csv: a value of $c is not a finite number")
     end
     no(!allunique(zip(O.track_id, O.frame)), "duplicate key (track_id, frame) in observations")
@@ -148,6 +154,7 @@ function read_dataset(path::AbstractString)
     acq = JSON.parsefile(joinpath(path, "acquisition.json"))
     stop_on_faults(Dict("observations" => obs, "tracks" => tracks, "subjects" => subjects, "events" => events), acq)
     obs.x = parse.(Float64, obs.x); obs.y = parse.(Float64, obs.y); obs.frame = parse.(Int, obs.frame)
+    in_space(acq) && (obs.z = parse.(Float64, obs.z))
     if nrow(events) > 0
         events.frame = parse.(Int, events.frame)
     end
@@ -191,13 +198,14 @@ end
 on_lattice(v, q) = isfinite(q) && q > 0 && !isempty(v) && mean(abs(x / q - round(x / q)) < 1e-6 for x in v) >= 0.99
 "The lattice of one recording: its own smallest increment when its coordinates sit on it, else that of the data set on the same condition, else 0."
 recording_lattice(v, own, whole) = on_lattice(v, own) ? (abs(own - whole) <= 1e-6 * whole ? whole : own) : on_lattice(v, whole) ? whole : 0.0
-recording_lattices(Q) = Dict(string(r.reference) => Float64(r.value) for r in eachrow(Q) if r.quantity == "n0.recording_lattice")
+recording_lattices(Q, quantity="n0.recording_lattice") = Dict(string(r.reference) => Float64(r.value) for r in eachrow(Q) if r.quantity == quantity)
 
 function compute(ds; eps::Float64=EPS_ZERO, summaries::Bool=true)
     obs, tracks = ds.obs, ds.tracks
     dt = Float64(ds.acq["frame_interval"])
     L, T = ds.acq["length_unit"], ds.acq["time_unit"]
     LT = L * "/" * T
+    d3 = in_space(ds.acq); nd = d3 ? 3 : 2; IS = "not_defined_in_space"; hand = d3 ? handedness(ds.acq) : 1.0; into = get(ds.acq, "z_orientation", nothing) == "out_of_sample" ? -1.0 : 1.0      # in the plane every z below is 0
     dsid = get(ds.acq, "dataset_id", "")
     pos = Dict{String,DataFrame}()
     for g in groupby(obs, :track_id)
@@ -226,6 +234,7 @@ function compute(ds; eps::Float64=EPS_ZERO, summaries::Bool=true)
     end
 
     function add2!(tid, row, epoch, ref, metric, value, unit, n; need=1)
+        d3 && metric in PLANE_ONLY && return add!(tid, row, epoch, ref, metric, NaN, unit, n; reason=IS)
         v = Float64(value)
         add!(tid, row, epoch, ref, metric, v, unit, n; reason=!isnan(v) ? "" : (n < need ? "too_few_steps" : "not_defined_for_epoch"))
     end
@@ -242,29 +251,30 @@ function compute(ds; eps::Float64=EPS_ZERO, summaries::Bool=true)
             e = g[(g.frame .>= f_lo) .& (g.frame .<= f_hi), :]
             n_obs = nrow(e)
             n_obs == 0 && continue
-            fr, x, y = e.frame, e.x, e.y
+            fr, x, y = e.frame, e.x, e.y; z = d3 ? e.z : zeros(n_obs)
             consec = [i for i in 1:(n_obs-1) if fr[i+1] - fr[i] == 1]
             ns = length(consec)
-            dx = [x[i+1] - x[i] for i in consec]; dy = [y[i+1] - y[i] for i in consec]
-            ln = hypot.(dx, dy); sp = ln ./ dt
+            dx = [x[i+1] - x[i] for i in consec]; dy = [y[i+1] - y[i] for i in consec]; dz = [z[i+1] - z[i] for i in consec]
+            ln = len3.(d3, dx, dy, dz); sp = ln ./ dt
             hd = [ln[j] > 0 ? atan(dy[j], dx[j]) : NaN for j in 1:ns]
             turn = fill(NaN, ns)
             for j in 1:(ns-1)
                 if consec[j+1] == consec[j] + 1 && ln[j] > 0 && ln[j+1] > 0
-                    turn[j] = wrap_angle(hd[j+1] - hd[j])
+                    turn[j] = d3 ? angle3((dx[j], dy[j], dz[j]), (dx[j+1], dy[j+1], dz[j+1])) : wrap_angle(hd[j+1] - hd[j])
                 end
             end
-            acx, acy, jkx, jky, kpa = card_steps(dx, dy, consec, turn, ln, dt)
+            acx, acy, acz, jkx, jky, jkz, kpa = card_steps(dx, dy, dz, consec, turn, ln, dt)
             for j in 1:ns
-                push!(steps, (track_id=tid, epoch=epoch, frame0=fr[consec[j]], dx=dx[j], dy=dy[j], planar_speed=sp[j], heading=hd[j], turning_angle=turn[j],
-                              acceleration_x=acx[j], acceleration_y=acy[j], jerk_x=jkx[j], jerk_y=jky[j], path_curvature=kpa[j], data_kind=row.data_kind))
+                sr = (track_id=tid, epoch=epoch, frame0=fr[consec[j]], dx=dx[j], dy=dy[j], planar_speed=sp[j], heading=hd[j], turning_angle=turn[j],
+                              acceleration_x=acx[j], acceleration_y=acy[j], jerk_x=jkx[j], jerk_y=jky[j], path_curvature=kpa[j], data_kind=row.data_kind)
+                push!(steps, d3 ? merge(sr, (dz=dz[j], elevation=ln[j] > 0 ? atan(dz[j], hypot(dx[j], dy[j])) : NaN, acceleration_z=acz[j], jerk_z=jkz[j])) : sr)
             end
             span = fr[end] - fr[1] + 1
             has_gap = n_obs >= 2 && span != n_obs
             add!(tid, row, epoch, "", "n0.gap_fraction", (span - n_obs) / span, "1", ns)
             add!(tid, row, epoch, "", "n0.track_completeness", n_obs / (f_hi - f_lo + 1), "1", ns)
             path = ns > 0 ? sum(ln) : NaN
-            net = n_obs >= 2 ? hypot(x[end] - x[1], y[end] - y[1]) : NaN
+            net = n_obs >= 2 ? len3(d3, x[end] - x[1], y[end] - y[1], z[end] - z[1]) : NaN
             add!(tid, row, epoch, "", "n2.path_length", path, L, ns)
             add!(tid, row, epoch, "", "n2.net_displacement", net, L, ns)
             add!(tid, row, epoch, "", "n2.global_velocity", n_obs >= 2 ? net / ((fr[end] - fr[1]) * dt) : NaN, LT, ns)
@@ -277,10 +287,10 @@ function compute(ds; eps::Float64=EPS_ZERO, summaries::Bool=true)
             if n_obs >= 2
                 dmax = 0.0
                 for a in 1:(n_obs-1), b in (a+1):n_obs
-                    dmax = max(dmax, hypot(x[b] - x[a], y[b] - y[a]))
+                    dmax = max(dmax, len3(d3, x[b] - x[a], y[b] - y[a], z[b] - z[a]))
                 end
-                mx, my = mean(x), mean(y)
-                rg = sqrt(mean((x .- mx) .^ 2 .+ (y .- my) .^ 2)); rg = rg > EPS_ZERO ? rg : 0.0      # a point that never moves has none
+                mx, my, mz = mean(x), mean(y), mean(z)
+                rg = sqrt(mean((x .- mx) .^ 2 .+ (y .- my) .^ 2 .+ (z .- mz) .^ 2)); rg = rg > EPS_ZERO ? rg : 0.0      # a point that never moves has none
             end
             add!(tid, row, epoch, "", "n2.amplitude", dmax, L, ns)
             add!(tid, row, epoch, "", "n2.radius_of_gyration", rg, L, ns)
@@ -295,9 +305,16 @@ function compute(ds; eps::Float64=EPS_ZERO, summaries::Bool=true)
             else
                 add2!(tid, row, epoch, "", "n2.tortuosity", (ns > 0 && net > 0) ? path / net : NaN, "1", ns)
             end
-            ha, hp = n_obs >= 2 ? hull(x, y) : (NaN, NaN)
+            P3 = d3 ? points3(x, y, z) : V3[]; H3 = d3 && n_obs >= 2 ? hull3(P3) : nothing; ha, hp = H3 !== nothing ? (H3.area, NaN) : (n_obs >= 2 ? hull(x, y) : (NaN, NaN))
             add!(tid, row, epoch, "", "n2.convex_hull_area", ha, L * "^2", ns)
-            add!(tid, row, epoch, "", "n2.convex_hull_perimeter", hp, L, ns)
+            add!(tid, row, epoch, "", "n2.convex_hull_perimeter", hp, L, ns; reason=d3 ? IS : "")
+            if d3
+                dur_ = (fr[end] - fr[1]) * dt
+                add!(tid, row, epoch, "", "n2.convex_hull_volume", H3 !== nothing ? H3.volume : NaN, L * "^3", ns)
+                add2!(tid, row, epoch, "", "n2.explored_volume_rate", dur_ > 0 ? explored_volume(P3) / dur_ : NaN, L * "^3/" * T, ns)
+                add!(tid, row, epoch, "", "n21.tip_depth.mean", into * mean(z), L, ns)
+                add2!(tid, row, epoch, "", "n21.tip_depth.rate", ns > 0 ? into * mean(dz) / dt : NaN, LT, ns)
+            end
             add2!(tid, row, epoch, "", "n3.fano_factor", (ns >= 2 && mean(ln) > 0) ? var(ln) / mean(ln) : NaN, L, ns; need=2)
             add2!(tid, row, epoch, "", "n3.duty_cycle", ns > 0 ? mean(sp .> 0) : NaN, "1", ns)
             rl = ns > 0 ? run_lengths(collect(sp .> 0), chain0) : Dict{Any,Vector{Int}}()
@@ -311,11 +328,11 @@ function compute(ds; eps::Float64=EPS_ZERO, summaries::Bool=true)
                 end
             end
             add2!(tid, row, epoch, "", "n3.time_irreversibility", tirr, "1", ns; need=2)
-            add2!(tid, row, epoch, "", "n5.drift_velocity", ns > 0 ? hypot(mean(dx), mean(dy)) / dt : NaN, LT, ns)
+            add2!(tid, row, epoch, "", "n5.drift_velocity", ns > 0 ? len3(d3, mean(dx), mean(dy), mean(dz)) / dt : NaN, LT, ns)
             at = Dict(fr[i] => i for i in 1:n_obs)
             msd = Float64[]
             for k in 1:4
-                sq = [(x[at[fr[i]+k]] - x[i])^2 + (y[at[fr[i]+k]] - y[i])^2 for i in 1:n_obs if haskey(at, fr[i] + k)]
+                sq = [(x[at[fr[i]+k]] - x[i])^2 + (y[at[fr[i]+k]] - y[i])^2 + (z[at[fr[i]+k]] - z[i])^2 for i in 1:n_obs if haskey(at, fr[i] + k)]
                 push!(msd, isempty(sq) ? NaN : mean(sq))
             end
             add2!(tid, row, epoch, "", "n5.msd.lag1", msd[1], L * "^2", ns)
@@ -325,26 +342,31 @@ function compute(ds; eps::Float64=EPS_ZERO, summaries::Bool=true)
                 alpha = sum((lx .- mean(lx)) .* (ly .- mean(ly))) / sum((lx .- mean(lx)) .^ 2)
             end
             add2!(tid, row, epoch, "", "n5.anomalous_exponent", alpha, "1", ns)
-            for (m_, v_, u_, n_, k_) in vcat(card_kinematic(x, y, fr, consec, sp, dt, L, T), card_kinematic2(x, y, fr, consec, ln, turn, dt, L, T))
+            for (m_, v_, u_, n_, k_) in vcat(card_kinematic(x, y, z, d3, fr, consec, sp, dt, L, T), card_kinematic2(x, y, z, d3, fr, consec, ln, turn, dt, L, T))
                 add2!(tid, row, epoch, "", m_, v_, u_, n_; need=k_)
             end
             den = ns > 0 ? mean(ln .^ 2) : 0.0
-            add2!(tid, row, epoch, "", "n5.velocity_autocorrelation.lag1", (!isempty(pj) && den > 0) ? mean([dx[j] * dx[j+1] + dy[j] * dy[j+1] for j in pj]) / den : NaN, "1", ns; need=2)
+            add2!(tid, row, epoch, "", "n5.velocity_autocorrelation.lag1", (!isempty(pj) && den > 0) ? mean([dx[j] * dx[j+1] + dy[j] * dy[j+1] + dz[j] * dz[j+1] for j in pj]) / den : NaN, "1", ns; need=2)
             tn = filter(!isnan, turn)
             add2!(tid, row, epoch, "", "n5.turning_angle_distribution.mean_cosine", !isempty(tn) ? mean(cos.(tn)) : NaN, "1", ns; need=2)
             ngp = NaN
             if ns >= 2
-                r2 = (dx .- mean(dx)) .^ 2 .+ (dy .- mean(dy)) .^ 2
+                r2 = (dx .- mean(dx)) .^ 2 .+ (dy .- mean(dy)) .^ 2 .+ (dz .- mean(dz)) .^ 2
                 if mean(r2) > EPS2
-                    ngp = mean(r2 .^ 2) / (2 * mean(r2)^2) - 1
+                    ngp = mean(r2 .^ 2) / ((d3 ? 5 / 3 : 2) * mean(r2)^2) - 1
                 end
             end
             add2!(tid, row, epoch, "", "n5.non_gaussian_parameter", ngp, "1", ns; need=2)
             hh = filter(!isnan, hd)
-            add2!(tid, row, epoch, "", "n16.rotational_isotropy.resultant_length", !isempty(hh) ? hypot(mean(cos.(hh)), mean(sin.(hh))) : NaN, "1", ns)
-            skew = NaN
-            if length(tn) >= 3
-                c0 = tn .- mean(tn); v2 = mean(c0 .^ 2)
+            add2!(tid, row, epoch, "", "n16.rotational_isotropy.resultant_length", isempty(hh) ? NaN : d3 ? norm3(mean3([(dx[j], dy[j], dz[j]) ./ ln[j] for j in 1:ns if ln[j] > 0])) : hypot(mean(cos.(hh)), mean(sin.(hh))), "1", ns)
+            skew = NaN; tm = tn
+            if d3                                   # the signed angle of a path in space is its torsion
+                tm = Float64[torsion3((dx[j], dy[j], dz[j]), (dx[j+1], dy[j+1], dz[j+1]), (dx[j+2], dy[j+2], dz[j+2])) for j in 1:(ns-2) if consec[j+2] == consec[j] + 2]
+                tm = hand .* filter(!isnan, tm)
+                length(tm) >= 3 && (tm = vcat(tm, [abs(v) >= Float64(pi) ? -v : v for v in tm]))      # half a turn has no sign: it counts half on each side
+            end
+            if length(tm) >= 3
+                c0 = tm .- mean(tm); v2 = mean(c0 .^ 2)
                 if v2 > EPS2
                     skew = mean(c0 .^ 3) / v2^1.5
                 end
@@ -412,13 +434,16 @@ function compute(ds; eps::Float64=EPS_ZERO, summaries::Bool=true)
             end
             add2!(tid, row, epoch, "", "n3.permutation_entropy", pent, "1", ns; need=3)
             if has_gap
-                add!(tid, row, epoch, "", "n15.hull_perimeter_ratio", NaN, "1", ns; reason="gap_policy")
+                add!(tid, row, epoch, "", "n15.hull_perimeter_ratio", NaN, "1", ns; reason=d3 ? IS : "gap_policy")
                 add!(tid, row, epoch, "", "n15.hull_area_ratio", NaN, "1", ns; reason="gap_policy")
+                d3 && add!(tid, row, epoch, "", "n15.hull_volume_ratio", NaN, "1", ns; reason="gap_policy")
             else
-                hpr = NaN; har = NaN
+                hpr = NaN; har = NaN; hvr = NaN
                 if ns >= 2
-                    s2v = mean(ln .^ 2) / 2.0
-                    if s2v > EPS2
+                    s2v = mean(ln .^ 2) / nd
+                    if d3 && s2v > EPS2
+                        har, hvr = hull_ratios3(H3, s2v, ns)
+                    elseif s2v > EPS2
                         hpr = hp / (sqrt(2pi) * sqrt(s2v) * sum(k^-0.5 for k in 1:ns))
                         dsum = 0.0
                         for i in 1:ns, j in 1:(ns-i)
@@ -429,14 +454,15 @@ function compute(ds; eps::Float64=EPS_ZERO, summaries::Bool=true)
                 end
                 add2!(tid, row, epoch, "", "n15.hull_perimeter_ratio", hpr, "1", ns; need=2)
                 add2!(tid, row, epoch, "", "n15.hull_area_ratio", har, "1", ns; need=2)
+                d3 && add2!(tid, row, epoch, "", "n15.hull_volume_ratio", hvr, "1", ns; need=3)
             end
-            cells = [(Int(floor(x[i] / GRID)), Int(floor(y[i] / GRID))) for i in 1:n_obs]
+            cells = [(Int(floor(x[i] / GRID)), Int(floor(y[i] / GRID)), Int(floor(z[i] / GRID))) for i in 1:n_obs]; ul = d3 ? L * "^2" : L
             if has_gap
-                add!(tid, row, epoch, "", "n18.search_efficiency", NaN, L, ns; reason="gap_policy")
+                add!(tid, row, epoch, "", "n18.search_efficiency", NaN, ul, ns; reason="gap_policy")
             else
-                add2!(tid, row, epoch, "", "n18.search_efficiency", (ns > 0 && path > 0) ? length(Set(cells)) * GRID^2 / path : NaN, L, ns)
+                add2!(tid, row, epoch, "", "n18.search_efficiency", (ns > 0 && path > 0) ? length(Set(cells)) * GRID^nd / path : NaN, ul, ns)
             end
-            seen4 = Set{Tuple{Int,Int}}(); rev = 0
+            seen4 = Set{NTuple{3,Int}}(); rev = 0
             for i in 1:n_obs
                 if i > 1 && fr[i] - fr[i-1] == 1 && cells[i] in seen4
                     rev += 1
@@ -446,20 +472,20 @@ function compute(ds; eps::Float64=EPS_ZERO, summaries::Bool=true)
             add2!(tid, row, epoch, "", "n18.revisit_rate", ns > 0 ? rev / ns : NaN, "1", ns)
             at4 = Dict(fr[i] => i for i in 1:n_obs)
             for k in 1:MAX_LAG
-                sq = [(x[at4[fr[i]+k]] - x[i])^2 + (y[at4[fr[i]+k]] - y[i])^2 for i in 1:n_obs if haskey(at4, fr[i] + k)]
+                sq = [(x[at4[fr[i]+k]] - x[i])^2 + (y[at4[fr[i]+k]] - y[i])^2 + (z[at4[fr[i]+k]] - z[i])^2 for i in 1:n_obs if haskey(at4, fr[i] + k)]
                 isempty(sq) || push!(curves, (track_id=tid, epoch=epoch, curve="n5.msd", lag=k, value=mean(sq), n_pairs=length(sq), unit=L * "^2", data_kind=row.data_kind))
             end
             sf4 = Dict(fr[consec[j]] => j for j in 1:ns)
             for k in 0:MAX_LAG
                 pr4 = [(j, sf4[fr[consec[j]]+k]) for j in 1:ns if haskey(sf4, fr[consec[j]] + k)]
                 isempty(pr4) || push!(curves, (track_id=tid, epoch=epoch, curve="n5.velocity_autocorrelation", lag=k,
-                                               value=mean([dx[a] * dx[b] + dy[a] * dy[b] for (a, b) in pr4]) / dt^2, n_pairs=length(pr4), unit=L * "^2/" * T * "^2", data_kind=row.data_kind))
+                                               value=mean([dx[a] * dx[b] + dy[a] * dy[b] + dz[a] * dz[b] for (a, b) in pr4]) / dt^2, n_pairs=length(pr4), unit=L * "^2/" * T * "^2", data_kind=row.data_kind))
             end
             # ---- distributions of a track, counted per subject and epoch
             for k in DIST_LAGS, i in 1:n_obs
                 if haskey(at4, fr[i] + k)
                     i2 = at4[fr[i]+k]
-                    dadd!(row.subject_id, epoch, "", "n5.displacement_distribution.lag$k", floor((hypot(x[i2] - x[i], y[i2] - y[i]) + eps) / BIN_L), row.data_kind)
+                    dadd!(row.subject_id, epoch, "", "n5.displacement_distribution.lag$k", floor((len3(d3, x[i2] - x[i], y[i2] - y[i], z[i2] - z[i]) + eps) / BIN_L), row.data_kind)
                 end
             end
             for a in tn
@@ -478,15 +504,15 @@ function compute(ds; eps::Float64=EPS_ZERO, summaries::Bool=true)
                 qi = Dict(q.frame[i] => i for i in 1:nrow(q))
                 have = [haskey(qi, f) for f in fr]
                 any(have) || continue
-                qx = [have[i] ? q.x[qi[fr[i]]] : NaN for i in 1:n_obs]; qy = [have[i] ? q.y[qi[fr[i]]] : NaN for i in 1:n_obs]
-                d = hypot.(x .- qx, y .- qy)
+                qx = [have[i] ? q.x[qi[fr[i]]] : NaN for i in 1:n_obs]; qy = [have[i] ? q.y[qi[fr[i]]] : NaN for i in 1:n_obs]; qz = [!d3 ? 0.0 : have[i] ? q.z[qi[fr[i]]] : NaN for i in 1:n_obs]
+                d = len3.(d3, x .- qx, y .- qy, z .- qz); rv = d3 ? points3(x .- qx, y .- qy, z .- qz) : V3[]
                 keep = [j for j in 1:ns if have[consec[j]] && have[consec[j]+1]]
                 idx = consec[keep]; nr = length(idx)
                 rho = [(d[i+1] - d[i]) / dt for i in idx]
                 tang = fill(NaN, nr); cosv = fill(NaN, nr); bear = fill(NaN, nr)
                 cls = [r > eps ? 1 : (r < -eps ? -1 : 0) for r in rho]
                 side = fill(NaN, n_obs)
-                if nrow(mine) == 2                  # side of the axis from the first reference (alphabetical) to the second
+                if nrow(mine) == 2 && !d3           # side of the axis from the first reference (alphabetical) to the second
                     pp = [Dict(pos[t].frame[k] => (pos[t].x[k], pos[t].y[k]) for k in 1:nrow(pos[t])) for t in mine.track_id[sortperm(mine.role)]]
                     for i in 1:n_obs
                         (haskey(pp[1], fr[i]) && haskey(pp[2], fr[i])) || continue
@@ -494,22 +520,23 @@ function compute(ds; eps::Float64=EPS_ZERO, summaries::Bool=true)
                     end
                 end
                 ns_ = get!(nshare, name, (Float64[], Float64[])); append!(ns_[1], rho)
-                append!(ns_[2], [(d[i+1] - hypot(x[i+1] - qx[i], y[i+1] - qy[i])) / dt for i in idx])
+                append!(ns_[2], [(d[i+1] - len3(d3, x[i+1] - qx[i], y[i+1] - qy[i], z[i+1] - qz[i])) / dt for i in idx])
                 for j in 1:nr
-                    i = idx[j]; ux, uy, ll = dx[keep[j]], dy[keep[j]], ln[keep[j]]
+                    i = idx[j]; ux, uy, uz, ll = dx[keep[j]], dy[keep[j]], dz[keep[j]], ln[keep[j]]; w3 = (qx[i] - x[i], qy[i] - y[i], qz[i] - z[i])
                     if d[i] > 0
                         erx, ery = (x[i] - qx[i]) / d[i], (y[i] - qy[i]) / d[i]
-                        tang[j] = (erx * uy - ery * ux) / dt
+                        tang[j] = d3 ? norm3(cross3(rv[i] ./ d[i], (ux, uy, uz))) / dt : (erx * uy - ery * ux) / dt
                         if ll > 0
-                            cosv[j] = (ux * (qx[i] - x[i]) + uy * (qy[i] - y[i])) / (ll * d[i])
-                            bear[j] = wrap_angle(atan(qy[i] - y[i], qx[i] - x[i]) - hd[keep[j]])
+                            cosv[j] = (d3 ? ux * w3[1] + uy * w3[2] + uz * w3[3] : ux * w3[1] + uy * w3[2]) / (ll * d[i])
+                            bear[j] = d3 ? angle3((ux, uy, uz), w3) : wrap_angle(atan(qy[i] - y[i], qx[i] - x[i]) - hd[keep[j]])
                         end
                     end
-                    push!(sref, (track_id=tid, epoch=epoch, reference=name, frame0=fr[i], range0=d[i], range1=d[i+1], range_rate=rho[j], tangential_rate=tang[j],
+                    rr = (track_id=tid, epoch=epoch, reference=name, frame0=fr[i], range0=d[i], range1=d[i+1], range_rate=rho[j], tangential_rate=tang[j],
                                  directional_cosine=cosv[j], bearing=bear[j], radial_class=("inward", "zero", "outward")[cls[j]+2],
                                  relative_dx=ux - (qx[i+1] - qx[i]), relative_dy=uy - (qy[i+1] - qy[i]), radial_acceleration=(j < nr && idx[j+1] == i + 1) ? (rho[j+1] - rho[j]) / dt : NaN,
-                                 angular_velocity=(d[i] > 0 && d[i+1] > 0) ? wrap_angle(atan(y[i+1] - qy[i+1], x[i+1] - qx[i+1]) - atan(y[i] - qy[i], x[i] - qx[i])) / dt : NaN,
-                                 axis_side=side[i], data_kind=row.data_kind))
+                                 angular_velocity=(d[i] > 0 && d[i+1] > 0) ? (d3 ? angle3(rv[i], rv[i+1]) : wrap_angle(atan(y[i+1] - qy[i+1], x[i+1] - qx[i+1]) - atan(y[i] - qy[i], x[i] - qx[i]))) / dt : NaN,
+                                 axis_side=side[i], data_kind=row.data_kind)
+                    push!(sref, d3 ? merge(rr, (relative_dz=uz - (qz[i+1] - qz[i]), target_azimuth=d[i] > 0 ? atan(w3[2], w3[1]) : NaN, target_elevation=d[i] > 0 ? atan(w3[3], hypot(w3[1], w3[2])) : NaN)) : rr)
                 end
                 pa = [a for a in 1:(nr-1) if idx[a+1] == idx[a] + 1]
                 add!(tid, row, epoch, name, "n4.zero_rate_fraction", nr > 0 ? mean(cls .== 0) : NaN, "1", nr)
@@ -578,8 +605,8 @@ function compute(ds; eps::Float64=EPS_ZERO, summaries::Bool=true)
                 else
                     fmi = NaN
                     if have[1] && ns > 0 && path > 0 && d[1] > 0
-                        ex, ey = (qx[1] - x[1]) / d[1], (qy[1] - y[1]) / d[1]
-                        fmi = sum(dx .* ex .+ dy .* ey) / path
+                        ex, ey, ez = (qx[1] - x[1]) / d[1], (qy[1] - y[1]) / d[1], (qz[1] - z[1]) / d[1]
+                        fmi = sum(dx .* ex .+ dy .* ey .+ dz .* ez) / path
                     end
                     add2!(tid, row, epoch, name, "n6.forward_migration_index", fmi, "1", nr)
                 end
@@ -678,11 +705,14 @@ function compute(ds; eps::Float64=EPS_ZERO, summaries::Bool=true)
                         kap = 1 / (rl^3 - 4rl^2 + 3rl)
                     end
                     pvt = 0.5 * erfc(cb * sqrt(length(bb)))
+                    if d3                           # about the direction of the reference, in space
+                        rl = abs(cb); kap = vmf_kappa(rl); pvt = 0.5 * erfc(cb * sqrt(1.5 * length(bb)))
+                    end
                 end
                 add2!(tid, row, epoch, name, "n6.angular_concentration", kap, "1", nr; need=3)
                 add2!(tid, row, epoch, name, "n6.angular_concentration.resultant_length", rl, "1", nr; need=3)
                 add2!(tid, row, epoch, name, "n6.angular_concentration.v_test_p", pvt, "1", nr; need=3)
-                for (m_, v_, u_, n_, k_) in card_radial(cls, rchain, kap, nr)
+                for (m_, v_, u_, n_, k_) in card_radial(cls, rchain, kap, nr, d3)
                     add2!(tid, row, epoch, name, m_, v_, u_, n_; need=k_)
                 end
                 for i in idx
@@ -692,7 +722,9 @@ function compute(ds; eps::Float64=EPS_ZERO, summaries::Bool=true)
                     dadd!(row.subject_id, epoch, name, "n1.bearing_to_reference", abin(b), row.data_kind)
                 end
                 am = NaN; wn = NaN; sw = NaN
-                if nr > 0
+                if nr > 0 && d3
+                    am = norm3(mean3([cross3(rv[idx[j]], (dx[keep[j]], dy[keep[j]], dz[keep[j]])) for j in 1:nr])) / dt; wn = winding3(rv, idx); sw = 0.5 * norm3(sum3([cross3(rv[i], rv[i+1]) for i in idx]))
+                elseif nr > 0
                     am = mean([((x[idx[j]] - qx[idx[j]]) * dy[keep[j]] - (y[idx[j]] - qy[idx[j]]) * dx[keep[j]]) / dt for j in 1:nr])
                     wn = sum(wrap_angle(atan(y[i+1] - qy[i+1], x[i+1] - qx[i+1]) - atan(y[i] - qy[i], x[i] - qx[i])) for i in idx) / (2pi)
                     sw = 0.5 * sum((x[i] - qx[i]) * (y[i+1] - qy[i+1]) - (y[i] - qy[i]) * (x[i+1] - qx[i+1]) for i in idx)
@@ -701,6 +733,9 @@ function compute(ds; eps::Float64=EPS_ZERO, summaries::Bool=true)
                 add2!(tid, row, epoch, name, "n16.winding_number", wn, "turns", nr)
                 add2!(tid, row, epoch, name, "n16.signed_swept_area", sw, L * "^2", nr)
                 tt = filter(!isnan, tang); npos = count(>(eps), tt); nneg = count(<(-eps), tt)
+                if d3
+                    npos, nneg = chirality3(rv, idx); hand > 0 || ((npos, nneg) = (nneg, npos))
+                end
                 add2!(tid, row, epoch, name, "n16.handedness_index", (npos + nneg) > 0 ? (npos - nneg) / (npos + nneg) : NaN, "1", nr)
                 lab3 = Dict(1 => "outward", 0 => "zero", -1 => "inward")
                 for a in (1, 0, -1)
@@ -731,8 +766,8 @@ function compute(ds; eps::Float64=EPS_ZERO, summaries::Bool=true)
                     end
                 end
                 add2!(tid, row, epoch, name, "n20.peclet_number", pe, "1", nr; need=3)
-                qmap = Dict(q.frame[i] => (q.x[i], q.y[i]) for i in 1:nrow(q) if f_lo <= q.frame[i] <= f_hi)
-                rser[name] = (scope=rf.scope, have=have, qx=qx, qy=qy, d=d, rho=Dict(fr[idx[j]] => rho[j] for j in 1:nr),
+                qmap = Dict(q.frame[i] => (q.x[i], q.y[i], d3 ? q.z[i] : 0.0) for i in 1:nrow(q) if f_lo <= q.frame[i] <= f_hi)
+                rser[name] = (scope=rf.scope, have=have, qx=qx, qy=qy, qz=qz, d=d, rho=Dict(fr[idx[j]] => rho[j] for j in 1:nr),
                               cls=Dict(fr[idx[j]] => cls[j] for j in 1:nr), qmap=qmap)
             end
             # ---- two references: anchor of scope unit, target of wider scope
@@ -741,11 +776,15 @@ function compute(ds; eps::Float64=EPS_ZERO, summaries::Bool=true)
                 A = rser[an]; B = rser[tg]; ys = Float64[]; zs = Float64[]; tw = Float64[]
                 for i in consec
                     (A.have[i] && A.have[i+1] && B.have[i] && B.have[i+1]) || continue
-                    axx = B.qx[i+1] - A.qx[i+1]; axy = B.qy[i+1] - A.qy[i+1]; la = hypot(axx, axy)
+                    axx = B.qx[i+1] - A.qx[i+1]; axy = B.qy[i+1] - A.qy[i+1]; axz = B.qz[i+1] - A.qz[i+1]; la = len3(d3, axx, axy, axz)
                     la == 0 && continue
                     ex = axx / la; ey = axy / la
                     wx = (x[i+1] - A.qx[i+1]) - (x[i] - A.qx[i]); wy = (y[i+1] - A.qy[i+1]) - (y[i] - A.qy[i])
-                    push!(ys, (wx * ex + wy * ey) / dt); push!(zs, abs(ex * wy - ey * wx) / dt)
+                    if d3
+                        ew = (ex, ey, axz / la); wv = (wx, wy, (z[i+1] - A.qz[i+1]) - (z[i] - A.qz[i])); push!(ys, dot3(wv, ew) / dt); push!(zs, norm3(cross3(ew, wv)) / dt)
+                    else
+                        push!(ys, (wx * ex + wy * ey) / dt); push!(zs, abs(ex * wy - ey * wx) / dt)
+                    end
                     ra = (A.d[i+1] - A.d[i]) / dt; rb = (B.d[i+1] - B.d[i]) / dt
                     (abs(ra) + abs(rb) > eps) && push!(tw, (ra + rb) / (abs(ra) + abs(rb)))
                 end
@@ -755,8 +794,8 @@ function compute(ds; eps::Float64=EPS_ZERO, summaries::Bool=true)
                 add2!(tid, row, epoch, lab, "n6.tug_of_war_index", !isempty(tw) ? mean(tw) : NaN, "1", n2r)
             end
             push!(get!(store, (tr.subject_id, tr.unit_id, epoch, f_lo, f_hi), Any[]),
-                  (tid=tid, fr=fr, x=x, y=y, steps=Dict(fr[consec[j]] => (dx[j], dy[j], sp[j]) for j in 1:ns), refs=rser, kind=row.data_kind,
-                   cells=cells, ms=ns > 0 ? mean(sp) : NaN, commit=commit, sx=x[consec], sy=y[consec], sdx=dx, sdy=dy, ssp=sp, sf=fr[consec]))
+                  (tid=tid, fr=fr, x=x, y=y, z=z, steps=Dict(fr[consec[j]] => (dx[j], dy[j], dz[j], sp[j]) for j in 1:ns), refs=rser, kind=row.data_kind,
+                   cells=cells, ms=ns > 0 ? mean(sp) : NaN, commit=commit, sx=x[consec], sy=y[consec], sz=z[consec], sdx=dx, sdy=dy, sdz=dz, ssp=sp, sf=fr[consec]))
         end
     end
     # ------------------------------------------------------------ metrics of a unit (level N9)
@@ -769,19 +808,19 @@ function compute(ds; eps::Float64=EPS_ZERO, summaries::Bool=true)
     for k in sort(collect(keys(store)))
         tl = sort(store[k], by=t -> t.tid); f_lo, f_hi = k[4], k[5]; kind = tl[1].kind
         FF = sort(unique(vcat([collect(keys(t.steps)) for t in tl]...)))
-        addu!(k, "", "n9.active_protrusion_count", !isempty(FF) ? mean([count(t -> haskey(t.steps, f) && t.steps[f][3] > 0, tl) for f in FF]) : NaN, "count", length(FF), kind)
+        addu!(k, "", "n9.active_protrusion_count", !isempty(FF) ? mean([count(t -> haskey(t.steps, f) && t.steps[f][4] > 0, tl) for f in FF]) : NaN, "count", length(FF), kind)
         dur = (f_hi - f_lo + 1) * dt
         addu!(k, "", "n9.protrusion_birth_rate", count(t -> t.fr[1] > f_lo, tl) / dur, "1/" * T, length(tl), kind)
         addu!(k, "", "n9.protrusion_death_rate", count(t -> t.fr[end] < f_hi, tl) / dur, "1/" * T, length(tl), kind)
         anchors = sort(unique([nm for t in tl for (nm, r) in t.refs if r.scope == "unit"]))
         for an in anchors
-            geo = Dict{Int,Vector{NTuple{3,Float64}}}()
+            geo = Dict{Int,Vector{NTuple{4,Float64}}}()
             for t in tl
                 haskey(t.refs, an) || continue
                 r = t.refs[an]
                 for i in 1:length(t.fr)
                     if r.have[i] && r.d[i] > 0
-                        push!(get!(geo, t.fr[i], NTuple{3,Float64}[]), (t.x[i] - r.qx[i], t.y[i] - r.qy[i], r.d[i]))
+                        push!(get!(geo, t.fr[i], NTuple{4,Float64}[]), (t.x[i] - r.qx[i], t.y[i] - r.qy[i], t.z[i] - r.qz[i], r.d[i]))
                     end
                 end
             end
@@ -789,7 +828,12 @@ function compute(ds; eps::Float64=EPS_ZERO, summaries::Bool=true)
             for f in sort(collect(keys(geo)))
                 g = geo[f]
                 length(g) < 2 && continue
-                push!(pol, hypot(sum(a[1] for a in g), sum(a[2] for a in g)) / sum(a[3] for a in g))
+                if d3
+                    push!(pol, norm3(sum3(g)) / sum(a[4] for a in g)); u3 = V3[(a[1], a[2], a[3]) ./ a[4] for a in g]
+                    push!(ord, norm3(mean3(u3))); push!(cov, (1 + cos(largest_empty_cap(u3))) / 2)
+                    continue
+                end
+                push!(pol, hypot(sum(a[1] for a in g), sum(a[2] for a in g)) / sum(a[4] for a in g))
                 ang = sort([atan(a[2], a[1]) for a in g])
                 push!(ord, hypot(mean(cos.(ang)), mean(sin.(ang))))
                 gaps = vcat(diff(ang), 2pi - (ang[end] - ang[1]))
@@ -829,8 +873,8 @@ function compute(ds; eps::Float64=EPS_ZERO, summaries::Bool=true)
             for f in FF
                 (haskey(qmap, f) && haskey(qmap, f + 1)) || continue
                 st = [t.steps[f] for t in tl if haskey(t.steps, f)]
-                mx = mean([a[1] for a in st]); my = mean([a[2] for a in st])
-                num += (qmap[f+1][1] - qmap[f][1]) * mx + (qmap[f+1][2] - qmap[f][2]) * my; den_s += mx^2 + my^2; nf += 1
+                mx = mean([a[1] for a in st]); my = mean([a[2] for a in st]); mz = mean([a[3] for a in st])
+                num += (qmap[f+1][1] - qmap[f][1]) * mx + (qmap[f+1][2] - qmap[f][2]) * my + (qmap[f+1][3] - qmap[f][3]) * mz; den_s += mx^2 + my^2 + mz^2; nf += 1
             end
             addu!(k, an, "n9.soma_tip_coupling", (nf > 0 && den_s > EPS2) ? num / den_s : NaN, "1", nf, kind)
         end
@@ -845,15 +889,15 @@ function compute(ds; eps::Float64=EPS_ZERO, summaries::Bool=true)
     fields = Dict{Tuple{String,String},Vector{Any}}()
     for k in sort(collect(keys(store)))
         tl = sort(store[k], by=t -> t.tid); kind = tl[1].kind
-        byf = Dict{Int,Set{Tuple{Int,Int}}}()
+        byf = Dict{Int,Set{NTuple{3,Int}}}()
         for t in tl, i in 1:length(t.fr)
-            push!(get!(byf, t.fr[i], Set{Tuple{Int,Int}}()), t.cells[i])
+            push!(get!(byf, t.fr[i], Set{NTuple{3,Int}}()), t.cells[i])
         end
         allc = union(values(byf)...)
         px = vcat([t.x for t in tl]...); py = vcat([t.y for t in tl]...)
-        ha_u = length(px) >= 2 ? hull(px, py)[1] : NaN
-        addu!(k, "", "n10.territory_coverage", (!isnan(ha_u) && ha_u > EPS2) ? length(allc) * GRID^2 / ha_u : NaN, "1", length(px), kind)
-        acc = Set{Tuple{Int,Int}}(); tsv = NaN
+        ha_u = length(px) < 2 ? NaN : d3 ? hull3(points3(px, py, vcat([t.z for t in tl]...))).volume : hull(px, py)[1]
+        addu!(k, "", "n10.territory_coverage", (!isnan(ha_u) && ha_u > EPS2) ? length(allc) * GRID^nd / ha_u : NaN, "1", length(px), kind)
+        acc = Set{NTuple{3,Int}}(); tsv = NaN
         for f in sort(collect(keys(byf)))
             union!(acc, byf[f])
             if length(acc) >= HALF * length(allc) - 1e-12
@@ -871,11 +915,11 @@ function compute(ds; eps::Float64=EPS_ZERO, summaries::Bool=true)
         tips_ = sort([t for u in us for t in u.tl], by=t -> t.tid)
         mt = [t for t in tips_ if !isnan(t.ms)]; mor = NaN
         if length(mt) >= 3
-            z = Float64[t.ms for t in mt]; z = z .- mean(z); cx = Float64[mean(t.x) for t in mt]; cy = Float64[mean(t.y) for t in mt]
+            z = Float64[t.ms for t in mt]; z = z .- mean(z); cx = Float64[mean(t.x) for t in mt]; cy = Float64[mean(t.y) for t in mt]; cz = Float64[mean(t.z) for t in mt]
             num = 0.0; w = 0.0
             for a in 1:length(mt), b in 1:length(mt)
                 a == b && continue
-                dist = hypot(cx[a] - cx[b], cy[a] - cy[b])
+                dist = len3(d3, cx[a] - cx[b], cy[a] - cy[b], cz[a] - cz[b])
                 if dist > EPS_ZERO
                     num += z[a] * z[b] / dist; w += 1.0 / dist
                 end
@@ -887,7 +931,11 @@ function compute(ds; eps::Float64=EPS_ZERO, summaries::Bool=true)
         addf!(subject, epoch, "", "n10.speed_spatial_autocorrelation", mor, "1", length(mt), kind; need=3)
         X = Float64[v for t in tips_ for v in t.sx]; Y = Float64[v for t in tips_ for v in t.sy]
         DX = Float64[v for t in tips_ for v in t.sdx]; DY = Float64[v for t in tips_ for v in t.sdy]; div = NaN
-        if length(X) >= 3
+        if d3 && length(X) >= 4
+            Pc = [X .- mean(X), Y .- mean(Y)]; Z = Float64[v for t in tips_ for v in t.sz]; push!(Pc, Z .- mean(Z)); DZ = Float64[v for t in tips_ for v in t.sdz]
+            G3 = ntuple(i -> ntuple(j -> sum(Pc[i] .* Pc[j]), 3), 3); a3 = [solve3(G3, ntuple(i -> sum(Pc[i] .* W), 3)) for W in (DX, DY, DZ)]
+            a3[1] === nothing || (div = (a3[1][1] + a3[2][2] + a3[3][3]) / dt)
+        elseif !d3 && length(X) >= 3
             xc = X .- mean(X); yc = Y .- mean(Y); sxx = sum(xc .^ 2); syy = sum(yc .^ 2); sxy = sum(xc .* yc); det = sxx * syy - sxy^2
             if sxx > EPS2 && syy > EPS2 && det > 1e-9 * sxx * syy
                 div = ((syy * sum(xc .* DX) - sxy * sum(yc .* DX)) / det + (sxx * sum(yc .* DY) - sxy * sum(xc .* DY)) / det) / dt
@@ -932,12 +980,16 @@ function compute(ds; eps::Float64=EPS_ZERO, summaries::Bool=true)
     end
     # ------------------------------------------------------------ metrology of the data set (level N0)
     od = sort(obs, [:track_id, :frame]); no = nrow(od)
-    qv = Float64[]; jit = Dict{String,Vector{Float64}}(); jsub = Dict{String,Vector{String}}(); own = Dict{String,Float64}()
+    qv = Float64[]; jit = Dict{String,Vector{Float64}}(); jsub = Dict{String,Vector{String}}(); jitz = Dict{String,Vector{Float64}}(); qvz = Float64[]; ownz = Dict{String,Float64}(); own = Dict{String,Float64}()
     for i in 2:no
         (od.track_id[i] == od.track_id[i-1] && od.frame[i] - od.frame[i-1] == 1) || continue
         ax = abs(od.x[i] - od.x[i-1]); ay = abs(od.y[i] - od.y[i-1])
         ax > eps && push!(qv, ax); ay > eps && push!(qv, ay)
         sj = string(od.subject_id[i]); for w in (ax, ay); w > eps && (own[sj] = min(get(own, sj, Inf), w)); end
+        if d3
+            az = abs(od.z[i] - od.z[i-1]); az > eps && (push!(qvz, az); ownz[sj] = min(get(ownz, sj, Inf), az))
+            startswith(od.role[i], "reference:") && push!(get!(jitz, replace(od.role[i], r"^reference:" => ""), Float64[]), az)
+        end
         if startswith(od.role[i], "reference:")
             push!(get!(jit, replace(od.role[i], r"^reference:" => ""), Float64[]), hypot(ax, ay)); push!(get!(jsub, replace(od.role[i], r"^reference:" => ""), String[]), sj)
         end
@@ -948,9 +1000,27 @@ function compute(ds; eps::Float64=EPS_ZERO, summaries::Bool=true)
         at = string.(od.subject_id) .== s; v = vcat(od.x[at], od.y[at]); lat[s] = recording_lattice(v, get(own, s, NaN), q_)
         push!(mrow, (quantity="n0.recording_lattice", reference=s, value=lat[s], unit=L, n=length(v)))
     end
+    qz_ = isempty(qvz) ? NaN : minimum(qvz); latz = Dict{String,Float64}()
+    if d3                                           # the spacing of the planes is a lattice of its own
+        push!(mrow, (quantity="n0.quantization_step.z", reference="", value=qz_, unit=L, n=length(qvz)))
+        for s in sort(unique(string.(od.subject_id)))
+            v = od.z[string.(od.subject_id) .== s]; latz[s] = recording_lattice(v, get(ownz, s, NaN), qz_)
+            push!(mrow, (quantity="n0.recording_lattice.z", reference=s, value=latz[s], unit=L, n=length(v)))
+        end
+    end
     for nm in sort(collect(keys(jit)))
         st = jit[nm]; qs = [lat[s] > 0 ? lat[s] : q_ for s in jsub[nm]]; pc = [(count(==(u), qs), chance_unmoved(sqrt(mean(st[qs .== u] .^ 2)), u)) for u in sort(unique(filter(isfinite, qs)))]; good = [p for p in pc if !isnan(p[2])]
         chance = isempty(good) ? NaN : sum(k * c for (k, c) in good) / sum(first, pc)
+        if d3
+            sz = jitz[nm]; push!(mrow, (quantity="n0.reference_jitter.rms_step_plane", reference=nm, value=sqrt(mean(st .^ 2)), unit=L, n=length(st)))
+            push!(mrow, (quantity="n0.reference_jitter.rms_step_z", reference=nm, value=sqrt(mean(sz .^ 2)), unit=L, n=length(st)))
+            qsz = [latz[s] > 0 ? latz[s] : (isnan(qz_) ? 0.0 : qz_) for s in jsub[nm]]; kn = 0; pn = 0.0
+            for (a, b) in sort(unique([(a, b) for (a, b) in zip(qs, qsz) if isfinite(a)]))      # plane and z are unmoved together
+                at = (qs .== a) .& (qsz .== b); c1 = chance_unmoved(sqrt(mean(st[at] .^ 2)), a); rz = sqrt(mean(sz[at] .^ 2)); c2 = rz <= eps ? 1.0 : sqrt(chance_unmoved(rz * sqrt(2), b))
+                kn += count(at); isnan(c1) || (pn += count(at) * c1 * c2)
+            end
+            chance = kn > 0 && !isnan(chance) ? pn / kn : NaN; st = sqrt.(st .^ 2 .+ sz .^ 2)
+        end
         push!(mrow, (quantity="n0.reference_jitter.rms_step", reference=nm, value=sqrt(mean(st .^ 2)), unit=L, n=length(st)))
         push!(mrow, (quantity="n0.reference_jitter.share_of_steps_moved", reference=nm, value=mean(st .> eps), unit="1", n=length(st)))
         push!(mrow, (quantity="n0.reference_jitter.unmoved_by_chance", reference=nm, value=chance, unit="1", n=length(st)))
@@ -958,7 +1028,7 @@ function compute(ds; eps::Float64=EPS_ZERO, summaries::Bool=true)
     for nm in sort(collect(keys(nshare)))
         a_, b_ = nshare[nm]; push!(mrow, (quantity="n0.reference_noise_share.range_rate", reference=nm, value=length(a_) >= 2 && pv(a_) > EPS2 ? pv(b_) / pv(a_) : NaN, unit="1", n=length(a_)))
     end
-    v1, v2, nf_ = card_drift(obs, dt); tg = [od.frame[i] - od.frame[i-1] for i in 2:no if od.track_id[i] == od.track_id[i-1] && od.role[i] == "tip"]
+    v1, v2, nf_ = card_drift(obs, dt, d3); tg = [od.frame[i] - od.frame[i-1] for i in 2:no if od.track_id[i] == od.track_id[i-1] && od.role[i] == "tip"]
     push!(mrow, (quantity="n0.field_drift.rms_speed", reference="", value=v1, unit=L * "/" * T, n=nf_)); push!(mrow, (quantity="n0.field_drift.net_speed", reference="", value=v2, unit=L * "/" * T, n=nf_))
     push!(mrow, (quantity="n0.effective_temporal_resolution", reference="", value=isempty(tg) ? NaN : 2dt * mean(tg), unit=T, n=length(tg)))
     S = isempty(steps) ? DataFrame() : sort(DataFrame(steps), [:track_id, :epoch, :frame0])
@@ -1131,22 +1201,30 @@ function write_tables(res, out::AbstractString)
 end
 
 # ------------------------------------------------------------------ the instrument twin (see python/ephemeris_nav/twin.py for the definition)
+const TWIN_PARAMS = ("frame_step", "sigma", "sigma_reference", "quantum", "p_gap", "seed", "replicate"); const TWIN_PARAMS_Z = ("sigma_z", "sigma_z_reference", "quantum_z")
 function twin(ds, params::AbstractDict)
+    d3 = in_space(ds.acq); known = d3 ? (TWIN_PARAMS..., TWIN_PARAMS_Z...) : TWIN_PARAMS; odd = sort([string(k) for k in keys(params) if !(string(k) in known)])
+    isempty(odd) || error("the instrument twin has no parameter $(join(odd, ", ")); it has $(join(known, ", "))")
     g_(k, d) = (haskey(params, k) && params[k] !== nothing) ? params[k] : d
     k = Int(g_("frame_step", 1)); s = Float64(g_("seed", 12345)); r = Float64(g_("replicate", 0))
     sig_t = Float64(g_("sigma", 0.0)); sig_r = Float64(g_("sigma_reference", sig_t)); qm = g_("quantum", 0.0); pg = Float64(g_("p_gap", 0.0))
+    zt = Float64(g_("sigma_z", sig_t)); zr = Float64(g_("sigma_z_reference", g_("sigma_reference", nothing) === nothing ? zt : sig_r)); qmz = g_("quantum_z", 0.0); nu = d3 ? 5 : 3      # draws of a mark
     obs = ds.obs; f0 = minimum(obs.frame); parts = DataFrame[]
     ids = sort(unique(obs.track_id))
     for (i, tid) in enumerate(ids)
         g = sort(obs[obs.track_id .== tid, :], :frame); g = g[mod.(g.frame .- f0, k) .== 0, :]
         n = nrow(g); n == 0 && continue
         q = Float64(qm isa AbstractDict ? get(qm, string(g.subject_id[1]), 0.0) : qm)
-        u = mrg32k3a((s + r, s + i, s, s + 7, s + r, s + i), 20 + 3n)[21:end] .* MRG_NORM
-        u1 = u[1:3:end]; u2 = u[2:3:end]; u3 = u[3:3:end]
+        u = mrg32k3a((s + r, s + i, s, s + 7, s + r, s + i), 20 + nu * n)[21:end] .* MRG_NORM
+        u1 = u[1:nu:end]; u2 = u[2:nu:end]; u3 = u[3:nu:end]
         rad = sqrt.(-2 .* log.(u1)); sd = [g.role[j] == "tip" ? sig_t : sig_r for j in 1:n]
         x = g.x .+ sd .* rad .* cos.(2pi .* u2); y = g.y .+ sd .* rad .* sin.(2pi .* u2)
         if q > 0
             x = q .* floor.(x ./ q .+ 0.5); y = q .* floor.(y ./ q .+ 0.5)
+        end
+        if d3
+            qk = Float64(qmz isa AbstractDict ? get(qmz, string(g.subject_id[1]), 0.0) : qmz)
+            z = g.z .+ [g.role[j] == "tip" ? zt : zr for j in 1:n] .* sqrt.(-2.0 .* log.(u[4:nu:end])) .* cos.(2.0 .* pi .* u[5:nu:end]); g.z = qk > 0 ? qk .* floor.(z ./ qk .+ 0.5) : z
         end
         g.x = x; g.y = y; g.frame = f0 .+ div.(g.frame .- f0, k); g.data_kind .= "in_silico"
         push!(parts, g[[!(g.role[j] == "tip" && u3[j] < pg) for j in 1:n], :])
@@ -1157,7 +1235,9 @@ function twin(ds, params::AbstractDict)
         ev.frame = f0 .+ cld.(ev.frame .- f0, k)
     end
     acq = copy(ds.acq); acq["frame_interval"] = Float64(acq["frame_interval"]) * k; acq["data_kind"] = "in_silico"
+    acq["causal_use"] = "the positions of $(get(ds.acq, "dataset_id", "a data set")) seen through the instrument twin; conditional on the twin and its parameters"
     acq["twin"] = Dict("frame_step" => k, "sigma" => sig_t, "sigma_reference" => sig_r, "quantum" => qm, "p_gap" => pg, "seed" => s, "replicate" => r)
+    d3 && merge!(acq["twin"], Dict("sigma_z" => zt, "sigma_z_reference" => zr, "quantum_z" => qmz))
     return (obs=o, tracks=ds.tracks, subjects=ds.subjects, events=ev, acq=acq)
 end
 
@@ -1175,6 +1255,8 @@ end
 # Every model emits canonical tables at a fine output step h (data_kind in_silico) that the instrument twin then subsamples and
 # degrades. Random numbers: MRG32k3a, one stream per track (seed s, track index i from 1: (s, s + i, s + 11, s + 13, s, s + i)),
 # 20 draws discarded; normal deviates by Box-Muller in pairs. Every model starts in its stationary state.
+# Every simulator takes n_dim in its parameters: 2 (the default) or 3. With 3 the same model runs in space: noise and velocities have a
+# third axis with the same diffusion D per axis, directions are uniform on the sphere, z is written, and acquisition.json says n_dim 3.
 struct Stream
     u::Vector{Float64}
     pos::Base.RefValue{Int}
@@ -1187,6 +1269,66 @@ end
 function normal2!(st::Stream)
     u1 = uniform!(st); u2 = uniform!(st); r = sqrt(-2 * log(u1))
     return r * cos(2pi * u2), r * sin(2pi * u2)
+end
+
+"Three normal deviates (two pairs; the fourth is not used)."
+function normal3!(st::Stream)
+    a, b = normal2!(st); c, _ = normal2!(st)
+    return (a, b, c)
+end
+"True for a simulation in space, from n_dim in the parameters."
+function sim_space(p)
+    n = get(p, "n_dim", 2); n in (2, 3) || error("n_dim must be 2 or 3")
+    return n == 3
+end
+"A direction uniform on the sphere, or in the part j of n of equal area (azimuth first, then the height)."
+function sphere_direction!(st::Stream, j=1, n=1)
+    a = 2pi * uniform!(st); c = 1 - 2 * (j - 1 + uniform!(st)) / n; s = sqrt(max(1 - c^2, 0.0))
+    return (s * cos(a), s * sin(a), c)
+end
+"Observations with the column z before data_kind, and the two fields of acquisition.json that say so; in the plane both stay as they are."
+sim_obs(rows, Zs, d3) = (o = DataFrame(rows); d3 && insertcols!(o, :data_kind, :z => Zs); o)
+sim_acq(acq, d3) = d3 ? merge(acq, Dict("n_dim" => 3, "z_orientation" => "into_sample")) : acq
+
+"""The models of simulate_tip in space. persistent and biased: S^2 stays the mean square speed, now S^2/3 per axis. tether: D per axis, the
+same on three axes. run_pause: run directions uniform on the sphere."""
+function simulate_tip3(model::String, p::AbstractDict, n_out::Int, h::Float64, st::Stream)
+    P3 = fill((0.0, 0.0, 0.0), n_out); x = (0.0, 0.0, 0.0)
+    if model in ("persistent", "biased")
+        S = Float64(p["S"]); P = Float64(p["P"]); u = (model == "biased" ? Float64(p["u"]) : 0.0, 0.0, 0.0); nsub = Int(get(p, "substeps", 25))
+        hs = h / nsub; a = exp(-hs / P); b = S / sqrt(3) * sqrt(1 - a^2); v = (S / sqrt(3)) .* normal3!(st)
+        for j in 2:n_out
+            for _ in 1:nsub
+                w = a .* v .+ b .* normal3!(st); x = x .+ (v .+ w) ./ 2 .* hs .+ u .* hs; v = w
+            end
+            P3[j] = x
+        end
+    elseif model == "tether"
+        k = Float64(p["k"]); D = Float64(p["D"]); r0 = (Float64(p["r0"]), 0.0, 0.0); a = exp(-k * h); sd = sqrt(D / k * (1 - a^2))
+        x = sqrt(D / k) .* normal3!(st); P3[1] = r0 .+ x
+        for j in 2:n_out
+            x = a .* x .+ sd .* normal3!(st); P3[j] = r0 .+ x
+        end
+    elseif model == "run_pause"
+        v = Float64(p["v"]); tr = Float64(p["tau_run"]); tp = Float64(p["tau_pause"])
+        moving = uniform!(st) >= tp / (tr + tp); t_next = -(moving ? tr : tp) * log(uniform!(st)); e = sphere_direction!(st); t = 0.0
+        for j in 2:n_out
+            t_end = (j - 1) * h
+            while t < t_end
+                dt_ = min(t_next, t_end) - t
+                moving && (x = x .+ (v * dt_) .* e)
+                t += dt_
+                if t >= t_next
+                    moving = !moving; t_next = t - (moving ? tr : tp) * log(uniform!(st))
+                    moving && (e = sphere_direction!(st))
+                end
+            end
+            P3[j] = x
+        end
+    else
+        error("unknown model $model")
+    end
+    return P3
 end
 
 """Positions of one tip at the output times 0, h, 2h, ... (n_out values), for one model."""
@@ -1244,26 +1386,27 @@ end
 """A data set of n_tracks independent tips of one model, each in its own unit with a fixed soma, set 200 length units apart along
 -x so that one lesion far on +x lies straight ahead of every tip."""
 function simulate(model::String, p::AbstractDict, n_tracks::Int, n_out::Int, h::Float64, seed::Float64)
-    rows = NamedTuple[]; trows = NamedTuple[]
+    rows = NamedTuple[]; trows = NamedTuple[]; d3 = sim_space(p); Zs = Float64[]
     for i in 1:n_tracks
         nsub = model in ("persistent", "biased") ? Int(get(p, "substeps", 25)) : 1
-        st = Stream((seed, seed + i, seed + 11, seed + 13, seed, seed + i), 64 + 2 * n_out * (nsub + 1) + (model == "run_pause" ? 6 * n_out + 64 : 0))
-        X, Y = simulate_tip(model, p, n_out, h, st)
+        st = Stream((seed, seed + i, seed + 11, seed + 13, seed, seed + i), 64 + (d3 ? 4 : 2) * n_out * (nsub + 1) + (model == "run_pause" ? 6 * n_out + 64 : 0))
+        P3 = d3 ? simulate_tip3(model, p, n_out, h, st) : V3[]; X, Y = d3 ? ([q[1] for q in P3], [q[2] for q in P3]) : simulate_tip(model, p, n_out, h, st)
         tid = string("T", lpad(i, 4, '0')); uid = string("U", lpad(i, 4, '0')); off = 200.0 * i
         push!(trows, (dataset_id=model, track_id=tid, unit_id=uid, subject_id="S1", role="tip", scope="track", label_original=tid))
         push!(trows, (dataset_id=model, track_id=tid * "_soma", unit_id=uid, subject_id="S1", role="reference:soma", scope="unit", label_original="soma"))
         for j in 1:n_out
             push!(rows, (dataset_id=model, subject_id="S1", unit_id=uid, track_id=tid, role="tip", frame=j, x=X[j] - off, y=Y[j], data_kind="in_silico"))
             push!(rows, (dataset_id=model, subject_id="S1", unit_id=uid, track_id=tid * "_soma", role="reference:soma", frame=j, x=-off, y=0.0, data_kind="in_silico"))
+            d3 && push!(Zs, P3[j][3], 0.0)
         end
     end
     push!(trows, (dataset_id=model, track_id="lesion", unit_id="", subject_id="S1", role="reference:lesion", scope="subject", label_original="lesion"))
     for j in 1:n_out
-        push!(rows, (dataset_id=model, subject_id="S1", unit_id="", track_id="lesion", role="reference:lesion", frame=j, x=1.0e4, y=0.0, data_kind="in_silico"))
+        push!(rows, (dataset_id=model, subject_id="S1", unit_id="", track_id="lesion", role="reference:lesion", frame=j, x=1.0e4, y=0.0, data_kind="in_silico")); d3 && push!(Zs, 0.0)
     end
     acq = Dict("dataset_id" => model, "frame_interval" => h, "time_unit" => "min", "length_unit" => "um", "n_dim" => 2, "axis_orientation" => "y_up",
                "tracking_method" => "simulated, rung 1", "data_kind" => "in_silico", "causal_use" => "known truth for recovery curves; conditional on the model $model", "model" => model, "parameters" => p, "seed" => seed)
-    return (obs=DataFrame(rows), tracks=DataFrame(trows), subjects=DataFrame([(dataset_id=model, subject_id="S1", group="G")]), acq=acq)
+    return (obs=sim_obs(rows, Zs, d3), tracks=DataFrame(trows), subjects=DataFrame([(dataset_id=model, subject_id="S1", group="G")]), acq=sim_acq(acq, d3))
 end
 
 # ------------------------------------------------------------------ rung 2: overdamped Langevin dynamics in the two-centre landscape
@@ -1271,31 +1414,44 @@ end
 # lesion, -f0 exp(-d2 / lambda) e2, with isotropic diffusion D per axis (Euler-Maruyama on nsub sub-steps of the output step h).
 # e1 and e2 are the unit vectors from the soma and from the lesion to the tip; d1 and d2 the two ranges. By Ito's rule the ranges
 # drift at a.e1 + D/d1 and a.e2 + D/d2, with a the force term above and e1.e2 = (d1^2 + d2^2 - L^2) / (2 d1 d2), L the soma-lesion
-# distance: the truth of the drift field in (d1, d2) is analytic (python/ephemeris_nav/landscape.py).
+# distance (in space the tips move in three dimensions and the terms D/d1 and D/d2 count twice; the soma lies in a uniform direction
+# from the lesion, and the tip in a uniform direction from its soma): the truth of the drift field in (d1, d2) is analytic (python/ephemeris_nav/landscape.py).
 function simulate_two_centre(p::AbstractDict, n_subjects::Int, n_units::Int, n_out::Int, h::Float64, seed::Float64)
     k = Float64(p["k"]); r0 = Float64(p["r0"]); D = Float64(p["D"]); f0 = Float64(p["f0"]); lam = Float64(p["lambda"])
     Lmin = Float64(p["L_min"]); Lmax = Float64(p["L_max"]); ev = Int(p["event_frame"]); nsub = Int(get(p, "substeps", 25)); hs = h / nsub; sq = sqrt(2D * hs)
-    rows = NamedTuple[]; trows = NamedTuple[]; erows = NamedTuple[]; srows = NamedTuple[]
+    d3 = sim_space(p); Zs = Float64[]; rows = NamedTuple[]; trows = NamedTuple[]; erows = NamedTuple[]; srows = NamedTuple[]
     for s_ in 1:n_subjects
         sid = string("S", s_); lx = 1000.0 * s_; ly = 0.0; lid = sid * "_lesion"
         push!(srows, (dataset_id="two_centre", subject_id=sid, group="G"))
         push!(trows, (dataset_id="two_centre", track_id=lid, unit_id="", subject_id=sid, role="reference:lesion", scope="subject", label_original="lesion"))
         push!(erows, (dataset_id="two_centre", event_id=sid * "_E1", name="lesion", scope="subject", scope_id=sid, frame=ev, reference_track_id=lid, boundary_policy="exclude_crossing_step"))
         for j in ev:n_out
-            push!(rows, (dataset_id="two_centre", subject_id=sid, unit_id="", track_id=lid, role="reference:lesion", frame=j, x=lx, y=ly, data_kind="in_silico"))
+            push!(rows, (dataset_id="two_centre", subject_id=sid, unit_id="", track_id=lid, role="reference:lesion", frame=j, x=lx, y=ly, data_kind="in_silico")); d3 && push!(Zs, 0.0)
         end
         for u_ in 1:n_units
             i = (s_ - 1) * n_units + u_
-            st = Stream((seed, seed + i, seed + 17, seed + 19, seed, seed + i), 64 + 2 * n_out * nsub + 8)
-            L = Lmin + (Lmax - Lmin) * uniform!(st); phi = 2pi * uniform!(st); sx = lx + L * cos(phi); sy = ly + L * sin(phi)
-            z1, z2 = normal2!(st); th = 2pi * uniform!(st); r = r0 + sqrt(D / k) * z1
-            x = sx + r * cos(th); y = sy + r * sin(th)
+            st = Stream((seed, seed + i, seed + 17, seed + 19, seed, seed + i), 64 + (d3 ? 4 : 2) * n_out * nsub + 8)
+            L = Lmin + (Lmax - Lmin) * uniform!(st); z = sz = 0.0
+            if d3
+                o = (lx, ly, 0.0) .+ L .* sphere_direction!(st); r = r0 + sqrt(D / k) * normal2!(st)[1]; sx, sy, sz = o; x, y, z = o .+ r .* sphere_direction!(st)
+            else
+                phi = 2pi * uniform!(st); sx = lx + L * cos(phi); sy = ly + L * sin(phi)
+                z1, z2 = normal2!(st); th = 2pi * uniform!(st); r = r0 + sqrt(D / k) * z1
+                x = sx + r * cos(th); y = sy + r * sin(th)
+            end
             uid = string(sid, "_U", lpad(u_, 3, '0')); tid = uid * "_T"
             push!(trows, (dataset_id="two_centre", track_id=tid, unit_id=uid, subject_id=sid, role="tip", scope="track", label_original=tid))
             push!(trows, (dataset_id="two_centre", track_id=uid * "_soma", unit_id=uid, subject_id=sid, role="reference:soma", scope="unit", label_original="soma"))
             for j in 1:n_out
                 if j > 1
-                    for _ in 1:nsub
+                    for _ in 1:(d3 ? nsub : 0)
+                        q = (x, y, z); e = q .- (sx, sy, sz); d1 = norm3(e); f = (-k * (d1 - r0) / d1) .* e
+                        if j > ev
+                            e = q .- (lx, ly, 0.0); d2 = norm3(e); f = f .- (f0 * exp(-d2 / lam) / d2) .* e
+                        end
+                        x, y, z = q .+ f .* hs .+ sq .* normal3!(st)
+                    end
+                    for _ in 1:(d3 ? 0 : nsub)
                         d1 = hypot(x - sx, y - sy); ax = -k * (d1 - r0) * (x - sx) / d1; ay = -k * (d1 - r0) * (y - sy) / d1
                         if j > ev
                             d2 = hypot(x - lx, y - ly); f = f0 * exp(-d2 / lam); ax -= f * (x - lx) / d2; ay -= f * (y - ly) / d2
@@ -1304,14 +1460,14 @@ function simulate_two_centre(p::AbstractDict, n_subjects::Int, n_units::Int, n_o
                     end
                 end
                 push!(rows, (dataset_id="two_centre", subject_id=sid, unit_id=uid, track_id=tid, role="tip", frame=j, x=x, y=y, data_kind="in_silico"))
-                push!(rows, (dataset_id="two_centre", subject_id=sid, unit_id=uid, track_id=uid * "_soma", role="reference:soma", frame=j, x=sx, y=sy, data_kind="in_silico"))
+                push!(rows, (dataset_id="two_centre", subject_id=sid, unit_id=uid, track_id=uid * "_soma", role="reference:soma", frame=j, x=sx, y=sy, data_kind="in_silico")); d3 && push!(Zs, z, sz)
             end
         end
     end
     acq = Dict("dataset_id" => "two_centre", "frame_interval" => h, "time_unit" => "min", "length_unit" => "um", "n_dim" => 2, "axis_orientation" => "y_up",
                "tracking_method" => "simulated, rung 2", "data_kind" => "in_silico", "causal_use" => "known drift field for recovery; conditional on the two-centre Langevin model",
                "model" => "two_centre", "parameters" => p, "seed" => seed)
-    return (obs=DataFrame(rows), tracks=DataFrame(trows), subjects=DataFrame(srows), events=DataFrame(erows), acq=acq)
+    return (obs=sim_obs(rows, Zs, d3), tracks=DataFrame(trows), subjects=DataFrame(srows), events=DataFrame(erows), acq=sim_acq(acq, d3))
 end
 
 function write_simulation(sim, out::AbstractString)
@@ -1449,27 +1605,28 @@ function pit(grid::Vector{Float64}, w::Vector{Float64}, x::Float64)
 end
 
 function sbc_tether(n_rep::Int, n_tracks::Int, n_frames::Int, dt::Float64, sigma_true::Float64, sigma_assumed::Float64, seed::Float64;
-                    lk=(log(0.05), log(1.0)), lD=(log(0.05), log(1.0)), ngrid::Int=80)
+                    lk=(log(0.05), log(1.0)), lD=(log(0.05), log(1.0)), ngrid::Int=80, n_dim::Int=2)
+    d3 = n_dim == 3                                   # a third axis with the same stiffness, diffusion and marking error
     gk = [lk[1] + (i - 0.5) * (lk[2] - lk[1]) / ngrid for i in 1:ngrid]; gD = [lD[1] + (i - 0.5) * (lD[2] - lD[1]) / ngrid for i in 1:ngrid]
     # prior variances on the natural scale (uniform on the logarithm): E[x] = (b - a) / (lb - la), E[x^2] = (b^2 - a^2) / (2 (lb - la))
     pv(l) = (exp(2l[2]) - exp(2l[1])) / (2 * (l[2] - l[1])) - ((exp(l[2]) - exp(l[1])) / (l[2] - l[1]))^2
     vk0 = pv(lk); vD0 = pv(lD)
     rows = NamedTuple[]
     for r in 1:n_rep
-        st = Stream((seed, seed + r, seed + 23, seed + 29, seed, seed + r), 8 + 4 * n_tracks * n_frames)
+        st = Stream((seed, seed + r, seed + 23, seed + 29, seed, seed + r), 8 + (d3 ? 8 : 4) * n_tracks * n_frames)
         tk = lk[1] + (lk[2] - lk[1]) * uniform!(st); tD = lD[1] + (lD[2] - lD[1]) * uniform!(st)
         k = exp(tk); D = exp(tD); phi = exp(-k * dt); s2 = D / k; sd = sqrt(s2 * (1 - phi^2))
         series = Vector{Vector{Float64}}()
         for _ in 1:n_tracks
-            zx, zy = normal2!(st); yx = sqrt(s2) * zx; yy = sqrt(s2) * zy
-            ox = zeros(n_frames); oy = zeros(n_frames)
+            zx, zy = normal2!(st); yx = sqrt(s2) * zx; yy = sqrt(s2) * zy; yz = d3 ? sqrt(s2) * normal2!(st)[1] : 0.0
+            ox = zeros(n_frames); oy = zeros(n_frames); oz = zeros(n_frames)
             for t in 1:n_frames
                 if t > 1
-                    zx, zy = normal2!(st); yx = phi * yx + sd * zx; yy = phi * yy + sd * zy
+                    zx, zy = normal2!(st); yx = phi * yx + sd * zx; yy = phi * yy + sd * zy; d3 && (yz = phi * yz + sd * normal2!(st)[1])
                 end
-                ex, ey = normal2!(st); ox[t] = yx + sigma_true * ex; oy[t] = yy + sigma_true * ey
+                ex, ey = normal2!(st); ox[t] = yx + sigma_true * ex; oy[t] = yy + sigma_true * ey; d3 && (oz[t] = yz + sigma_true * normal2!(st)[1])
             end
-            push!(series, ox); push!(series, oy)
+            push!(series, ox); push!(series, oy); d3 && push!(series, oz)
         end
         LL = zeros(ngrid, ngrid)
         for (i, a) in enumerate(gk), (j, b) in enumerate(gD)
@@ -1490,7 +1647,7 @@ end
 # rate c(L) and back at the rescue rate r (and always at L = 0). Variants: "polymerisation" v_g = v0, c = c0; "supply" (monomer
 # supplied by diffusion along the process, tip concentration falling as 1 / (1 + L / Lambda)) v_g = v0 / (1 + L / Lambda),
 # c = c0 v0 / v_g; "load" (a restoring load growing with length on a Brownian ratchet) v_g = v0 exp(-L / l_F), c = c0. The tip
-# lies at r_base + L from its soma, in a fixed random direction; switching on sub-steps of h / nsub after a burn-in.
+# lies at r_base + L from its soma, in a fixed random direction (in space, uniform on the sphere; the length L behaves alike); switching on sub-steps of h / nsub after a burn-in.
 """One sub-step of the protrusion: grow at vg(L) and switch at catr(L), or shrink at vs and switch at rr (always at L = 0)."""
 function protrusion_step(L::Float64, grow::Bool, u::Float64, vg, catr, vs::Float64, rr::Float64, hs::Float64)
     if grow
@@ -1507,11 +1664,11 @@ function simulate_protrusion(variant::String, p::AbstractDict, n_tracks::Int, n_
     rb = Float64(p["r_base"]); burn = Float64(p["burn_in"]); nsub = Int(get(p, "substeps", 25)); hs = h / nsub
     vg = L -> variant == "polymerisation" ? v0 : (variant == "supply" ? v0 / (1 + L / Lam) : v0 * exp(-L / lF))
     catr = L -> variant == "supply" ? c0 * v0 / vg(L) : c0
-    rows = NamedTuple[]; trows = NamedTuple[]
+    rows = NamedTuple[]; trows = NamedTuple[]; d3 = sim_space(p); Zs = Float64[]
     nb = Int(round(burn / hs))
     for i in 1:n_tracks
         st = Stream((seed, seed + i, seed + 31, seed + 37, seed, seed + i), 16 + nb + n_out * nsub)
-        th = 2pi * uniform!(st); L = 0.0; grow = true
+        ex, ey, ez = d3 ? sphere_direction!(st) : (th = 2pi * uniform!(st); (cos(th), sin(th), 0.0)); L = 0.0; grow = true
         for _ in 1:nb
             L, grow = protrusion_step(L, grow, uniform!(st), vg, catr, vs, rr, hs)
         end
@@ -1524,14 +1681,14 @@ function simulate_protrusion(variant::String, p::AbstractDict, n_tracks::Int, n_
                     L, grow = protrusion_step(L, grow, uniform!(st), vg, catr, vs, rr, hs)
                 end
             end
-            push!(rows, (dataset_id=variant, subject_id="S1", unit_id=uid, track_id=tid, role="tip", frame=j, x=sx + (rb + L) * cos(th), y=(rb + L) * sin(th), data_kind="in_silico"))
+            push!(rows, (dataset_id=variant, subject_id="S1", unit_id=uid, track_id=tid, role="tip", frame=j, x=sx + (rb + L) * ex, y=(rb + L) * ey, data_kind="in_silico")); d3 && push!(Zs, (rb + L) * ez, 0.0)
             push!(rows, (dataset_id=variant, subject_id="S1", unit_id=uid, track_id=tid * "_soma", role="reference:soma", frame=j, x=sx, y=0.0, data_kind="in_silico"))
         end
     end
     acq = Dict("dataset_id" => variant, "frame_interval" => h, "time_unit" => "min", "length_unit" => "um", "n_dim" => 2, "axis_orientation" => "y_up",
                "tracking_method" => "simulated, rung 3", "data_kind" => "in_silico", "causal_use" => "known variant of the mechanochemical tip; conditional on the rung-3 model",
                "model" => "protrusion_" * variant, "parameters" => p, "seed" => seed)
-    return (obs=DataFrame(rows), tracks=DataFrame(trows), subjects=DataFrame([(dataset_id=variant, subject_id="S1", group="G")]), acq=acq)
+    return (obs=sim_obs(rows, Zs, d3), tracks=DataFrame(trows), subjects=DataFrame([(dataset_id=variant, subject_id="S1", group="G")]), acq=sim_acq(acq, d3))
 end
 
 # ------------------------------------------------------------------ rung 4: an adaptive signalling module at the tip
@@ -1540,11 +1697,11 @@ end
 # time constants tauA < tauI, and the response R = max(A - I, 0) drives the tip toward the lesion at gain * R (um/min per unit R),
 # on top of a persistent random walk (Ornstein-Uhlenbeck velocity, mean square speed S^2, persistence P). A step input gives a
 # transient response that returns toward zero: the module adapts. Tips start at a distance r0 from the lesion drawn uniformly
-# between r_min and r_max, one per unit, each with a fixed soma at its start; the lesion appears at event_frame.
+# between r_min and r_max, in a uniform direction (of the plane or of space, where S^2 is still the mean square speed), one per unit, each with a fixed soma at its start; the lesion appears at event_frame.
 function simulate_signalling(p::AbstractDict, n_subjects::Int, n_units::Int, n_out::Int, h::Float64, seed::Float64)
     Dc = Float64(p["Dc"]); M = Float64(p["M"]); K = Float64(p["K"]); eta = Float64(p["eta"]); tA = Float64(p["tauA"]); tI = Float64(p["tauI"])
     gain = Float64(p["gain"]); S = Float64(p["S"]); P = Float64(p["P"]); rmin = Float64(p["r_min"]); rmax = Float64(p["r_max"]); ev = Int(p["event_frame"])
-    nsub = Int(get(p, "substeps", 25)); hs = h / nsub; a = exp(-hs / P); b = S / sqrt(2) * sqrt(1 - a^2)
+    nsub = Int(get(p, "substeps", 25)); hs = h / nsub; d3 = sim_space(p); Zs = Float64[]; sa = S / sqrt(d3 ? 3 : 2); a = exp(-hs / P); b = sa * sqrt(1 - a^2)
     rows = NamedTuple[]; trows = NamedTuple[]; erows = NamedTuple[]; srows = NamedTuple[]
     for s_ in 1:n_subjects
         sid = string("S", s_); lx = 2000.0 * s_; ly = 0.0; lid = sid * "_lesion"
@@ -1552,13 +1709,18 @@ function simulate_signalling(p::AbstractDict, n_subjects::Int, n_units::Int, n_o
         push!(trows, (dataset_id="signalling", track_id=lid, unit_id="", subject_id=sid, role="reference:lesion", scope="subject", label_original="lesion"))
         push!(erows, (dataset_id="signalling", event_id=sid * "_E1", name="lesion", scope="subject", scope_id=sid, frame=ev, reference_track_id=lid, boundary_policy="exclude_crossing_step"))
         for j in ev:n_out
-            push!(rows, (dataset_id="signalling", subject_id=sid, unit_id="", track_id=lid, role="reference:lesion", frame=j, x=lx, y=ly, data_kind="in_silico"))
+            push!(rows, (dataset_id="signalling", subject_id=sid, unit_id="", track_id=lid, role="reference:lesion", frame=j, x=lx, y=ly, data_kind="in_silico")); d3 && push!(Zs, 0.0)
         end
         for u_ in 1:n_units
             i = (s_ - 1) * n_units + u_
             st = Stream((seed, seed + i, seed + 41, seed + 43, seed, seed + i), 64 + 4 * n_out * nsub)
-            r0 = rmin + (rmax - rmin) * uniform!(st); phi = 2pi * uniform!(st); x = lx + r0 * cos(phi); y = ly + r0 * sin(phi); sx, sy = x, y
-            vx, vy = (S / sqrt(2)) .* normal2!(st); A = 0.0; I = 0.0
+            r0 = rmin + (rmax - rmin) * uniform!(st); z = 0.0; vz = 0.0
+            if d3
+                x, y, z = (lx, ly, 0.0) .+ r0 .* sphere_direction!(st); vx, vy, vz = sa .* normal3!(st)
+            else
+                phi = 2pi * uniform!(st); x = lx + r0 * cos(phi); y = ly + r0 * sin(phi); vx, vy = sa .* normal2!(st)
+            end
+            sx, sy, sz = x, y, z; A = 0.0; I = 0.0
             uid = string(sid, "_U", lpad(u_, 3, '0')); tid = uid * "_T"
             push!(trows, (dataset_id="signalling", track_id=tid, unit_id=uid, subject_id=sid, role="tip", scope="track", label_original=tid))
             push!(trows, (dataset_id="signalling", track_id=uid * "_soma", unit_id=uid, subject_id=sid, role="reference:soma", scope="unit", label_original="soma"))
@@ -1566,7 +1728,7 @@ function simulate_signalling(p::AbstractDict, n_subjects::Int, n_units::Int, n_o
                 if j > 1
                     for q in 1:nsub
                         t = ((j - 2) * nsub + q) * hs - (ev - 1) * h                       # time since the event at the end of the sub-step
-                        d = hypot(x - lx, y - ly); sval = 0.0
+                        d = len3(d3, x - lx, y - ly, z); sval = 0.0
                         if t > 0
                             c = M * (4pi * Dc * t)^(-1.5) * exp(-d^2 / (4 * Dc * t)); sval = c / (c + K)
                         end
@@ -1575,32 +1737,35 @@ function simulate_signalling(p::AbstractDict, n_subjects::Int, n_units::Int, n_o
                         zx, zy = normal2!(st); nvx = a * vx + b * zx; nvy = a * vy + b * zy
                         ux, uy = d > 0 ? ((lx - x) / d, (ly - y) / d) : (0.0, 0.0)
                         x += (vx + nvx) / 2 * hs + gain * R * ux * hs; y += (vy + nvy) / 2 * hs + gain * R * uy * hs; vx, vy = nvx, nvy
+                        if d3                       # the second deviate of the sensor's pair drives the third axis
+                            nvz = a * vz + b * z2; z += (vz + nvz) / 2 * hs - (d > 0 ? gain * R * z / d * hs : 0.0); vz = nvz
+                        end
                     end
                 end
                 push!(rows, (dataset_id="signalling", subject_id=sid, unit_id=uid, track_id=tid, role="tip", frame=j, x=x, y=y, data_kind="in_silico"))
-                push!(rows, (dataset_id="signalling", subject_id=sid, unit_id=uid, track_id=uid * "_soma", role="reference:soma", frame=j, x=sx, y=sy, data_kind="in_silico"))
+                push!(rows, (dataset_id="signalling", subject_id=sid, unit_id=uid, track_id=uid * "_soma", role="reference:soma", frame=j, x=sx, y=sy, data_kind="in_silico")); d3 && push!(Zs, z, sz)
             end
         end
     end
     acq = Dict("dataset_id" => "signalling", "frame_interval" => h, "time_unit" => "min", "length_unit" => "um", "n_dim" => 2, "axis_orientation" => "y_up",
                "tracking_method" => "simulated, rung 4", "data_kind" => "in_silico", "causal_use" => "known cue diffusivity and adaptive module; conditional on the rung-4 model",
                "model" => "signalling", "parameters" => p, "seed" => seed)
-    return (obs=DataFrame(rows), tracks=DataFrame(trows), subjects=DataFrame(srows), events=DataFrame(erows), acq=acq)
+    return (obs=sim_obs(rows, Zs, d3), tracks=DataFrame(trows), subjects=DataFrame(srows), events=DataFrame(erows), acq=sim_acq(acq, d3))
 end
 
 # ------------------------------------------------------------------ rung 5: protrusions of one cell sharing a finite polymer pool
 # Each cell holds n tips (drawn uniformly between n_min and n_max), each a protrusion as in rung 3 (growth, constant shrinkage,
-# catastrophe and rescue) in its own fixed direction. All grow from one pool: the free polymer is F = pool - rho * sum(L), and each
+# catastrophe and rescue) in its own fixed direction (in space, uniform within one of n parts of the sphere of equal area). All grow from one pool: the free polymer is F = pool - rho * sum(L), and each
 # growing tip advances at v0 F / (F + K). A finite pool makes the tips compete: when some are long, the others grow slowly. With an
 # unbounded pool (pool >= 1e8) the tips are independent.
 function simulate_pool(p::AbstractDict, n_cells::Int, n_out::Int, h::Float64, seed::Float64)
     v0 = Float64(p["v0"]); vs = Float64(p["v_s"]); c0 = Float64(p["c0"]); rr = Float64(p["rescue"]); pool = Float64(p["pool"]); rho = Float64(p["rho"]); K = Float64(p["K"])
     rb = Float64(p["r_base"]); nmin = Int(p["n_min"]); nmax = Int(p["n_max"]); burn = Float64(p["burn_in"]); nsub = Int(get(p, "substeps", 25)); hs = h / nsub
-    nb = Int(round(burn / hs)); rows = NamedTuple[]; trows = NamedTuple[]
+    nb = Int(round(burn / hs)); rows = NamedTuple[]; trows = NamedTuple[]; d3 = sim_space(p); Zs = Float64[]
     for i in 1:n_cells
-        st = Stream((seed, seed + i, seed + 47, seed + 53, seed, seed + i), 64 + (nb + n_out * nsub) * (nmax + 1))
+        st = Stream((seed, seed + i, seed + 47, seed + 53, seed, seed + i), 64 + (d3 ? nmax : 0) + (nb + n_out * nsub) * (nmax + 1))
         n = nmin + Int(floor((nmax - nmin + 1) * uniform!(st))); n = min(n, nmax)
-        th = [2pi * (j - 1) / n + 0.5 * uniform!(st) for j in 1:n]; L = zeros(n); grow = trues(n)
+        e = [d3 ? sphere_direction!(st, j, n) : (th = 2pi * (j - 1) / n + 0.5 * uniform!(st); (cos(th), sin(th), 0.0)) for j in 1:n]; L = zeros(n); grow = trues(n)
         vg = (Lv) -> begin F = max(pool - rho * sum(Lv), 0.0); pool >= 1e8 ? v0 : v0 * F / (F + K) end
         stepall!() = begin
             v = vg(L)
@@ -1622,36 +1787,41 @@ function simulate_pool(p::AbstractDict, n_cells::Int, n_out::Int, h::Float64, se
                     stepall!()
                 end
             end
-            push!(rows, (dataset_id="pool", subject_id="S1", unit_id=uid, track_id=uid * "_soma", role="reference:soma", frame=f, x=sx, y=0.0, data_kind="in_silico"))
+            push!(rows, (dataset_id="pool", subject_id="S1", unit_id=uid, track_id=uid * "_soma", role="reference:soma", frame=f, x=sx, y=0.0, data_kind="in_silico")); d3 && push!(Zs, 0.0)
             for j in 1:n
-                push!(rows, (dataset_id="pool", subject_id="S1", unit_id=uid, track_id=string(uid, "_T", j), role="tip", frame=f, x=sx + (rb + L[j]) * cos(th[j]), y=(rb + L[j]) * sin(th[j]), data_kind="in_silico"))
+                push!(rows, (dataset_id="pool", subject_id="S1", unit_id=uid, track_id=string(uid, "_T", j), role="tip", frame=f, x=sx + (rb + L[j]) * e[j][1], y=(rb + L[j]) * e[j][2], data_kind="in_silico")); d3 && push!(Zs, (rb + L[j]) * e[j][3])
             end
         end
     end
     acq = Dict("dataset_id" => "pool", "frame_interval" => h, "time_unit" => "min", "length_unit" => "um", "n_dim" => 2, "axis_orientation" => "y_up",
                "tracking_method" => "simulated, rung 5", "data_kind" => "in_silico", "causal_use" => "known shared or unbounded polymer pool; conditional on the rung-5 model",
                "model" => "pool", "parameters" => p, "seed" => seed)
-    return (obs=DataFrame(rows), tracks=DataFrame(trows), subjects=DataFrame([(dataset_id="pool", subject_id="S1", group="G")]), acq=acq)
+    return (obs=sim_obs(rows, Zs, d3), tracks=DataFrame(trows), subjects=DataFrame([(dataset_id="pool", subject_id="S1", group="G")]), acq=sim_acq(acq, d3))
 end
 
 # ------------------------------------------------------------------ rung 6: a tissue of cells whose tips search their surroundings
-# Each field is an m x m lattice of cells (spacing a); each cell holds n tips. A tip is a two-dimensional Ornstein-Uhlenbeck position
+# Each field is an m x m lattice of cells (spacing a), or m x m x m in space; each cell holds n tips. A tip is an Ornstein-Uhlenbeck position
 # (stiffness k, diffusion D per axis) about its own anchor, set at r0 from the soma in a fixed direction. Tiling: two tips of different
 # cells closer than r_c repel each other with force f_r (1 - d / r_c) along the line between them (contact inhibition), which keeps the
 # territories apart; with f_r = 0 the cells are independent. Euler-Maruyama on nsub sub-steps of the output step h.
 function simulate_tissue(p::AbstractDict, n_fields::Int, n_out::Int, h::Float64, seed::Float64)
     m = Int(p["m"]); a = Float64(p["spacing"]); n = Int(p["tips"]); k = Float64(p["k"]); D = Float64(p["D"]); r0 = Float64(p["r0"])
-    fr = Float64(p["f_r"]); rc = Float64(p["r_c"]); nsub = Int(get(p, "substeps", 25)); hs = h / nsub; sq = sqrt(2D * hs); ncell = m * m; nt = ncell * n
+    fr = Float64(p["f_r"]); rc = Float64(p["r_c"]); nsub = Int(get(p, "substeps", 25)); hs = h / nsub; sq = sqrt(2D * hs); d3 = sim_space(p); Zs = Float64[]; ncell = d3 ? m^3 : m * m; nt = ncell * n
     rows = NamedTuple[]; trows = NamedTuple[]; srows = NamedTuple[]
     for fi in 1:n_fields
-        st = Stream((seed, seed + fi, seed + 59, seed + 61, seed, seed + fi), 64 + nt * 4 + 2 * nt * n_out * nsub)
+        st = Stream((seed, seed + fi, seed + 59, seed + 61, seed, seed + fi), 64 + nt * (d3 ? 8 : 4) + (d3 ? 4 : 2) * nt * n_out * nsub)
         sid = string("F", fi); ox = 5000.0 * fi
         push!(srows, (dataset_id="tissue", subject_id=sid, group="G"))
-        somax = zeros(ncell); somay = zeros(ncell); ax = zeros(nt); ay = zeros(nt); cell = zeros(Int, nt); X = zeros(nt); Y = zeros(nt)
+        somax = zeros(ncell); somay = zeros(ncell); ax = zeros(nt); ay = zeros(nt); cell = zeros(Int, nt); X = zeros(nt); Y = zeros(nt); somaz = zeros(ncell); az = zeros(nt); Z = zeros(nt)
         for c in 1:ncell
-            somax[c] = ox + ((c - 1) % m) * a; somay[c] = ((c - 1) ÷ m) * a
+            somax[c] = ox + ((c - 1) % m) * a; somay[c] = (d3 ? ((c - 1) ÷ m) % m : (c - 1) ÷ m) * a; d3 && (somaz[c] = ((c - 1) ÷ m^2) * a)
             for j in 1:n
-                t = (c - 1) * n + j; th = 2pi * (j - 1) / n + 2pi * uniform!(st) / n
+                t = (c - 1) * n + j
+                if d3                               # one anchor in each of n parts of the sphere of equal area
+                    ax[t], ay[t], az[t] = (somax[c], somay[c], somaz[c]) .+ r0 .* sphere_direction!(st, j, n); cell[t] = c
+                    X[t], Y[t], Z[t] = (ax[t], ay[t], az[t]) .+ sqrt(D / k) .* normal3!(st); continue
+                end
+                th = 2pi * (j - 1) / n + 2pi * uniform!(st) / n
                 ax[t] = somax[c] + r0 * cos(th); ay[t] = somay[c] + r0 * sin(th); cell[t] = c
                 z1, z2 = normal2!(st); X[t] = ax[t] + sqrt(D / k) * z1; Y[t] = ay[t] + sqrt(D / k) * z2
             end
@@ -1666,28 +1836,29 @@ function simulate_tissue(p::AbstractDict, n_fields::Int, n_out::Int, h::Float64,
         for f in 1:n_out
             if f > 1
                 for _ in 1:nsub
-                    FX = zeros(nt); FY = zeros(nt)
+                    FX = zeros(nt); FY = zeros(nt); FZ = zeros(nt)
                     if fr > 0
                         for t1 in 1:nt, t2 in (t1+1):nt
                             cell[t1] == cell[t2] && continue
-                            dx = X[t1] - X[t2]; dy = Y[t1] - Y[t2]; d = hypot(dx, dy)
+                            dx = X[t1] - X[t2]; dy = Y[t1] - Y[t2]; dz = Z[t1] - Z[t2]; d = len3(d3, dx, dy, dz)
                             if 0 < d < rc
-                                g = fr * (1 - d / rc) / d; FX[t1] += g * dx; FY[t1] += g * dy; FX[t2] -= g * dx; FY[t2] -= g * dy
+                                g = fr * (1 - d / rc) / d; FX[t1] += g * dx; FY[t1] += g * dy; FX[t2] -= g * dx; FY[t2] -= g * dy; FZ[t1] += g * dz; FZ[t2] -= g * dz
                             end
                         end
                     end
                     for t in 1:nt
                         z1, z2 = normal2!(st)
                         X[t] += (-k * (X[t] - ax[t]) + FX[t]) * hs + sq * z1; Y[t] += (-k * (Y[t] - ay[t]) + FY[t]) * hs + sq * z2
+                        d3 && (Z[t] += (-k * (Z[t] - az[t]) + FZ[t]) * hs + sq * normal2!(st)[1])
                     end
                 end
             end
             for c in 1:ncell
                 uid = string(sid, "_C", lpad(c, 2, '0'))
-                push!(rows, (dataset_id="tissue", subject_id=sid, unit_id=uid, track_id=uid * "_soma", role="reference:soma", frame=f, x=somax[c], y=somay[c], data_kind="in_silico"))
+                push!(rows, (dataset_id="tissue", subject_id=sid, unit_id=uid, track_id=uid * "_soma", role="reference:soma", frame=f, x=somax[c], y=somay[c], data_kind="in_silico")); d3 && push!(Zs, somaz[c])
                 for j in 1:n
                     t = (c - 1) * n + j
-                    push!(rows, (dataset_id="tissue", subject_id=sid, unit_id=uid, track_id=string(uid, "_T", j), role="tip", frame=f, x=X[t], y=Y[t], data_kind="in_silico"))
+                    push!(rows, (dataset_id="tissue", subject_id=sid, unit_id=uid, track_id=string(uid, "_T", j), role="tip", frame=f, x=X[t], y=Y[t], data_kind="in_silico")); d3 && push!(Zs, Z[t])
                 end
             end
         end
@@ -1695,7 +1866,7 @@ function simulate_tissue(p::AbstractDict, n_fields::Int, n_out::Int, h::Float64,
     acq = Dict("dataset_id" => "tissue", "frame_interval" => h, "time_unit" => "min", "length_unit" => "um", "n_dim" => 2, "axis_orientation" => "y_up",
                "tracking_method" => "simulated, rung 6", "data_kind" => "in_silico", "causal_use" => "known tiling or independence of territories; conditional on the rung-6 model",
                "model" => "tissue", "parameters" => p, "seed" => seed)
-    return (obs=DataFrame(rows), tracks=DataFrame(trows), subjects=DataFrame(srows), acq=acq)
+    return (obs=sim_obs(rows, Zs, d3), tracks=DataFrame(trows), subjects=DataFrame(srows), acq=sim_acq(acq, d3))
 end
 
 # ------------------------------------------------------------------ rung 7: explicit filaments pushing the membrane of a tip
@@ -1704,17 +1875,17 @@ end
 # kon exp(-F delta / (N kT)) and loses them at rate koff, so the membrane advances with drift delta (kon e^{-F delta/(N kT)} - koff)
 # and diffusion delta^2 (kon e^{...} + koff) / (2 N) (the diffusion approximation of the subunit events on a sub-step). With N = 0 the
 # membrane retracts at v_r down to the base of the process. Several parameter sets in one call: p["sets"] is a list of [nu, kc, F];
-# each set is a subject, with n_tips tips.
+# each set is a subject, with n_tips tips, each in a fixed random direction from its soma (in space, uniform on the sphere).
 function simulate_filaments(p::AbstractDict, n_out::Int, h::Float64, seed::Float64)
     delta = Float64(p["delta"]); kon = Float64(p["kon"]); koff = Float64(p["koff"]); kT = Float64(p["kT"]); vr = Float64(p["v_r"])
     rb = Float64(p["r_base"]); burn = Float64(p["burn_in"]); nsub = Int(get(p, "substeps", 25)); hs = h / nsub; nt = Int(p["n_tips"])
-    sets = p["sets"]; nb = Int(round(burn / hs)); rows = NamedTuple[]; trows = NamedTuple[]; srows = NamedTuple[]
+    d3 = sim_space(p); Zs = Float64[]; sets = p["sets"]; nb = Int(round(burn / hs)); rows = NamedTuple[]; trows = NamedTuple[]; srows = NamedTuple[]
     for (si, sv) in enumerate(sets)
         nu, kc, F = Float64(sv[1]), Float64(sv[2]), Float64(sv[3]); sid = string("P", lpad(si, 3, '0'))
         push!(srows, (dataset_id="filaments", subject_id=sid, group="G"))
         for i in 1:nt
             st = Stream((seed, seed + si, seed + i, seed + 67, seed + 71, seed + si * 1000 + i), 64 + 4 * (nb + n_out * nsub))
-            th = 2pi * uniform!(st); X = 0.0; N = 0
+            ex, ey, ez = d3 ? sphere_direction!(st) : (th = 2pi * uniform!(st); (cos(th), sin(th), 0.0)); X = 0.0; N = 0
             step!() = begin
                 u1 = uniform!(st); u2 = uniform!(st); z, _ = normal2!(st)
                 if N > 0
@@ -1744,14 +1915,14 @@ function simulate_filaments(p::AbstractDict, n_out::Int, h::Float64, seed::Float
                     end
                 end
                 push!(rows, (dataset_id="filaments", subject_id=sid, unit_id=uid, track_id=uid * "_soma", role="reference:soma", frame=f, x=sx, y=-400.0 * si, data_kind="in_silico"))
-                push!(rows, (dataset_id="filaments", subject_id=sid, unit_id=uid, track_id=uid * "_T1", role="tip", frame=f, x=sx + (rb + X) * cos(th), y=-400.0 * si + (rb + X) * sin(th), data_kind="in_silico"))
+                push!(rows, (dataset_id="filaments", subject_id=sid, unit_id=uid, track_id=uid * "_T1", role="tip", frame=f, x=sx + (rb + X) * ex, y=-400.0 * si + (rb + X) * ey, data_kind="in_silico")); d3 && push!(Zs, 0.0, (rb + X) * ez)
             end
         end
     end
     acq = Dict("dataset_id" => "filaments", "frame_interval" => h, "time_unit" => "min", "length_unit" => "um", "n_dim" => 2, "axis_orientation" => "y_up",
                "tracking_method" => "simulated, rung 7", "data_kind" => "in_silico", "causal_use" => "known filament parameters; conditional on the rung-7 model",
                "model" => "filaments", "parameters" => p, "seed" => seed)
-    return (obs=DataFrame(rows), tracks=DataFrame(trows), subjects=DataFrame(srows), acq=acq)
+    return (obs=sim_obs(rows, Zs, d3), tracks=DataFrame(trows), subjects=DataFrame(srows), acq=sim_acq(acq, d3))
 end
 
 include("cards.jl")

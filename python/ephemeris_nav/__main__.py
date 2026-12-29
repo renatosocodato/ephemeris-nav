@@ -4,7 +4,7 @@ import argparse, json, os, subprocess, sys
 import yaml
 from . import bundle
 
-from .paths import REFERENCE, ROOT as HERE, writable_reference
+from .paths import ROOT as HERE, model_dim, reference, writable_reference
 
 
 def draw_figures(out, jobs=4):
@@ -89,6 +89,8 @@ def parser():
     sub.add_parser('tissue', help='recompute the rung-6 recovery (reference/recovery)')
     sub.add_parser('filaments', help='recompute the rung-7 coarse-graining, emulator and recovery (reference/recovery)')
     sp = sub.add_parser('sbi', help='reference table and simulation-based calibration of one rung, 2 to 7 (reference/sbi)'); sp.add_argument('rung', type=int, choices=range(2, 8))
+    for c in RECOMPUTE:
+        sub.choices[c].add_argument('--space', action='store_true', help='simulate positions with z and write under reference/space')
     dr = sub.add_parser('doctor', help='what this machine can run: core, figures, engines in R and Julia (exit 1 when the core cannot)'); dr.add_argument('--no-julia', action='store_true', help='skip the Julia check, which compiles on the first use')
     return ap
 
@@ -181,50 +183,57 @@ def run():
         order = list((yaml.safe_load(open(a.subject_order, encoding='utf-8')) or {}).get('subjects') or {}) if a.subject_order else None
         rep = ingest.combine(a.datasets, a.out, a.dataset_id, a.causal_use, order)
         print(ingest.summary(rep)); print('canonical tables: %s' % a.out); sys.exit(0 if rep['status'] == 'pass' else 1)
+    if getattr(a, 'space', False):
+        os.environ['EPHEMERIS_NAV_DIM'] = '3'
+    REF = reference(getattr(a, 'space', False)); REC = os.path.join(REF, 'recovery', 'recovery_curves.csv')
+    if a.cmd in RECOMPUTE:
+        [os.makedirs(os.path.join(REF, d), exist_ok=True) for d in ('recovery', 'sbi', 'sensitivity')]
     if a.cmd == 'sensitivity':
         from . import sensitivity
         sensitivity.main(); print('sensitivity: %s' % sensitivity.OUT); sys.exit(0)
     if a.cmd == 'recovery':
         from . import recovery
-        os.makedirs(os.path.dirname(bundle.RECOVERY), exist_ok=True)
-        recovery.curves().to_csv(bundle.RECOVERY, index=False, float_format='%.10g', lineterminator='\n'); print('recovery curves: %s' % bundle.RECOVERY); sys.exit(0)
+        recovery.curves().to_csv(REC, index=False, float_format='%.10g', lineterminator='\n'); print('recovery curves: %s' % REC); sys.exit(0)
     if a.cmd == 'sbi':
         from . import sbi
-        d = os.path.join(REFERENCE, 'sbi'); os.makedirs(d, exist_ok=True); ref, D, S = sbi.run_rung(a.rung)
+        d = os.path.join(REF, 'sbi'); os.makedirs(d, exist_ok=True); ref, D, S = sbi.run_rung(a.rung)
         ref.to_csv(os.path.join(d, 'rung%d_reference.csv.gz' % a.rung), index=False, float_format='%.8g', lineterminator='\n')
         D.to_csv(os.path.join(d, 'rung%d_sbc.csv' % a.rung), index=False, float_format='%.8g', lineterminator='\n'); S.to_csv(os.path.join(d, 'rung%d_sbc_summary.csv' % a.rung), index=False, float_format='%.8g', lineterminator='\n')
         print('rung %d: %s' % (a.rung, d)); sys.exit(0)
     if a.cmd == 'filaments':
         from . import recovery
-        d = os.path.dirname(bundle.RECOVERY); C, R, E = recovery.curves7()
+        d = os.path.dirname(REC); C, R, E = recovery.curves7()
         C.to_csv(os.path.join(d, 'rung7_coarse_graining.csv'), index=False, float_format='%.10g', lineterminator='\n'); R.to_csv(os.path.join(d, 'rung7_recovery.csv'), index=False, float_format='%.10g', lineterminator='\n')
         json.dump(E, open(os.path.join(d, 'rung7_emulator.json'), 'w', encoding='utf-8', newline='\n'), indent=1); print('rung 7: %s' % d); sys.exit(0)
     if a.cmd == 'tissue':
         from . import recovery
-        f = os.path.join(os.path.dirname(bundle.RECOVERY), 'rung6_recovery.csv'); recovery.curves6().to_csv(f, index=False, float_format='%.10g', lineterminator='\n'); print('rung 6: %s' % f); sys.exit(0)
+        f = os.path.join(os.path.dirname(REC), 'rung6_recovery.csv'); recovery.curves6().to_csv(f, index=False, float_format='%.10g', lineterminator='\n'); print('rung 6: %s' % f)
+        if model_dim() == 3:
+            f = os.path.join(os.path.dirname(REC), 'rung6_tips.csv'); recovery.curves6_tips().to_csv(f, index=False, float_format='%.10g', lineterminator='\n'); print('rung 6, more tips per cell: %s' % f)
+        sys.exit(0)
     if a.cmd == 'pool':
         from . import recovery
-        f = os.path.join(os.path.dirname(bundle.RECOVERY), 'rung5_recovery.csv'); recovery.curves5().to_csv(f, index=False, float_format='%.10g', lineterminator='\n'); print('rung 5: %s' % f); sys.exit(0)
+        f = os.path.join(os.path.dirname(REC), 'rung5_recovery.csv'); recovery.curves5().to_csv(f, index=False, float_format='%.10g', lineterminator='\n'); print('rung 5: %s' % f); sys.exit(0)
     if a.cmd == 'signalling':
         from . import recovery
-        f = os.path.join(os.path.dirname(bundle.RECOVERY), 'rung4_recovery.csv'); recovery.curves4().to_csv(f, index=False, float_format='%.10g', lineterminator='\n'); print('rung 4: %s' % f); sys.exit(0)
+        f = os.path.join(os.path.dirname(REC), 'rung4_recovery.csv'); recovery.curves4().to_csv(f, index=False, float_format='%.10g', lineterminator='\n'); print('rung 4: %s' % f); sys.exit(0)
     if a.cmd == 'mechanics':
         from . import recovery
-        d = os.path.dirname(bundle.RECOVERY); R, X = recovery.curves3()
+        d = os.path.dirname(REC); R, X = recovery.curves3()
         R.to_csv(os.path.join(d, 'rung3_resolution.csv'), index=False, float_format='%.10g', lineterminator='\n'); X.to_csv(os.path.join(d, 'rung3_exponents.csv'), index=False, float_format='%.10g', lineterminator='\n')
         print('rung 3: %s' % d); sys.exit(0)
     if a.cmd == 'calibration':
         from . import calibration
-        d = os.path.dirname(bundle.RECOVERY); D = calibration.run()
+        d = os.path.dirname(REC); D = calibration.run()
         D.to_csv(os.path.join(d, 'sbc_replicates.csv'), index=False, float_format='%.10g', lineterminator='\n'); calibration.summary(D).to_csv(os.path.join(d, 'sbc_summary.csv'), index=False, float_format='%.10g', lineterminator='\n')
         print('calibration: %s' % d); sys.exit(0)
     if a.cmd == 'landscape':
         from . import recovery
-        f = os.path.join(os.path.dirname(bundle.RECOVERY), 'landscape_recovery.csv')
+        f = os.path.join(os.path.dirname(REC), 'landscape_recovery.csv')
         recovery.curves2().to_csv(f, index=False, float_format='%.10g', lineterminator='\n'); print('landscape recovery: %s' % f); sys.exit(0)
     if a.cmd == 'falsepositive':
         from . import falsepos
-        f = os.path.join(os.path.dirname(bundle.RECOVERY), 'false_positive_at_zero.csv')
+        f = os.path.join(os.path.dirname(REC), 'false_positive_at_zero.csv')
         falsepos.run().to_csv(f, index=False, float_format='%.10g', lineterminator='\n'); print('contrasts at zero: %s' % f); sys.exit(0)
     if a.cmd == 'warehouse':
         from . import warehouse as W

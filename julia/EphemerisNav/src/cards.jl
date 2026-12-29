@@ -48,23 +48,23 @@ function card_changes(s)      # indices (from 1) of the first step of each new s
     end
     return out
 end
-function card_kinematic(x, y, fr, consec, sp, dt, L, T)
+function card_kinematic(x, y, z, d3, fr, consec, sp, dt, L, T)
     rows = Tuple{String,Float64,String,Int,Int}[]; n_obs = length(fr); ns = length(consec); v = NaN
     if n_obs >= 2
         cx = x .- mean(x); cy = y .- mean(y); sxx = mean(cx .^ 2); syy = mean(cy .^ 2); sxy = mean(cx .* cy)
-        sxx + syy > CARD_SMALL && (v = ((sxx - syy)^2 + 4sxy^2) / (sxx + syy)^2)
+        d3 ? (v = gyration_anisotropy3(x, y, z)) : sxx + syy > CARD_SMALL && (v = ((sxx - syy)^2 + 4sxy^2) / (sxx + syy)^2)
     end
     push!(rows, ("n2.gyration_anisotropy", v, "1", ns, 1))
     at = Dict(f => i for (i, f) in enumerate(fr)); mom = fill(NaN, 3, 4)
     for k in 1:4
-        r2 = [(x[at[f+k]] - x[i])^2 + (y[at[f+k]] - y[i])^2 for (i, f) in enumerate(fr) if haskey(at, f + k)]
+        r2 = [(x[at[f+k]] - x[i])^2 + (y[at[f+k]] - y[i])^2 + (z[at[f+k]] - z[i])^2 for (i, f) in enumerate(fr) if haskey(at, f + k)]
         isempty(r2) || for q in 1:3
             mom[q, k] = mean(r2 .^ (CARD_QS[q] / 2))
         end
     end
     ok = all(m -> m > 0, mom[2, :]); lk = log.(1:4); K = NaN
     if ok
-        al = card_slope(lk, log.(mom[2, :])); K = exp(mean(log.(mom[2, :])) - al * mean(lk .+ log(dt))) / 4
+        al = card_slope(lk, log.(mom[2, :])); K = exp(mean(log.(mom[2, :])) - al * mean(lk .+ log(dt))) / (d3 ? 6 : 4)
     end
     push!(rows, ("n5.generalized_diffusion_coefficient", K, L * "^2/" * T * "^alpha", ns, 4))
     for q in 1:3
@@ -102,47 +102,47 @@ function card_explored(x, y)
     end
     return length(cells) * h^2
 end
-function card_kinematic2(x, y, fr, consec, ln, turn, dt, L, T)
+function card_kinematic2(x, y, z, d3, fr, consec, ln, turn, dt, L, T)
     ns = length(consec); at = Dict(f => i for (i, f) in enumerate(fr)); m1 = fill(NaN, 4); m2 = fill(NaN, 4)
     for k in 1:4
-        r2 = [(x[at[f+k]] - x[i])^2 + (y[at[f+k]] - y[i])^2 for (i, f) in enumerate(fr) if haskey(at, f + k)]
+        r2 = [(x[at[f+k]] - x[i])^2 + (y[at[f+k]] - y[i])^2 + (z[at[f+k]] - z[i])^2 for (i, f) in enumerate(fr) if haskey(at, f + k)]
         isempty(r2) || (m1[k] = mean(sqrt.(r2)); m2[k] = mean(r2))
     end
     D = NaN
     if all(m -> m > 0, m1)
-        z = card_slope(log.(1:4), log.(m1)); D = z > 1e-9 ? min(max(1 / z, 1.0), 2.0) : 2.0
+        b = card_slope(log.(1:4), log.(m1)); top = d3 ? 3.0 : 2.0; D = b > 1e-9 ? min(max(1 / b, 1.0), top) : top
     end
-    dur = (fr[end] - fr[1]) * dt; P, SP = card_persistence(m2[1], m2[2], m2[3], dt); rg = sqrt(mean((x .- mean(x)) .^ 2 .+ (y .- mean(y)) .^ 2))
+    dur = (fr[end] - fr[1]) * dt; P, SP = card_persistence(m2[1], m2[2], m2[3], dt); rg = sqrt(mean((x .- mean(x)) .^ 2 .+ (y .- mean(y)) .^ 2 .+ (z .- mean(z)) .^ 2))
     small = [!isnan(t) && cos(t) > 1e-9 for t in turn]; run = [small[j] || (j > 1 && small[j-1]) for j in 1:ns]
     c = [cos(t) for t in turn if !isnan(t)]; lp = NaN
     if !isempty(c)
-        mc = mean(c); lp = mc <= 1e-9 ? 0.0 : (mc < 1 - 1e-9 ? -mean([v for v in ln if v > 0]) / (2log(mc)) : NaN)
+        mc = mean(c); lp = mc <= 1e-9 ? 0.0 : (mc < 1 - 1e-9 ? -mean([v for v in ln if v > 0]) / ((d3 ? 1 : 2) * log(mc)) : NaN)
     end
-    return Tuple{String,Float64,String,Int,Int}[("n2.path_fractal_dimension", D, "1", ns, 4), ("n2.explored_area_rate", dur > 0 ? card_explored(x, y) / dur : NaN, L * "^2/" * T, ns, 1),
+    return Tuple{String,Float64,String,Int,Int}[("n2.path_fractal_dimension", D, "1", ns, 4), ("n2.explored_area_rate", dur > 0 && !d3 ? card_explored(x, y) / dur : NaN, L * "^2/" * T, ns, 1),
         ("n5.persistence_time", P, T, ns, 3), ("n5.persistence_length", SP, L, ns, 3), ("n20.persistence_number", rg > 1e-9 ? SP / rg : NaN, "1", ns, 3),
         ("n20.observation_deborah_number", dur > 0 ? P / dur : NaN, "1", ns, 3), ("n20.activity_ratio", ns > 0 ? sum(run) / ns : NaN, "1", ns, 2),
         ("n17.bundle_persistence_length", lp, L, ns, 2)]
 end
-function card_steps(dx, dy, consec, turn, ln, dt)
-    n = length(consec); ax = fill(NaN, n); ay = fill(NaN, n); jx = fill(NaN, n); jy = fill(NaN, n); k = fill(NaN, n); nx = [j < n && consec[j+1] == consec[j] + 1 for j in 1:n]
+function card_steps(dx, dy, dz, consec, turn, ln, dt)
+    n = length(consec); ax = fill(NaN, n); ay = fill(NaN, n); jx = fill(NaN, n); jy = fill(NaN, n); az = fill(NaN, n); jz = fill(NaN, n); k = fill(NaN, n); nx = [j < n && consec[j+1] == consec[j] + 1 for j in 1:n]
     for j in 1:n
         nx[j] || continue
-        ax[j] = (dx[j+1] - dx[j]) / dt^2; ay[j] = (dy[j+1] - dy[j]) / dt^2; isnan(turn[j]) || (k[j] = abs(turn[j]) / (0.5 * (ln[j] + ln[j+1])))
+        ax[j] = (dx[j+1] - dx[j]) / dt^2; ay[j] = (dy[j+1] - dy[j]) / dt^2; az[j] = (dz[j+1] - dz[j]) / dt^2; isnan(turn[j]) || (k[j] = abs(turn[j]) / (0.5 * (ln[j] + ln[j+1])))
     end
     for j in 1:n
-        nx[j] && (jx[j] = (ax[j+1] - ax[j]) / dt; jy[j] = (ay[j+1] - ay[j]) / dt)
+        nx[j] && (jx[j] = (ax[j+1] - ax[j]) / dt; jy[j] = (ay[j+1] - ay[j]) / dt; jz[j] = (az[j+1] - az[j]) / dt)
     end
-    return ax, ay, jx, jy, k
+    return ax, ay, az, jx, jy, jz, k
 end
-function card_drift(obs, dt)
+function card_drift(obs, dt, d3=false)
     v = Float64[]; net = Float64[]
     for g in groupby(sort(obs, [:subject_id, :track_id, :frame]), :subject_id; sort=true)
-        S = Dict{Int,Vector{Tuple{Float64,Float64}}}()
+        S = Dict{Int,Vector{V3}}()
         for i in 1:(nrow(g)-1)
-            g.track_id[i+1] == g.track_id[i] && g.frame[i+1] == g.frame[i] + 1 && push!(get!(S, g.frame[i], Tuple{Float64,Float64}[]), (g.x[i+1] - g.x[i], g.y[i+1] - g.y[i]))
+            g.track_id[i+1] == g.track_id[i] && g.frame[i+1] == g.frame[i] + 1 && push!(get!(S, g.frame[i], V3[]), (g.x[i+1] - g.x[i], g.y[i+1] - g.y[i], d3 ? g.z[i+1] - g.z[i] : 0.0))
         end
-        M = [(mean(first.(S[f])), mean(last.(S[f]))) for f in sort(collect(keys(S))) if length(S[f]) >= 3]; isempty(M) && continue
-        append!(v, [(a^2 + b^2) / dt^2 for (a, b) in M]); push!(net, hypot(mean(first.(M)), mean(last.(M))) / dt)
+        m3(q) = (mean(getindex.(q, 1)), mean(getindex.(q, 2)), mean(getindex.(q, 3))); M = [m3(S[f]) for f in sort(collect(keys(S))) if length(S[f]) >= 3]; isempty(M) && continue
+        append!(v, [(a^2 + b^2 + c^2) / dt^2 for (a, b, c) in M]); push!(net, len3(d3, m3(M)...) / dt)
     end
     return isempty(v) ? (NaN, NaN, 0) : (sqrt(mean(v)), mean(net), length(v))
 end
@@ -161,7 +161,7 @@ function card_stationary(cnt)
     end
     return sum(w) > 0 ? w ./ sum(w) : fill(NaN, 3)
 end
-function card_radial(cls, chain, kappa, nr)
+function card_radial(cls, chain, kappa, nr, d3=false)
     code(v) = 2 - Int(v); cnt = zeros(3, 3); at_risk = zeros(3, 2); left = zeros(3, 2); age = 0
     for j in 1:nr
         if chain[j]
@@ -193,6 +193,6 @@ function card_radial(cls, chain, kappa, nr)
     n = sum(cnt)
     H(c) = (c = c[c .> 0]; q = c ./ n; -sum(q .* log.(q)) + (length(c) - 1) / (2n))
     push!(rows, ("n11.predictive_information", n >= CARD_PAIRS ? (H(vec(sum(cnt, dims=2))) + H(vec(sum(cnt, dims=1))) - H(vec(cnt))) / log(2) : NaN, "bits", nr, CARD_PAIRS + 1))
-    push!(rows, ("n11.direction_fisher_information", isnan(kappa) ? NaN : kappa * besselix(1, kappa) / besselix(0, kappa), "1/rad^2", nr, 3))
+    push!(rows, ("n11.direction_fisher_information", isnan(kappa) ? NaN : d3 ? kappa * langevin(kappa) : kappa * besselix(1, kappa) / besselix(0, kappa), "1/rad^2", nr, 3))
     return rows
 end

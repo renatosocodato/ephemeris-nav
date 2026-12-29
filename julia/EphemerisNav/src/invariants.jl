@@ -40,7 +40,7 @@ function invariants(bundle::AbstractString)
     acq = JSON.parsefile(joinpath(T, "ingest", "acquisition.json"))
     K_ = JSON.parsefile(joinpath(T, "models", "invariants_constants.json"))
     C = K_["constants"]; MC = K_["model_constants"]; PEND = K_["pending"]; over = String.(K_["overridden"])
-    dt = Float64(acq["frame_interval"]); tu = acq["time_unit"]; lu = acq["length_unit"]; f_um = get(INV_TO_UM, lu, NaN)
+    d3 = in_space(acq); dt = Float64(acq["frame_interval"]); tu = acq["time_unit"]; lu = acq["length_unit"]; f_um = get(INV_TO_UM, lu, NaN)
     S = inv_read(T, "ingest", "subjects"); K = inv_read(T, "ingest", "tracks"); O = inv_read(T, "ingest", "observations")
     gcol = [c for c in names(S) if !(c in ("dataset_id", "subject_id"))][1]
     grp = Dict(S.subject_id[i] => S[i, gcol] for i in 1:nrow(S)); groups = unique([S[i, gcol] for i in 1:nrow(S)])
@@ -51,11 +51,11 @@ function invariants(bundle::AbstractString)
     end
     SR0 = inv_read(T, "primitives", "steps_reference"); ST = inv_read(T, "primitives", "steps")
     if SR0 === nothing                             # no reference point: no rows
-        SR0 = DataFrame([c => String[] for c in ("track_id", "epoch", "reference", "frame0", "range0", "range1", "bearing")])
+        SR0 = DataFrame([c => String[] for c in ("track_id", "epoch", "reference", "frame0", "range0", "range1", "bearing", "target_azimuth", "target_elevation")])
     end
     keep = Bool[haskey(tgroup, t) for t in SR0.track_id]; SR0 = SR0[keep, :]
     SR = (track=String.(SR0.track_id), epoch=String.(SR0.epoch), reference=String.(SR0.reference), frame0=parse.(Int, SR0.frame0),
-          range0=inv_nums(SR0.range0), range1=inv_nums(SR0.range1), bearing=inv_nums(SR0.bearing), group=[tgroup[t] for t in SR0.track_id])
+          range0=inv_nums(SR0.range0), range1=inv_nums(SR0.range1), bearing=inv_nums(SR0.bearing), az=d3 ? inv_nums(SR0.target_azimuth) : Float64[], el=d3 ? inv_nums(SR0.target_elevation) : Float64[], group=[tgroup[t] for t in SR0.track_id])
     FG = inv_read(T, "models", "filament_groups"); SP = inv_read(T, "models", "sbi_posteriors"); PP = inv_read(T, "models", "sbi_predictive")
     LT = inv_read(T, "models", "landscape_tracks")
     dk = get(acq, "data_kind", "empirical"); kind = dk == "empirical" ? "hybrid" : dk
@@ -106,19 +106,19 @@ function invariants(bundle::AbstractString)
 
     # 2. information within cost
     if ST !== nothing
-        hd = Dict{Tuple{String,String,Int},Tuple{Float64,Float64}}()
+        hd = Dict{Tuple{String,String,Int},V3}()
         for r in eachrow(ST)
-            hd[(r.track_id, r.epoch, parse(Int, r.frame0))] = (inv_num(r.heading), inv_num(r.planar_speed))
+            hd[(r.track_id, r.epoch, parse(Int, r.frame0))] = (inv_num(r.heading), inv_num(r.planar_speed), d3 ? inv_num(r.elevation) : 0.0)
         end
-        kk = Int(C["heading_sectors"])
+        kk = d3 ? 8 : Int(C["heading_sectors"])          # in space: the eight octants
         sec(a) = mod(Int(floor((inv_mod(a + pi, 2pi) + 1e-9) / (2pi / kk))), kk)
         for (g, ep, rf) in keys_
-            hs = Float64[]; bs = Float64[]
+            hs = Float64[]; bs = Float64[]; ox_ = Int[]; oy_ = Int[]
             for i in sel(g, ep, rf)
                 v = get(hd, (SR.track[i], SR.epoch[i], SR.frame0[i]), nothing)
                 v === nothing && continue
                 (v[2] > 0 && !isnan(v[1]) && !isnan(SR.bearing[i])) || continue
-                push!(hs, v[1]); push!(bs, SR.bearing[i])
+                push!(hs, v[1]); push!(bs, SR.bearing[i]); d3 && (push!(ox_, octant(v[1], v[3])); push!(oy_, octant(SR.az[i], SR.el[i])))
             end
             cause = "conditional on the sectors, on the information per step standing for the learning rate of the cited bound, and on the ATP power of the energy check as the dissipation available"
             inp = "primitives/steps, primitives/steps_reference, the energy check"
@@ -128,7 +128,7 @@ function invariants(bundle::AbstractString)
                     P !== nothing ? "fewer than $(2 * kk * kk) steps" : "no ATP power for this group, epoch and reference", inp, cause); continue
             end
             tgt = inv_mod.(hs .+ bs .+ pi, 2pi) .- pi
-            x = sec.(hs); y = sec.(tgt); n = length(x)
+            x, y = d3 ? (ox_, oy_) : (sec.(hs), sec.(tgt)); n = length(x)
             function H(c)
                 c = c[c .> 0]; p = c ./ n
                 return -sum(p .* log.(p)) + (length(c) - 1) / (2n)
@@ -209,30 +209,30 @@ function invariants(bundle::AbstractString)
 
     # 5. geometry consistency
     inp = "ingest/observations, primitives/steps_reference"; cause = "arithmetic of the positions: no model"
-    ox = inv_nums(O.x); oy = inv_nums(O.y); of = parse.(Int, O.frame)
-    refpos = Dict{String,Dict{Tuple{String,Int},Tuple{Float64,Float64}}}(); refsub = Dict{String,Bool}()
+    ox = inv_nums(O.x); oy = inv_nums(O.y); oz = d3 ? inv_nums(O.z) : zeros(nrow(O)); of = parse.(Int, O.frame)
+    refpos = Dict{String,Dict{Tuple{String,Int},V3}}(); refsub = Dict{String,Bool}()
     for i in 1:nrow(O)
         startswith(O.role[i], "reference:") || continue
-        nm = O.role[i][length("reference:")+1:end]; d = get!(refpos, nm, Dict{Tuple{String,Int},Tuple{Float64,Float64}}())
+        nm = O.role[i][length("reference:")+1:end]; d = get!(refpos, nm, Dict{Tuple{String,Int},V3}())
         sub_ = O.unit_id[i] == ""; refsub[nm] = get(refsub, nm, true) && sub_
-        d[(sub_ ? "s:" * O.subject_id[i] : "u:" * O.unit_id[i], of[i])] = (ox[i], oy[i])
+        d[(sub_ ? "s:" * O.subject_id[i] : "u:" * O.unit_id[i], of[i])] = (ox[i], oy[i], oz[i])
     end
-    tippos = Dict{Tuple{String,Int},Tuple{Float64,Float64,String,String}}()
+    tippos = Dict{Tuple{String,Int},Tuple{V3,String,String}}()
     for i in 1:nrow(O)
-        haskey(tgroup, O.track_id[i]) && (tippos[(O.track_id[i], of[i])] = (ox[i], oy[i], O.subject_id[i], O.unit_id[i]))
+        haskey(tgroup, O.track_id[i]) && (tippos[(O.track_id[i], of[i])] = ((ox[i], oy[i], oz[i]), O.subject_id[i], O.unit_id[i]))
     end
     qof(rf, t, f) = begin
         p = get(tippos, (t, f), nothing); p === nothing && return nothing
         haskey(refpos, rf) || return nothing
-        q = get(refpos[rf], (refsub[rf] ? "s:" * p[3] : "u:" * p[4], f), nothing); q === nothing && return nothing
-        return (p[1], p[2], q[1], q[2])
+        q = get(refpos[rf], (refsub[rf] ? "s:" * p[2] : "u:" * p[3], f), nothing); q === nothing && return nothing
+        return (p[1], q)
     end
     for (g, ep, rf) in keys_
         ex = -Inf; ws = Float64[]; mxr = 0.0; nst = 0
         for i in sel(g, ep, rf)
             a = qof(rf, SR.track[i], SR.frame0[i]); b = qof(rf, SR.track[i], SR.frame0[i] + 1)
             (a === nothing || b === nothing) && continue
-            w = hypot((b[1] - b[3]) - (a[1] - a[3]), (b[2] - b[4]) - (a[2] - a[4]))
+            w = len3(d3, ((b[1] .- b[2]) .- (a[1] .- a[2]))...)
             ex = max(ex, abs(SR.range1[i] - SR.range0[i]) - w); push!(ws, w); mxr = max(mxr, abs(SR.range0[i])); nst += 1
         end
         nst == 0 && continue
@@ -246,7 +246,7 @@ function invariants(bundle::AbstractString)
         r1, r2 = refs[i], refs[j]; byg = Dict{String,Vector{Tuple{Float64,Float64}}}()
         for ((t, f), p) in tippos
             a = qof(r1, t, f); b = qof(r2, t, f); (a === nothing || b === nothing) && continue
-            d1 = hypot(p[1] - a[3], p[2] - a[4]); d2 = hypot(p[1] - b[3], p[2] - b[4]); D = hypot(a[3] - b[3], a[4] - b[4])
+            d1 = len3(d3, (p[1] .- a[2])...); d2 = len3(d3, (p[1] .- b[2])...); D = len3(d3, (a[2] .- b[2])...)
             push!(get!(byg, tgroup[t], Tuple{Float64,Float64}[]), (max(abs(d1 - d2) - D, D - (d1 + d2)), D))
         end
         for g in groups

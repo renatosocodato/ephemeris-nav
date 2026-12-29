@@ -18,7 +18,7 @@ tables:
       - {name: t, type: float, required: false, description: "reserved for irregular time stamps; a filled value is stopped (E02) in this version"}
       - {name: x, type: float, required: true, description: "coordinate in the length unit of acquisition.length_unit"}
       - {name: y, type: float, required: true, description: coordinate}
-      - {name: z, type: float, required: false, description: "reserved for three-dimensional positions; a filled value is stopped (E02) in this version"}
+      - {name: z, type: float, required: false, description: "coordinate along the optical axis; required on every mark with n_dim 3, stopped (E02) with n_dim 2"}
       - {name: qc, type: enum, values: [ok, uncertain, interpolated], required: false, description: quality flag set at marking or at ingestion}
       - {name: covariates, type: float, required: false, repeated: true, description: "any number of named per-observation covariates (intensity, biosensor ratio, curvature)"}
       - {name: source_file, type: str, required: true, description: source file name}
@@ -82,12 +82,15 @@ tables:
       - {name: frame_interval_source, type: str, required: true, description: "where the value comes from and how certain it is"}
       - {name: length_unit, type: str, required: true, description: unit of x, y, z}
       - {name: scale_to_pixels, type: float, required: false, description: pixels per length unit, for overlays}
-      - {name: n_dim, type: int, required: true, description: "2: the metrics are defined in the plane"}
+      - {name: n_dim, type: int, required: true, description: "2 for positions x, y; 3 for positions x, y, z"}
+      - {name: z_orientation, type: enum, values: [into_sample, out_of_sample], required: false, description: "with n_dim 3, where z grows; the signs of handedness and depth follow it (W12 when absent)"}
+      - {name: z, type: enum, values: [project], required: false, description: "with n_dim 2, the source holds z and its projection on the plane is measured"}
       - {name: projection, type: str, required: false, description: "for instance maximum-intensity projection of n planes"}
       - {name: axis_orientation, type: enum, values: [y_down, y_up], required: true, description: "image coordinates have y down; handedness depends on it"}
       - {name: origin, type: str, required: false, description: where the coordinate origin is}
       - {name: tracking_method, type: str, required: true, description: "manual or automatic, and the software"}
       - {name: localization_error, type: float, required: false, description: estimate per axis per mark, when known}
+      - {name: localization_error_z, type: float, required: false, description: "with n_dim 3, the same along z"}
       - {name: causal_use, type: str, required: true, description: "what readings the data set supports and the aliases of its design"}
       - {name: source_checksums, type: str, required: true, repeated: true, description: SHA-256 of every source file}
       - {name: ingest_version, type: str, required: true, description: reader and version that produced the tables}
@@ -106,12 +109,13 @@ tables:
       - {name: data_kind, type: enum, values: [empirical, in_silico, hybrid, re_estimated], required: true, description: label of the origin of the row}
 
 validation:
-  # rule identifiers (E01-E12, W01-W11) and their tests: python/ephemeris_nav/ingest.py RULES, conformance/input_contract.py
+  # rule identifiers (E01-E12, W01-W13) and their tests: python/ephemeris_nav/ingest.py RULES, conformance/input_contract.py
   provenance_kinds: [empirical, hybrid]   # rows of these kinds carry source_file and source_locator; in_silico and re_estimated
                                           # data sets carry their generator or seed in the sidecar
   errors:
     - duplicate key in any table
-    - x present without y, or the reverse
+    - a mark with some of its coordinates and not all of them
+    - z filled with n_dim 2, or absent with n_dim 3
     - a subject without a group, a contrast that names no group, or a data set without a tip
     - a track_id in observations absent from tracks, or a subject_id absent from subjects
     - a reference used by an event that is absent from tracks

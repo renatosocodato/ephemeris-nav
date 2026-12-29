@@ -1,6 +1,6 @@
 {
  "bundle": "demo_bundle",
- "created": "2026-12-25",
+ "created": "2026-12-28",
  "run": {
   "dataset": "examples/demo_dataset",
   "profile": "descriptive",
@@ -603,18 +603,18 @@
   },
   {
    "path": "figures/N14/N14_filament_coarse_graining.pdf",
-   "bytes": 35463,
-   "sha256": "14cbece9e4df49d6dce646bfa8c92c983c628be85e7454d59ca3e7f333a2d942"
+   "bytes": 33698,
+   "sha256": "2b20f789c24e84bb51770c98f33c9c31772922270e85f2810bba6d2c95cb365a"
   },
   {
    "path": "figures/N14/N14_filament_coarse_graining.png",
-   "bytes": 148026,
-   "sha256": "706919c7df5ea09abc040f7b71793ff7d8889eaecfee9de59c5ad009f9fdf52e"
+   "bytes": 160908,
+   "sha256": "12b3546b936202774458007d07d6d7cbf8d6f9fea9681dd26da20b8506271fb1"
   },
   {
    "path": "figures/N14/N14_filament_coarse_graining.svg",
-   "bytes": 67076,
-   "sha256": "ab8a1b1038f5aa89a3ca57291751e74357e5e2f6922bd512138d0b5e3a2ec2a8"
+   "bytes": 60832,
+   "sha256": "50bfa0b534620ff504e913b2c82abaaf94aaefbe605652ed58d0615fc312f816"
   },
   {
    "path": "figures/N14/N14_recovery_bias.pdf",
@@ -723,8 +723,8 @@
   },
   {
    "path": "figures/N14/source/N14_filament_coarse_graining_A.csv",
-   "bytes": 18956,
-   "sha256": "7848e7f741008c19e3c55d20878d7e80ba160bf0508573e16709fb7c3d68b9f6"
+   "bytes": 15611,
+   "sha256": "2c4ec32dfdf2b82388a2bb2e6388b7a139c061fdf8d2b3e4f33db0ff2247a69a"
   },
   {
    "path": "figures/N14/source/N14_recovery_bias_A.csv",

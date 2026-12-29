@@ -15,14 +15,14 @@ Truth under the rung-2 model (julia/EphemerisNav, simulate_two_centre), for reco
 soma-lesion distance and c = (d1^2 + d2^2 - L^2) / (2 d1 d2), has drift of d2 equal to -k (d1 - r0) c - f(d2) + D / d2 after the
 event (f(d) = f0 exp(-d / lambda)) and drift of d1 equal to -k (d1 - r0) + D / d1 before it; diffusion D for both ranges; the
 range to the soma is, to first order, an Ornstein-Uhlenbeck process of stiffness k + D / r0^2, with stationary density
-proportional to d1 exp(-k (d1 - r0)^2 / (2 D)).
+proportional to d1 exp(-k (d1 - r0)^2 / (2 D)). In space D / d2 and D / d1 count twice, and the density goes as d1^2.
 """
 import math
 
 import numpy as np
 import pandas as pd
 
-from . import core
+from . import core, space
 
 BIN_D2, BIN_D1, BIN_U = 10.0, 2.0, 1.0      # widths of the range bins: lesion, soma, potential (length units)
 MIN_STEPS = 50                               # a bin is reported with at least this many steps
@@ -137,22 +137,22 @@ def run(ds, res, unit='min'):
 # ------------------------------------------------------------------ truths under the rung-2 model, for recovery
 def truth_steps(SR, ds, p):
     """Truth of the drift of each step's range at its start (noise-free positions)."""
-    obs = ds['obs']; pos = obs.set_index(['track_id', 'frame'])[['x', 'y']]
+    obs = ds['obs']; pos = obs.set_index(['track_id', 'frame'])[space.axes(ds)]
     tr = ds['tracks'].set_index('track_id')
-    soma = obs[obs['role'] == 'reference:soma'].groupby('track_id')[['x', 'y']].first()
-    les = obs[obs['role'] == 'reference:lesion'].groupby('track_id')[['x', 'y']].first()
+    soma = obs[obs['role'] == 'reference:soma'].groupby('track_id')[space.axes(ds)].first()
+    les = obs[obs['role'] == 'reference:lesion'].groupby('track_id')[space.axes(ds)].first()
     sub_les = {r.subject_id: r.track_id for r in ds['tracks'][ds['tracks']['role'] == 'reference:lesion'].itertuples()}
     k, r0, D, f0, lam = p['k'], p['r0'], p['D'], p['f0'], p['lambda']
     out = []
     for r in SR.itertuples():
-        x, y = pos.loc[(r.track_id, r.frame0)]
-        uid = tr.loc[r.track_id, 'unit_id']; sx, sy = soma.loc[uid + '_soma']; lx, ly = les.loc[sub_les[tr.loc[r.track_id, 'subject_id']]]
-        d1 = math.hypot(x - sx, y - sy); d2 = math.hypot(x - lx, y - ly); L = math.hypot(sx - lx, sy - ly)
+        p0 = pos.loc[(r.track_id, r.frame0)].to_numpy(float)
+        uid = tr.loc[r.track_id, 'unit_id']; s0 = soma.loc[uid + '_soma'].to_numpy(float); l0 = les.loc[sub_les[tr.loc[r.track_id, 'subject_id']]].to_numpy(float)
+        d1, d2, L = [float(space.norm(v)) for v in (p0 - s0, p0 - l0, s0 - l0)]
         if r.reference == 'soma':
-            t = -k * (d1 - r0) + D / d1
+            t = -k * (d1 - r0) + (space.n_dim(ds) - 1) * D / d1
             if r.epoch == 'post':
                 c = (d1 * d1 + d2 * d2 - L * L) / (2 * d1 * d2); t += -f0 * math.exp(-d2 / lam) * c
         else:
-            c = (d1 * d1 + d2 * d2 - L * L) / (2 * d1 * d2); t = -k * (d1 - r0) * c - f0 * math.exp(-d2 / lam) + D / d2
+            c = (d1 * d1 + d2 * d2 - L * L) / (2 * d1 * d2); t = -k * (d1 - r0) * c - f0 * math.exp(-d2 / lam) + (space.n_dim(ds) - 1) * D / d2
         out.append(t)
     return np.array(out)

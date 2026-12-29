@@ -4,7 +4,7 @@ const TAU = 0.25
 const Z_FLOOR = 2.0
 const PATH_LENGTH = "n2.path_length"
 const BUILT_ON_PATH = Set(["n2.straightness", "n2.tortuosity", "n2.sinuosity", "n5.persistence_length", "n6.chemotactic_index", "n6.forward_migration_index", "n12.response_gain",
-    "n15.maximum_excursion", "n15.hull_perimeter_ratio", "n15.hull_area_ratio", "n17.bundle_persistence_length", "n18.search_efficiency", "n20.persistence_number"])
+    "n15.maximum_excursion", "n15.hull_perimeter_ratio", "n15.hull_area_ratio", "n15.hull_volume_ratio", "n17.bundle_persistence_length", "n18.search_efficiency", "n20.persistence_number"])
 const BOTH_EPOCHS = Set(["n12.response_gain"])
 const ENTITY = (track_metrics_long=:track_id, unit_metrics_long=:unit_id, field_metrics_long=:subject_id)
 
@@ -15,15 +15,25 @@ function marking_error(ds, Q)
     end
     g(q) = Dict(string(r.reference) => Float64(r.value) for r in eachrow(Q) if r.quantity == "n0.reference_jitter." * q)
     rms, moved, chance = g("rms_step"), g("share_of_steps_moved"), g("unmoved_by_chance")
-    ok = [v for (r, v) in rms if v > 0 && 1 - moved[r] <= chance[r] + HELD_MARGIN]
-    return isempty(ok) ? nothing : minimum(ok) / 2
+    ok = [(v, r) for (r, v) in rms if v > 0 && 1 - moved[r] <= chance[r] + HELD_MARGIN]; isempty(ok) && return nothing
+    v, r = minimum(ok)
+    return (in_space(ds.acq) ? g("rms_step_plane")[r] : v) / 2      # with z, the steps of the reference in the plane alone
+end
+
+"SD of the marking error along z: declared, else the root-mean-square step along z of the stillest usable reference over sqrt(2), else that of the plane."
+function marking_error_z(ds, Q, sigma)
+    v = get(ds.acq, "localization_error_z", nothing); v !== nothing && return Float64(v)
+    g(q) = Dict(string(r.reference) => Float64(r.value) for r in eachrow(Q) if r.quantity == "n0.reference_jitter." * q)
+    rms, moved, chance, z = g("rms_step"), g("share_of_steps_moved"), g("unmoved_by_chance"), g("rms_step_z")
+    ok = [(v, r) for (r, v) in rms if v > 0 && 1 - moved[r] <= chance[r] + HELD_MARGIN]
+    return !isempty(ok) && get(z, minimum(ok)[2], 0.0) > 0 ? z[minimum(ok)[2]] / sqrt(2) : sigma
 end
 
 "Every tracked point held at its mean observed position."
 function freeze(ds)
-    o = copy(ds.obs); o.x = Float64.(o.x); o.y = Float64.(o.y)
+    o = copy(ds.obs); o.x = Float64.(o.x); o.y = Float64.(o.y); d3 = in_space(ds.acq)
     for g in groupby(o, :track_id)
-        g.x .= mean(g.x); g.y .= mean(g.y)
+        g.x .= mean(g.x); g.y .= mean(g.y); d3 && (g.z .= mean(g.z))
     end
     o.data_kind .= "in_silico"
     return merge(ds, (obs=o,))
@@ -34,7 +44,11 @@ entity_key(tab, d, i) = (tab, string(d[i, ENTITY[tab]]), string(d.epoch[i]), str
 "One row per value of the three metric tables: floor, second dose of the error, spread between units, the conditions and the flag."
 function noise_quality(ds, res; replicates::Int=20, seed::Float64=RNG_SEED)
     s0 = marking_error(ds, res.metrology); known = s0 !== nothing; lat = recording_lattices(res.metrology); several = length(unique(values(lat))) > 1
-    par = Dict{String,Any}("sigma" => known ? s0 : 0.0, "quantum" => several ? lat : maximum(values(lat); init=0.0), "seed" => seed); still = freeze(ds)
+    par = Dict{String,Any}("sigma" => known ? s0 : 0.0, "quantum" => several ? lat : maximum(values(lat); init=0.0), "seed" => seed)
+    if in_space(ds.acq)
+        lz = recording_lattices(res.metrology, "n0.recording_lattice.z"); par["sigma_z"] = known ? marking_error_z(ds, res.metrology, s0) : 0.0; par["quantum_z"] = length(unique(values(lz))) > 1 ? lz : maximum(values(lz); init=0.0)
+    end
+    still = freeze(ds)
     tabs = [t for t in keys(ENTITY) if nrow(res[t]) > 0]; ks = [entity_key(t, res[t], i) for t in tabs for i in 1:nrow(res[t])]; vs = Float64[res[t].value[i] for t in tabs for i in 1:nrow(res[t])]
     at = Dict(k => i for (i, k) in enumerate(ks)); n = length(ks); F = fill(NaN, n, replicates); D = fill(NaN, n, replicates)
     for r in 1:replicates, (base, X, first_) in ((still, F, 0), (ds, D, replicates))

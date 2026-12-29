@@ -28,7 +28,7 @@ Python 3.11 or later is enough for every table and report; R draws the figures. 
 
 You give one table with a row per mark (or Excel workbooks, or MTrackJ or TrackMate files) and a short metadata file: the time between frames, the units, the groups. You get a *bundle*:
 
-- **Measurements** of each track, cell and field: geometry, speed, pauses, persistence, direction, approach to a target, coordination. 228 of the 240 metrics of the [catalogue](https://github.com/renatosocodato/ephemeris-nav/blob/main/docs/METRIC_CATALOGUE.md) are computed; the other 12 need data beyond positions.
+- **Measurements** of each track, cell and field: geometry, speed, pauses, persistence, direction, approach to a target, coordination. 228 of the 243 metrics of the [catalogue](https://github.com/renatosocodato/ephemeris-nav/blob/main/docs/METRIC_CATALOGUE.md) are computed from positions in the plane and 229 from [positions in space](https://github.com/renatosocodato/ephemeris-nav/blob/main/docs/THREE_DIMENSIONS.md); the others need data beyond positions.
 - **Comparisons between groups**, with 90% intervals and effect sizes. Intervals describe the variation between tracks: tracks of one animal count as separate observations. The time before and after an event is never mixed.
 - **Readings through models** of what could move the points, kept apart from the measurements and named as such.
 - **Figures, workbooks and reports** made from the same tables.
@@ -41,9 +41,9 @@ You give one table with a row per mark (or Excel workbooks, or MTrackJ or TrackM
 
 ## Is it for you
 
-It suits point tracks in two dimensions, in micrometres, with a constant frame interval, from tens to thousands of tracks, best with a reference to measure from, such as a cell body or a lesion. It was designed on the processes of microglia; nothing in the engine depends on that.
+It suits point tracks in two or three dimensions, in micrometres, with a constant frame interval, from tens to thousands of tracks, best with a reference to measure from, such as a cell body or a lesion. It was designed on the processes of microglia; nothing in the engine depends on that.
 
-It does not find or link points in images, and does not read three-dimensional tracks. [Other tools](https://github.com/renatosocodato/ephemeris-nav/blob/main/docs/RELATED_SOFTWARE.md) may fit better.
+It does not find or link points in images. [Other tools](https://github.com/renatosocodato/ephemeris-nav/blob/main/docs/RELATED_SOFTWARE.md) may fit better.
 
 It is tested on Linux, macOS and Windows. The data in `examples/` and `fixtures/` are generated; `evidence/data` holds two public data sets of real tracks, under their own licences. [VERIFICATION.md](https://github.com/renatosocodato/ephemeris-nav/blob/main/docs/VERIFICATION.md) says what has been checked and what has not.
 
@@ -66,4 +66,4 @@ Conception, modelling and production: Renato Socodato, sole author.
 
 Apache License 2.0 (`LICENSE`, `NOTICE`), copyright 2026 Renato Socodato. To cite the software, use `CITATION.cff`.
 
-Some step definitions were first computed in Mathematica notebooks, which are not part of this repository. They are computationally and architecturally related to the paper *Profilin 1 controls a microglial cytoskeleton checkpoint to prevent senescence and premature synaptic decline*, Journal of Neuroinflammation 22, 264 (2025), [doi:10.1186/s12974-025-03588-z](https://doi.org/10.1186/s12974-025-03588-z).
+Six of the 243 metrics (planar speed, distance to a reference, its rate, its acceleration, its sign, and the approach rate) also appear in three small Mathematica notebooks received from Inês Mendes Pinto, which hold short analyses of tracked tips. The notebooks are not part of this repository, and the six definitions were written anew here. They are computationally and architecturally related to the paper *Profilin 1 controls a microglial cytoskeleton checkpoint to prevent senescence and premature synaptic decline*, Journal of Neuroinflammation 22, 264 (2025), [doi:10.1186/s12974-025-03588-z](https://doi.org/10.1186/s12974-025-03588-z). All the rest was conceived and built for NAVIGATOR-Ephemeris.

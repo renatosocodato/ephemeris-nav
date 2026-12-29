@@ -56,6 +56,11 @@ elsewhere:        # card: [table, column] or [table, column, value the column ta
   n14.perturbation_fingerprint: [quality/sensitivity_fingerprint, metric, n14.perturbation_fingerprint]
 
 waiting:
+  space:          # computed when the positions hold z (n_dim 3); spec/three_dimensions.yaml lists what the other cards become then
+    n2.convex_hull_volume: a z coordinate
+    n2.explored_volume_rate: a z coordinate
+    n15.hull_volume_ratio: a z coordinate
+    n21.tip_depth: a z coordinate
   other_data:     # needs something the tables of tip positions do not hold
     n7.effective_temperature: a measured response to a known force
     n0.inter_annotator_error: a second annotator
@@ -67,5 +72,4 @@ waiting:
     n21.arbor_path_length: traced processes
     n21.tree_aware_range_rate: traced processes
     n21.branch_order: traced processes
-    n21.tip_depth: a z coordinate
     n21.tip_shape_descriptor: outlines of the tip

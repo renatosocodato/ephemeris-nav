@@ -10,6 +10,7 @@ import glob, json, os
 import numpy as np
 import pandas as pd
 
+from . import space
 from .paths import EXACT, TEXT
 
 TABLES = ('observations', 'tracks', 'events')
@@ -24,12 +25,15 @@ def load(d):
 
 def compare(a, b, tol=0.0):
     """Mark-by-mark comparison of two canonical data sets keyed by (track_id, frame), for every subject present in either."""
-    A, B = load(a)['observations'], load(b)['observations']
+    P, Q = load(a), load(b); A, B = P['observations'], Q['observations']; AX = space.axes(P)
+    if space.axes(Q) != AX:
+        raise ValueError('one data set holds z and the other does not')
+    A, B = [o.astype({c: float for c in AX}) for o in (A, B)]
     k = ['track_id', 'frame']; rows = []
     for s in list(dict.fromkeys(list(A['subject_id']) + list(B['subject_id']))):
         x, y = A[A['subject_id'] == s], B[B['subject_id'] == s]
-        m = x[k + ['x', 'y']].merge(y[k + ['x', 'y']], on=k, how='outer', indicator=True); both = m[m['_merge'] == 'both']
-        d = float(np.hypot(both['x_x'] - both['x_y'], both['y_x'] - both['y_y']).max()) if len(both) else 0.0
+        m = x[k + AX].merge(y[k + AX], on=k, how='outer', indicator=True); both = m[m['_merge'] == 'both']
+        d = float(space.norm(np.column_stack([both[c + '_x'] - both[c + '_y'] for c in AX])).max()) if len(both) else 0.0
         oa, ob = int((m['_merge'] == 'left_only').sum()), int((m['_merge'] == 'right_only').sum())
         rows.append(dict(subject_id=s, rows_a=int(len(x)), rows_b=int(len(y)), compared=int(len(both)), largest_difference=d,
                          only_a=oa, only_b=ob, identical=bool(oa == 0 and ob == 0 and d <= tol and len(both) > 0),

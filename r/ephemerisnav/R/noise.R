@@ -2,7 +2,7 @@
 # replicates of the same generator are drawn here, so the three languages give the same table.
 NAV_TAU <- 0.25; NAV_Z_FLOOR <- 2; NAV_PATH <- "n2.path_length"
 NAV_BUILT_ON_PATH <- c("n2.straightness", "n2.tortuosity", "n2.sinuosity", "n5.persistence_length", "n6.chemotactic_index", "n6.forward_migration_index", "n12.response_gain",
-                       "n15.maximum_excursion", "n15.hull_perimeter_ratio", "n15.hull_area_ratio", "n17.bundle_persistence_length", "n18.search_efficiency", "n20.persistence_number")
+                       "n15.maximum_excursion", "n15.hull_perimeter_ratio", "n15.hull_area_ratio", "n15.hull_volume_ratio", "n17.bundle_persistence_length", "n18.search_efficiency", "n20.persistence_number")
 NAV_BOTH_EPOCHS <- "n12.response_gain"
 NAV_ENTITY <- c(track_metrics_long = "track_id", unit_metrics_long = "unit_id", field_metrics_long = "subject_id")
 
@@ -12,15 +12,27 @@ nav_marking_error <- function(ds, Q) {
   g <- function(q) { m <- Q[Q$quantity == paste0("n0.reference_jitter.", q), ]; stats::setNames(m$value, m$reference) }
   rms <- g("rms_step"); if (!length(rms)) return(NA_real_)
   z <- 1 - g("share_of_steps_moved")[names(rms)]; ok <- is.finite(rms) & rms > 0 & z <= g("unmoved_by_chance")[names(rms)] + NAV_HELD_MARGIN; ok[is.na(ok)] <- FALSE
-  if (any(ok)) min(rms[ok]) / 2 else NA_real_
+  if (!any(ok)) return(NA_real_)
+  if (nav_ndim(ds$acq) == 3L) unname(g("rms_step_plane")[nav_stillest(rms[ok])]) / 2 else min(rms[ok]) / 2      # in space: its steps in the plane alone
+}
+nav_stillest <- function(rms) names(rms)[nav_order(rms, names(rms))[1]]
+# SD of the marking error along z: declared, else the root-mean-square step along z of the stillest usable reference over sqrt(2), else that of the plane.
+nav_marking_error_z <- function(ds, Q, sigma) {
+  if (!is.null(ds$acq[["localization_error_z"]])) return(as.numeric(ds$acq[["localization_error_z"]]))
+  g <- function(q) { m <- Q[Q$quantity == paste0("n0.reference_jitter.", q), ]; stats::setNames(m$value, m$reference) }
+  rms <- g("rms_step"); if (!length(rms)) return(sigma)
+  z <- 1 - g("share_of_steps_moved")[names(rms)]; ok <- is.finite(rms) & rms > 0 & z <= g("unmoved_by_chance")[names(rms)] + NAV_HELD_MARGIN; ok[is.na(ok)] <- FALSE; if (!any(ok)) return(sigma)
+  s <- g("rms_step_z")[[nav_stillest(rms[ok])]]; if (isTRUE(s > 0)) s / sqrt(2) else sigma
 }
 
-nav_freeze <- function(ds) { ds$obs$x <- stats::ave(ds$obs$x, ds$obs$track_id); ds$obs$y <- stats::ave(ds$obs$y, ds$obs$track_id); ds$obs$data_kind <- "in_silico"; ds }
+nav_freeze <- function(ds) { ds$obs$x <- stats::ave(ds$obs$x, ds$obs$track_id); ds$obs$y <- stats::ave(ds$obs$y, ds$obs$track_id); if (nav_ndim(ds$acq) == 3L) ds$obs$z <- stats::ave(ds$obs$z, ds$obs$track_id); ds$obs$data_kind <- "in_silico"; ds }
 
 nav_noise <- function(ds, res, replicates = 20L, seed = NAV_RNG_SEED) {
   key <- function(d, k) paste(k, d[[NAV_ENTITY[[k]]]], d$epoch, d$reference, d$metric, sep = "\r"); tabs <- Filter(function(k) nrow(res[[k]]) > 0, names(NAV_ENTITY))
   sigma <- nav_marking_error(ds, res$metrology); known <- !is.na(sigma); lat <- nav_recording_lattices(res$metrology)
   par <- list(sigma = if (known) sigma else 0, quantum = if (length(unique(lat)) > 1) as.list(lat) else max(lat, 0), seed = seed); still <- nav_freeze(ds)
+  if (nav_ndim(ds$acq) == 3L) { lz <- res$metrology[res$metrology$quantity == "n0.recording_lattice.z", ]; lz <- stats::setNames(lz$value, lz$reference)
+    par <- c(par, list(sigma_z = nav_marking_error_z(ds, res$metrology, par$sigma), quantum_z = if (length(unique(lz)) > 1) as.list(lz) else max(lz, 0))) }
   T_ <- do.call(rbind, lapply(tabs, function(k) { d <- res[[k]]; data.frame(table = k, entity = d[[NAV_ENTITY[[k]]]], epoch = d$epoch, reference = d$reference, metric = d$metric, value = d$value, key = key(d, k), stringsAsFactors = FALSE) }))
   seen <- function(base, r) { m <- nav_compute(nav_twin(base, c(par, replicate = r)), summaries = FALSE); v <- rep(NaN, nrow(T_))
     for (k in tabs) if (nrow(m[[k]])) { i <- match(T_$key, key(m[[k]], k)); h <- !is.na(i); v[h] <- m[[k]]$value[i[h]] }; v }

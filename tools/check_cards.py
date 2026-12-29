@@ -5,19 +5,24 @@ A card counts as computed when a table of the bundle holds rows under its id (or
 points to a column, and value, that exists there. Every other card must be listed under `waiting`, once.
 Usage: python3 tools/check_cards.py [bundle]      (exit code 1 when the register and the bundle disagree)
 """
-import glob, os, sys
+import glob, json, os, sys
 import pandas as pd
 import yaml
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 B = os.path.join(sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, 'examples', 'demo_bundle'), 'tables')
 cards = ['%s.%s' % (l['id'].lower(), m['id']) for l in yaml.safe_load(open(os.path.join(HERE, 'spec', 'metrics.yaml'), encoding='utf-8'))['levels'] for m in l['metrics']]
 C = yaml.safe_load(open(os.path.join(HERE, 'spec', 'coverage.yaml'), encoding='utf-8')); bad = []
+gone = set()
+if json.load(open(os.path.join(B, 'ingest', 'acquisition.json'), encoding='utf-8')).get('n_dim') == 3:      # positions with z: the cards of space are computed, and those without a meaning there are not
+    C['waiting'].pop('space'); C['elsewhere']['n1.two_centre_coordinates'] = ['primitives/steps_reference', 'range0']
+    gone = set(yaml.safe_load(open(os.path.join(HERE, 'spec', 'three_dimensions.yaml'), encoding='utf-8'))['not_defined']); C['waiting']['not_defined_in_space'] = dict.fromkeys(gone)
 rows = set()
 for f in glob.glob(os.path.join(B, '*', '*.csv')):
     if os.path.basename(os.path.dirname(f)) in ('quality', 'ingest') or os.path.getsize(f) < 3:
         continue
     for c in set(pd.read_csv(f, nrows=0).columns) & {'metric', 'curve', 'distribution'}:
         rows |= {'.'.join(str(v).split('.')[:2]) for v in pd.read_csv(f, usecols=[c])[c].unique()}
+rows -= gone
 for card, (table, col, *val) in C['elsewhere'].items():
     p = os.path.join(B, table + '.csv')
     if card in rows:

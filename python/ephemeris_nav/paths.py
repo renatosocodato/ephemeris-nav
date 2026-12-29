@@ -36,3 +36,18 @@ EXACT = {'float_precision': 'round_trip'} if int(pd.__version__.split('.')[0]) <
 # identifiers and names are text, whatever they look like: 009 is not 9
 TEXT = dict.fromkeys(('dataset_id', 'subject_id', 'unit_id', 'track_id', 'scope_id', 'reference_track_id', 'event_id', 'exclusion_id', 'target_id', 'group', 'contrast', 'epoch', 'reference',
                       'label_original', 'dataset', 'source_file', 'source_locator'), str)
+
+
+def model_dim():
+    """Dimension of the simulated data of the recovery and calibration studies: 2, or 3 when they are run with --space."""
+    return 3 if os.environ.get('EPHEMERIS_NAV_DIM') == '3' else 2
+
+
+def model(name=''):
+    """What the simulators are told of the dimension: nothing in the plane, their default. In space a tissue has 3 x 3 x 3 cells, against 4 x 4 in the plane."""
+    return dict(n_dim=3, **(dict(m=3) if name == 'tissue' else {})) if model_dim() == 3 else {}
+
+
+def reference(d3=False):
+    """The reference tables for data of this dimension. Those of the plane say nothing of positions in space, which have their own under `space`."""
+    return os.path.join(REFERENCE, 'space') if d3 else REFERENCE

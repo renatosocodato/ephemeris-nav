@@ -135,7 +135,7 @@ def faults(tmp, good, div):
     for what, text, name, cfg, C, say in X:
         r = go(tmp, text, name, cfg, **C); check('stopped: ' + what, isinstance(r, str) and say in r and 'WROTE' not in r, r if isinstance(r, str) else 'read')
     r = go(tmp, MDF, 'a.mdf', forms=('trackmate',), pixel_size=1); check('stopped: a file of the other program than the one named', isinstance(r, str) and 'its format is mtrackj' in r, r)
-    r = go(tmp, MDF, 'a.mdf', acq=dict(n_dim=3), pixel_size=1); check('stopped: a data set in three dimensions', isinstance(r, str) and 'take x and y' in r, r)
+    r = go(tmp, MDF, 'a.mdf', acq=dict(n_dim=3), pixel_size=1); check('stopped: slices without their spacing, in three dimensions', isinstance(r, str) and 'declare imagej.slice_spacing' in r, r)
 
 
 def command_line(tmp):

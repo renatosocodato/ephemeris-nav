@@ -47,18 +47,18 @@ end
 fit_fgn(n, H) = get!(FIT_CHOL, (n, round(H, digits=2))) do
     r = [0.5 * ((i + 1.0)^(2H) - 2 * float(i)^(2H) + abs(i - 1.0)^(2H)) for i in 0:n]; Matrix(cholesky(Symmetric([r[abs(i - j)+1] for i in 1:n, j in 1:n])).L)
 end
-function fit_walk(x, y, quantum)
-    u = hcat(diff(x), diff(y)); n = size(u, 1); N = 2n; g(ss) = -n * (log(2pi * ss / N) + 1); s0 = sum(u .^ 2); (n < 20 || s0 <= 1e-12) && return nothing
-    ll = [g(s0), g(max(sum((u .- mean(u, dims=1)) .^ 2), 1e-12 * s0))]; xy = hcat(x, y); a = xy[1:end-1, :]; b = xy[2:end, :]; a = a .- mean(a, dims=1); b = b .- mean(b, dims=1); phi = min(max(sum(a .* b) / sum(a .^ 2), 1e-6), 1 - 1e-6)
+function fit_walk(xy, quantum)      # one row per frame, one column per axis
+    u = diff(xy, dims=1); n = size(u, 1); q_ = size(xy, 2); N = q_ * n; g(ss) = -0.5 * N * (log(2pi * ss / N) + 1); s0 = sum(u .^ 2); (n < 20 || s0 <= 1e-12) && return nothing
+    ll = [g(s0), g(max(sum((u .- mean(u, dims=1)) .^ 2), 1e-12 * s0))]; a = xy[1:end-1, :]; b = xy[2:end, :]; a = a .- mean(a, dims=1); b = b .- mean(b, dims=1); phi = min(max(sum(a .* b) / sum(a .^ 2), 1e-6), 1 - 1e-6)
     push!(ll, g(max(sum((b .- phi .* a) .^ 2), 1e-12 * s0))); best = -Inf
     for H in FIT_HURST
-        C = fit_fgn(n, H); z = LowerTriangular(C) \ u; best = max(best, g(sum(z .^ 2)) - 2sum(log.(diag(C))))
+        C = fit_fgn(n, H); z = LowerTriangular(C) \ u; best = max(best, g(sum(z .^ 2)) - q_ * sum(log.(diag(C))))
     end
-    push!(ll, best); r2 = vec(sum(u .^ 2, dims=2)); m = s0 / N; lo = max(quantum^2 / 12, 1e-4 * m); v1 = max(0.05m, lo); v2 = 1.5m; w = 0.3; f(v) = exp.(-r2 ./ (2v)) ./ (2pi * v)
+    push!(ll, best); r2 = vec(sum(u .^ 2, dims=2)); m = s0 / N; lo = max(quantum^2 / 12, 1e-4 * m); v1 = max(0.05m, lo); v2 = 1.5m; w = 0.3; f(v) = exp.(-r2 ./ (2v)) ./ (q_ == 2 ? 2pi * v : (2pi * v)^(q_ / 2))
     for _ in 1:200
-        p = w .* f(v1); q = (1 - w) .* f(v2); t = p ./ (p .+ q .+ 1e-300); st = sum(t); w = min(max(st / n, 1e-6), 1 - 1e-6); v1 = max(sum(t .* r2) / (2st + 1e-12), lo); v2 = max(sum((1 .- t) .* r2) / (2 * (n - st) + 1e-12), lo)
+        p = w .* f(v1); q = (1 - w) .* f(v2); t = p ./ (p .+ q .+ 1e-300); st = sum(t); w = min(max(st / n, 1e-6), 1 - 1e-6); v1 = max(sum(t .* r2) / (q_ * st + 1e-12), lo); v2 = max(sum((1 .- t) .* r2) / (q_ * (n - st) + 1e-12), lo)
     end
-    push!(ll, sum(log.(w .* f(v1) .+ (1 - w) .* f(v2) .+ 1e-300))); b = -2 .* ll .+ [1, 3, 4, 2, 3] .* log(N); w = exp.(-(b .- minimum(b)) ./ 2)
+    push!(ll, sum(log.(w .* f(v1) .+ (1 - w) .* f(v2) .+ 1e-300))); b = -2 .* ll .+ [1, 1 + q_, 2 + q_, 2, 3] .* log(N); w = exp.(-(b .- minimum(b)) ./ 2)
     return w ./ sum(w)
 end
 function fit_force(d, y)
@@ -87,7 +87,7 @@ function fit_mixture(Z, K, iters=200)
     return ll, w, mu, R
 end
 fit_root(S) = (e = eigen(Symmetric(Matrix(S))); (e.vectors .* sqrt.(max.(e.values, 0))') * e.vectors')
-function fit_kalman(x, y, sig, dt)
+function fit_kalman(x, y, sig, dt)      # one axis alone goes in twice: the likelihood doubles and its maximum stays
     n = length(x); r = sig^2; ref = max((sum(diff(x) .^ 2) + sum(diff(y) .^ 2)) / (2 * (n - 1)), r) / dt^3; bl = -Inf; H = zeros(n, 14)
     for g in 0:24
         q = ref * 10^(-4 + 0.25g); X = [x[1], 0.0]; Y = [y[1], 0.0]; a = r; b = 0.0; d = 10ref * dt; ll = 0.0; h = zeros(n, 14); h[1, :] = [X; Y; a; b; d; X; Y; a; b; d]
@@ -105,7 +105,7 @@ function fit_kalman(x, y, sig, dt)
     return out
 end
 function fits(ds, res)
-    A = ds.acq; S, R, M, Qm = res.steps, res.steps_reference, res.track_metrics_long, res.metrology; nrow(S) == 0 && return (fit_groups=DataFrame(), fit_curves=DataFrame(), fit_tracks=DataFrame(), fit_steps=DataFrame())
+    A = ds.acq; d3 = in_space(A); S, R, M, Qm = res.steps, res.steps_reference, res.track_metrics_long, res.metrology; nrow(S) == 0 && return (fit_groups=DataFrame(), fit_curves=DataFrame(), fit_tracks=DataFrame(), fit_steps=DataFrame())
     dt = Float64(A["frame_interval"]); L = A["length_unit"]; Tm = A["time_unit"]; kind = get(A, "data_kind", "empirical"); none = (NaN, NaN); le = get(A, "localization_error", nothing)
     gcol = [c for c in names(ds.subjects) if !(c in ("dataset_id", "subject_id"))][1]; sv = [string(ds.subjects[i, gcol]) for i in 1:nrow(ds.subjects)]; sg = Dict(String(ds.subjects.subject_id[i]) => sv[i] for i in 1:nrow(ds.subjects))
     ts = Dict{String,String}(); tu = Dict{String,String}(); tg = Dict{String,String}()
@@ -115,12 +115,16 @@ function fits(ds, res)
     all_ = sort(collect(keys(tg))); qz = Qm.value[findfirst(==("n0.quantization_step"), Qm.quantity)]; isnan(qz) && (qz = 0.0); qs(q) = (v = Qm.value[(Qm.quantity .== q) .& (Qm.reference .== "soma")]; isempty(v) ? NaN : v[1])
     sj = qs("n0.reference_jitter.rms_step"); told = sj > 0 && 1 - qs("n0.reference_jitter.share_of_steps_moved") <= qs("n0.reference_jitter.unmoved_by_chance") + HELD_MARGIN
     lat = recording_lattices(Qm); lp = [v for v in values(lat) if v > 0]; qr = length(unique(lp)) > 1 ? sqrt(mean(lp .^ 2)) : qz
-    sig = le !== nothing ? Float64(le) : max(told ? sj / 2 : 0.0, qr / sqrt(12), 1e-6)
+    sig = le !== nothing ? Float64(le) : max(told ? (d3 ? qs("n0.reference_jitter.rms_step_plane") : sj) / 2 : 0.0, qr / sqrt(12), 1e-6); sgz = sig
+    if d3                                           # along z: declared, else the steps of the soma, at least the lattice of the planes
+        ez = get(A, "localization_error_z", nothing); qk = Qm.value[findfirst(==("n0.quantization_step.z"), Qm.quantity)]; jz = qs("n0.reference_jitter.rms_step_z")
+        s_ = max(told && !isnan(jz) ? jz / sqrt(2) : 0.0, isnan(qk) ? 0.0 : qk / sqrt(12)); sgz = ez !== nothing ? Float64(ez) : s_ > 1e-6 ? s_ : sig
+    end
     val = Dict((String(M.track_id[i]), String(M.epoch[i]), String(M.reference[i]), String(M.metric[i])) => Float64(M.value[i]) for i in 1:nrow(M) if !isnan(M.value[i])); G = NamedTuple[]; C = NamedTuple[]; K_ = NamedTuple[]; P_ = NamedTuple[]
     grp(g, ep, ref, m, v, ci, unit, n, of, cause) = push!(G, (group=g, epoch=ep, reference=ref, metric=m, value=Float64(v), ci90_low=Float64(ci[1]), ci90_high=Float64(ci[2]), unit=unit, n=Int(n), n_of=of, data_kind=kind, causal_use="conditional on " * cause))
     trk(t, ep, ref, m, v, unit, cause) = push!(K_, (track_id=t, epoch=ep, reference=ref, metric=m, value=Float64(v), unit=unit, group=tg[t], subject_id=ts[t], unit_id=tu[t], data_kind=kind, causal_use="conditional on " * cause))
     crv(m, g, ep, co, lag, v, ci, unit, n, cause) = push!(C, (metric=m, group=g, epoch=ep, coordinate=co, lag=Int(lag), lag_time=lag * dt, value=Float64(v), ci90_low=Float64(ci[1]), ci90_high=Float64(ci[2]), unit=unit, n=Int(n), data_kind=kind, causal_use="conditional on " * cause))
-    st_(t, ep, f, q, x, y, vx, vy, sd) = push!(P_, (track_id=t, epoch=ep, frame=Int(f), quantity=q, x=Float64(x), y=Float64(y), vx=Float64(vx), vy=Float64(vy), sd=Float64(sd), data_kind=kind))
+    st_(t, ep, f, q, x, y, vx, vy, sd, z=NaN, vz=NaN, sz=NaN) = (h = (track_id=t, epoch=ep, frame=Int(f), quantity=q, x=Float64(x), y=Float64(y), vx=Float64(vx), vy=Float64(vy), sd=Float64(sd)); push!(P_, d3 ? (; h..., z=Float64(z), vz=Float64(vz), sd_z=Float64(sz), data_kind=kind) : (; h..., data_kind=kind)))
     S = S[[haskey(tg, t) for t in S.track_id], :]; S.group = [tg[t] for t in S.track_id]; O = sort(ds.obs[[haskey(tg, t) for t in ds.obs.track_id], :], [:track_id, :frame]); pos = Dict(String(q.track_id[1]) => q for q in groupby(O, :track_id))
     for z0 in groupby(S, [:group, :epoch]; sort=true)
         z = sort(DataFrame(z0), [:track_id, :frame0]); g = String(z.group[1]); ep = String(z.epoch[1]); zt = Dict(String(q.track_id[1]) => q for q in groupby(z, :track_id)); tids = sort(collect(keys(zt))); Y = Vector{Float64}[]; key = Tuple{String,Vector{Int}}[]
@@ -143,13 +147,13 @@ function fits(ds, res)
             q = zt[t]; at = Dict(q.frame0[j] => j for j in 1:nrow(q))
             for k in 0:(nl-1), j in 1:nrow(q)
                 haskey(at, q.frame0[j] + k) || continue
-                l = at[q.frame0[j]+k]; num[i, k+1] += (q.dx[l] * q.dx[j] + q.dy[l] * q.dy[j]) / dt^2; cnt[i, k+1] += 1
+                l = at[q.frame0[j]+k]; num[i, k+1] += (q.dx[l] * q.dx[j] + q.dy[l] * q.dy[j] + (d3 ? q.dz[l] * q.dz[j] : 0.0)) / dt^2; cnt[i, k+1] += 1
             end
         end
         function kernel(ix)
             s = vec(sum(num[ix, :], dims=1)); c = vec(sum(cnt[ix, :], dims=1)); (any(c .== 0) || s[1] <= 0) && return fill(NaN, nl - 1); a_ = s ./ c
             if le !== nothing
-                e = 2 * Float64(le)^2 / dt^2; a_[1] -= 2e; a_[2] += e
+                e = (2 * Float64(le)^2 + (d3 ? sgz^2 : 0.0)) / dt^2; a_[1] -= 2e; a_[2] += e
             end
             om = Float64[]
             for k in 0:(nl-2)
@@ -166,12 +170,13 @@ function fits(ds, res)
         end
         ws = Int[]
         for t in tids
-            e = first(e for e in epochs_for(ds, ts[t]) if e[1] == ep); p = pos[t]; p = p[(p.frame .>= e[2]) .& (p.frame .<= e[3]), :]; ch = fit_chains(p.frame); i = ch[argmax(length.(ch))]; x = Float64.(p.x[i]); y = Float64.(p.y[i]); w = fit_walk(x, y, get(lat, ts[t], 0.0) > 0 ? lat[ts[t]] : qz)
+            e = first(e for e in epochs_for(ds, ts[t]) if e[1] == ep); p = pos[t]; p = p[(p.frame .>= e[2]) .& (p.frame .<= e[3]), :]; ch = fit_chains(p.frame); i = ch[argmax(length.(ch))]; x = Float64.(p.x[i]); y = Float64.(p.y[i]); zv = d3 ? Float64.(p.z[i]) : Float64[]; w = fit_walk(d3 ? hcat(x, y, zv) : hcat(x, y), get(lat, ts[t], 0.0) > 0 ? lat[ts[t]] : qz)
             if w !== nothing
                 push!(ws, argmax(w)); foreach(k -> trk(t, ep, "", "n5.motion_model_class.weight_" * FIT_CLASSES[k], w[k], "1", "the five candidate walks"), 1:5)
             end
             if length(i) >= 5
-                s = fit_kalman(x, y, sig, dt); foreach(k -> st_(t, ep, p.frame[i[k]], "smoothed_state", s[k, 1], s[k, 2], s[k, 3], s[k, 4], sqrt(max(s[k, 5], 0))), 1:length(i))
+                s = fit_kalman(x, y, sig, dt); sz = d3 ? fit_kalman(zv, zv, sgz, dt) : fill(NaN, length(i), 5)
+                foreach(k -> st_(t, ep, p.frame[i[k]], "smoothed_state", s[k, 1], s[k, 2], s[k, 3], s[k, 4], sqrt(max(s[k, 5], 0)), sz[k, 1], sz[k, 3], sqrt(max(sz[k, 5], 0))), 1:length(i))
             end
         end
         for k in 1:5
@@ -204,13 +209,14 @@ function fits(ds, res)
             end
         end
     end
-    lp = Dict((String(r.subject_id), r.frame) => (r.x, r.y) for r in eachrow(ds.obs) if r.role == "reference:lesion"); cs = "the pre-event segment continued as a tethered walk"
+    lp = Dict((String(r.subject_id), r.frame) => (r.x, r.y, d3 ? r.z : 0.0) for r in eachrow(ds.obs) if r.role == "reference:lesion"); cs = "the pre-event segment continued as a tethered walk"
     for t in all_
         e = epochs_for(ds, ts[t]); (length(e) < 2 || !haskey(pos, t)) && continue; f1 = e[2][2]; p = pos[t]; a = p[p.frame .< f1, :]; b = p[(p.frame .>= f1) .& [haskey(lp, (ts[t], f)) for f in p.frame], :]; (nrow(a) < 20 || nrow(b) < 10) && continue
-        cx, cy = mean(a.x), mean(a.y); zx = a.x .- cx; zy = a.y .- cy; i = [k for k in 1:(nrow(a)-1) if a.frame[k+1] == a.frame[k] + 1]; phi = min(max(sum(zx[i] .* zx[i.+1] .+ zy[i] .* zy[i.+1]) / max(sum(zx[i] .^ 2 .+ zy[i] .^ 2), 1e-300), 0.0), 1 - 1e-6)
-        s2 = (sum(zx .^ 2) + sum(zy .^ 2)) / (2nrow(a)); h = b.frame .- a.frame[end]; ap = Float64[]
+        ax = d3 ? (:x, :y, :z) : (:x, :y); c = [mean(a[!, v]) for v in ax]; Zc = [a[!, v] .- m for (v, m) in zip(ax, c)]; i = [k for k in 1:(nrow(a)-1) if a.frame[k+1] == a.frame[k] + 1]
+        phi = min(max(sum(reduce((a, b) -> a .+ b, [v[i] .* v[i.+1] for v in Zc])) / max(sum(reduce((a, b) -> a .+ b, [v[i] .^ 2 for v in Zc])), 1e-300), 0.0), 1 - 1e-6)
+        s2 = sum(sum(v .^ 2) for v in Zc) / (length(ax) * nrow(a)); h = b.frame .- a.frame[end]; ap = Float64[]; far(v) = len3(d3, v[1], v[2], d3 ? v[3] : 0.0)
         for k in 1:nrow(b)
-            q = lp[(ts[t], b.frame[k])]; push!(ap, hypot(cx + phi^h[k] * zx[end] - q[1], cy + phi^h[k] * zy[end] - q[2]) - hypot(b.x[k] - q[1], b.y[k] - q[2]))
+            q = lp[(ts[t], b.frame[k])]; push!(ap, far([c[m] + phi^h[k] * Zc[m][end] - q[m] for m in eachindex(ax)]) - far([b[k, v] - q[m] for (m, v) in enumerate(ax)]))
         end
         trk(t, "post", "lesion", "n12.counterfactual_effect.approach", mean(ap), L, cs); trk(t, "post", "lesion", "n12.counterfactual_effect.final_approach", ap[end], L, cs)
         trk(t, "post", "lesion", "n12.counterfactual_effect.final_in_sd", s2 > EPS2 ? ap[end] / sqrt(max(s2 * (1 - phi^(2h[end])), 1e-300)) : NaN, "1", cs)

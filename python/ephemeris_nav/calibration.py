@@ -16,7 +16,7 @@ import tempfile
 import numpy as np
 import pandas as pd
 
-from .paths import ROOT as HERE
+from .paths import ROOT as HERE, model
 SCENARIOS = [('no marking error', 0.0, 0.0, 5, 60), ('marking error known', 0.2, 0.2, 5, 60), ('marking error ignored', 0.2, 0.0, 5, 60),
              ('small design, error known', 0.2, 0.2, 1, 15)]
 N_REP = 300
@@ -26,7 +26,7 @@ def run(n_rep=N_REP, log=print):
     tmp = tempfile.mkdtemp(prefix='nav_sbc_'); parts = []
     for i, (name, st, sa, nt, nf) in enumerate(SCENARIOS):
         pj = os.path.join(tmp, 'p%d.json' % i); oc = os.path.join(tmp, 'o%d.csv' % i)
-        json.dump(dict(n_rep=n_rep, n_tracks=nt, n_frames=nf, dt=1.0, sigma_true=st, sigma_assumed=sa, seed=31 + 1000 * i), open(pj, 'w', encoding='utf-8', newline='\n'))
+        json.dump(dict(**model(), n_rep=n_rep, n_tracks=nt, n_frames=nf, dt=1.0, sigma_true=st, sigma_assumed=sa, seed=31 + 1000 * i), open(pj, 'w', encoding='utf-8', newline='\n'))
         r = subprocess.run(['julia', '--project=' + os.path.join(HERE, 'julia', 'EphemerisNav'), os.path.join(HERE, 'julia', 'run_sbc.jl'), oc, pj], capture_output=True, text=True, encoding='utf-8', errors='replace')
         if r.returncode:
             raise RuntimeError(r.stderr[-1500:])

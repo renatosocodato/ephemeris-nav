@@ -137,4 +137,5 @@ The largest gain is to remove the copy-and-paste into a spreadsheet: read the tr
 ## 8. Open points
 
 - The workbook pair (baseline; injury) is tested on generated files only; whether the injury frames continue or restart is declared in the metadata.
-- Three-dimensional positions (column `z`) and irregular time stamps (column `t`) have a place in the contract and are stopped (E02) in this version, so that they are never ignored in silence.
+- Irregular time stamps (column `t`) have a place in the contract and are stopped (E02) in this version, so that they are never ignored in silence.
+- Positions with z are computed with `n_dim: 3`; with `n_dim: 2` a filled z is stopped (E02) unless `z: project` asks for the projection.

@@ -4,8 +4,8 @@ Conception, modelling and production: Renato Socodato, sole author.
 
 Licensed under the Apache License, Version 2.0 (see LICENSE).
 
-Some step definitions were first computed in Mathematica notebooks, which are not part of this distribution. The notebooks are
-computationally and architecturally related to:
+Six of the 243 metrics also appear in three small Mathematica notebooks received from Inês Mendes Pinto, which are not part of this
+distribution; the six definitions were written anew here. The notebooks are computationally and architecturally related to:
 Profilin 1 controls a microglial cytoskeleton checkpoint to prevent senescence and premature synaptic decline.
 Journal of Neuroinflammation 22, 264 (2025). https://doi.org/10.1186/s12974-025-03588-z
 

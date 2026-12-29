@@ -5,15 +5,18 @@ awkward   names that are numbers with zeros in front (001), groups with accents 
 small     three cells per group, groups named 1 and 2
 bare      tips alone, no reference and no event
 short     two marks in a row per tip and epoch
+space     positions with z: one subject per group, planes 0.5 apart, a cue declared, so that every layer has something to compute
+space_told  the same with z out of the sample, the marking error left to the soma, and a pixel size of its own for each subject
 """
 import json
 import os
 
+import numpy as np
 import pandas as pd
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEMO = os.path.join(HERE, 'examples', 'demo_dataset')
-KINDS = ('awkward', 'small', 'bare', 'short')
+KINDS = ('awkward', 'small', 'bare', 'short', 'space', 'space_told')
 GROUPS = {'awkward': ('Contrôle', 'Δ 5 %'), 'small': ('1', '2')}
 
 
@@ -32,6 +35,19 @@ def make(kind, out):
         E = E[E['scope_id'].isin(S['subject_id']) | E['scope_id'].isin(K['track_id']) | E['scope_id'].isin(K['unit_id'])]
     if kind == 'bare':
         O, K, E = O[O['role'] == 'tip'], K[K['role'] == 'tip'], None
+    if kind.startswith('space'):
+        S = S[S.groupby('group').cumcount() < 1].copy(); O, K = (t[t['subject_id'].isin(S['subject_id'])].reset_index(drop=True) for t in (O, K)); E = E[E['scope_id'].isin(S['subject_id'])].copy()
+        g = np.random.default_rng(8); z = np.zeros(len(O)); base = {}
+        for t, i in O.groupby('track_id').indices.items():                   # a depth for each cell; tips walk in z about their own; every mark has its error
+            tip = O['role'].iloc[i[0]] == 'tip'; b = base.setdefault(O['unit_id'].iloc[i[0]], 4 * g.normal())
+            z[i] = (b + 6 * g.normal() + np.cumsum(g.normal(size=len(i))) * 0.5 if tip else b) + 0.4 * g.normal(size=len(i))
+        O['z'] = np.round(np.round(z / 0.5) * 0.5, 6); A.update(n_dim=3, z_orientation='into_sample')
+        A['declared'] = dict(target_radius=dict(lesion=20.0, soma=12.0), detection_radius=3.0, equivalence_margin=dict(hedges_g=0.5))
+        A['physics'] = dict(cue_uM=0.1, cue_diffusion_um2_min=18000.0, cue_gradient_per_um=0.01, sensing_time_min=1.0)
+        if kind == 'space_told':
+            A.pop('localization_error', None); A['z_orientation'] = 'out_of_sample'; second = (O['subject_id'] == S['subject_id'].iloc[1]).to_numpy()
+            for c in ('x', 'y'):
+                O[c] = [repr(round(round(v / 0.25) * 0.25, 6)) if s else w for v, w, s in zip(O[c].astype(float), O[c], second)]
     f = O['frame'].astype(int)
     if kind == 'short':
         first = E['frame'].astype(int).min(); O = O[(O['role'] != 'tip') | f.isin([1, 2, first + 5, first + 6])]

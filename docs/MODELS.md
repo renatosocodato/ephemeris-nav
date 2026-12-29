@@ -177,4 +177,4 @@ A violation says that a model reading and the measurements do not fit together. 
 
 ## Computing the reference tables again
 
-They are computed once and shipped, because some take hours. After a change to an engine or a simulator, the commands under *Reference tables* in [COMMANDS.md](COMMANDS.md) write them again; Julia is needed.
+They are computed once and shipped, because some take hours. After a change to an engine or a simulator, the commands under *Reference tables* in [COMMANDS.md](COMMANDS.md) write them again; Julia is needed. With `--space` they simulate positions with z and write under `reference/space`.

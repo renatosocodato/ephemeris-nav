@@ -77,6 +77,7 @@ end
 function ensemble(ds, res)
     S, R, M = res.steps, res.steps_reference, res.track_metrics_long; empty = (ensemble_metrics=DataFrame(), ensemble_maps=DataFrame(), fingerprints=DataFrame())
     nrow(S) == 0 && return empty
+    d3 = in_space(ds.acq)
     dt = Float64(ds.acq["frame_interval"]); L = ds.acq["length_unit"]; Tm = ds.acq["time_unit"]; kind = get(ds.acq, "data_kind", "empirical"); none = (NaN, NaN)
     gcol = [c for c in names(ds.subjects) if !(c in ("dataset_id", "subject_id"))][1]; sg = Dict(String(ds.subjects.subject_id[i]) => string(ds.subjects[i, gcol]) for i in 1:nrow(ds.subjects))
     tp = ds.tracks[ds.tracks.role .== "tip", :]; tg = Dict{String,String}(); tu = Dict{String,String}(); ts = Dict{String,String}()
@@ -130,7 +131,7 @@ function ensemble(ds, res)
         end
     end
     refs = nrow(R) > 0 ? sort(unique(String.(R.reference))) : String[]
-    hs = Dict((String(S.track_id[i]), String(S.epoch[i]), S.frame0[i]) => (S.heading[i], S.planar_speed[i]) for i in 1:nrow(S))
+    hs = Dict((String(S.track_id[i]), String(S.epoch[i]), S.frame0[i]) => (S.heading[i], S.planar_speed[i], d3 ? S.elevation[i] : 0.0) for i in 1:nrow(S))
     for z0 in (nrow(R) > 0 ? groupby(R, [:group, :epoch, :reference]; sort=true) : [])
         z = sort(DataFrame(z0), [:track_id, :frame0]); g = String(z.group[1]); ep = String(z.epoch[1]); rf = String(z.reference[1]); zt = Dict(String(q.track_id[1]) => q for q in groupby(z, :track_id)); tids = sort(collect(keys(zt)))
         st = zeros(length(tids), 10)
@@ -151,8 +152,8 @@ function ensemble(ds, res)
         add(g, ep, rf, "n20.drift_diffusion_length", ddl(1:length(tids)), ens_boot(length(tids), ddl), L, length(tids), "tracks")
         md(a) = a - 2pi * floor(a / (2pi)); sec(a) = mod(Int(floor((md(a + pi) + 1e-9) / (2pi / ENS_K))), ENS_K); cnt = zeros(ENS_K, ENS_K); nh = 0; cp = NaN
         for i in 1:nrow(z)
-            a, s = hs[(String(z.track_id[i]), ep, z.frame0[i])]; (s > 0 && !isnan(z.bearing[i])) || continue
-            nh += 1; cnt[sec(md(a + z.bearing[i] + pi) - pi)+1, sec(a)+1] += 1
+            a, s, el = hs[(String(z.track_id[i]), ep, z.frame0[i])]; (s > 0 && !isnan(z.bearing[i])) || continue
+            nh += 1; d3 ? (cnt[octant(z.target_azimuth[i], z.target_elevation[i])+1, octant(a, el)+1] += 1) : (cnt[sec(md(a + z.bearing[i] + pi) - pi)+1, sec(a)+1] += 1)
         end
         nh >= 8 * ENS_K^2 && (cp = ens_capacity(cnt))
         add(g, ep, rf, "n11.gradient_sensing_capacity", cp, none, "bits/step", nh, "steps", "conditional on a memoryless channel")
@@ -223,31 +224,32 @@ function ensemble(ds, res)
     nb = Int(ENS_RM / ENS_BG); pc = Dict{Tuple{String,String},Tuple{Vector{Int},Vector{Float64}}}()
     for s in sort(unique(values(ts))), (ep, lo, hi) in epochs_for(ds, s)
         z = o_[(o_.subject_id .== s) .& (o_.frame .>= lo) .& (o_.frame .<= hi), :]; nrow(z) < 3 && continue
-        A = hull(Float64.(z.x), Float64.(z.y))[1]; A <= EPS2 && continue
+        A = d3 ? hull3(points3(z.x, z.y, z.z)).volume : hull(Float64.(z.x), Float64.(z.y))[1]; A <= EPS2 && continue
         c, e = get!(pc, (sg[s], ep), (zeros(Int, nb), [0.0]))
         for p in groupby(z, :frame)
             m = nrow(p)
             for i in 1:m, j in (i+1):m
-                b = floor(Int, hypot(p.x[i] - p.x[j], p.y[i] - p.y[j]) / ENS_BG); b < nb && (c[b+1] += 1)
+                b = floor(Int, len3(d3, p.x[i] - p.x[j], p.y[i] - p.y[j], d3 ? p.z[i] - p.z[j] : 0.0) / ENS_BG); b < nb && (c[b+1] += 1)
             end
             e[1] += div(m * (m - 1), 2) / A
         end
     end
     for k in sort(collect(keys(pc))), b in 0:(nb-1)
-        c, e = pc[k]; e[1] > 0 && cell("n10.tip_pair_correlation", k[1], k[2], "", b, ENS_BG, 0, 0.0, c[b+1] / (e[1] * pi * ENS_BG^2 * ((b + 1)^2 - b^2)), c[b+1], "1")
+        c, e = pc[k]; e[1] > 0 && cell("n10.tip_pair_correlation", k[1], k[2], "", b, ENS_BG, 0, 0.0, c[b+1] / (d3 ? e[1] * (4 / 3 * pi * ENS_BG^3 * ((b + 1)^3 - b^3)) : e[1] * pi * ENS_BG^2 * ((b + 1)^2 - b^2)), c[b+1], "1")
     end
     if "lesion" in refs && "soma" in refs
-        so = Dict((ob.unit_id[i], ob.frame[i]) => (ob.x[i], ob.y[i]) for i in 1:nrow(ob) if ob.role[i] == "reference:soma"); post = Dict{String,Int}(); at = Dict{String,Dict{Int,Vector{Float64}}}(); out = Dict{String,Vector{Tuple{Float64,Float64}}}()
+        so = Dict((ob.unit_id[i], ob.frame[i]) => (ob.x[i], ob.y[i], d3 ? ob.z[i] : 0.0) for i in 1:nrow(ob) if ob.role[i] == "reference:soma"); post = Dict{String,Int}(); at = Dict{String,Dict{Int,Vector{V3}}}(); out = Dict{String,Vector{Tuple{Float64,Float64}}}()
         for i in 1:nrow(R)
             R.reference[i] == "lesion" && R.epoch[i] == "post" && (post[R.track_id[i]] = min(get(post, R.track_id[i], typemax(Int)), R.frame0[i]))
         end
         for i in 1:nrow(o_)
             u = tu[o_.track_id[i]]; f = o_.frame[i]; (haskey(so, (u, f)) && f >= get(ev, ts[o_.track_id[i]], 10^9)) || continue
-            q = so[(u, f)]; push!(get!(get!(at, u, Dict{Int,Vector{Float64}}()), f, Float64[]), atan(o_.y[i] - q[2], o_.x[i] - q[1]))
+            q = so[(u, f)]; w = (o_.x[i] - q[1], o_.y[i] - q[2], d3 ? o_.z[i] - q[3] : 0.0); l = norm3(w); b = atan(w[2], w[1])
+            push!(get!(get!(at, u, Dict{Int,Vector{V3}}()), f, V3[]), !d3 ? (cos(b), sin(b), 0.0) : l > 0 ? w ./ l : (0.0, 0.0, 0.0))
         end
         for u in sort(collect(keys(at)))
             q = sort([t for t in keys(tg) if tu[t] == u && haskey(post, t) && haskey(val, (t, "post", "lesion", "n6.commitment_time"))]); length(q) < 2 && continue
-            fc = floor(Int, qtl(sort([post[t] + val[(t, "post", "lesion", "n6.commitment_time")] / dt for t in q]), 0.5) + 1e-9); O = Dict(f => hypot(mean(cos.(b)), mean(sin.(b))) for (f, b) in at[u] if length(b) >= 2); W = Tuple{Float64,Float64}[]; e = fc
+            fc = floor(Int, qtl(sort([post[t] + val[(t, "post", "lesion", "n6.commitment_time")] / dt for t in q]), 0.5) + 1e-9); O = Dict(f => len3(d3, mean3(b)...) for (f, b) in at[u] if length(b) >= 2); W = Tuple{Float64,Float64}[]; e = fc
             while all(haskey(O, f) for f in (e-ENS_W):(e-1))
                 x = [O[f] for f in (e-ENS_W):(e-1)]; xc = x .- mean(x); v = mean(xc .^ 2); push!(W, (v, v > 1e-18 ? sum(xc[2:end] .* xc[1:(end-1)]) / sum(xc .^ 2) : 0.0)); e -= ENS_W
             end

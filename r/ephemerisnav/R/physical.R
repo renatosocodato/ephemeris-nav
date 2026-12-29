@@ -9,8 +9,12 @@ nav_phys_sensing <- function(c) {
   y <- 3 * pi * c$cue_diffusion_um2_min * c$tip_radius_um^3 * c$sensing_time_min * c$cue_uM * NAV_PHYS_AVOGADRO * c$cue_gradient_per_um^2
   sqrt(pi * y / 2) * (besselI(y, 0, TRUE) + besselI(y, 1, TRUE))
 }
+nav_phys_sensing3 <- function(c) {       # the same mean cosine for a direction read in space: the same noise on each of three axes
+  r <- sqrt(4 * 3 * pi * c$cue_diffusion_um2_min * c$tip_radius_um^3 * c$sensing_time_min * c$cue_uM * NAV_PHYS_AVOGADRO * c$cue_gradient_per_um^2)
+  if (r > 1e-2) (1 - 1 / (r * r)) * (1 - 2 * stats::pnorm(-r)) + sqrt(2 / pi) * exp(-r * r / 2) / r else 2 * sqrt(2) * r / (3 * sqrt(pi))
+}
 nav_physical <- function(ds, res, constants) {
-  A <- ds$acq; empty <- data.frame(); out0 <- list(physical_tracks = empty, physical_groups = empty); S <- res$steps; R <- res$steps_reference; M <- res$track_metrics_long
+  A <- ds$acq; d3 <- nav_ndim(A) == 3L; empty <- data.frame(); out0 <- list(physical_tracks = empty, physical_groups = empty); S <- res$steps; R <- res$steps_reference; M <- res$track_metrics_long
   um <- c(um = 1, micrometre = 1, micrometer = 1, nm = 1e-3, mm = 1e3); um[["\u00b5m"]] <- 1; mn <- c(min = 1, s = 1 / 60, h = 60); fl <- unname(um[A$length_unit]); ft <- unname(mn[A$time_unit])
   if (is.na(fl) || is.na(ft) || !nrow(S)) return(out0)
   P <- nav_physics(A, constants); c <- P$c; dt <- as.numeric(A$frame_interval) * ft; kind <- if (is.null(A$data_kind) || A$data_kind == "empirical") "hybrid" else A$data_kind
@@ -24,7 +28,7 @@ nav_physical <- function(ds, res, constants) {
   add <- function(i, ref, metric, v, unit, cause) if (length(i)) rows[[length(rows) + 1L]] <<- data.frame(track_id = who$track_id[i], epoch = who$epoch[i], reference = ref, metric = metric, value = ifelse(is.na(v), NaN, v), unit = unit,
     group = unname(sg[who$subject_id[i]]), subject_id = who$subject_id[i], unit_id = who$unit_id[i], data_kind = kind, causal_use = cause, stringsAsFactors = FALSE)
   all <- seq_len(nrow(who)); sp <- gv("n3.mean_speed") * fl / ft; cost <- ifelse(dur > 0, N * gv("n2.path_length") * fl / (c$delta_um * dur), NaN)
-  add(all, "", "n8.surveillance_energy_cost", cost, "ATP/min", EN); add(all, "", "n18.coverage_per_energy", ifelse(!is.na(cost) & cost > 0, gv("n2.explored_area_rate") * fl^2 / ft / cost, NaN), "um^2/ATP", EN)
+  add(all, "", "n8.surveillance_energy_cost", cost, "ATP/min", EN); add(all, "", "n18.coverage_per_energy", ifelse(!is.na(cost) & cost > 0, (if (d3) gv("n2.explored_volume_rate") * fl else gv("n2.explored_area_rate")) * fl^2 / ft / cost, NaN), if (d3) "um^3/ATP" else "um^2/ATP", EN)
   add(all, "", "n17.drag_force", gam * sp, "pN", DR); add(all, "", "n17.reynolds_number", c$density_kg_m3 * sp * 1e-6 / 60 * a * 1e-6 / (c$viscosity_mPa_s * 1e-3), "1", DR)
   add(all, "", "n8.pause_gtpase_ratio", gv("n3.pause_durations.mean") * ft / c$gtpase_cycle_min, "1", "conditional on pauses timed by a GTPase cycle")
   refs <- if (nrow(R)) so(R$reference) else character(0); rk <- if (nrow(R)) match(paste(R$track_id, R$epoch, sep = "\r"), key) else integer(0)
@@ -48,11 +52,11 @@ nav_physical <- function(ds, res, constants) {
     sec <- function(x) floor((md(x + pi) + 1e-9) / (2 * pi / K)) %% K
     for (z in split(which(!is.na(rg)), paste(rg, R$epoch, R$reference, sep = "\r")[!is.na(rg)])) { g <- rg[z[1]]; ep <- R$epoch[z[1]]; ref <- R$reference[z[1]]; z <- z[ps[z] > 0 & !is.na(R$bearing[z])]; n <- length(z); b <- NaN
       cg <- T_$value[T_$group == g & T_$epoch == ep & T_$metric == "n8.surveillance_energy_cost"]; cg <- mean(cg[!is.na(cg)])
-      if (n >= 2 * K^2 && !is.na(cg) && cg > 0) { x <- hd[z]; y <- md(x + R$bearing[z] + pi) - pi; q <- matrix(tabulate(sec(x) * K + sec(y) + 1, K^2), K, byrow = TRUE); H <- function(k) { k <- k[k > 0]; p <- k / n; -sum(p * log(p)) + (length(k) - 1) / (2 * n) }
+      if (n >= 2 * K^2 && !is.na(cg) && cg > 0) { x <- hd[z]; y <- md(x + R$bearing[z] + pi) - pi; if (d3) { u <- nav_octant(x, S$elevation[j[z]]); w <- nav_octant(R$target_azimuth[z], R$target_elevation[z]) } else { u <- sec(x); w <- sec(y) }; q <- matrix(tabulate(u * K + w + 1, K^2), K, byrow = TRUE); H <- function(k) { k <- k[k > 0]; p <- k / n; -sum(p * log(p)) + (length(k) - 1) / (2 * n) }
         b <- (H(rowSums(q)) + H(colSums(q)) - H(q)) / log(2) / dt / cg }
       grp(g, ep, ref, "n11.bits_per_atp", b, none, "bits/ATP", n, "steps", EN)
       if (ref == "lesion") { r <- NaN
-        if (n && !is.null(c$cue_uM) && !is.null(c$cue_diffusion_um2_min) && !is.null(c$cue_gradient_per_um) && !is.null(c$sensing_time_min)) { ob <- mean(cos(R$bearing[z])); best <- nav_phys_sensing(c)
+        if (n && !is.null(c$cue_uM) && !is.null(c$cue_diffusion_um2_min) && !is.null(c$cue_gradient_per_um) && !is.null(c$sensing_time_min)) { ob <- mean(cos(R$bearing[z])); best <- if (d3) nav_phys_sensing3(c) else nav_phys_sensing(c)
           r <- if (ob >= 1 - 1e-12) 0 else if (ob > 0 && best > 0 && best < 1) sqrt(log(ob) / log(best)) else NaN }
         grp(g, ep, ref, "n11.sensing_limit_ratio", r, none, "1", n, "steps", "conditional on a perfect absorber of the tip radius and the declared cue") } } }
   f1 <- kd * log(c$free_actin_uM / c$critical_uM)

@@ -14,6 +14,8 @@ import numpy as np
 import pandas as pd
 import scipy.special as _sp
 
+from . import space
+
 NAN = float('nan')
 MIN_SPECTRUM, MIN_DFA, MIN_CHANGE, MIN_PAIRS = 16, 24, 10, 10       # shortest series of each estimator, in steps (or step pairs)
 QS = (1, 2, 4)
@@ -91,17 +93,19 @@ def kinematic(xy, fr, consec, sp, dt, L, T):
     v = NAN
     if n_obs >= 2:
         c = xy - xy.mean(axis=0); sxx, syy, sxy = float((c[:, 0] ** 2).mean()), float((c[:, 1] ** 2).mean()), float((c[:, 0] * c[:, 1]).mean())
-        if sxx + syy > SMALL:
+        if xy.shape[1] == 3:
+            v = space.gyration_anisotropy(xy)
+        elif sxx + syy > SMALL:
             v = ((sxx - syy) ** 2 + 4 * sxy ** 2) / (sxx + syy) ** 2
     rows.append(('n2.gyration_anisotropy', v, '1', ns, 1))
     at = {int(f): i for i, f in enumerate(fr)}; mom = {q: [] for q in QS}
     for k in (1, 2, 3, 4):
-        r2 = np.array([(xy[at[f + k], 0] - xy[i, 0]) ** 2 + (xy[at[f + k], 1] - xy[i, 1]) ** 2 for f, i in at.items() if f + k in at])
+        r2 = np.array([((xy[at[f + k]] - xy[i]) ** 2).sum() for f, i in at.items() if f + k in at])
         for q in QS:
             mom[q].append(float((r2 ** (q / 2)).mean()) if len(r2) else NAN)
     ok = all(m > 0 for m in mom[2]); lk = np.log([1.0, 2.0, 3.0, 4.0]); K = NAN
     if ok:
-        al = slope(lk, np.log(mom[2])); K = math.exp(float(np.log(mom[2]).mean()) - al * float((lk + math.log(dt)).mean())) / 4.0
+        al = slope(lk, np.log(mom[2])); K = math.exp(float(np.log(mom[2]).mean()) - al * float((lk + math.log(dt)).mean())) / (2.0 * xy.shape[1])
     rows.append(('n5.generalized_diffusion_coefficient', K, L + '^2/' + T + '^alpha', ns, 4))
     for q in QS:
         rows.append(('n5.moment_scaling_spectrum.q%d' % q, slope(lk, np.log(mom[q])) if ok else NAN, '1', ns, 4))
@@ -153,14 +157,14 @@ def kinematic2(xy, fr, consec, ln, turn, dt, L, T):
     """Divider dimension, explored area, persistence of the walk, directed runs and stiffness of the path."""
     rows = []; ns = len(consec); n_obs = len(fr); at = {int(f): i for i, f in enumerate(fr)}; m1 = []; m2 = []
     for k in (1, 2, 3, 4):
-        r2 = np.array([(xy[at[f + k], 0] - xy[i, 0]) ** 2 + (xy[at[f + k], 1] - xy[i, 1]) ** 2 for f, i in at.items() if f + k in at])
+        r2 = np.array([((xy[at[f + k]] - xy[i]) ** 2).sum() for f, i in at.items() if f + k in at])
         m1.append(float(np.sqrt(r2).mean()) if len(r2) else NAN); m2.append(float(r2.mean()) if len(r2) else NAN)
     D = NAN
     if all(m > 0 for m in m1):
-        z = slope(np.log([1.0, 2.0, 3.0, 4.0]), np.log(m1)); D = min(max(1 / z, 1.0), 2.0) if z > 1e-9 else 2.0
+        z = slope(np.log([1.0, 2.0, 3.0, 4.0]), np.log(m1)); top = float(xy.shape[1]); D = min(max(1 / z, 1.0), top) if z > 1e-9 else top
     rows.append(('n2.path_fractal_dimension', D, '1', ns, 4))
     dur = float(fr[-1] - fr[0]) * dt
-    rows.append(('n2.explored_area_rate', explored_area(xy) / dur if dur > 0 else NAN, L + '^2/' + T, ns, 1))
+    rows.append(('n2.explored_area_rate', explored_area(xy) / dur if dur > 0 and xy.shape[1] == 2 else NAN, L + '^2/' + T, ns, 1))
     P, SP = persistence(m2[0], m2[1], m2[2], dt) if not any(math.isnan(v) for v in m2[:3]) else (NAN, NAN)
     rows.append(('n5.persistence_time', P, T, ns, 3)); rows.append(('n5.persistence_length', SP, L, ns, 3))
     rg = math.sqrt(float(((xy - xy.mean(axis=0)) ** 2).sum(axis=1).mean()))
@@ -175,14 +179,14 @@ def kinematic2(xy, fr, consec, ln, turn, dt, L, T):
         if mc <= 1e-9:
             lp = 0.0
         elif mc < 1 - 1e-9:
-            lp = -(sum(mv) / len(mv)) / (2 * math.log(mc))
+            lp = -(sum(mv) / len(mv)) / ((4 - xy.shape[1]) * math.log(mc))
     rows.append(('n17.bundle_persistence_length', lp, L, ns, 2))
     return rows
 
 
 def step_extras(u, consec, turn, ln, dt):
     """Per step: acceleration (this step to the next), jerk (over the next two) and curvature of the path, where the steps follow on."""
-    n = len(consec); A = np.full((n, 2), NAN); J = np.full((n, 2), NAN); k = np.full(n, NAN)
+    n = len(consec); A = np.full(u.shape, NAN); J = np.full(u.shape, NAN); k = np.full(n, NAN)
     for j in range(n - 1):
         if consec[j + 1] == consec[j] + 1:
             A[j] = (u[j + 1] - u[j]) / dt ** 2
@@ -194,16 +198,15 @@ def step_extras(u, consec, turn, ln, dt):
     return A, J, k
 
 
-def field_drift(obs, dt):
+def field_drift(obs, dt, AX=('x', 'y')):
     """Per subject and pair of consecutive frames, the mean step of the marks present in both (three or more): the root mean square of its
     speed over all pairs, and the mean over subjects of the speed of the net drift."""
     v, net = [], []
     for _, g in obs.groupby('subject_id', sort=True):
         g = g.sort_values(['track_id', 'frame']); same = (g['track_id'].to_numpy()[1:] == g['track_id'].to_numpy()[:-1]) & (np.diff(g['frame'].to_numpy()) == 1)
-        D = pd.DataFrame(dict(f=g['frame'].to_numpy()[:-1][same], dx=np.diff(g['x'].to_numpy())[same], dy=np.diff(g['y'].to_numpy())[same])).groupby('f').agg(dx=('dx', 'mean'), dy=('dy', 'mean'), n=('dx', 'size'))
-        D = D[D['n'] >= 3]
+        D = pd.DataFrame({'f': g['frame'].to_numpy()[:-1][same], **{c: np.diff(g[c].to_numpy(float))[same] for c in AX}}).groupby('f'); n = D.size(); D = D.mean()[n >= 3]
         if len(D):
-            v += list((D['dx'] ** 2 + D['dy'] ** 2) / dt ** 2); net.append(math.hypot(D['dx'].mean(), D['dy'].mean()) / dt)
+            v += list(sum(D[c] ** 2 for c in AX) / dt ** 2); net.append(float(space.norm(D[list(AX)].mean().to_numpy(float))) / dt)
     return (math.sqrt(float(np.mean(v))), float(np.mean(net)), len(v)) if v else (NAN, NAN, 0)
 
 
@@ -224,7 +227,7 @@ def stationary(cnt):
     return w / w.sum() if w.sum() > 0 else None
 
 
-def radial(cls, chain, kappa, nr):
+def radial(cls, chain, kappa, nr, d3=False):
     """cls: radial state of each step (1, 0, -1); chain: True where a gap-free chain starts; kappa: concentration of the bearing."""
     rows = []; code = {1: 0, 0: 1, -1: 2}; cnt = np.zeros((3, 3)); at_risk = np.zeros((3, 2)); left = np.zeros((3, 2)); age = 0
     for j in range(nr):
@@ -254,6 +257,6 @@ def radial(cls, chain, kappa, nr):
             return -float((p * np.log(p)).sum()) + (len(c) - 1) / (2 * n)
         mi = (H(cnt.sum(axis=1)) + H(cnt.sum(axis=0)) - H(cnt.ravel())) / math.log(2)
     rows.append(('n11.predictive_information', mi, 'bits', nr, MIN_PAIRS + 1))
-    fi = NAN if math.isnan(kappa) else kappa * float(_sp.ive(1, kappa) / _sp.ive(0, kappa))
+    fi = NAN if math.isnan(kappa) else kappa * space.langevin(kappa) if d3 else kappa * float(_sp.ive(1, kappa) / _sp.ive(0, kappa))
     rows.append(('n11.direction_fisher_information', fi, '1/rad^2', nr, 3))
     return rows

@@ -14,6 +14,12 @@ nav_sys_loop <- function(D, Y) {
   for (l in seq_len(ncol(D))) { a <- D[, l] - mean(D[, l]); s <- sum(a^2); if (s <= NAV_EPS2) next; k <- -sum(a * Y) / s; r <- sum((Y - my + k * a)^2); if (is.na(br) || r < br - 1e-9 * abs(br)) { br <- r; best <- c(k, l) } }
   best
 }
+nav_sys_connect3 <- function(P) {        # in space: the balls become one piece; their holes are not followed
+  P <- nav_unique_rows(P); n <- nrow(P); if (n < 3) return(NaN)
+  gap <- function(j) sqrt((P[, 1] - P[j, 1])^2 + (P[, 2] - P[j, 2])^2 + (P[, 3] - P[j, 3])^2); d <- gap(1); on <- rep(FALSE, n); on[1] <- TRUE; d[1] <- Inf; far <- 0
+  for (i in seq_len(n - 1)) { j <- which.min(d); far <- max(far, d[j]); on[j] <- TRUE; d <- pmin(d, gap(j)); d[on] <- Inf }
+  far / 2
+}
 nav_sys_holes <- function(x, y) {
   P <- unique(cbind(x, y)); P <- P[order(P[, 1], P[, 2]), , drop = FALSE]; n <- nrow(P); if (n < 3) return(list(r = NaN, h = NaN, H = matrix(0, 0, 2)))
   d <- sqrt((P[, 1] - P[1, 1])^2 + (P[, 2] - P[1, 2])^2); on <- rep(FALSE, n); on[1] <- TRUE; d[1] <- Inf; far <- 0
@@ -41,7 +47,7 @@ nav_systems <- function(ds, res) {
   if (nrow(R)) { R <- R[R$track_id %in% names(tg) & R$reference == "lesion" & R$epoch == "post", ]; R$group <- unname(tg[R$track_id]); O <- ds$obs; les <- O[O$role == "reference:lesion", ]; les <- les[order(les$frame), ]; les <- les[!duplicated(les$subject_id), ]; Bc <- list()
     for (g in so(R$group)) { z <- R[R$group == g, ]; z <- z[order(z$track_id, z$frame0, method = "radix"), ]; W <- list(); XL <- list(); YL <- list(); own <- list()
       for (t in so(z$track_id)) { q <- z[z$track_id == t, ]; s <- ts[t]; ev <- nav_epochs(ds, s); D <- vapply(1:5, function(l) q$range0[match(q$frame0 - l, q$frame0)], numeric(nrow(q))); D <- matrix(D, ncol = 5); k <- stats::complete.cases(D); if (any(k)) { XL[[t]] <- D[k, , drop = FALSE]; YL[[t]] <- q$range_rate[k]; own[[t]] <- rep(t, sum(k)) }
-        j <- match(s, les$subject_id); if (length(ev) < 2 || is.na(j)) next; f0 <- ev[[2]][[2]]; p <- O[O$track_id == t & O$frame < f0, ]; p <- p[order(p$frame), ]; h <- sqrt((p$x - les$x[j])^2 + (p$y - les$y[j])^2); k <- which(diff(p$frame) == 1); if (length(k) >= 10) W[[length(W) + 1L]] <- list(f = q$frame0 - f0, v = -q$range_rate, b = -mean(h[k + 1] - h[k]) / dt) }
+        j <- match(s, les$subject_id); if (length(ev) < 2 || is.na(j)) next; f0 <- ev[[2]][[2]]; p <- O[O$track_id == t & O$frame < f0, ]; p <- p[order(p$frame), ]; h <- sqrt((p$x - les$x[j])^2 + (p$y - les$y[j])^2 + (if (nav_ndim(A) == 3L) (p$z - les$z[j])^2 else 0)); k <- which(diff(p$frame) == 1); if (length(k) >= 10) W[[length(W) + 1L]] <- list(f = q$frame0 - f0, v = -q$range_rate, b = -mean(h[k + 1] - h[k]) / dt) }
       n <- 0; while (length(W) && 2 * sum(vapply(W, function(w) n %in% w$f, NA)) >= length(W)) n <- n + 1
       if (length(W) >= 5 && n >= 20) { M <- t(vapply(W, function(w) w$v[match(0:(n - 1), w$f)] - w$b, numeric(n))); ok <- !is.na(M); M0 <- ifelse(ok, M, 0); m <- function(ix) colSums(M0[ix, , drop = FALSE]) / pmax(colSums(ok[ix, , drop = FALSE]), 1); nc <- as.character(n); if (is.null(Bc[[nc]])) Bc[[nc]] <- nav_sys_basis(n); B <- Bc[[nc]]
         y <- m(seq_len(nrow(M))); ix <- nav_boot_indices(nrow(M), 13)[seq_len(NAV_SYS_NBOOT), ]; e <- nav_sys_lti(y, B, dt); yb <- t(apply(ix, 1, m)); b <- t(apply(yb, 1, nav_sys_lti, B = B, dt = dt)); nm <- c("n19.control_gain.signed", "n19.control_gain", "n19.bandwidth", "n19.response_delay", "n19.integral_feedback_signature.steady_share", "n19.integral_feedback_signature.adaptation_time"); u <- c(paste0(L, "/", Tm), paste0(L, "/", Tm), paste0("1/", Tm), Tm, "1", Tm)
@@ -52,7 +58,10 @@ nav_systems <- function(ds, res) {
         rows <- split(seq_along(own), own); e <- marg(nav_sys_loop(X, Y)); b <- t(apply(nav_boot_indices(length(us), 14)[seq_len(NAV_SYS_NBOOT), ], 1, function(i) { j <- unlist(rows[i]); marg(nav_sys_loop(X[j, , drop = FALSE], Y[j])) })); nm <- paste0("n19.stability_margin.", c("loop_rate", "loop_delay", "phase", "gain")); u <- c(paste0("1/", Tm), Tm, "rad", "1")
         for (j in 1:4) grp(g, "post", "lesion", nm[j], e[j], ci(b[, j]), u[j], length(us), "tracks", NAV_LOOP) } } }
   O <- ds$obs[ds$obs$track_id %in% names(tg), ]; O$u <- unname(tu[O$track_id])
-  for (s in so(O$subject_id)) for (u in so(O$u[O$subject_id == s])) { z <- O[O$subject_id == s & O$u == u, ]; for (ev in nav_epochs(ds, s)) { q <- z[z$frame >= ev[[2]] & z$frame <= ev[[3]], ]; if (!nrow(q)) next; k <- nav_sys_holes(q$x, q$y); if (is.na(k$r)) next; H <- k$H; pe <- H[, 2] - H[, 1]; m <- nrow(H)
+  for (s in so(O$subject_id)) for (u in so(O$u[O$subject_id == s])) { z <- O[O$subject_id == s & O$u == u, ]; for (ev in nav_epochs(ds, s)) { q <- z[z$frame >= ev[[2]] & z$frame <= ev[[3]], ]; if (!nrow(q)) next
+    if (nav_ndim(A) == 3L) { r <- nav_sys_connect3(cbind(q$x, q$y, q$z)); if (!is.na(r)) U[[length(U) + 1L]] <- data.frame(subject_id = s, unit_id = u, group = unname(sg[s]), epoch = ev[[1]], metric = "n21.coverage_persistent_homology.connecting_radius", value = r,
+      unit = L, n = nrow(q), data_kind = kind, causal_use = "descriptive; balls of one radius around every mark", stringsAsFactors = FALSE); next }
+    k <- nav_sys_holes(q$x, q$y); if (is.na(k$r)) next; H <- k$H; pe <- H[, 2] - H[, 1]; m <- nrow(H)
     U[[length(U) + 1L]] <- data.frame(subject_id = s, unit_id = u, group = unname(sg[s]), epoch = ev[[1]], metric = paste0("n21.coverage_persistent_homology.", c("connecting_radius", "holes", "largest_hole_radius", "largest_persistence", "total_persistence", "resolution")), value = c(k$r, m, if (m) max(H[, 2]) else 0, if (m) pe[1] else 0, sum(pe), 2 * k$h),
       unit = c(L, "count", L, L, L, L), n = nrow(q), data_kind = kind, causal_use = "descriptive; discs of one radius around every mark", stringsAsFactors = FALSE)
     if (m) Hs[[length(Hs) + 1L]] <- data.frame(subject_id = s, unit_id = u, group = unname(sg[s]), epoch = ev[[1]], rank = seq_len(m), appears = H[, 1], filled = H[, 2], unit = L, data_kind = kind, stringsAsFactors = FALSE) } }

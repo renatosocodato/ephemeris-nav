@@ -13,6 +13,15 @@ nav_decl_detection <- function(f, x, y, a, dt) {
   best <- rep(Inf, length(X)); for (i in seq_along(t)) { k <- (X - x[i])^2 + (Y - y[i])^2 <= a * a + 1e-9; best[k] <- pmin(best[k], t[i]) }
   c(mean(pmin(best, end)), mean(is.finite(best)), length(X))
 }
+# nav_decl_detection in space: a cubic lattice of side a / 2 in the volume of the hull, and a target is found within a ball of radius a.
+nav_decl_detection3 <- function(f, P, a, dt) {
+  H <- nav_hull3(P); h <- a / 2; t <- (f - min(f)) * dt; end <- max(t); if (is.null(H$N) || end <= 0) return(c(NaN, NaN, 0))
+  g <- lapply(1:3, function(k) (floor(min(P[, k]) / h):floor(max(P[, k]) / h) + 0.5) * h); ny <- length(g[[2]]); nz <- length(g[[3]])
+  T_ <- do.call(rbind, lapply(g[[1]], function(x) { G <- cbind(rep(x, ny * nz), rep(g[[2]], each = nz), rep(g[[3]], ny)); G[nav_row_max(tcrossprod(G, H$N) - rep(H$c, each = nrow(G))) <= 1e-9, , drop = FALSE] }))      # plane by plane
+  if (nrow(T_) < 10) return(c(NaN, NaN, nrow(T_)))
+  best <- rep(Inf, nrow(T_)); for (i in seq_along(t)) { k <- (T_[, 1] - P[i, 1])^2 + (T_[, 2] - P[i, 2])^2 + (T_[, 3] - P[i, 3])^2 <= a * a + 1e-9; best[k] <- pmin(best[k], t[i]) }
+  c(mean(pmin(best, end)), mean(is.finite(best)), nrow(T_))
+}
 nav_equivalence <- function(C, acq) {
   D <- acq$declared; m <- D$equivalence_margin; if (is.null(m) || !nrow(C)) return(data.frame())
   one <- function(scale, mg, v, lo, hi) { k <- which(!is.na(mg) & !is.na(v) & !is.na(lo) & !is.na(hi)); if (!length(k)) return(NULL); mg <- mg[k]; lo <- lo[k]; hi <- hi[k]; i <- lo > -mg & hi < mg; b <- lo > mg | hi < -mg
@@ -39,7 +48,7 @@ nav_declared <- function(ds, res) {
       grp(g$group, g$epoch, g$reference, "n6.first_passage_time.median", nav_decl_km(t, e), c(NaN, NaN), Tm, length(e), "tracks", "target radius") } } }
   if (!is.null(D$detection_radius)) { a <- as.numeric(D$detection_radius); O <- ds$obs[ds$obs$track_id %in% names(ts), ]; rows <- list()
     for (u in so(O$unit_id)) { z <- O[O$unit_id == u, ]; s <- z$subject_id[1]
-      for (ep in nav_epochs(ds, s)) { q <- z[z$frame >= ep[[2]] & z$frame <= ep[[3]], ]; if (nrow(q) < 3) next; d <- nav_decl_detection(q$frame, q$x, q$y, a, dt)
+      for (ep in nav_epochs(ds, s)) { q <- z[z$frame >= ep[[2]] & z$frame <= ep[[3]], ]; if (nrow(q) < 3) next; d <- if (nav_ndim(A) == 3L) nav_decl_detection3(q$frame, cbind(q$x, q$y, q$z), a, dt) else nav_decl_detection(q$frame, q$x, q$y, a, dt)
         rows[[length(rows) + 1L]] <- data.frame(unit_id = u, epoch = ep[[1]], detection_radius = a, detection_time = d[1], share_found = d[2], targets = as.integer(d[3]), follow_up = (max(q$frame) - min(q$frame)) * dt, unit = Tm, group = unname(sg[s]), subject_id = s, data_kind = kind, stringsAsFactors = FALSE) } }
     P <- do.call(rbind, rows)
     if (!is.null(P)) { out$declared_units <- P; for (z in split(P, paste(P$group, P$epoch, sep = "\r"))) for (k in 1:2) { v <- z[[c("detection_time", "share_found")[k]]]; v <- sort(v[!is.na(v)])

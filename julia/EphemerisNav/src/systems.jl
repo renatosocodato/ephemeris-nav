@@ -28,13 +28,14 @@ function sys_loop(D, Y)
     end
     return best
 end
-function sys_holes(x, y)
-    P = sort(unique(collect(zip(Float64.(x), Float64.(y))))); n = length(P); none = Tuple{Float64,Float64}[]; n < 3 && return NaN, NaN, none
-    d = [hypot(p[1] - P[1][1], p[2] - P[1][2]) for p in P]; on = falses(n); on[1] = true; d[1] = Inf; far = 0.0
+function sys_holes(x, y, z=nothing)
+    d3 = z !== nothing; P = sort(unique(points3(x, y, d3 ? z : zeros(length(x))))); n = length(P); none = Tuple{Float64,Float64}[]; n < 3 && return NaN, NaN, none
+    d = [len3(d3, (p .- P[1])...) for p in P]; on = falses(n); on[1] = true; d[1] = Inf; far = 0.0
     for _ in 1:(n-1)
-        j = argmin(d); far = max(far, d[j]); on[j] = true; d = [on[i] ? Inf : min(d[i], hypot(P[i][1] - P[j][1], P[i][2] - P[j][2])) for i in 1:n]
+        j = argmin(d); far = max(far, d[j]); on[j] = true; d = [on[i] ? Inf : min(d[i], len3(d3, (P[i] .- P[j])...)) for i in 1:n]
     end
-    px = first.(P); py = last.(P); lx, ly = minimum(px), minimum(py); ex, ey = maximum(px) - lx, maximum(py) - ly; h = max(ex, ey) / SYS_LATTICE; nx = ceil(Int, ex / h - 1e-9) + 1; ny = ceil(Int, ey / h - 1e-9) + 1; N = nx * ny
+    d3 && return far / 2, NaN, none                 # in space: the balls become one piece; their holes are not followed
+    px = first.(P); py = [p[2] for p in P]; lx, ly = minimum(px), minimum(py); ex, ey = maximum(px) - lx, maximum(py) - ly; h = max(ex, ey) / SYS_LATTICE; nx = ceil(Int, ex / h - 1e-9) + 1; ny = ceil(Int, ey / h - 1e-9) + 1; N = nx * ny
     D = [sqrt(minimum((lx + h * ((i - 1) ÷ ny) - p[1])^2 + (ly + h * ((i - 1) % ny) - p[2])^2 for p in P)) for i in 1:N]; o = sortperm(-D); par = zeros(Int, N + 1); par[N+1] = N + 1; top = [D; Inf]; H = Tuple{Float64,Float64}[]
     function root(i)
         while par[i] != i
@@ -53,7 +54,7 @@ function sys_holes(x, y)
     return far / 2, h, sort(H, by=v -> (-round(v[2] - v[1], digits=6), round(v[1], digits=6)))
 end
 function systems(ds, res)
-    A = ds.acq; S, R = res.steps, res.steps_reference; nrow(S) == 0 && return (system_groups=DataFrame(), system_curves=DataFrame(), system_units=DataFrame(), system_holes=DataFrame())
+    A = ds.acq; d3 = in_space(A); S, R = res.steps, res.steps_reference; nrow(S) == 0 && return (system_groups=DataFrame(), system_curves=DataFrame(), system_units=DataFrame(), system_holes=DataFrame())
     dt = Float64(A["frame_interval"]); L = A["length_unit"]; Tm = A["time_unit"]; kind = get(A, "data_kind", "empirical"); none = (NaN, NaN); gcol = [c for c in names(ds.subjects) if !(c in ("dataset_id", "subject_id"))][1]; sg = Dict(String(ds.subjects.subject_id[i]) => string(ds.subjects[i, gcol]) for i in 1:nrow(ds.subjects))
     ts = Dict{String,String}(); tu = Dict{String,String}(); tg = Dict{String,String}()
     for r in eachrow(ds.tracks)
@@ -70,9 +71,9 @@ function systems(ds, res)
         e > 0 && foreach(i -> (x = 10^(-1.5 + 0.25i) / dt; crv(k, g, ep, i, x, 1 / (1 + sqrt(x * ru)), none, "1/" * Tm, "1", n, SYS_SEARCH)), 0:12)
     end
     if nrow(R) > 0
-        R = R[[haskey(tg, R.track_id[i]) && R.reference[i] == "lesion" && R.epoch[i] == "post" for i in 1:nrow(R)], :]; R.group = String[tg[t] for t in R.track_id]; O = ds.obs; les = Dict{String,Tuple{Float64,Float64}}(); Bc = Dict{Int,Any}()
+        R = R[[haskey(tg, R.track_id[i]) && R.reference[i] == "lesion" && R.epoch[i] == "post" for i in 1:nrow(R)], :]; R.group = String[tg[t] for t in R.track_id]; O = ds.obs; les = Dict{String,V3}(); Bc = Dict{Int,Any}()
         for r in eachrow(sort(O[O.role .== "reference:lesion", :], :frame))
-            haskey(les, r.subject_id) || (les[r.subject_id] = (r.x, r.y))
+            haskey(les, r.subject_id) || (les[r.subject_id] = (r.x, r.y, d3 ? r.z : 0.0))
         end
         pos = Dict(String(q.track_id[1]) => sort(DataFrame(q), :frame) for q in groupby(O[[haskey(tg, t) for t in O.track_id], :], :track_id))
         for z0 in groupby(R, :group; sort=true)
@@ -81,7 +82,7 @@ function systems(ds, res)
                 q = z[z.track_id .== t, :]; s = ts[t]; ev = epochs_for(ds, s); at = Dict(q.frame0[i] => q.range0[i] for i in 1:nrow(q)); k = [i for i in 1:nrow(q) if all(haskey(at, q.frame0[i] - l) for l in 1:5)]
                 isempty(k) || (push!(XL, [at[q.frame0[i]-l] for i in k, l in 1:5]); push!(YL, Float64.(q.range_rate[k])))
                 (length(ev) < 2 || !haskey(les, s)) && continue
-                f0 = ev[2][2]; p = pos[t]; p = p[p.frame .< f0, :]; h = hypot.(p.x .- les[s][1], p.y .- les[s][2]); k = [i for i in 1:(nrow(p)-1) if p.frame[i+1] == p.frame[i] + 1]; length(k) >= 10 && push!(W, (Dict(q.frame0[i] - f0 => -q.range_rate[i] for i in 1:nrow(q)), -mean(h[k.+1] .- h[k]) / dt))
+                f0 = ev[2][2]; p = pos[t]; p = p[p.frame .< f0, :]; h = len3.(d3, p.x .- les[s][1], p.y .- les[s][2], d3 ? p.z .- les[s][3] : 0.0); k = [i for i in 1:(nrow(p)-1) if p.frame[i+1] == p.frame[i] + 1]; length(k) >= 10 && push!(W, (Dict(q.frame0[i] - f0 => -q.range_rate[i] for i in 1:nrow(q)), -mean(h[k.+1] .- h[k]) / dt))
             end
             n = 0
             while !isempty(W) && 2count(w -> haskey(w[1], n), W) >= length(W)
@@ -107,9 +108,10 @@ function systems(ds, res)
     end
     O = ds.obs[[haskey(tg, t) for t in ds.obs.track_id], :]; O.u = [tu[t] for t in O.track_id]
     for z in groupby(O, [:subject_id, :u]; sort=true), (ep, a, b) in epochs_for(ds, z.subject_id[1])
-        s = String(z.subject_id[1]); u = String(z.u[1]); q = z[(z.frame .>= a) .& (z.frame .<= b), :]; nrow(q) == 0 && continue; r, h, H = sys_holes(q.x, q.y); isnan(r) && continue
+        s = String(z.subject_id[1]); u = String(z.u[1]); q = z[(z.frame .>= a) .& (z.frame .<= b), :]; nrow(q) == 0 && continue; r, h, H = d3 ? sys_holes(q.x, q.y, q.z) : sys_holes(q.x, q.y); isnan(r) && continue
         for (nm, v, un) in (("connecting_radius", r, L), ("holes", length(H), "count"), ("largest_hole_radius", isempty(H) ? 0.0 : maximum(last, H), L), ("largest_persistence", isempty(H) ? 0.0 : H[1][2] - H[1][1], L), ("total_persistence", sum(Float64[x[2] - x[1] for x in H]), L), ("resolution", 2h, L))
-            push!(U, (subject_id=s, unit_id=u, group=sg[s], epoch=ep, metric="n21.coverage_persistent_homology." * nm, value=Float64(v), unit=un, n=nrow(q), data_kind=kind, causal_use="descriptive; discs of one radius around every mark"))
+            d3 && nm != "connecting_radius" && continue
+            push!(U, (subject_id=s, unit_id=u, group=sg[s], epoch=ep, metric="n21.coverage_persistent_homology." * nm, value=Float64(v), unit=un, n=nrow(q), data_kind=kind, causal_use=d3 ? "descriptive; balls of one radius around every mark" : "descriptive; discs of one radius around every mark"))
         end
         foreach(((i, x),) -> push!(Hs, (subject_id=s, unit_id=u, group=sg[s], epoch=ep, rank=i, appears=x[1], filled=x[2], unit=L, data_kind=kind)), enumerate(H))
     end

@@ -116,10 +116,6 @@
 "Shrink velocity (µm/min)",1.2,0.284936517,2
 "Shrink velocity (µm/min)",1.2,0.05928951407,5
 "Shrink velocity (µm/min)",1.2,0.006173871895,10
-NA,NA,NA,NA
-NA,NA,NA,NA
-NA,NA,NA,NA
-NA,NA,NA,NA
 "Shrink velocity (µm/min)",1.2,0.843556126,0.7
 "Shrink velocity (µm/min)",1.2,0.77531772,2
 "Shrink velocity (µm/min)",1.2,0.6213078167,5
@@ -136,13 +132,7 @@ NA,NA,NA,NA
 "Shrink velocity (µm/min)",1.2,0.4053868394,2
 "Shrink velocity (µm/min)",1.2,0.1065002015,5
 "Shrink velocity (µm/min)",1.2,0.01700626686,10
-NA,NA,NA,NA
-NA,NA,NA,NA
-NA,NA,NA,NA
-NA,NA,NA,NA
-NA,NA,NA,NA
 "Shrink velocity (µm/min)",1.2,0.1515379396,2
-NA,NA,NA,NA
 "Shrink velocity (µm/min)",1.2,0.01908391451,10
 "Shrink velocity (µm/min)",1.2,0.5991851273,0.7
 "Shrink velocity (µm/min)",1.2,0.6024926928,2
@@ -156,14 +146,6 @@ NA,NA,NA,NA
 "Shrink velocity (µm/min)",1.2,0.5889513317,2
 "Shrink velocity (µm/min)",1.2,0.2534467253,5
 "Shrink velocity (µm/min)",1.2,0.04388631758,10
-NA,NA,NA,NA
-NA,NA,NA,NA
-NA,NA,NA,NA
-NA,NA,NA,NA
-NA,NA,NA,NA
-NA,NA,NA,NA
-NA,NA,NA,NA
-NA,NA,NA,NA
 "Shrink velocity (µm/min)",1.2,0.3924108517,0.7
 "Shrink velocity (µm/min)",1.2,0.5091738151,2
 "Shrink velocity (µm/min)",1.2,0.3023222599,5
@@ -176,17 +158,6 @@ NA,NA,NA,NA
 "Shrink velocity (µm/min)",1.2,0.4608089702,2
 "Shrink velocity (µm/min)",1.2,0.4091706765,5
 "Shrink velocity (µm/min)",1.2,0.2245897118,10
-NA,NA,NA,NA
-NA,NA,NA,NA
-NA,NA,NA,NA
-NA,NA,NA,NA
-NA,NA,NA,NA
-NA,NA,NA,NA
-NA,NA,NA,NA
-NA,NA,NA,NA
-NA,NA,NA,NA
-NA,NA,NA,NA
-NA,NA,NA,NA
 "Shrink velocity (µm/min)",1.2,0.01568392246,10
 "Shrink velocity (µm/min)",1.2,0.4547718385,0.7
 "Shrink velocity (µm/min)",1.2,0.3778895787,2
@@ -196,9 +167,6 @@ NA,NA,NA,NA
 "Shrink velocity (µm/min)",1.2,0.3099704447,2
 "Shrink velocity (µm/min)",1.2,0.3028545719,5
 "Shrink velocity (µm/min)",1.2,0.2490573179,10
-"Catastrophe frequency (1/min)",0.002713461963,1.734723476e-18,0.7
-"Catastrophe frequency (1/min)",0.002713461963,1.734723476e-18,2
-"Catastrophe frequency (1/min)",0.002713461963,1.734723476e-18,5
 "Catastrophe frequency (1/min)",0.002713461963,0.008510792409,10
 "Catastrophe frequency (1/min)",0.0626070571,0.04717400979,0.7
 "Catastrophe frequency (1/min)",0.0626070571,0.04739442947,2
@@ -216,10 +184,6 @@ NA,NA,NA,NA
 "Catastrophe frequency (1/min)",1.408324666,0.6558704453,2
 "Catastrophe frequency (1/min)",1.408324666,0.6666666667,5
 "Catastrophe frequency (1/min)",1.408324666,0.8180147059,10
-"Catastrophe frequency (1/min)",3.632159281e-05,1.734723476e-18,0.7
-"Catastrophe frequency (1/min)",3.632159281e-05,1.734723476e-18,2
-"Catastrophe frequency (1/min)",3.632159281e-05,1.734723476e-18,5
-"Catastrophe frequency (1/min)",3.632159281e-05,1.734723476e-18,10
 "Catastrophe frequency (1/min)",0.01492588829,0.008403361345,0.7
 "Catastrophe frequency (1/min)",0.01492588829,0.01694915254,2
 "Catastrophe frequency (1/min)",0.01492588829,0.008510792409,5
@@ -236,14 +200,6 @@ NA,NA,NA,NA
 "Catastrophe frequency (1/min)",1.233195266,0.5416666667,2
 "Catastrophe frequency (1/min)",1.233195266,0.6103723404,5
 "Catastrophe frequency (1/min)",1.233195266,0.7467948718,10
-"Catastrophe frequency (1/min)",3.297845803e-09,1.734723476e-18,0.7
-"Catastrophe frequency (1/min)",3.297845803e-09,1.734723476e-18,2
-"Catastrophe frequency (1/min)",3.297845803e-09,1.734723476e-18,5
-"Catastrophe frequency (1/min)",3.297845803e-09,1.734723476e-18,10
-"Catastrophe frequency (1/min)",0.0005369203213,1.734723476e-18,0.7
-"Catastrophe frequency (1/min)",0.0005369203213,1.734723476e-18,2
-"Catastrophe frequency (1/min)",0.0005369203213,1.734723476e-18,5
-"Catastrophe frequency (1/min)",0.0005369203213,1.734723476e-18,10
 "Catastrophe frequency (1/min)",0.06799098892,0.02586206897,0.7
 "Catastrophe frequency (1/min)",0.06799098892,0.034935164,2
 "Catastrophe frequency (1/min)",0.06799098892,0.04694939164,5
@@ -256,17 +212,6 @@ NA,NA,NA,NA
 "Catastrophe frequency (1/min)",0.931162731,0.3709677419,2
 "Catastrophe frequency (1/min)",0.931162731,0.4418997107,5
 "Catastrophe frequency (1/min)",0.931162731,0.5833333333,10
-"Catastrophe frequency (1/min)",1.359473362e-17,1.734723476e-18,0.7
-"Catastrophe frequency (1/min)",1.359473362e-17,1.734723476e-18,2
-"Catastrophe frequency (1/min)",1.359473362e-17,1.734723476e-18,5
-"Catastrophe frequency (1/min)",1.359473362e-17,1.734723476e-18,10
-"Catastrophe frequency (1/min)",3.601125996e-07,1.734723476e-18,0.7
-"Catastrophe frequency (1/min)",3.601125996e-07,1.734723476e-18,2
-"Catastrophe frequency (1/min)",3.601125996e-07,1.734723476e-18,5
-"Catastrophe frequency (1/min)",3.601125996e-07,1.734723476e-18,10
-"Catastrophe frequency (1/min)",0.00532583245,1.734723476e-18,0.7
-"Catastrophe frequency (1/min)",0.00532583245,1.734723476e-18,2
-"Catastrophe frequency (1/min)",0.00532583245,1.734723476e-18,5
 "Catastrophe frequency (1/min)",0.00532583245,0.008403361345,10
 "Catastrophe frequency (1/min)",0.1359819778,0.01709401709,0.7
 "Catastrophe frequency (1/min)",0.1359819778,0.034935164,2
@@ -276,20 +221,6 @@ NA,NA,NA,NA
 "Catastrophe frequency (1/min)",0.5008564568,0.1487255108,2
 "Catastrophe frequency (1/min)",0.5008564568,0.2215762274,5
 "Catastrophe frequency (1/min)",0.5008564568,0.3068283116,10
-"Catastrophe frequency (1/min)",3.59389087e-27,1.734723476e-18,0.7
-"Catastrophe frequency (1/min)",3.59389087e-27,1.734723476e-18,2
-"Catastrophe frequency (1/min)",3.59389087e-27,1.734723476e-18,5
-"Catastrophe frequency (1/min)",3.59389087e-27,1.734723476e-18,10
-"Catastrophe frequency (1/min)",6.943971933e-11,1.734723476e-18,0.7
-"Catastrophe frequency (1/min)",6.943971933e-11,1.734723476e-18,2
-"Catastrophe frequency (1/min)",6.943971933e-11,1.734723476e-18,5
-"Catastrophe frequency (1/min)",6.943971933e-11,1.734723476e-18,10
-"Catastrophe frequency (1/min)",0.000227009955,1.734723476e-18,0.7
-"Catastrophe frequency (1/min)",0.000227009955,1.734723476e-18,2
-"Catastrophe frequency (1/min)",0.000227009955,1.734723476e-18,5
-"Catastrophe frequency (1/min)",0.000227009955,1.734723476e-18,10
-"Catastrophe frequency (1/min)",0.03391827453,1.734723476e-18,0.7
-"Catastrophe frequency (1/min)",0.03391827453,1.734723476e-18,2
 "Catastrophe frequency (1/min)",0.03391827453,0.008403361345,5
 "Catastrophe frequency (1/min)",0.03391827453,0.02564102564,10
 "Catastrophe frequency (1/min)",0.2297805196,0.01702158482,0.7
@@ -316,10 +247,6 @@ NA,NA,NA,NA
 "Rescue frequency (1/min)",0.4,0.778401122,2
 "Rescue frequency (1/min)",0.4,0.8461538462,5
 "Rescue frequency (1/min)",0.4,0.8181818182,10
-NA,NA,NA,NA
-NA,NA,NA,NA
-NA,NA,NA,NA
-NA,NA,NA,NA
 "Rescue frequency (1/min)",0.8,0.5833333333,0.7
 "Rescue frequency (1/min)",0.8,0.5,2
 "Rescue frequency (1/min)",0.8,0.55,5
@@ -336,13 +263,7 @@ NA,NA,NA,NA
 "Rescue frequency (1/min)",0.8,0.6375859912,2
 "Rescue frequency (1/min)",0.8,0.7965517241,5
 "Rescue frequency (1/min)",0.8,0.8260869565,10
-NA,NA,NA,NA
-NA,NA,NA,NA
-NA,NA,NA,NA
-NA,NA,NA,NA
-NA,NA,NA,NA
 "Rescue frequency (1/min)",1.6,1,2
-NA,NA,NA,NA
 "Rescue frequency (1/min)",1.6,0.5,10
 "Rescue frequency (1/min)",1.6,0.7142857143,0.7
 "Rescue frequency (1/min)",1.6,0.6547619048,2
@@ -356,14 +277,6 @@ NA,NA,NA,NA
 "Rescue frequency (1/min)",1.6,0.462962963,2
 "Rescue frequency (1/min)",1.6,0.6823725055,5
 "Rescue frequency (1/min)",1.6,0.7669683258,10
-NA,NA,NA,NA
-NA,NA,NA,NA
-NA,NA,NA,NA
-NA,NA,NA,NA
-NA,NA,NA,NA
-NA,NA,NA,NA
-NA,NA,NA,NA
-NA,NA,NA,NA
 "Rescue frequency (1/min)",3.2,1,0.7
 "Rescue frequency (1/min)",3.2,1,2
 "Rescue frequency (1/min)",3.2,1,5
@@ -376,17 +289,6 @@ NA,NA,NA,NA
 "Rescue frequency (1/min)",3.2,0.6754385965,2
 "Rescue frequency (1/min)",3.2,0.525,5
 "Rescue frequency (1/min)",3.2,0.5694980695,10
-NA,NA,NA,NA
-NA,NA,NA,NA
-NA,NA,NA,NA
-NA,NA,NA,NA
-NA,NA,NA,NA
-NA,NA,NA,NA
-NA,NA,NA,NA
-NA,NA,NA,NA
-NA,NA,NA,NA
-NA,NA,NA,NA
-NA,NA,NA,NA
 "Rescue frequency (1/min)",5,1,10
 "Rescue frequency (1/min)",5,1,0.7
 "Rescue frequency (1/min)",5,1,2

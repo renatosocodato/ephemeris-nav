@@ -33,13 +33,16 @@ ACQ_PROVENANCE = ('source_checksums', 'ingest_version')
 MINUTE, MICROMETRE = ('min',), ('um', '\u00b5m', '\u03bcm', 'micrometre', 'micrometer')
 LESION_TOL = 1e-6                                # default tolerance for a subject-scope reference read from several units
 
+ORIENTATION = ('into_sample', 'out_of_sample')   # where z grows
+PROJECT = 'the source holds a depth (z) and n_dim is 2: declare n_dim: 3 to measure in space, or z: project under acquisition to measure the projection on the plane'
+
 # identifier of every rule; the text is the contract's (spec/data_contract.yaml, validation)
 JUMP_RSD = 10.0      # W07: a step beyond median + JUMP_RSD robust SD of all tip steps of the data set
 RULES = {
     'E01': 'a required table or column is absent',
     'E02': 'a value does not have the type or one of the values the contract states',
     'E03': 'duplicate key in any table',
-    'E04': 'x present without y, or the reverse',
+    'E04': 'a mark with some of its coordinates and not all of them (x and y; x, y and z with n_dim 3)',
     'E05': 'a track_id in observations absent from tracks, or a subject_id absent from subjects',
     'E06': 'a reference used by an event that is absent from tracks, or an event scope absent from the data',
     'E07': 'frame not an integer, or frames not increasing within a track',
@@ -59,6 +62,8 @@ RULES = {
     'W09': 'a subject without the event that others have: its whole tracks form the epoch `all`, apart from `baseline` and `post`',
     'W11': 'a subject of the metadata file that no mark names: a label may be misspelled',
     'W10': 'the marking error is neither declared nor told by a reference marked anew in every frame: no value will be called recoverable; declare localization_error',
+    'W12': 'n_dim is 3 and z_orientation is not declared: the sign of every handedness assumes right-handed axes',
+    'W13': 'n_dim is 3 and the marking error along z is neither declared nor told by a reference that moves along z: that of the plane stands in; declare localization_error_z',
 }
 
 
@@ -185,8 +190,11 @@ def _acquisition(A, kinds, R):
             R.add('E02', 'acquisition', 1, [A['frame_interval']], 'frame_interval is written as text; write the number without quotes')
     except (TypeError, ValueError):
         R.add('E08', 'acquisition', 1, [A['frame_interval']], 'frame_interval not a number')
-    if A.get('n_dim') not in (2, '2', None):
-        R.add('E02', 'acquisition', 1, [A.get('n_dim')], 'n_dim must be 2: the metrics are defined in the plane')
+    if A.get('n_dim') not in (2, '2', 3, None):
+        R.add('E02', 'acquisition', 1, [A.get('n_dim')], 'n_dim must be 2 or 3')
+    if A.get('z_orientation') not in ORIENTATION + (None, ''):
+        R.add('E02', 'acquisition', 1, [A.get('z_orientation')], 'z_orientation must be into_sample or out_of_sample')
+    R.add('W12', 'acquisition', int(A.get('n_dim') == 3 and A.get('z_orientation') in (None, '')))
     _units(A, R)
     if A.get('axis_orientation') not in ('y_down', 'y_up', None):
         R.add('E02', 'acquisition', 1, [A.get('axis_orientation')], 'axis_orientation must be y_down or y_up')
@@ -204,12 +212,23 @@ def _acquisition(A, kinds, R):
                 R.add('W05', 'acquisition', 1, ['%s implies %.4g %s' % (tok, implied, A.get('time_unit'))])
 
 
+def _axes(T):
+    """The coordinate columns of a data set: with z only when n_dim is 3."""
+    return ['x', 'y', 'z'] if T['acquisition'].get('n_dim') == 3 and 'z' in T['observations'] else ['x', 'y']
+
+
+def _length(D):
+    """Length of the vectors in the rows of a table of two or three columns."""
+    n = np.hypot(D.iloc[:, 0], D.iloc[:, 1])
+    return n if D.shape[1] == 2 else np.hypot(n, D.iloc[:, 2])
+
+
 def _relations(T, R, tol):
     O = T['observations']; K = T['tracks']; S = T['subjects']
     if not {'track_id', 'subject_id', 'x', 'y', 'frame'} <= set(O.columns):
         return None
-    hx, hy = O['x'] != '', O['y'] != ''
-    R.add('E04', 'observations', int((hx ^ hy).sum()), O.loc[hx ^ hy, 'track_id'].unique())
+    AX = _axes(T); has = np.column_stack([O[c].astype(str).str.strip() != '' for c in AX]); part = has.any(axis=1) & ~has.all(axis=1)
+    R.add('E04', 'observations', int(part.sum()), O.loc[part, 'track_id'].unique())
     if 'track_id' in K:
         miss = ~O['track_id'].isin(K['track_id'])
         R.add('E05', 'observations', int(miss.sum()), O.loc[miss, 'track_id'].unique(), 'track_id absent from tracks')
@@ -225,9 +244,11 @@ def _relations(T, R, tol):
         R.add('E10', 'observations', int(bad.sum()), m.loc[bad, 'track_id'].unique())
         t = K[K['role'] == 'tip']; n = t.groupby('unit_id')['subject_id'].nunique(); n = n[n > 1]
         R.add('E02', 'tracks', len(n), [u or '(blank)' for u in n.index], 'a unit_id with tips of more than one subject: a unit (a cell) belongs to one subject, so its name must differ between subjects')
-    O = O[_is_int(O['frame']) & _is_float(O['x']) & _is_float(O['y'])].copy()
-    O['frame'] = O['frame'].astype(int); O['x'] = O['x'].astype(float); O['y'] = O['y'].astype(float)
-    far = (O[['x', 'y']].abs() > COORD_MAX).any(axis=1)
+    O = O[_is_int(O['frame']) & np.logical_and.reduce([_is_float(O[c]) for c in AX])].copy()
+    O['frame'] = O['frame'].astype(int)
+    for c in AX:
+        O[c] = O[c].astype(float)
+    far = (O[AX].abs() > COORD_MAX).any(axis=1)
     R.add('E02', 'observations', int(far.sum()), O.loc[far, 'track_id'].unique(), 'a coordinate beyond %g um (100 metres): check the pixel size and the unit' % COORD_MAX)
     inc = O.groupby('track_id', sort=False)['frame'].apply(lambda f: bool(np.all(np.diff(f.to_numpy()) > 0)))
     R.add('E07', 'observations', int((~inc).sum()), inc.index[~inc], 'frames not increasing in file order within a track')
@@ -251,8 +272,8 @@ def _relations(T, R, tol):
         for (sub, role), g in sr.groupby(['subject_id', 'role']):
             if len(g) < 2:
                 continue
-            P = O[O['track_id'].isin(g['track_id'])].groupby('frame')[['x', 'y']].agg(lambda v: v.max() - v.min())
-            d = np.hypot(P['x'], P['y']); bad = d > tol
+            P = O[O['track_id'].isin(g['track_id'])].groupby('frame')[AX].agg(lambda v: v.max() - v.min())
+            d = _length(P[AX]); bad = d > tol
             R.add('E09', 'observations', int(bad.sum()), ['%s %s frame %d' % (sub, role, f) for f in P.index[bad][:5]], 'largest spread %.6g' % float(d.max()))
     return O
 
@@ -270,7 +291,7 @@ def _epochs(O, T):
 
 
 def _warnings(O, T, R):
-    A = T['acquisition']; tips = O[O['role'] == 'tip']
+    A = T['acquisition']; tips = O[O['role'] == 'tip']; AX = _axes(T)
     if 'events' in T and len(T['events']):
         sc = set(T['events']['scope_id']); own = O.groupby('subject_id')['unit_id'].agg(set); lone = [s for s, u in own.items() if s not in sc and not (u & sc)]
         R.add('W09', 'subjects', len(lone), lone)
@@ -298,13 +319,16 @@ def _warnings(O, T, R):
     jit = A.get('reference_jitter')
     if jit not in (None, ''):
         refs = O[O['role'].str.startswith('reference:')]
-        mv = refs.groupby('track_id')[['x', 'y']].apply(lambda g: float(np.hypot(g['x'] - g['x'].iloc[0], g['y'] - g['y'].iloc[0]).max()))
+        mv = refs.groupby('track_id')[AX].apply(lambda g: float(_length(g - g.iloc[0]).max()))
         bad = mv[mv > float(jit)]
         R.add('W04', 'observations', len(bad), ['%s %.4g' % kv for kv in bad.items()])
     if A.get('localization_error') is None and A.get('marking_error') is None:             # W10: marks copied from frame to frame say nothing of the error
         M = core.reference_marks(Q)
         if not any(m['usable'] for m in M.values()):
             R.add('W10', 'observations', 1, ['%s: %.0f%% of steps are zero, %s' % (r, 100 * m['unmoved'], 'it never moves' if not m['rms'] > 0 else '%.0f%% expected of independent marks' % (100 * m['chance'])) for r, m in sorted(M.items())] or ['no reference'])
+    if len(AX) == 3 and A.get('localization_error_z') in (None, ''):                       # W13
+        zs = Q[Q['quantity'] == 'n0.reference_jitter.rms_step_z']; use = {r for r, m in core.reference_marks(Q).items() if m['usable']}
+        R.add('W13', 'observations', int(not any(r in use and v > 0 for r, v in zip(zs['reference'], zs['value']))))
     tok = A.get('header_rate_tokens') or []
     R.add('W06', 'acquisition', len(tok), tok)
     jumps, notes, tip_lim = [], [], None              # W07: steps between consecutive frames, judged within each role (tip, soma)
@@ -312,7 +336,7 @@ def _warnings(O, T, R):
         st = []
         for tid, g in O[O['role'] == role].sort_values('frame', kind='stable').groupby('track_id', sort=False):
             f = g['frame'].to_numpy(); ok = np.diff(f) == 1
-            L = np.hypot(np.diff(g['x'].to_numpy()), np.diff(g['y'].to_numpy()))[ok]
+            L = _length(g[AX].diff().iloc[1:]).to_numpy()[ok]
             loc = g['source_locator'].to_numpy()[1:][ok] if 'source_locator' in g else [''] * int(ok.sum())
             st += [(tid, int(a), float(b), str(c)) for a, b, c in zip(f[:-1][ok], L, loc)]
         if len(st) < 20:
@@ -330,20 +354,23 @@ def _warnings(O, T, R):
         jumps += [s for s in st if s[2] > lim]
     shifts = []                                       # W08: somas of a subject that jump together, in one direction
     if tip_lim is not None:
-        so = O[O['role'] == 'reference:soma'][['subject_id', 'unit_id', 'frame', 'x', 'y']]
+        so = O[O['role'] == 'reference:soma'][['subject_id', 'unit_id', 'frame'] + AX]
         nx = so.assign(frame=so['frame'] - 1)
         dd = so.merge(nx, on=['subject_id', 'unit_id', 'frame'], suffixes=('', '_1'))
-        dd['dx'] = dd['x_1'] - dd['x']; dd['dy'] = dd['y_1'] - dd['y']; dd['L'] = np.hypot(dd['dx'], dd['dy'])
+        dA = ['d' + c for c in AX]
+        for c in AX:
+            dd['d' + c] = dd[c + '_1'] - dd[c]
+        dd['L'] = _length(dd[dA])
         ev = {}
         if 'events' in T and len(T['events']):
             ev = dict(zip(T['events']['scope_id'], pd.to_numeric(T['events']['frame'], errors='coerce')))
         for (s, f), g in dd.groupby(['subject_id', 'frame']):
             big = g[g['L'] > tip_lim]
             if len(big) >= 2 and len(big) >= len(g) / 2:
-                u = np.c_[big['dx'], big['dy']] / big['L'].to_numpy()[:, None]
-                if np.hypot(*u.mean(axis=0)) >= 0.9:
-                    shifts.append('%s frame %d to %d: %d of %d somas, median shift (%.3g, %.3g) %s%s' % (
-                        s, f, f + 1, len(big), len(g), big['dx'].median(), big['dy'].median(), A.get('length_unit', ''),
+                u = big[dA].to_numpy() / big['L'].to_numpy()[:, None]
+                if math.hypot(*u.mean(axis=0)) >= 0.9:
+                    shifts.append('%s frame %d to %d: %d of %d somas, median shift (%s) %s%s' % (
+                        s, f, f + 1, len(big), len(g), ', '.join('%.3g' % big[c].median() for c in dA), A.get('length_unit', ''),
                         ' (the step crossing the event, outside both epochs)' if ev.get(s) == f + 1 else ''))
         R.add('W08', 'observations', len(shifts), shifts)
     if notes:
@@ -375,8 +402,11 @@ def validate(path, tol=None):
         _columns(T, C, R)
         kinds = sorted(set(T['observations'].get('data_kind', pd.Series(dtype=str))) - {''})
         _acquisition(T['acquisition'], kinds, R)
-        for c, what in (('t', 'irregular time stamps are not read: the frame interval must be constant'), ('z', 'the metrics are defined in the plane')):
-            if c in T['observations'].columns:
+        three = T['acquisition'].get('n_dim') == 3
+        if three:
+            R.add('E01', 'observations', int('z' not in T['observations'].columns), ['z'], 'n_dim is 3: every mark needs its z')
+        for c, what in (('t', 'irregular time stamps are not read: the frame interval must be constant'), ('z', 'z is filled and n_dim is 2: declare n_dim 3, or leave z out')):
+            if not (c == 'z' and three) and c in T['observations'].columns:
                 full = T['observations'][c].astype(str).str.strip() != ''
                 R.add('E02', 'observations', int(full.sum()), T['observations'].index[full][:5] + 2, 'column %s: %s' % (c, what))
         groups = _factor(T['subjects'], R)
@@ -414,7 +444,7 @@ def _number(v):
 
 def _numbers(A):
     """Optional fields of the acquisition that must be a number of zero or more when they are given."""
-    return ['%s must be a number of zero or more, not %r' % (k, A[k]) for k in ('localization_error', 'marking_error', 'reference_jitter', 'reference_tolerance', 'response_min_rate', 'response_near_radius')
+    return ['%s must be a number of zero or more, not %r' % (k, A[k]) for k in ('localization_error', 'localization_error_z', 'marking_error', 'reference_jitter', 'reference_tolerance', 'response_min_rate', 'response_near_radius')
             if A.get(k) not in (None, '') and not (_number(A[k]) and A[k] >= 0)]
 
 
@@ -493,6 +523,12 @@ def check_meta(M):
     M = dict(M); wrong = _numbers(A)
     if not (_number(A['frame_interval']) and A['frame_interval'] > 0):
         wrong.append('frame_interval must be a positive number, not %r' % (A['frame_interval'],))
+    if A['n_dim'] not in (2, '2', 3):
+        wrong.append('n_dim must be 2 or 3, not %r' % (A['n_dim'],))
+    if A.get('z') not in (None, '') and (A['z'] != 'project' or A['n_dim'] == 3):
+        wrong.append('z is absent, or project when the source holds z and n_dim is 2')
+    if A.get('z_orientation') not in ORIENTATION + (None, ''):
+        wrong.append('z_orientation must be into_sample or out_of_sample, not %r' % (A['z_orientation'],))
     for k in ('subjects', 'labels', 'long_table', 'event', 'imagej'):
         if M.get(k) in (None, '', []):
             M.pop(k, None)
@@ -585,7 +621,8 @@ def _corrections(M, fname, sheet):
 
 
 def _sheet(ws, fname, sheet, subject, L, problems, M=None, applied=None):
-    """One sheet of the single-workbook layout -> rows (subject, unit, track, role, scope, label, frame, x, y, locator).
+    """One sheet of the single-workbook layout -> rows (subject, unit, track, role, scope, label, frame, x, y, locator). With a column z after every y the marks
+    come in threes; z is read with n_dim 3 and left out with n_dim 2 only when the metadata declares z: project.
 
     A declared source correction (metadata `source_corrections`) drops a row, sets its frame, or shifts the frames of a range of rows;
     one restricted to a column drops one mark or splits one track in two; each correction is recorded with the frame found and used."""
@@ -596,19 +633,22 @@ def _sheet(ws, fname, sheet, subject, L, problems, M=None, applied=None):
     session = str(h1[0] or '').strip()
     if str(h3[0] or '').strip().lower() not in ('frames', 'frame'):
         problems.append('%s!%s A3: frame column not named (found %r)' % (fname, sheet, h3[0]))
+    A = (M or {}).get('acquisition') or {}; three = A.get('n_dim') == 3; deep = any(str(v or '').strip().lower() == 'z' for v in h3); wide = 3 if three or deep else 2; need = ('x', 'y', 'z')[:wide]
+    if deep and not three and A.get('z') != 'project':
+        problems.append('%s!%s: %s' % (fname, sheet, PROJECT)); return [], session, []
     pairs = []
-    for c in range(1, len(h2), 2):
+    for c in range(1, len(h2), wide):
         lab = h2[c]
         if lab is None or str(lab).strip() == '':
-            if any(r[c] is not None for r in rows[3:] if c < len(r)) or (c + 1 < len(h2) and any(r[c + 1] is not None for r in rows[3:] if c + 1 < len(r))):
+            if any(r[j] is not None for j in range(c, min(c + wide, max(len(h2), c + 1))) for r in rows[3:] if j < len(r)):
                 problems.append('%s!%s %s2: values under an unnamed column' % (fname, sheet, _col(c)))
             continue
         lab = str(lab).strip(); rs = _role_of(lab, L)
         if rs is None:
             problems.append('%s!%s %s2: label %r has no role (add it to labels in the metadata file)' % (fname, sheet, _col(c), lab)); continue
-        hx, hy = str(h3[c] or '').strip().lower(), str(h3[c + 1] if c + 1 < len(h3) else '').strip().lower()
-        if (hx, hy) != ('x', 'y'):
-            problems.append('%s!%s %s3: expected x, y under %r (found %r, %r)' % (fname, sheet, _col(c), lab, hx, hy))
+        got = (str(h3[c] or '').strip().lower(),) + tuple(str(h3[j] if j < len(h3) else '').strip().lower() for j in range(c + 1, c + wide))
+        if got != need:
+            problems.append('%s!%s %s3: expected %s under %r (found %s)' % (fname, sheet, _col(c), ', '.join(need), lab, ', '.join(map(repr, got))))
         pairs.append((c, lab, rs))
     out = []; frames = []
     for i, r in enumerate(rows[3:], start=4):
@@ -633,7 +673,7 @@ def _sheet(ws, fname, sheet, subject, L, problems, M=None, applied=None):
             problems.append('%s!%s A%d: frame %r is not an integer' % (fname, sheet, i, f)); continue
         f = int(f); frames.append((f, i))
         for c, lab, (role, scope) in pairs:
-            x = r[c] if c < len(r) else None; y = r[c + 1] if c + 1 < len(r) else None
+            v = [r[j] if j < len(r) else None for j in range(c, c + (3 if three else 2))]
             cc = ccorr.get((i, lab))
             if cc is not None:
                 cseen.add((i, lab))
@@ -643,14 +683,14 @@ def _sheet(ws, fname, sheet, subject, L, problems, M=None, applied=None):
                 if cc['action'] == 'drop':
                     continue
                 split[lab] = '%s (from frame %d)' % (lab, f)
-            if x is None and y is None:
+            if all(k is None for k in v):
                 continue
-            if (x is None) != (y is None):
-                problems.append('%s!%s %s%d: x and y not both present for %r' % (fname, sheet, _col(c), i, lab)); continue
-            if not all(isinstance(v, (int, float)) for v in (x, y)):
+            if any(k is None for k in v):
+                problems.append('%s!%s %s%d: %s for %r' % (fname, sheet, _col(c), i, 'x, y and z not all present' if three else 'x and y not both present', lab)); continue
+            if not all(isinstance(k, (int, float)) for k in v):
                 problems.append('%s!%s %s%d: non-numeric coordinate for %r' % (fname, sheet, _col(c), i, lab)); continue
-            out.append(dict(subject=subject, sheet=sheet, label=split.get(lab, lab), role=role, scope=scope, frame=f, x=float(x), y=float(y),
-                            source_file=fname, source_locator='%s!%s%d:%s%d' % (sheet, _col(c), i, _col(c + 1), i)))
+            out.append(dict(subject=subject, sheet=sheet, label=split.get(lab, lab), role=role, scope=scope, frame=f, **dict(zip('xyz', map(float, v))),
+                            source_file=fname, source_locator='%s!%s%d:%s%d' % (sheet, _col(c), i, _col(c + len(v) - 1), i)))
     for key in set(ccorr) - cseen:
         problems.append('%s!%s row %d: declared correction of column %r names no mark' % (fname, sheet, key[0], key[1]))
     seen = {}
@@ -673,7 +713,7 @@ def _sheet(ws, fname, sheet, subject, L, problems, M=None, applied=None):
 def _write(rows, M, sources, reader, out, problems, tol, events_rows=None):
     """Rows of every sheet -> canonical tables, sidecar and validation; raises ReadError (with every problem) on any problem."""
     A = dict(M['acquisition']); did = A['dataset_id']; kind = A.get('data_kind', 'empirical')
-    D = pd.DataFrame(rows)
+    D = pd.DataFrame(rows); AX = ['x', 'y', 'z'] if A['n_dim'] == 3 else ['x', 'y']
     if D.empty:
         problems.append('no observation was read')
     else:
@@ -691,8 +731,8 @@ def _write(rows, M, sources, reader, out, problems, tol, events_rows=None):
     # a subject-scope reference is read from every unit; the values must agree, and the first unit in workbook order is kept
     sub = D[D['scope'] == 'subject']
     if len(sub):
-        spread = sub.groupby(['track_id', 'frame'])[['x', 'y']].agg(lambda v: v.max() - v.min())
-        d = np.hypot(spread['x'], spread['y']); bad = d[d > tol]
+        spread = sub.groupby(['track_id', 'frame'])[AX].agg(lambda v: v.max() - v.min())
+        d = _length(spread[AX]); bad = d[d > tol]
         for (tid, f), v in bad.head(20).items():
             problems.append('%s frame %d: the subject-scope reference differs between units by %.6g' % (tid, f, v))
         if len(bad):
@@ -702,7 +742,7 @@ def _write(rows, M, sources, reader, out, problems, tol, events_rows=None):
     sord = {s: i for i, s in enumerate(dict.fromkeys(D['subject']))}
     D = D.assign(_s=D['subject'].map(sord)).sort_values(['_s', 'track_id', 'frame'], kind='mergesort')
     O = pd.DataFrame(dict(dataset_id=did, subject_id=D['subject'], unit_id=D['unit_id'], track_id=D['track_id'], role=D['role'], frame=D['frame'],
-                          x=D['x'], y=D['y'], source_file=D['source_file'], source_locator=D['source_locator'], data_kind=kind))
+                          **{c: D[c] for c in AX}, source_file=D['source_file'], source_locator=D['source_locator'], data_kind=kind))
     K = D.drop_duplicates('track_id')[['track_id', 'unit_id', 'subject', 'role', 'scope', 'label']].rename(columns={'subject': 'subject_id', 'label': 'label_original'})
     K.insert(0, 'dataset_id', did)
     mo = [s for s in (M.get('subjects') or {}) if s in sord]; so = mo + [s for s in sord if s not in mo]   # metadata order: it orders the groups
@@ -792,7 +832,7 @@ def write_workbook_single(dataset, out, video_id='round trip'):
     import openpyxl
     O = pd.read_csv(os.path.join(dataset, 'observations.csv'), dtype=TEXT, keep_default_na=False)
     K = pd.read_csv(os.path.join(dataset, 'tracks.csv'), dtype=str, keep_default_na=False)
-    os.makedirs(out, exist_ok=True); files = []
+    os.makedirs(out, exist_ok=True); files = []; AX = _axes(dict(observations=O, acquisition=json.load(open(os.path.join(dataset, 'acquisition.json'), encoding='utf-8'))))
     for s, gs in O.groupby('subject_id', sort=False):
         wb = openpyxl.Workbook(); wb.remove(wb.active)
         subj_refs = K[(K['subject_id'] == s) & (K['scope'] == 'subject')]
@@ -802,19 +842,19 @@ def write_workbook_single(dataset, out, video_id='round trip'):
             order = list(tr[tr['role'] != 'tip']['track_id']) + list(subj_refs['track_id']) + list(tr[tr['role'] == 'tip']['track_id'])
             labels = dict(zip(K['track_id'], K['label_original']))
             frames = sorted(set(gu['frame']) | set(O[O['track_id'].isin(subj_refs['track_id'])]['frame']))
-            ws.append(['Video ID: ' + video_id] + [None] * (2 * len(order)))
+            ws.append(['Video ID: ' + video_id] + [None] * (len(AX) * len(order)))
             h2 = [u]; h3 = ['Frames']
             for t in order:
-                h2 += [labels[t], None]; h3 += ['x', 'y']
+                h2 += [labels[t]] + [None] * (len(AX) - 1); h3 += AX
             ws.append(h2); ws.append(h3)
-            P = O[O['track_id'].isin(order)].set_index(['track_id', 'frame'])[['x', 'y']]
+            P = O[O['track_id'].isin(order)].set_index(['track_id', 'frame'])[AX]
             for f in frames:
                 row = [f]
                 for t in order:
                     if (t, f) in P.index:
-                        row += [float(P.loc[(t, f), 'x']), float(P.loc[(t, f), 'y'])]
+                        row += [float(P.loc[(t, f), c]) for c in AX]
                     else:
-                        row += [None, None]
+                        row += [None] * len(AX)
                 ws.append(row)
         p = os.path.join(out, '%s.xlsx' % s); wb.save(p); files.append(p)
     return files
@@ -842,26 +882,38 @@ def _long_frame(p, T):
 
 
 LONG_COLUMNS = ('subject', 'unit', 'label', 'frame', 'x', 'y')
+DEPTH = re.compile(r'z|(pos(ition)?|coord(inate)?|cent(er|re|roid))[ _.-]?z|z[ _.-]?(um|µm|μm|micron|microns|px|pixel|pixels|pos|position|slice|plane|coord|coordinate)|slice|depth', re.I)       # a column of this name that varies is a depth
+
+
+def _depth(D, given):
+    """The column of a long table that holds a depth: the one declared, else one whose name says so and whose values vary."""
+    for c in [given] if given in D.columns else [c for c in D.columns if DEPTH.fullmatch(str(c).strip())]:
+        if pd.to_numeric(D[c], errors='coerce').nunique() > 1:
+            return c
+    return None
 
 
 def read_long_table(files, meta, out):
     """A long table, one row per mark (CSV or Parquet): subject, unit, label, frame, x, y, with the column names given in the
-    metadata (`long_table.columns`); a row with both coordinates empty is an absent mark. Labels take their role as in the
+    metadata (`long_table.columns`), and z with n_dim 3; a row with all its coordinates empty is an absent mark. Labels take their role as in the
     workbooks (`labels` in the metadata). `long_table.include_subjects` keeps some subjects only; `long_table.subject_map`
     renames them. Every fault is listed with its file and row (1 = first data row) and nothing is written."""
     M = _meta(meta); L = _labels(M)
     T = M.get('long_table') or {}; C = dict(zip(LONG_COLUMNS, LONG_COLUMNS)); C.update(T.get('columns') or {})
+    three = M['acquisition']['n_dim'] == 3; AX = ['x', 'y', 'z'][:3 if three else 2]; C.setdefault('z', 'z'); need = LONG_COLUMNS + (('z',) if three else ())
     keep = T.get('include_subjects'); smap = T.get('subject_map') or {}
     tol = float(M['acquisition'].get('reference_tolerance', LESION_TOL)); rows, problems = [], []; files = _paths(files); found = set()
     for p in files:
         f = os.path.basename(p); D = _long_frame(p, T)
-        miss = [C[k] for k in LONG_COLUMNS if C[k] not in D.columns]
+        miss = [C[k] for k in need if C[k] not in D.columns]
         if miss:
             problems.append('%s: columns %s absent (found %s)' % (f, ', '.join(miss), ', '.join(map(str, D.columns)))); continue
+        if not three and M['acquisition'].get('z') != 'project' and _depth(D, C['z']) is not None:
+            problems.append('%s, column %s: %s' % (f, _depth(D, C['z']), PROJECT)); continue
         D = D.assign(k_row=np.arange(1, len(D) + 1))
-        D = D.rename(columns={C[k]: 'k_' + k for k in LONG_COLUMNS})
+        D = D.rename(columns={C[k]: 'k_' + k for k in need})
         text = lambda c: D[c].map(lambda v: '' if pd.isna(v) else str(int(v)) if isinstance(v, float) and v.is_integer() else str(v).strip())
-        blank = D['k_x'].isna() & D['k_y'].isna(); D = D[~blank]
+        blank = D[['k_' + c for c in AX]].isna().all(axis=1); D = D[~blank]
         for k in ('subject', 'unit', 'label'):
             D['k_' + k] = text('k_' + k)
         wide = {l for l, (_, sc) in L.items() if sc == 'subject'}
@@ -874,15 +926,15 @@ def read_long_table(files, meta, out):
         if keep is not None:
             D = D[D['k_subject'].isin(keep)]
         D['k_subject'] = D['k_subject'].map(lambda s: smap.get(s, s))
-        hx, hy = D['k_x'].isna(), D['k_y'].isna()
-        for r in D.loc[hx ^ hy, 'k_row'].head(20):
-            problems.append('%s row %d: x and y not both present' % (f, r))
-        D = D[~(hx | hy)]
+        part = D[['k_' + c for c in AX]].isna().any(axis=1)
+        for r in D.loc[part, 'k_row'].head(20):
+            problems.append('%s row %d: %s' % (f, r, 'x, y and z not all present' if three else 'x and y not both present'))
+        D = D[~part]
         fr = pd.to_numeric(D['k_frame'], errors='coerce'); bad = fr.isna() | (fr % 1 != 0)
         for r, v in zip(D.loc[bad, 'k_row'].head(20), D.loc[bad, 'k_frame'].head(20)):
             problems.append('%s row %d: frame %r is not an integer' % (f, r, v))
         D = D[~bad].assign(k_frame=fr[~bad].astype(int))
-        for c in ('k_x', 'k_y'):
+        for c in ['k_' + a for a in AX]:
             nn = ~_is_float(D[c])
             for r, v in zip(D.loc[nn, 'k_row'].head(20), D.loc[nn, c].head(20)):
                 problems.append('%s row %d: %r is not a coordinate%s' % (f, r, v, '; a decimal comma is declared with long_table: {decimal: ","}' if ',' in str(v) else ''))
@@ -902,8 +954,8 @@ def read_long_table(files, meta, out):
             rs = roles.get(t.k_label)
             if rs is None:
                 continue
-            rows.append(dict(subject=t.k_subject, sheet=t.k_unit, label=t.k_label, role=rs[0], scope=rs[1], frame=int(t.k_frame), x=float(t.k_x),
-                             y=float(t.k_y), source_file=f, source_locator='row %d' % t.k_row))
+            rows.append(dict(subject=t.k_subject, sheet=t.k_unit, label=t.k_label, role=rs[0], scope=rs[1], frame=int(t.k_frame), **{c: float(getattr(t, 'k_' + c)) for c in AX},
+                             source_file=f, source_locator='row %d' % t.k_row))
     gone = [s for s in keep or [] if s not in found]
     if gone:
         problems.append('no mark of the subjects asked for: %s (found %s)' % (', '.join(gone), ', '.join(sorted(found)[:20])))
@@ -915,7 +967,7 @@ def combine(datasets, out, dataset_id=None, causal_use=None, subject_order=None)
     """Canonical data sets with the same acquisition and distinct subjects -> one data set, validated; the acquisition records
     each part (its reader, sources and fingerprint). `subject_order` (a list of subject ids) orders the subjects table, which
     orders the groups and so the sign of every contrast (later minus earlier)."""
-    keys = [k for k in ACQ_REQUIRED if k not in ('dataset_id', 'causal_use')] + ['data_kind']
+    keys = [k for k in ACQ_REQUIRED if k not in ('dataset_id', 'causal_use')] + ['data_kind', 'z_orientation']
     T = {t: [] for t in ('observations', 'tracks', 'subjects', 'events', 'exclusions')}; A0 = None; parts = []; seen = set()
     for d in datasets:
         A = json.load(open(os.path.join(d, 'acquisition.json'), encoding='utf-8'))

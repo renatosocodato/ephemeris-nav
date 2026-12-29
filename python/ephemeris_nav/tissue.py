@@ -12,14 +12,14 @@ import math
 import numpy as np
 import pandas as pd
 
-from . import core
+from . import core, space
 
 
 def run(ds, res=None):
     obs = ds['obs'][ds['obs']['role'] == 'tip']
     if not len(obs) or obs['unit_id'].nunique() < 2:
         return {}
-    ev = ds['events']; dt = float(ds['acq']['frame_interval'])
+    AX = space.axes(ds); d3 = len(AX) == 3; ev = ds['events']; dt = float(ds['acq']['frame_interval'])
     gcol = [c for c in ds['subjects'].columns if c not in ('dataset_id', 'subject_id')][0]
     grp = dict(zip(ds['subjects']['subject_id'], ds['subjects'][gcol].astype(str)))
     rows, srows = [], []
@@ -30,7 +30,7 @@ def run(ds, res=None):
             z = g[(g['frame'] >= lo) & (g['frame'] <= hi)]
             if not len(z):
                 continue
-            cells = {u: set(zip(np.floor(q['x'] / core.GRID).astype(int), np.floor(q['y'] / core.GRID).astype(int))) for u, q in z.groupby('unit_id')}
+            cells = {u: set(zip(*[np.floor(q[c] / core.GRID).astype(int) for c in AX])) for u, q in z.groupby('unit_id')}
             allv = {}
             for u, v in cells.items():
                 for c in v:
@@ -38,9 +38,9 @@ def run(ds, res=None):
             for u, v in sorted(cells.items()):
                 shared = sum(1 for c in v if allv[c] > 1)
                 rows.append(dict(subject_id=sid, unit_id=u, epoch=ep, group=grp.get(sid, ''), visited_cells=len(v), neighbour_redundancy=shared / len(v) if v else np.nan))
-            pts = z[['x', 'y']].to_numpy(float); area = core.hull(pts)[0] if len(pts) >= 3 else np.nan
+            pts = z[AX].to_numpy(float); area = (space.hull3(pts)['volume'] if d3 else core.hull(pts)[0]) if len(pts) >= 3 else np.nan
             srows.append(dict(subject_id=sid, epoch=ep, group=grp.get(sid, ''), cells=len(cells), visited_cells=len(allv),
-                              tissue_coverage=len(allv) * core.GRID ** 2 / area if area and area > core.EPS2 else np.nan))
+                              tissue_coverage=len(allv) * core.GRID ** len(AX) / area if area and area > core.EPS2 else np.nan))
     C = pd.DataFrame(rows); Sb = pd.DataFrame(srows)
     if not len(C):
         return {}

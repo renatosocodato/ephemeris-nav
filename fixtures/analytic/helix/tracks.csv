@@ -1,0 +1,3 @@
+dataset_id,track_id,unit_id,subject_id,role,scope,label_original
+helix,H_soma,U1,S1,reference:soma,unit,H_soma
+helix,H_tip,U1,S1,tip,track,H_tip

@@ -16,7 +16,7 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(HERE, 'conformance'))
 import awkward  # noqa: E402
 
-ATLAS = {'awkward': True, 'small': True, 'bare': False, 'short': False}               # data that must also give the page of six panels
+ATLAS = {'awkward': True, 'small': True, 'bare': False, 'short': False, 'space': True}               # data that must also give the page of six panels
 
 
 def one(kind, tmp):
@@ -37,7 +37,7 @@ def one(kind, tmp):
 def main():
     if not shutil.which('Rscript'):
         print('figures of awkward data: skipped, R is not installed'); return 0
-    kinds = sys.argv[1:] or list(awkward.KINDS); tmp = tempfile.mkdtemp(prefix='nav_figs_'); n = 0
+    kinds = sys.argv[1:] or list(ATLAS); tmp = tempfile.mkdtemp(prefix='nav_figs_'); n = 0
     try:
         with ThreadPoolExecutor(2) as pool:
             for kind, k, s, bad in pool.map(lambda q: one(q, tmp), kinds):

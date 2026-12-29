@@ -60,4 +60,15 @@ rows, ev = read('groups'); subj = sorted({r['subject_id'] for r in rows}); Q = {
 marks = [dict(track_id=r['track_id'], frame=int(r['frame']), **{c: Q[r['subject_id']] * math.floor(float(r[c]) / Q[r['subject_id']] + 0.5) if r['subject_id'] in Q else float(r[c]) for c in 'xy'}) for r in rows]
 dt = json.load(open(os.path.join(FA, 'groups', 'acquisition.json'), encoding='utf-8'))['frame_interval']
 write('lattices', 'groups', dict(quantum=Q), marks, dt, [int(e['frame']) for e in ev], 'a lattice for each subject')
-print('twin fixtures written: quantise, subsample, gaps, noise, lattices')
+# 6. Positions with z: SD 0.5 in the plane and 0.8 along z, then a lattice of 0.2 in the plane and 0.7 along z. Five draws per mark: the
+#    three of the plane, then u4 and u5 for z.
+rows, ev = read('helix'); marks = []; on = lambda v, q: q * math.floor(v / q + 0.5)
+for i, tid in enumerate(sorted({r['track_id'] for r in rows})):
+    g = sorted([r for r in rows if r['track_id'] == tid], key=lambda r: int(r['frame']))
+    u = R_draws((s, s + i + 1, s, s + 7, s, s + i + 1), 5 * len(g))
+    for j, r in enumerate(g):
+        u1, u2, _, u4, u5 = u[5 * j:5 * j + 5]; rad = 0.5 * math.sqrt(-2 * math.log(u1))
+        marks.append(dict(track_id=tid, frame=int(r['frame']), x=on(float(r['x']) + rad * math.cos(2 * math.pi * u2), 0.2), y=on(float(r['y']) + rad * math.sin(2 * math.pi * u2), 0.2),
+                          z=on(float(r['z']) + 0.8 * math.sqrt(-2 * math.log(u4)) * math.cos(2 * math.pi * u5), 0.7)))
+write('space', 'helix', dict(sigma=0.5, sigma_z=0.8, quantum=0.2, quantum_z=0.7), marks, 1.0, [], 'marking error and lattice of z apart from those of the plane')
+print('twin fixtures written: quantise, subsample, gaps, noise, lattices, space')

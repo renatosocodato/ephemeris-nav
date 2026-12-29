@@ -27,7 +27,7 @@ Measured positions and simulated positions are stored in the same tables, the *c
 
 ## Levels and cards
 
-Every metric has a *card* in `spec/metrics.yaml`: its question, formula, unit, sign, reference, the number of steps it needs, what it means when it is missing, and its source when it takes a law from the literature. The 240 cards are grouped in 22 levels, N0 to N21 ([catalogue](METRIC_CATALOGUE.md)):
+Every metric has a *card* in `spec/metrics.yaml`: its question, formula, unit, sign, reference, the number of steps it needs, what it means when it is missing, and its source when it takes a law from the literature. The 243 cards are grouped in 22 levels, N0 to N21 ([catalogue](METRIC_CATALOGUE.md)):
 
 | family | levels | question |
 |---|---|---|

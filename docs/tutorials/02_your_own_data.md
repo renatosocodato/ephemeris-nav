@@ -103,6 +103,6 @@ The observations stay in the tables, the exclusion stands beside them, and the b
 ephemeris-nav validate work/excluded
 ```
 
-The codes (E01 to E12 stop the run, W01 to W11 inform) are explained in section 6 of `docs/INPUT_CHECKLIST.md`. W07 is worth reading for every new data set: it lists steps so long that a mark may be in the wrong place. W10 says that nothing in the data tells the marking error; declare `localization_error`, or every `recoverable` will read `unknown`.
+The codes (E01 to E12 stop the run, W01 to W13 inform) are explained in section 6 of `docs/INPUT_CHECKLIST.md`. W07 is worth reading for every new data set: it lists steps so long that a mark may be in the wrong place. W10 says that nothing in the data tells the marking error; declare `localization_error`, or every `recoverable` will read `unknown`.
 
 Next: [3. Reading a bundle](03_reading_a_bundle.md).

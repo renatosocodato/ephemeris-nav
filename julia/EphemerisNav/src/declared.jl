@@ -28,6 +28,17 @@ function decl_detection(f, x, y, a, dt)
     best = [minimum((t[i] for i in eachindex(t) if (X - x[i])^2 + (Y - y[i])^2 <= a * a + 1e-9); init=Inf) for (X, Y) in T]
     return (mean(min.(best, e)), mean(isfinite.(best)), length(T))
 end
+"decl_detection in space: a cubic lattice of side a / 2 in the volume of the hull, and a target is found within a ball of radius a."
+function decl_detection3(f, p::Vector{V3}, a, dt)
+    H = hull3(p); h = a / 2; t = (f .- minimum(f)) .* dt; e = maximum(t); (H.N === nothing || e <= 0) && return (NaN, NaN, 0)
+    g(k) = [(i + 0.5) * h for i in floor(Int, minimum(q[k] for q in p) / h):floor(Int, maximum(q[k] for q in p) / h)]; T = V3[]
+    for X in g(1), Y in g(2), Z in g(3)
+        q = (X, Y, Z); all(dot3(q, H.N[j]) - H.c[j] <= 1e-9 for j in eachindex(H.N)) && push!(T, q)
+    end
+    length(T) < 10 && return (NaN, NaN, length(T))
+    best = [minimum((t[i] for i in eachindex(t) if (q[1] - p[i][1])^2 + (q[2] - p[i][2])^2 + (q[3] - p[i][3])^2 <= a * a + 1e-9); init=Inf) for q in T]
+    return (mean(min.(best, e)), mean(isfinite.(best)), length(T))
+end
 function equivalence(C, acq)
     D = something(get(acq, "declared", nothing), Dict()); m = something(get(D, "equivalence_margin", nothing), Dict()); rows = NamedTuple[]
     (isempty(m) || nrow(C) == 0) && return DataFrame()
@@ -62,7 +73,7 @@ function declared(ds, res)
     if get(D, "detection_radius", nothing) !== nothing
         a = Float64(D["detection_radius"]); O = ds.obs[[haskey(ts, t) for t in ds.obs.track_id], :]
         for z in groupby(O, :unit_id; sort=true), (ep, lo, hi) in epochs_for(ds, String(z.subject_id[1]))
-            q = z[(z.frame .>= lo) .& (z.frame .<= hi), :]; nrow(q) < 3 && continue; m, sh, n = decl_detection(q.frame, Float64.(q.x), Float64.(q.y), a, dt); s = z.subject_id[1]
+            q = z[(z.frame .>= lo) .& (z.frame .<= hi), :]; nrow(q) < 3 && continue; m, sh, n = in_space(A) ? decl_detection3(q.frame, points3(q.x, q.y, q.z), a, dt) : decl_detection(q.frame, Float64.(q.x), Float64.(q.y), a, dt); s = z.subject_id[1]
             push!(U, (unit_id=z.unit_id[1], epoch=ep, detection_radius=a, detection_time=m, share_found=sh, targets=n, follow_up=(maximum(q.frame) - minimum(q.frame)) * dt, unit=Tm, group=sg[s], subject_id=s, data_kind=kind))
         end
         for (g, ep) in sort(unique([(p.group, p.epoch) for p in U])), (m, c, un) in (("n18.detection_time.restricted_mean", :detection_time, Tm), ("n18.detection_time.share_found", :share_found, "1"))

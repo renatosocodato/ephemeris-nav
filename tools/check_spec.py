@@ -171,6 +171,8 @@ def main():
         demo = os.path.join(HERE, 'examples', 'demo_bundle', 'figures'); drawn = waiting = 0
         for lv, panels in o['figures']['per_level'].items():
             for q in panels:
+                if q.get('space'):                   # drawn when the positions hold z; conformance/space_contract.py draws it
+                    continue
                 if q.get('needs'):
                     waiting += 1; continue
                 fs = q.get('figure'); fs = [fs] if isinstance(fs, str) else (fs or []); lack = [f for f in fs if not (os.path.exists(os.path.join(demo, lv, f + '.svg')) and glob.glob(os.path.join(demo, lv, 'source', f + '_*.csv')))]

@@ -20,14 +20,14 @@ import math
 import numpy as np
 import pandas as pd
 
-from . import core, twin
+from . import core, space, twin
 
 R_REPLICATES = 20       # replicates of each family
 TAU = 0.25              # stability and drift: renoise SD, and distance of the renoise mean from the value, at most this share of the between-unit SD
 Z_FLOOR = 2.0           # distinguishability: distance from the floor in floor SDs
 PATH = 'n2.path_length'
 BUILT_ON_PATH = ('n2.straightness', 'n2.tortuosity', 'n2.sinuosity', 'n5.persistence_length', 'n6.chemotactic_index', 'n6.forward_migration_index', 'n12.response_gain',
-                 'n15.maximum_excursion', 'n15.hull_perimeter_ratio', 'n15.hull_area_ratio', 'n17.bundle_persistence_length', 'n18.search_efficiency', 'n20.persistence_number')
+                 'n15.maximum_excursion', 'n15.hull_perimeter_ratio', 'n15.hull_area_ratio', 'n15.hull_volume_ratio', 'n17.bundle_persistence_length', 'n18.search_efficiency', 'n20.persistence_number')
 BOTH_EPOCHS = ('n12.response_gain',)      # compares two epochs: the path of the track in every epoch
 KEYS = {'track_metrics_long': 'track_id', 'unit_metrics_long': 'unit_id', 'field_metrics_long': 'subject_id'}
 
@@ -41,8 +41,27 @@ def parameters(ds, metrology, seed=core.RNG_SEED):
     sigma, source = twin.marking_error(ds, metrology)
     lat = core.recording_lattices(metrology); q = max(lat.values(), default=0.0); several = dict(quantum_by_subject=lat) if len(set(lat.values())) > 1 else {}
     dt = float(ds['acq']['frame_interval'])
-    return dict(sigma=sigma, sigma_source=source, quantum=q, **several, seed=seed, replicates=R_REPLICATES, tau=TAU, z_floor=Z_FLOOR,
-                speed_noise_floor=sigma * math.sqrt(math.pi) / dt, min_detectable_displacement=2 * sigma * math.sqrt(-math.log(0.05)))
+    par = dict(sigma=sigma, sigma_source=source, quantum=q, **several, seed=seed, replicates=R_REPLICATES, tau=TAU, z_floor=Z_FLOOR,
+               speed_noise_floor=sigma * math.sqrt(math.pi) / dt, min_detectable_displacement=2 * sigma * math.sqrt(-math.log(0.05)))
+    if space.n_dim(ds) == 3:
+        sz, zsource = twin.marking_error_z(ds, metrology, sigma); m = metrology[metrology['quantity'] == 'n0.recording_lattice.z']; lz = dict(zip(m['reference'].astype(str), m['value'].astype(float))); r2 = math.sqrt(2)
+        par.update(sigma_z=sz, sigma_z_source=zsource, quantum_z=max(lz.values(), default=0.0), **(dict(quantum_z_by_subject=lz) if len(set(lz.values())) > 1 else {}),
+                   speed_noise_floor=space.mean_rest_step(r2 * sigma, r2 * sz) / dt, min_detectable_displacement=space.rest_quantile(r2 * sigma, r2 * sz, 0.05))
+    return par
+
+
+def per_axis(par):
+    """The marking error per axis at which the reference studies are read: in space the root mean square of the errors along x, y and z,
+    because those studies give the three axes the same error."""
+    return math.sqrt((2 * par['sigma'] ** 2 + par['sigma_z'] ** 2) / 3) if 'sigma_z' in par else par['sigma']
+
+
+def dose(par):
+    """The parameters of the twin that make one more dose of the error of the data set."""
+    d = dict(sigma=par['sigma'], quantum=quantum(par), seed=par['seed'])
+    if 'sigma_z' in par:
+        d.update(sigma_z=par['sigma_z'], quantum_z=par.get('quantum_z_by_subject', par['quantum_z']))
+    return d
 
 
 def _collect(res, store, fam):
@@ -59,7 +78,7 @@ def quality(ds, res, par):
     store = {}; known = par['sigma_source'] != twin.NOT_KNOWN
     frozen = twin.freeze(ds)
     for i in range(par['replicates']):
-        base = dict(sigma=par['sigma'], quantum=quantum(par), seed=par['seed'])
+        base = dose(par)
         _collect(core.compute(twin.observe(frozen, dict(base, replicate=i)), summaries=False), store, 'floor')
         _collect(core.compute(twin.observe(ds, dict(base, replicate=par['replicates'] + i)), summaries=False), store, 'renoise')
     rows = []

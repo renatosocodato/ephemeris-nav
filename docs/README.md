@@ -5,6 +5,7 @@
 | are new | [INSTALL.md](INSTALL.md), then the [first tutorial](tutorials/01_first_bundle.md) |
 | acquire or track images | [INPUT_CHECKLIST.md](INPUT_CHECKLIST.md) |
 | received a bundle and want to read it | [tutorial 3](tutorials/03_reading_a_bundle.md) |
+| have marks with z | [THREE_DIMENSIONS.md](THREE_DIMENSIONS.md) |
 | meet a word you do not know | [GLOSSARY.md](GLOSSARY.md) |
 | look for a command | [COMMANDS.md](COMMANDS.md) |
 | look for a metric | [METRIC_CATALOGUE.md](METRIC_CATALOGUE.md) |

@@ -39,6 +39,7 @@ jobs:
         run: |
           python conformance/input_contract.py
           python conformance/mistakes_contract.py
+          python conformance/space_contract.py
           python conformance/imagej_contract.py
           python conformance/faults_contract.py --only python
           python conformance/warehouse_contract.py --no-figures
@@ -60,6 +61,7 @@ jobs:
         run: |
           python conformance/input_contract.py
           python conformance/mistakes_contract.py
+          python conformance/space_contract.py
           python conformance/imagej_contract.py
           python conformance/faults_contract.py --only python
           python conformance/warehouse_contract.py --no-figures

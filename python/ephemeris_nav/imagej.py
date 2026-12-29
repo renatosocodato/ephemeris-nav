@@ -8,6 +8,8 @@ mtrackj            text, `Point id x y z t c` under Track, Cluster and Assembly;
 trackmate          the session (root TrackMate): spots by identifier, edges between them, the visible tracks in FilteredTracks; calibrated; frames from 0.
 trackmate_simple   "Export tracks to XML" (root Tracks): one particle per track, detections t, x, y, z; calibrated; frames from 0; no identifiers.
 trackmate_csv      the table of spots: from version 7 on, three more header rows, the last with the units; before, one header row and TRACK_ID None.
+z is the position in the calibrated unit in the files of TrackMate and the number of the slice in MTrackJ (and in an image without calibration), so there
+`imagej.slice_spacing` gives the distance between two slices. With n_dim 2, tracks whose z varies stop the reader unless the metadata declares z: project.
 Canonical frames follow the numbering that ImageJ shows, from 1, so one is added to the frames of TrackMate.
 
 A tracking file does not say which animal, cell or structure a track is: the section `imagej` of the metadata file does (spec/acquisition_template.yaml).
@@ -70,7 +72,7 @@ def _mtrackj(path, bad):
             if w[0] == 'Offset':
                 off = [float(v) for v in w[1:6]]; assert len(off) == 5
             elif w[0] in ('Reference', 'Origin'):
-                info['reference_point'] = (float(w[1]) + off[0], float(w[2]) + off[1], at)
+                info['reference_point'] = (float(w[1]) + off[0], float(w[2]) + off[1], float(w[3]) + off[2] if len(w) > 3 else None, at)
             elif w[0] == 'Assembly':
                 info['assemblies'] = info.get('assemblies', 0) + 1
             elif w[0] == 'Cluster':
@@ -117,7 +119,7 @@ def _session(root, bad, split):
         bad.append('no Model in the TrackMate session'); return {}, dict(format='trackmate')
     info = dict(format='trackmate', version=root.get('version'), unit=_unit(m.get('spatialunits')), first_frame=0); im = root.find('Settings/ImageData')
     if im is not None:
-        info.update({k: float(im.get(a)) for k, a in (('pixel_width', 'pixelwidth'), ('pixel_height', 'pixelheight'), ('frame_interval', 'timeinterval')) if im.get(a)}, image=im.get('filename'))
+        info.update({k: float(im.get(a)) for k, a in (('pixel_width', 'pixelwidth'), ('pixel_height', 'pixelheight'), ('voxel_depth', 'voxeldepth'), ('frame_interval', 'timeinterval')) if im.get(a)}, image=im.get('filename'))
     info['time_unit'] = m.get('timeunits'); S = {}
     for g in m.iterfind('AllSpots/SpotsInFrame'):
         for s in g.iterfind('Spot'):
@@ -222,8 +224,9 @@ def read_imagej(files, meta, out, forms=None):
     its role. Every fault is listed and nothing is written when there is one."""
     files = ingest._paths(files); M = ingest._meta(meta); L = ingest._labels(M); A = M['acquisition']; C = M.get('imagej') or {}; F = C.get('files') or {}; problems, rows, cal, seen = [], [], {}, {}
     ps = C.get('pixel_size'); pat = re.compile(C['file_pattern']) if C.get('file_pattern') else None; unit = _unit(A['length_unit']); names = [os.path.basename(p) for p in files]
-    if int(A['n_dim']) != 2:
-        problems.append('n_dim %s: these readers take x and y' % A['n_dim'])
+    three = A['n_dim'] == 3; dz = C.get('slice_spacing')
+    if dz not in (None, '') and not (ingest._number(dz) and dz > 0):
+        problems.append('imagej.slice_spacing must be a positive number, not %r' % (dz,)); dz = None
     if C.get('branches') not in (None, 'split') or C.get('other_tracks') not in (None, 'protrusion', 'ignore'):
         problems.append('imagej: `branches` is split or absent, `other_tracks` is protrusion, ignore or absent')
     if M.get('source_corrections'):
@@ -251,17 +254,26 @@ def read_imagej(files, meta, out, forms=None):
             if u != 'pixel' or not ps:
                 say('coordinates in %s, data set in %s%s' % (u, A['length_unit'], ': declare imagej.pixel_size' if u == 'pixel' else '')); continue
             scale = float(ps)
+        deep = 1.0
+        if three:
+            if u == 'pixel' and not dz:
+                say('z in slices: declare imagej.slice_spacing, the distance between two slices in %s' % A['length_unit']); continue
+            deep = float(dz) if u == 'pixel' else 1.0
+            if dz and u != 'pixel' and info.get('voxel_depth') and abs(info['voxel_depth'] / float(dz) - 1) > 1e-3:
+                say('voxel depth %g in the file, %g declared (imagej.slice_spacing)' % (info['voxel_depth'], float(dz)))
+        elif info.get('tracks_with_varying_z') and A.get('z') != 'project':
+            say('%d tracks: %s' % (info['tracks_with_varying_z'], ingest.PROJECT)); continue
         for k in ('pixel_width', 'pixel_height'):
             if ps and u != 'pixel' and info.get(k) and abs(info[k] / float(ps) - 1) > 1e-3:
                 say('%s %g in the file, %g declared' % (k.replace('_', ' '), info[k], float(ps)))
         shift = 1 - info['first_frame'] + int(cfg.get('frame_offset') or 0); one = len({t.split(':')[0] for t in T}) <= 1; given = {str(a): b for a, b in (cfg.get('tracks') or {}).items()}; common = {str(a): b for a, b in (C.get('tracks') or {}).items()}; used = set()
 
         def put(lab, role, scope, sheet, marks):
-            for fr, x, y, _, at in marks:
+            for fr, x, y, z, at in marks:
                 key = (subject, '' if scope == 'subject' else sheet, lab, fr + shift, sheet)
                 if key in seen:
                     say('%s: %s of %s %s has a mark at frame %d already (%s)' % (at, lab, subject, sheet, fr + shift, seen[key]))
-                seen[key] = '%s %s' % (f, at); rows.append(dict(subject=str(subject), sheet=str(sheet), label=lab, role=role, scope=scope, frame=fr + shift, x=x * scale, y=y * scale, source_file=f, source_locator=at))
+                seen[key] = '%s %s' % (f, at); rows.append(dict(subject=str(subject), sheet=str(sheet), label=lab, role=role, scope=scope, frame=fr + shift, x=x * scale, y=y * scale, **(dict(z=z * deep) if three else {}), source_file=f, source_locator=at))
         lacking = []
         for t, (name, q) in T.items():
             c, _, short = t.rpartition(':'); ks = [t, t.split(' part ')[0]] + ([short] if one and c else []) + ([name] if name else []); k = next((k for k in ks if k in given), None); lab = given[k] if k else next((common[k] for k in ks if k in common), None); used.add(k); sheet = cl.get(c, cell)
@@ -290,12 +302,14 @@ def read_imagej(files, meta, out, forms=None):
             rs = ingest._role_of(str(rc.get('label')), L)
             if rs is None or rs[0] == 'tip' or not {'first_frame', 'last_frame'} <= set(rc):
                 say('imagej.reference_point needs the label of a reference, first_frame and last_frame')
+            elif three and r[2] is None:
+                say('the reference point has no z')
             else:
-                put(str(rc['label']), rs[0], rs[1], cell or next(iter(cl.values())), [(fr - shift, r[0], r[1], 0.0, r[2]) for fr in range(int(rc['first_frame']), int(rc['last_frame']) + 1)])
+                put(str(rc['label']), rs[0], rs[1], cell or next(iter(cl.values())), [(fr - shift, r[0], r[1], r[2], r[3]) for fr in range(int(rc['first_frame']), int(rc['last_frame']) + 1)])
         elif isinstance(cfg.get('reference_point'), dict) and not r:
             say('a reference point is declared and absent')
         cal[f] = {k: v for k, v in info.items() if v is not None}
-    M = dict(M, acquisition=dict(A, source_calibration=cal, **({'pixel_size': float(ps)} if ps else {})))
+    M = dict(M, acquisition=dict(A, source_calibration=cal, **({'pixel_size': float(ps)} if ps else {}), **({'slice_spacing': float(dz)} if three and dz else {})))
     return ingest._write(rows, M, files, 'imagej', out, problems, float(A.get('reference_tolerance', ingest.LESION_TOL)))
 
 
@@ -304,37 +318,37 @@ def write_imagej(dataset, out, form, pixel_size=1.0):
     order of the tables; a subject-scope reference is written in the file of every unit of the subject."""
     import json
     rd = lambda n: pd.read_csv(os.path.join(dataset, n), dtype=TEXT, keep_default_na=False, **EXACT); O, K = rd('observations.csv'), rd('tracks.csv'); A = json.load(open(os.path.join(dataset, 'acquisition.json'), encoding='utf-8')); os.makedirs(out, exist_ok=True)
-    dt, L, T = float(A['frame_interval']), A['length_unit'], A['time_unit']; files, F = [], {}; pos = {t: g.sort_values('frame', kind='stable') for t, g in O.groupby('track_id', sort=False)}; q = {'"': '&quot;', '&': '&amp;', '<': '&lt;', '>': '&gt;'}; esc = lambda s: ''.join(q.get(c, c) for c in str(s)); ps = float(pixel_size) if form == 'mtrackj' else 1.0
+    dt, L, T = float(A['frame_interval']), A['length_unit'], A['time_unit']; files, F = [], {}; pos = {t: g.sort_values('frame', kind='stable') for t, g in O.groupby('track_id', sort=False)}; q = {'"': '&quot;', '&': '&amp;', '<': '&lt;', '>': '&gt;'}; esc = lambda s: ''.join(q.get(c, c) for c in str(s)); ps = float(pixel_size) if form == 'mtrackj' else 1.0; three = A.get('n_dim') == 3; flat = 1.0 if form == 'mtrackj' else 0.0
     for u in [u for u in K['unit_id'].drop_duplicates() if u]:
         k = K[K['unit_id'] == u]; s = k['subject_id'].iloc[0]; cell = u.split('|')[-1]; k = pd.concat([k, K[(K['subject_id'] == s) & (K['scope'] == 'subject')]]); k = k[k['track_id'].isin(pos)]
-        stem = re.sub(r'[^\w.-]+', '-', '%s_%s' % (s, cell)); low = {f.lower() for f in F}; name = next(n for n in (stem + ('' if i == 1 else '_%d' % i) + FORMS[form] for i in range(1, len(K) + 2)) if n.lower() not in low); P = [(i, r.label_original or r.track_id, [(int(m.frame), float(m.x) / ps, float(m.y) / ps) for m in pos[r.track_id].itertuples()]) for i, r in enumerate(k.itertuples(), 1)]; X = []; sid = 0
+        stem = re.sub(r'[^\w.-]+', '-', '%s_%s' % (s, cell)); low = {f.lower() for f in F}; name = next(n for n in (stem + ('' if i == 1 else '_%d' % i) + FORMS[form] for i in range(1, len(K) + 2)) if n.lower() not in low); P = [(i, r.label_original or r.track_id, [(int(m.frame), float(m.x) / ps, float(m.y) / ps, float(m.z) / ps if three else flat) for m in pos[r.track_id].itertuples()]) for i, r in enumerate(k.itertuples(), 1)]; X = []; sid = 0
         if form == 'mtrackj':
             X = ['MTrackJ 1.5.2 Data File', 'Assembly 1', 'Cluster 1']
             for i, _, z in P:
-                X += ['Track %d' % i] + ['Point %d %r %r 1.0 %r 1.0' % (j, x, y, float(f)) for j, (f, x, y) in enumerate(z, 1)]
+                X += ['Track %d' % i] + ['Point %d %r %r %r %r 1.0' % (j, x, y, h, float(f)) for j, (f, x, y, h) in enumerate(z, 1)]
             X.append('End of MTrackJ Data File')
         elif form == 'trackmate_simple':
             X = ['<?xml version="1.0" encoding="UTF-8"?>', '<Tracks nTracks="%d" spaceUnits="%s" frameInterval="%r" timeUnits="%s" from="navigator">' % (len(P), esc(L), dt, esc(T))]
             for _, _, z in P:
-                X += ['  <particle nSpots="%d">' % len(z)] + ['    <detection t="%d" x="%r" y="%r" z="0.0" />' % (f - 1, x, y) for f, x, y in z] + ['  </particle>']
+                X += ['  <particle nSpots="%d">' % len(z)] + ['    <detection t="%d" x="%r" y="%r" z="%r" />' % (f - 1, x, y, h) for f, x, y, h in z] + ['  </particle>']
             X.append('</Tracks>')
         else:
             spots = []
             for i, _, z in P:
-                for f, x, y in z:
-                    spots.append((sid, i, f - 1, x, y)); sid += 1
+                for f, x, y, h in z:
+                    spots.append((sid, i, f - 1, x, y, h)); sid += 1
             if form == 'trackmate_csv':
-                X = ['LABEL,ID,TRACK_ID,POSITION_X,POSITION_Y,POSITION_Z,POSITION_T,FRAME', 'Label,Spot ID,Track ID,X,Y,Z,T,Frame', 'Label,Spot ID,Track ID,X,Y,Z,T,Frame', ',,,(%s),(%s),(%s),(%s),' % (L, L, L, T)] + ['ID%d,%d,%d,%r,%r,0.0,%r,%d' % (a, a, i, x, y, f * dt, f) for a, i, f, x, y in spots]
+                X = ['LABEL,ID,TRACK_ID,POSITION_X,POSITION_Y,POSITION_Z,POSITION_T,FRAME', 'Label,Spot ID,Track ID,X,Y,Z,T,Frame', 'Label,Spot ID,Track ID,X,Y,Z,T,Frame', ',,,(%s),(%s),(%s),(%s),' % (L, L, L, T)] + ['ID%d,%d,%d,%r,%r,%r,%r,%d' % (a, a, i, x, y, h, f * dt, f) for a, i, f, x, y, h in spots]
             else:
                 X = ['<?xml version="1.0" encoding="UTF-8"?>', '<TrackMate version="7.0.0">', '  <Model spatialunits="%s" timeunits="%s">' % (esc(L), esc(T)), '    <AllSpots nspots="%d">' % len(spots)]
                 for f in sorted({v[2] for v in spots}):
-                    X += ['      <SpotsInFrame frame="%d">' % f] + ['        <Spot ID="%d" name="ID%d" QUALITY="1.0" POSITION_T="%r" MAX_INTENSITY="0.0" FRAME="%d" MEDIAN_INTENSITY="0.0" VISIBILITY="1" MEAN_INTENSITY="0.0" TOTAL_INTENSITY="0.0" STD_INTENSITY="0.0" RADIUS="1.0" POSITION_X="%r" POSITION_Y="%r" POSITION_Z="0.0" />' % (a, a, f * dt, f, x, y) for a, _, g, x, y in spots if g == f] + ['      </SpotsInFrame>']
+                    X += ['      <SpotsInFrame frame="%d">' % f] + ['        <Spot ID="%d" name="ID%d" QUALITY="1.0" POSITION_T="%r" MAX_INTENSITY="0.0" FRAME="%d" MEDIAN_INTENSITY="0.0" VISIBILITY="1" MEAN_INTENSITY="0.0" TOTAL_INTENSITY="0.0" STD_INTENSITY="0.0" RADIUS="1.0" POSITION_X="%r" POSITION_Y="%r" POSITION_Z="%r" />' % (a, a, f * dt, f, x, y, h) for a, _, g, x, y, h in spots if g == f] + ['      </SpotsInFrame>']
                 X += ['    </AllSpots>', '    <AllTracks>']
                 for i, lab, _ in P:
                     v = [a for a, j, *_ in spots if j == i]; X += ['      <Track name="%s" TRACK_ID="%d" TRACK_INDEX="%d">' % (esc(lab), i, i)] + ['        <Edge SPOT_SOURCE_ID="%d" SPOT_TARGET_ID="%d" />' % e for e in zip(v[:-1], v[1:])] + ['      </Track>']
                 X += ['    </AllTracks>', '    <FilteredTracks>'] + ['      <TrackID TRACK_ID="%d" />' % i for i, _, _ in P] + ['    </FilteredTracks>', '  </Model>', '</TrackMate>']
         open(os.path.join(out, name), 'w', encoding='utf-8', newline='\n').write('\n'.join(X) + '\n'); files.append(os.path.join(out, name)); F[name] = dict(subject=s, unit=cell, tracks={str(i): lab for i, lab, _ in P})
-    J = dict(imagej=dict(files=F, **({'pixel_size': ps} if form == 'mtrackj' else {}))); made = ('source_checksums', 'ingest_version', 'header_rate_tokens', 'sessions', 'source_corrections', 'source_calibration')
+    J = dict(imagej=dict(files=F, **({'pixel_size': ps} if form == 'mtrackj' else {}), **({'slice_spacing': ps} if form == 'mtrackj' and three else {}))); made = ('source_checksums', 'ingest_version', 'header_rate_tokens', 'sessions', 'source_corrections', 'source_calibration', 'slice_spacing')
     clean = lambda r: {k: v for k, v in r.items() if v != ''}; S = rd('subjects.csv'); M = dict(acquisition={k: v for k, v in A.items() if k not in made}, subjects={r['subject_id']: clean({k: v for k, v in r.items() if k not in ('dataset_id', 'subject_id')}) for r in S.to_dict('records')})
     own = {r.label_original or r.track_id: dict(role=r.role, scope=r.scope) for r in K.itertuples()}; own = {k: v for k, v in own.items() if ingest._role_of(k, ingest._labels({})) != (v['role'], v['scope'])}
     if own:

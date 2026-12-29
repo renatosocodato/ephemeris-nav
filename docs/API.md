@@ -46,7 +46,7 @@ coarser 0.669
 
 **`ingest.read_long_table(files, meta, out)`**
 
-A long table, one row per mark (CSV or Parquet): subject, unit, label, frame, x, y, with the column names given in the metadata (`long_table.columns`); a row with both coordinates empty is an absent mark. Labels take their role as in the workbooks (`labels` in the metadata). `long_table.include_subjects` keeps some subjects only; `long_table.subject_map` renames them. Every fault is listed with its file and row (1 = first data row) and nothing is written.
+A long table, one row per mark (CSV or Parquet): subject, unit, label, frame, x, y, with the column names given in the metadata (`long_table.columns`), and z with n_dim 3; a row with all its coordinates empty is an absent mark. Labels take their role as in the workbooks (`labels` in the metadata). `long_table.include_subjects` keeps some subjects only; `long_table.subject_map` renames them. Every fault is listed with its file and row (1 = first data row) and nothing is written.
 
 **`ingest.read_workbook_single(files, meta, out)`**
 
@@ -154,7 +154,7 @@ all <- nav_run("my_data", "tables", noise = 20)   # also written as CSV; ?nav_ru
 In a copy of the repository the same functions can be loaded from their files:
 
 ```r
-source("r/ephemerisnav/R/core.R"); source("r/ephemerisnav/R/cards.R")
+for (f in c("space", "core", "cards")) source(file.path("r/ephemerisnav/R", paste0(f, ".R")))
 ds <- nav_read("examples/demo_dataset")
 res <- nav_compute(ds)
 m <- res$track_metrics_long

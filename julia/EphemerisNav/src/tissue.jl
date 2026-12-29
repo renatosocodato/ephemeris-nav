@@ -10,7 +10,7 @@ function tissue(ds, res=nothing)
     (nrow(obs) == 0 || length(unique(obs.unit_id)) < 2) && return empty
     gcol = [c for c in names(ds.subjects) if !(c in ("dataset_id", "subject_id"))][1]
     grp = Dict(String(ds.subjects.subject_id[i]) => string(ds.subjects[i, gcol]) for i in 1:nrow(ds.subjects))
-    kind = get(ds.acq, "data_kind", "empirical")
+    d3 = in_space(ds.acq); nd = d3 ? 3 : 2; depth(q, i) = d3 ? Int(floor(q.z[i] / GRID)) : 0; kind = get(ds.acq, "data_kind", "empirical")
     rows = NamedTuple[]; srows = NamedTuple[]
     for sid in sort(unique(String.(obs.subject_id)))
         g = obs[obs.subject_id .== sid, :]
@@ -19,8 +19,8 @@ function tissue(ds, res=nothing)
             z = g[(g.frame .>= lo) .& (g.frame .<= hi), :]
             nrow(z) == 0 && continue
             us = sort(unique(String.(z.unit_id)))
-            cells = Dict(u => Set((Int(floor(z.x[i] / GRID)), Int(floor(z.y[i] / GRID))) for i in 1:nrow(z) if z.unit_id[i] == u) for u in us)
-            allv = Dict{Tuple{Int,Int},Int}()
+            cells = Dict(u => Set((Int(floor(z.x[i] / GRID)), Int(floor(z.y[i] / GRID)), depth(z, i)) for i in 1:nrow(z) if z.unit_id[i] == u) for u in us)
+            allv = Dict{NTuple{3,Int},Int}()
             for u in us, c in cells[u]
                 allv[c] = get(allv, c, 0) + 1
             end
@@ -29,9 +29,9 @@ function tissue(ds, res=nothing)
                 push!(rows, (subject_id=sid, unit_id=u, epoch=ep, group=get(grp, sid, ""), visited_cells=length(v),
                              neighbour_redundancy=isempty(v) ? NaN : shared / length(v), data_kind=kind))
             end
-            area = nrow(z) >= 3 ? hull(Float64.(z.x), Float64.(z.y))[1] : NaN
+            area = nrow(z) < 3 ? NaN : d3 ? hull3(points3(z.x, z.y, z.z)).volume : hull(Float64.(z.x), Float64.(z.y))[1]
             push!(srows, (subject_id=sid, epoch=ep, group=get(grp, sid, ""), cells=length(us), visited_cells=length(allv),
-                          tissue_coverage=(!isnan(area) && area > EPS2) ? length(allv) * GRID^2 / area : NaN, data_kind=kind))
+                          tissue_coverage=(!isnan(area) && area > EPS2) ? length(allv) * GRID^nd / area : NaN, data_kind=kind))
         end
     end
     isempty(rows) && return empty

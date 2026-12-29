@@ -14,11 +14,22 @@ import yaml
 
 from . import __version__, ingest, TRACK_METRICS, UNIT_METRICS, FIELD_METRICS, CURVES, DISTRIBUTIONS, core, declared, ensemble, filaments, fits, invariants, landscape, sbi, mechanics, noise, physical, pool, signalling, systems, tissue, twin
 
-from .paths import REFERENCE, ROOT
+from . import space
+from .paths import REFERENCE, ROOT, reference as reference_tables
 SPEC = os.path.join(ROOT, 'spec')
 RECOVERY = os.path.join(REFERENCE, 'recovery', 'recovery_curves.csv')   # rung-1 recovery curves of the software (python -m ephemeris_nav recovery)
 
 LEVEL_NAMES = {}
+
+
+def _in_space(cards, spec_dir):
+    """The cards as they are defined for positions with z (spec/three_dimensions.yaml)."""
+    Z = yaml.safe_load(open(os.path.join(spec_dir, 'three_dimensions.yaml'), encoding='utf-8'))
+    for part in ('definition', 'space_only'):
+        for k, d in Z[part].items():
+            d = d if isinstance(d, dict) else {'is': d}; cards[k] = dict(cards[k], formula=d['is'], **({'unit': d['unit']} if 'unit' in d else {}))
+    for k, d in Z['not_defined'].items():
+        cards[k] = dict(cards[k], formula='not defined in space: %s' % (d['is'] if isinstance(d, dict) else d))
 
 
 def _spec(spec_dir):
@@ -129,7 +140,10 @@ def build(dataset, out, spec_dir=None, profile='descriptive', with_twin=True, sa
     V = ingest.validate(dataset)          # the input contract first: an error stops the run, with its rule and rows
     if V['status'] != 'pass':
         raise SystemExit('the input does not meet the contract (spec/data_contract.yaml):\n' + ingest.summary(V))
-    ds = core.read_dataset(dataset); say('computing the metrics of %d tracks, %d marks' % ((ds['tracks']['role'] == 'tip').sum(), len(ds['obs'])))
+    ds = core.read_dataset(dataset); d3 = space.n_dim(ds) == 3; REF = reference_tables(d3); REC = os.path.join(REF, 'recovery', 'recovery_curves.csv')
+    if d3:
+        _in_space(cards, spec_dir)
+    say('computing the metrics of %d tracks, %d marks' % ((ds['tracks']['role'] == 'tip').sum(), len(ds['obs'])))
     res = core.compute(ds)
     UNITS = {'track_metrics_long': 'track', 'unit_metrics_long': 'unit', 'field_metrics_long': 'subject'}
     if with_twin:        # noise floor and recoverability of every value through the instrument twin
@@ -205,7 +219,7 @@ def build(dataset, out, spec_dir=None, profile='descriptive', with_twin=True, sa
             if len(t_):
                 _save(t_, os.path.join(T, 'models', pre_ + k_))
     for f_ in ('spectrum', 'indices', 'fingerprint'):                  # what the summaries say about each model (software reference)
-        p_ = os.path.join(REFERENCE, 'sensitivity', f_ + '.csv')
+        p_ = os.path.join(REF, 'sensitivity', f_ + '.csv')
         if os.path.exists(p_):
             _save(pd.read_csv(p_), os.path.join(T, 'quality', 'sensitivity_' + f_))
     SG = signalling.run(ds, res)                   # rung 4: onset, cue diffusivity, adaptation
@@ -224,34 +238,34 @@ def build(dataset, out, spec_dir=None, profile='descriptive', with_twin=True, sa
     if Qn is not None:
         _save(Qn, os.path.join(T, 'quality', 'noise'))
         _save(Qb, os.path.join(T, 'quality', 'recoverability'))
-        pd.DataFrame([dict(parameter=k, value=v) for k, v in dict(tpar, **({'quantum_by_subject': json.dumps(tpar['quantum_by_subject'], sort_keys=True)} if 'quantum_by_subject' in tpar else {})).items()]).to_csv(os.path.join(T, 'quality', 'twin_parameters.csv'), index=False, float_format='%.12g', lineterminator='\n')
-        syn = twin.observe(twin.freeze(ds), dict(sigma=tpar['sigma'], quantum=noise.quantum(tpar), seed=tpar['seed'], replicate=0))
+        pd.DataFrame([dict(parameter=k, value=v) for k, v in dict(tpar, **{k: json.dumps(tpar[k], sort_keys=True) for k in ('quantum_by_subject', 'quantum_z_by_subject') if k in tpar}).items()]).to_csv(os.path.join(T, 'quality', 'twin_parameters.csv'), index=False, float_format='%.12g', lineterminator='\n')
+        syn = twin.observe(twin.freeze(ds), dict(noise.dose(tpar), replicate=0))
         _save(syn['obs'], os.path.join(T, 'synthetic', 'noise_floor_observations'))
-        if os.path.exists(RECOVERY):     # where this data set's design sits on the recovery curves of the software
-            rc = pd.read_csv(RECOVERY, keep_default_na=False, na_values=['']); _save(rc, os.path.join(T, 'quality', 'recovery_curves'))
+        if os.path.exists(REC):     # where this data set's design sits on the recovery curves of the software
+            rc = pd.read_csv(REC, keep_default_na=False, na_values=['']); _save(rc, os.path.join(T, 'quality', 'recovery_curves'))
             near = lambda col, x: min(sorted(rc[col].unique()), key=lambda v: (abs(v - x), v))
             n_med = float(M[M['metric'] == 'n3.mean_speed']['n_steps'].median())
-            des = dict(frame_interval=near('frame_interval', float(ds['acq']['frame_interval'])), sigma=near('sigma', tpar['sigma']), n_frames=near('n_frames', n_med))
+            des = dict(frame_interval=near('frame_interval', float(ds['acq']['frame_interval'])), sigma=near('sigma', noise.per_axis(tpar)), n_frames=near('n_frames', n_med))
             rad = rc[(rc['frame_interval'] == des['frame_interval']) & (rc['sigma'] == des['sigma']) & (rc['n_frames'] == des['n_frames'])].copy()
-            rad['design_of'] = 'frame interval %g, marking error %.3g, median steps per track %g' % (float(ds['acq']['frame_interval']), tpar['sigma'], n_med)
+            rad['design_of'] = 'frame interval %g, marking error %.3g, median steps per track %g' % (float(ds['acq']['frame_interval']), noise.per_axis(tpar), n_med)
             _save(rad, os.path.join(T, 'quality', 'recovery_at_design'))
-        LR = os.path.join(os.path.dirname(RECOVERY), 'landscape_recovery.csv')
+        LR = os.path.join(os.path.dirname(REC), 'landscape_recovery.csv')
         if os.path.exists(LR):       # rung-2 recovery of the landscape at the frame interval and marking error nearest to this data set's
             lr = pd.read_csv(LR, keep_default_na=False, na_values=['']); _save(lr, os.path.join(T, 'quality', 'landscape_recovery'))
             nr_ = lambda col, x: min(sorted(lr[col].unique()), key=lambda v: (abs(v - x), v))
-            _save(lr[(lr['frame_interval'] == nr_('frame_interval', float(ds['acq']['frame_interval']))) & (lr['sigma'] == nr_('sigma', tpar['sigma']))],
+            _save(lr[(lr['frame_interval'] == nr_('frame_interval', float(ds['acq']['frame_interval']))) & (lr['sigma'] == nr_('sigma', noise.per_axis(tpar)))],
                   os.path.join(T, 'quality', 'landscape_recovery_at_design'))
-        R7 = os.path.join(os.path.dirname(RECOVERY), 'rung7_recovery.csv')
-        FE = filaments.load(os.path.join(os.path.dirname(RECOVERY), 'rung7_emulator.json'))
+        R7 = os.path.join(os.path.dirname(REC), 'rung7_recovery.csv')
+        FE = filaments.load(os.path.join(os.path.dirname(REC), 'rung7_emulator.json'))
         if FE:                       # rung 7: filament parameters per group and epoch through the emulator nearest to this design
-            FL = filaments.run(ds, res, FE, tpar['sigma'])
+            FL = filaments.run(ds, res, FE, noise.per_axis(tpar))
             if FL:
                 _save(FL['groups'], os.path.join(T, 'models', 'filament_groups'))
         if os.path.exists(R7):       # rung-7 recovery and coarse-graining at the frame interval and marking error nearest to this data set's
             r7 = pd.read_csv(R7, keep_default_na=False, na_values=['']); _save(r7, os.path.join(T, 'quality', 'rung7_recovery'))
-            c7 = pd.read_csv(os.path.join(os.path.dirname(RECOVERY), 'rung7_coarse_graining.csv'), keep_default_na=False, na_values=['']); _save(c7, os.path.join(T, 'quality', 'rung7_coarse_graining'))
+            c7 = pd.read_csv(os.path.join(os.path.dirname(REC), 'rung7_coarse_graining.csv'), keep_default_na=False, na_values=['']); _save(c7, os.path.join(T, 'quality', 'rung7_coarse_graining'))
             n7 = lambda col, x, z: min(sorted(z[col].unique()), key=lambda v: (abs(v - x), v))
-            q7 = r7[(r7['frame_interval'] == n7('frame_interval', float(ds['acq']['frame_interval']), r7)) & (r7['sigma'] == n7('sigma', tpar['sigma'], r7))]
+            q7 = r7[(r7['frame_interval'] == n7('frame_interval', float(ds['acq']['frame_interval']), r7)) & (r7['sigma'] == n7('sigma', noise.per_axis(tpar), r7))]
             srow = []
             if 'split' in q7.columns:  # coverage on the evaluation sets only; the calibration sets fitted the interval factor
                 q7 = q7[q7['split'] == 'evaluation']
@@ -269,13 +283,13 @@ def build(dataset, out, spec_dir=None, profile='descriptive', with_twin=True, sa
                                   interval_share_of_range=float(np.median(wl / np.log(hi_ / lo_))))
                     srow.append(dict(r_, data_kind='in_silico', causal_use='conditional on the rung-7 model, its emulator and the twin'))
             _save(pd.DataFrame(srow), os.path.join(T, 'quality', 'rung7_recovery_at_design'))
-        SBD = os.path.join(os.path.dirname(os.path.dirname(RECOVERY)), 'sbi')
+        SBD = os.path.join(os.path.dirname(os.path.dirname(REC)), 'sbi')
         SB = sbi.load(SBD)
         if SB:                       # simulation-based inference: posteriors of every rung's parameters, and their calibration
-            SP = sbi.run(ds, res, SB, tpar['sigma'])
+            SP = sbi.run(ds, res, SB, noise.per_axis(tpar))
             if len(SP):
                 _save(SP, os.path.join(T, 'models', 'sbi_posteriors'))
-            SQ = sbi.predictive(ds, res, SB, tpar['sigma'])      # what each fitted rung reproduces of the summaries
+            SQ = sbi.predictive(ds, res, SB, noise.per_axis(tpar))      # what each fitted rung reproduces of the summaries
             if len(SQ):
                 _save(SQ, os.path.join(T, 'models', 'sbi_predictive'))
             cs = [pd.read_csv(os.path.join(SBD, 'rung%d_sbc_summary.csv' % r_), keep_default_na=False, na_values=['']) for r_ in sorted(SB) if os.path.exists(os.path.join(SBD, 'rung%d_sbc_summary.csv' % r_))]
@@ -286,38 +300,38 @@ def build(dataset, out, spec_dir=None, profile='descriptive', with_twin=True, sa
                 if rs:
                     _save(pd.concat(rs, ignore_index=True), os.path.join(T, 'quality', 'sbi_resolution'))
                 ns = lambda col, x: min(sorted(CS[col].unique()), key=lambda v: (abs(v - x), v))
-                _save(CS[(CS['frame_interval'] == ns('frame_interval', float(ds['acq']['frame_interval']))) & (CS['sigma'] == ns('sigma', tpar['sigma']))], os.path.join(T, 'quality', 'sbi_calibration_at_design'))
-        R6 = os.path.join(os.path.dirname(RECOVERY), 'rung6_recovery.csv')
+                _save(CS[(CS['frame_interval'] == ns('frame_interval', float(ds['acq']['frame_interval']))) & (CS['sigma'] == ns('sigma', noise.per_axis(tpar)))], os.path.join(T, 'quality', 'sbi_calibration_at_design'))
+        R6 = os.path.join(os.path.dirname(REC), 'rung6_recovery.csv')
         if os.path.exists(R6):       # rung-6 recovery at the frame interval and marking error nearest to this data set's (every number of fields)
             r6 = pd.read_csv(R6, keep_default_na=False, na_values=['']); _save(r6, os.path.join(T, 'quality', 'rung6_recovery'))
             n6 = lambda col, x, z: min(sorted(z[col].unique()), key=lambda v: (abs(v - x), v))
-            _save(r6[(r6['frame_interval'] == n6('frame_interval', float(ds['acq']['frame_interval']), r6)) & (r6['sigma'] == n6('sigma', tpar['sigma'], r6))], os.path.join(T, 'quality', 'rung6_recovery_at_design'))
-        R5 = os.path.join(os.path.dirname(RECOVERY), 'rung5_recovery.csv')
+            _save(r6[(r6['frame_interval'] == n6('frame_interval', float(ds['acq']['frame_interval']), r6)) & (r6['sigma'] == n6('sigma', noise.per_axis(tpar), r6))], os.path.join(T, 'quality', 'rung6_recovery_at_design'))
+        R5 = os.path.join(os.path.dirname(REC), 'rung5_recovery.csv')
         if os.path.exists(R5):       # rung-5 recovery at the frame interval, marking error and number of cells nearest to this data set's
             r5 = pd.read_csv(R5, keep_default_na=False, na_values=['']); _save(r5, os.path.join(T, 'quality', 'rung5_recovery'))
             n5 = lambda col, x, z: min(sorted(z[col].unique()), key=lambda v: (abs(v - x), v))
-            q5 = r5[(r5['frame_interval'] == n5('frame_interval', float(ds['acq']['frame_interval']), r5)) & (r5['sigma'] == n5('sigma', tpar['sigma'], r5))]
+            q5 = r5[(r5['frame_interval'] == n5('frame_interval', float(ds['acq']['frame_interval']), r5)) & (r5['sigma'] == n5('sigma', noise.per_axis(tpar), r5))]
             ncell = float(ds['tracks'][ds['tracks']['role'] == 'tip'].merge(ds['subjects'], on='subject_id').groupby([c for c in ds['subjects'].columns if c not in ('dataset_id', 'subject_id')][0])['unit_id'].nunique().median())
             _save(q5[q5['n_cells'] == n5('n_cells', ncell, q5)], os.path.join(T, 'quality', 'rung5_recovery_at_design'))
-        R4 = os.path.join(os.path.dirname(RECOVERY), 'rung4_recovery.csv')
+        R4 = os.path.join(os.path.dirname(REC), 'rung4_recovery.csv')
         if os.path.exists(R4):       # rung-4 recovery at the frame interval, marking error and group size nearest to this data set's
             r4 = pd.read_csv(R4, keep_default_na=False, na_values=['']); _save(r4, os.path.join(T, 'quality', 'rung4_recovery'))
             n4 = lambda col, x, z: min(sorted(z[col].unique()), key=lambda v: (abs(v - x), v))
-            q4 = r4[(r4['frame_interval'] == n4('frame_interval', float(ds['acq']['frame_interval']), r4)) & (r4['sigma'] == n4('sigma', tpar['sigma'], r4))]
+            q4 = r4[(r4['frame_interval'] == n4('frame_interval', float(ds['acq']['frame_interval']), r4)) & (r4['sigma'] == n4('sigma', noise.per_axis(tpar), r4))]
             q4 = q4[q4['pool'].astype(str) == 'False']
             ngrp = float(ds['tracks'][ds['tracks']['role'] == 'tip'].merge(ds['subjects'], on='subject_id').groupby([c for c in ds['subjects'].columns if c not in ('dataset_id', 'subject_id')][0]).size().median())
             _save(q4[q4['n_tracks'] == n4('n_tracks', ngrp, q4)], os.path.join(T, 'quality', 'rung4_recovery_at_design'))
         for f_ in ('rung3_resolution', 'rung3_exponents'):   # rung-3 resolution map (software reference)
-            if os.path.exists(os.path.join(os.path.dirname(RECOVERY), f_ + '.csv')):
-                rz = pd.read_csv(os.path.join(os.path.dirname(RECOVERY), f_ + '.csv'), keep_default_na=False, na_values=['']); _save(rz, os.path.join(T, 'quality', f_))
+            if os.path.exists(os.path.join(os.path.dirname(REC), f_ + '.csv')):
+                rz = pd.read_csv(os.path.join(os.path.dirname(REC), f_ + '.csv'), keep_default_na=False, na_values=['']); _save(rz, os.path.join(T, 'quality', f_))
                 if f_ == 'rung3_resolution':
                     nz = lambda col, x: min(sorted(rz[col].unique()), key=lambda v: (abs(v - x), v))
-                    _save(rz[(rz['frame_interval'] == nz('frame_interval', float(ds['acq']['frame_interval']))) & (rz['sigma'] == nz('sigma', tpar['sigma']))],
+                    _save(rz[(rz['frame_interval'] == nz('frame_interval', float(ds['acq']['frame_interval']))) & (rz['sigma'] == nz('sigma', noise.per_axis(tpar)))],
                           os.path.join(T, 'quality', 'rung3_resolution_at_design'))
         for f_ in ('sbc_summary', 'sbc_replicates'):   # simulation-based calibration of the exact-likelihood inference (software reference)
-            if os.path.exists(os.path.join(os.path.dirname(RECOVERY), f_ + '.csv')):
-                _save(pd.read_csv(os.path.join(os.path.dirname(RECOVERY), f_ + '.csv'), keep_default_na=False, na_values=['']), os.path.join(T, 'quality', f_))
-        FP = os.path.join(os.path.dirname(RECOVERY), 'false_positive_at_zero.csv')
+            if os.path.exists(os.path.join(os.path.dirname(REC), f_ + '.csv')):
+                _save(pd.read_csv(os.path.join(os.path.dirname(REC), f_ + '.csv'), keep_default_na=False, na_values=['']), os.path.join(T, 'quality', f_))
+        FP = os.path.join(os.path.dirname(REC), 'false_positive_at_zero.csv')
         if os.path.exists(FP):       # contrasts at a zero difference, at the group size nearest to this data set's
             fp = pd.read_csv(FP, keep_default_na=False, na_values=['']); _save(fp, os.path.join(T, 'quality', 'false_positive_at_zero'))
             gcol = [c for c in ds['subjects'].columns if c not in ('dataset_id', 'subject_id')][0]
@@ -479,9 +493,9 @@ def build(dataset, out, spec_dir=None, profile='descriptive', with_twin=True, sa
                                                                              span(r.difference_ci90_low, r.difference_ci90_high), fmt(r.hedges_g), r.unit) for r in Cl.itertuples()]
         open(os.path.join(R, 'contrasts.md'), 'w', encoding='utf-8', newline='\n').write('\n'.join(cl) + '\n')
     methods = ['# Methods text generated from the cards used', '',
-               'Positions were read from canonical tables (one row per tracked point per frame). The frame interval was %s %s and coordinates were in %s. A step was defined only between two consecutive frames that both carried a position; the step crossing an event belonged to neither epoch. A range rate was counted as zero when its absolute value was at most %g %s/%s. Ratios that need the whole path (straightness, chemotactic index, search efficiency) were computed only for tracks without gaps in the epoch. Visited area was counted on a square grid of side %g %s; curves were computed for lags up to %d frames; the surveillance time is the time at which a unit has visited %g of the grid cells it visits in the epoch. Distributions were counted per subject and epoch in bins of %g %s for lengths and pi/12 for angles; a value within the numerical zero below a bin edge was counted in the upper bin. The sign-flip null of the record statistics enumerated every sign pattern for up to %d increments and otherwise used %d patterns drawn with the generator MRG32k3a (seed %d plus the number of increments), with p = (1 + count) / (%d + 1); the smallest attainable p is reported beside each p.' % (ds['acq']['frame_interval'], Tm, L, core.EPS_ZERO, L, Tm, core.GRID, L, core.MAX_LAG, core.HALF, core.BIN_L, L, core.EXACT_MAX, core.NULL_B, core.RNG_SEED, core.NULL_B),
+               ('Positions held x, y and z, and every quantity was computed in space. ' if d3 else '') + 'Positions were read from canonical tables (one row per tracked point per frame). The frame interval was %s %s and coordinates were in %s. A step was defined only between two consecutive frames that both carried a position; the step crossing an event belonged to neither epoch. A range rate was counted as zero when its absolute value was at most %g %s/%s. Ratios that need the whole path (straightness, chemotactic index, search efficiency) were computed only for tracks without gaps in the epoch. %s of side %g %s; curves were computed for lags up to %d frames; the surveillance time is the time at which a unit has visited %g of the grid %s it visits in the epoch. Distributions were counted per subject and epoch in bins of %g %s for lengths and pi/12 for angles; a value within the numerical zero below a bin edge was counted in the upper bin. The sign-flip null of the record statistics enumerated every sign pattern for up to %d increments and otherwise used %d patterns drawn with the generator MRG32k3a (seed %d plus the number of increments), with p = (1 + count) / (%d + 1); the smallest attainable p is reported beside each p.' % (ds['acq']['frame_interval'], Tm, L, core.EPS_ZERO, L, Tm, 'Visited volume was counted on a grid of cubes' if d3 else 'Visited area was counted on a square grid', core.GRID, L, core.MAX_LAG, core.HALF, 'cubes' if d3 else 'cells', core.BIN_L, L, core.EXACT_MAX, core.NULL_B, core.RNG_SEED, core.NULL_B),
                '', 'Summaries are means over tracks with %d%% percentile bootstrap intervals (%d resamples drawn with the generator MRG32k3a, seed %d). Contrasts between groups report the difference of means, Hedges g, the difference of medians and the Wasserstein-1 distance, with a two-sided permutation p of the difference of means: every relabelling when there are at most %d, otherwise %d random relabellings with p = (1 + count) / (%d + 1); the smallest attainable p is reported beside each p. The unit of inference is the track for track metrics, the unit for unit metrics and the subject for field metrics.' % (round(level * 100), n_boot, seed, core.PERM_EXACT_MAX, core.PERM_B, core.PERM_B)
-               + ((' Every value carries a noise floor and a recoverability flag from an instrument twin that adds an isotropic Gaussian marking error of SD %.3g %s per axis (%s) and rounds coordinates to a lattice of %s. The noise floor is the mean of the metric over %d replicates in which every tracked point is held at its mean position; the data were also seen through the twin %d more times. A value is recoverable when it is unchanged in both families, or when it lies more than %g floor SDs from its floor and both its SD over the second family and the distance of the mean of that family from the value are at most %g of the SD of the metric between units of the same epoch and reference. A value built on the length of the steps, such as straightness, needs the path length of its track to be recoverable too.' % (tpar['sigma'], L, tpar['sigma_source'], '%.3g %s' % (tpar['quantum'], L) + (' at most, each recording to its own' if 'quantum_by_subject' in tpar else ''), noise.R_REPLICATES, noise.R_REPLICATES, noise.Z_FLOOR, noise.TAU)) if tpar else ''), '', '| quantity | definition | unit |', '|---|---|---|']
+               + ((' Every value carries a noise floor and a recoverability flag from an instrument twin that adds a%s Gaussian marking error of SD %.3g %s per axis%s (%s) and rounds coordinates to a lattice of %s. The noise floor is the mean of the metric over %d replicates in which every tracked point is held at its mean position; the data were also seen through the twin %d more times. A value is recoverable when it is unchanged in both families, or when it lies more than %g floor SDs from its floor and both its SD over the second family and the distance of the mean of that family from the value are at most %g of the SD of the metric between units of the same epoch and reference. A value built on the length of the steps, such as straightness, needs the path length of its track to be recoverable too.' % ('' if d3 else 'n isotropic', tpar['sigma'], L, ' of the plane' if d3 else '', tpar['sigma_source'], '%.3g %s' % (tpar['quantum'], L) + (' at most, each recording to its own' if 'quantum_by_subject' in tpar else '') + (' in the plane; along z the error is %.3g %s (%s) and the lattice %.3g %s' % (tpar['sigma_z'], L, tpar['sigma_z_source'], tpar['quantum_z'], L) if d3 else ''), noise.R_REPLICATES, noise.R_REPLICATES, noise.Z_FLOOR, noise.TAU)) if tpar else ''), '', '| quantity | definition | unit |', '|---|---|---|']
     methods += ['| %s | %s | %s |' % (r.name, r.definition.replace('|', '\\|'), r.unit) for r in D.itertuples()]
     open(os.path.join(R, 'methods.md'), 'w', encoding='utf-8', newline='\n').write('\n'.join(methods) + '\n')
     IV = invariants.run(out, spec_dir)              # the eight cross-level invariants, with margins (also in R and Julia)

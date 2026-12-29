@@ -11,7 +11,7 @@ import math
 import numpy as np
 import pandas as pd
 
-from . import core
+from . import core, space
 
 NAN = float('nan')
 FINGER = [('n3.mean_speed', ''), ('n3.speed_cv', ''), ('n3.pause_fraction', ''), ('n5.anomalous_exponent', ''), ('n2.radius_of_gyration', ''),
@@ -99,7 +99,7 @@ def partition(y, keys):
 
 
 def run(ds, res):
-    S, R, M = res['steps'], res['steps_reference'], res['track_metrics_long']
+    S, R, M = res['steps'], res['steps_reference'], res['track_metrics_long']; AX = space.axes(ds); d3 = len(AX) == 3
     if not len(S):
         return {}
     dt = float(ds['acq']['frame_interval']); L, T = ds['acq']['length_unit'], ds['acq']['time_unit']; kind = ds['acq'].get('data_kind', 'empirical')
@@ -160,9 +160,11 @@ def run(ds, res):
                 return NAN
             return ols(np.array([1.0, 2, 3, 4]), s[2::2] / s[3::2]) / abs(v)
         add(g, ep, rf, 'n20.drift_diffusion_length', ddl(np.arange(len(st))), boot(len(st), ddl), L, len(st), 'tracks')
-        h = z.merge(S[['track_id', 'epoch', 'frame0', 'heading', 'planar_speed']], on=['track_id', 'epoch', 'frame0']); h = h[(h['planar_speed'] > 0) & h['bearing'].notna()]      # channel capacity
+        h = z.merge(S[['track_id', 'epoch', 'frame0', 'heading', 'planar_speed'] + ['elevation'] * d3], on=['track_id', 'epoch', 'frame0']); h = h[(h['planar_speed'] > 0) & h['bearing'].notna()]      # channel capacity
         sec = lambda a: ((np.mod(a + math.pi, 2 * math.pi) + 1e-9) / (2 * math.pi / SECTORS)).astype(int) % SECTORS; cp = NAN      # a direction on the edge of two sectors (positions on a lattice) goes to the upper one
-        if len(h) >= 8 * SECTORS ** 2:
+        if len(h) >= 8 * SECTORS ** 2 and d3:
+            cp = capacity(np.bincount(space.octant(h['target_azimuth'], h['target_elevation']) * SECTORS + space.octant(h['heading'], h['elevation']), minlength=SECTORS ** 2).reshape(SECTORS, SECTORS).astype(float))
+        elif len(h) >= 8 * SECTORS ** 2:
             a = h['heading'].to_numpy(float); b = np.mod(a + h['bearing'].to_numpy(float) + math.pi, 2 * math.pi) - math.pi
             cp = capacity(np.bincount(sec(b) * SECTORS + sec(a), minlength=SECTORS ** 2).reshape(SECTORS, SECTORS).astype(float))
         add(g, ep, rf, 'n11.gradient_sensing_capacity', cp, none, 'bits/step', len(h), 'steps', 'conditional on a memoryless channel')
@@ -227,30 +229,31 @@ def run(ds, res):
             z = q[(q['frame'] >= lo) & (q['frame'] <= hi)]
             if len(z) < 3:
                 continue
-            A = core.hull(z[['x', 'y']].to_numpy(float))[0]
+            A = space.hull3(z[AX].to_numpy(float))['volume'] if d3 else core.hull(z[['x', 'y']].to_numpy(float))[0]
             if A <= core.EPS2:
                 continue
             c = pc.setdefault((sg[s], ep), [np.zeros(int(R_MAX / BIN_G)), 0.0])
             for _, p in z.groupby('frame'):
-                xy = p[['x', 'y']].to_numpy(float); i, j = np.triu_indices(len(xy), 1); b = np.floor(np.hypot(*(xy[i] - xy[j]).T) / BIN_G).astype(int)
+                xy = p[AX].to_numpy(float); i, j = np.triu_indices(len(xy), 1); b = np.floor(space.norm(xy[i] - xy[j]) / BIN_G).astype(int)
                 c[0] += np.bincount(b[b < len(c[0])], minlength=len(c[0])); c[1] += len(i) / A
     for (g, ep), (c, e) in sorted(pc.items()):
         for b in range(len(c)):
             if e > 0:
-                cell('n10.tip_pair_correlation', g, ep, '', b, BIN_G, 0, 0.0, c[b] / (e * math.pi * BIN_G ** 2 * ((b + 1) ** 2 - b ** 2)), c[b], '1')
+                cell('n10.tip_pair_correlation', g, ep, '', b, BIN_G, 0, 0.0, c[b] / (e * (4 / 3 * math.pi * BIN_G ** 3 * ((b + 1) ** 3 - b ** 3) if d3 else math.pi * BIN_G ** 2 * ((b + 1) ** 2 - b ** 2))), c[b], '1')
 
     at = {}; ob = ds['obs']                                                                                                 # fluctuations of the polarisation before commitment
     if {'lesion', 'soma'} <= set(refs):
-        so = ob[ob['role'] == 'reference:soma']; so = {(u, f): (x, y) for u, f, x, y in zip(so['unit_id'], so['frame'], so['x'], so['y'])}; post = R[(R['reference'] == 'lesion') & (R['epoch'] == 'post')].groupby('track_id')['frame0'].min().to_dict()
-        for t, f, x, y in zip(o_['track_id'], o_['frame'], o_['x'], o_['y']):
+        so = ob[ob['role'] == 'reference:soma']; so = {(u, f): v for u, f, v in zip(so['unit_id'], so['frame'], so[AX].to_numpy(float))}; post = R[(R['reference'] == 'lesion') & (R['epoch'] == 'post')].groupby('track_id')['frame0'].min().to_dict()
+        for t, f, p in zip(o_['track_id'], o_['frame'], o_[AX].to_numpy(float)):
             if (tu[t], f) in so and f >= ev.get(ts[t], 10 ** 9):
-                q = so[(tu[t], f)]; b = math.atan2(y - q[1], x - q[0]); at.setdefault(tu[t], {}).setdefault(f, []).append((math.cos(b), math.sin(b)))
+                q = so[(tu[t], f)]; w = p - q; l = float(space.norm(w)); b = math.atan2(w[1], w[0])
+                at.setdefault(tu[t], {}).setdefault(f, []).append((tuple(w / l) if l > 0 else (0.0, 0.0, 0.0)) if d3 else (math.cos(b), math.sin(b)))
         res_ = {}
         for u in sorted(at):
             q = [t for t in tg if tu[t] == u and t in post and (t, 'post', 'lesion', 'n6.commitment_time') in val]
             if len(q) < 2:
                 continue
-            fc = math.floor(core.qtl(np.sort(np.array([post[t] + val[(t, 'post', 'lesion', 'n6.commitment_time')] / dt for t in q])), 0.5) + 1e-9); O = {f: math.hypot(np.mean([a for a, b in v]), np.mean([b for a, b in v])) for f, v in at[u].items() if len(v) >= 2}
+            fc = math.floor(core.qtl(np.sort(np.array([post[t] + val[(t, 'post', 'lesion', 'n6.commitment_time')] / dt for t in q])), 0.5) + 1e-9); O = {f: float(space.norm(np.array([np.mean([a[k] for a in v]) for k in range(len(AX))]))) for f, v in at[u].items() if len(v) >= 2}
             W = []; e = fc
             while all(f in O for f in range(e - WINDOW, e)):
                 x = np.array([O[f] for f in range(e - WINDOW, e)]); xc = x - x.mean(); v = float((xc ** 2).mean()); W.append((v, float((xc[1:] * xc[:-1]).sum() / (xc ** 2).sum()) if v > 1e-18 else 0.0)); e -= WINDOW

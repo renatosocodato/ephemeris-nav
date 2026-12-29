@@ -19,9 +19,9 @@ import pandas as pd
 
 from . import sbi
 
-from .paths import REFERENCE, ROOT as HERE
+from .paths import ROOT as HERE, model_dim, reference
 
-OUT = os.path.join(REFERENCE, 'sensitivity'); DEGREE = 3
+REFERENCE = reference(model_dim() == 3); OUT = os.path.join(REFERENCE, 'sensitivity'); DEGREE = 3
 LEG = (lambda u: np.ones_like(u), lambda u: math.sqrt(3) * u, lambda u: math.sqrt(5) * (3 * u ** 2 - 1) / 2, lambda u: math.sqrt(7) * (5 * u ** 3 - 3 * u) / 2)
 DLEG = (0.0, math.sqrt(3), 0.0, -1.5 * math.sqrt(7))                                                                  # slopes at the centre
 

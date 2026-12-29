@@ -196,8 +196,10 @@ ephemeris-nav warehouse remove <store> <dataset> <version>
 Recompute what the summaries say about each model (reference/sensitivity).
 
 ```
-ephemeris-nav sensitivity
+ephemeris-nav sensitivity [--space]
 ```
+
+- `--space`: simulate positions with z and write under reference/space
 
 
 ### `ephemeris-nav recovery`
@@ -205,8 +207,10 @@ ephemeris-nav sensitivity
 Recompute the rung-1 recovery curves of the software (reference/recovery).
 
 ```
-ephemeris-nav recovery
+ephemeris-nav recovery [--space]
 ```
+
+- `--space`: simulate positions with z and write under reference/space
 
 
 ### `ephemeris-nav falsepositive`
@@ -214,8 +218,10 @@ ephemeris-nav recovery
 Recompute the contrasts at a zero difference (reference/recovery).
 
 ```
-ephemeris-nav falsepositive
+ephemeris-nav falsepositive [--space]
 ```
+
+- `--space`: simulate positions with z and write under reference/space
 
 
 ### `ephemeris-nav landscape`
@@ -223,8 +229,10 @@ ephemeris-nav falsepositive
 Recompute the rung-2 recovery of the landscape (reference/recovery).
 
 ```
-ephemeris-nav landscape
+ephemeris-nav landscape [--space]
 ```
+
+- `--space`: simulate positions with z and write under reference/space
 
 
 ### `ephemeris-nav calibration`
@@ -232,8 +240,10 @@ ephemeris-nav landscape
 Recompute the simulation-based calibration (reference/recovery).
 
 ```
-ephemeris-nav calibration
+ephemeris-nav calibration [--space]
 ```
+
+- `--space`: simulate positions with z and write under reference/space
 
 
 ### `ephemeris-nav mechanics`
@@ -241,8 +251,10 @@ ephemeris-nav calibration
 Recompute the rung-3 resolution map (reference/recovery).
 
 ```
-ephemeris-nav mechanics
+ephemeris-nav mechanics [--space]
 ```
+
+- `--space`: simulate positions with z and write under reference/space
 
 
 ### `ephemeris-nav signalling`
@@ -250,8 +262,10 @@ ephemeris-nav mechanics
 Recompute the rung-4 recovery (reference/recovery).
 
 ```
-ephemeris-nav signalling
+ephemeris-nav signalling [--space]
 ```
+
+- `--space`: simulate positions with z and write under reference/space
 
 
 ### `ephemeris-nav pool`
@@ -259,8 +273,10 @@ ephemeris-nav signalling
 Recompute the rung-5 recovery (reference/recovery).
 
 ```
-ephemeris-nav pool
+ephemeris-nav pool [--space]
 ```
+
+- `--space`: simulate positions with z and write under reference/space
 
 
 ### `ephemeris-nav tissue`
@@ -268,8 +284,10 @@ ephemeris-nav pool
 Recompute the rung-6 recovery (reference/recovery).
 
 ```
-ephemeris-nav tissue
+ephemeris-nav tissue [--space]
 ```
+
+- `--space`: simulate positions with z and write under reference/space
 
 
 ### `ephemeris-nav filaments`
@@ -277,8 +295,10 @@ ephemeris-nav tissue
 Recompute the rung-7 coarse-graining, emulator and recovery (reference/recovery).
 
 ```
-ephemeris-nav filaments
+ephemeris-nav filaments [--space]
 ```
+
+- `--space`: simulate positions with z and write under reference/space
 
 
 ### `ephemeris-nav sbi`
@@ -286,5 +306,7 @@ ephemeris-nav filaments
 Reference table and simulation-based calibration of one rung, 2 to 7 (reference/sbi).
 
 ```
-ephemeris-nav sbi {2,3,4,5,6,7}
+ephemeris-nav sbi {2,3,4,5,6,7} [--space]
 ```
+
+- `--space`: simulate positions with z and write under reference/space

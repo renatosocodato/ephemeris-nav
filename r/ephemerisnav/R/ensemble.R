@@ -42,6 +42,7 @@ nav_ens_partition <- function(y, keys) {
   v <- pmax(v, 0); if (sum(v) > 0) v / sum(v) else NULL
 }
 nav_ensemble <- function(ds, res) {
+  d3 <- nav_ndim(ds$acq) == 3L
   S <- res$steps; R <- res$steps_reference; M <- res$track_metrics_long; empty <- data.frame()
   if (!nrow(S)) return(list(ensemble_metrics = empty, ensemble_maps = empty, fingerprints = empty))
   so <- function(v) sort(unique(as.character(v)), method = "radix"); none <- c(NaN, NaN)
@@ -84,7 +85,7 @@ nav_ensemble <- function(ds, res) {
     add(g, ep, rf, "n20.drift_diffusion_length", ddl(seq_len(nrow(st))), nav_ens_boot(nrow(st), ddl), L, nrow(st), "tracks")
     j <- match(paste(z$track_id, z$epoch, z$frame0), paste(S$track_id, S$epoch, S$frame0)); hd <- S$heading[j]; h <- which(S$planar_speed[j] > 0 & !is.na(z$bearing)); cp <- NaN
     if (length(h) >= 8 * NAV_ENS_K^2) { md <- function(a) a - 2 * pi * floor(a / (2 * pi)); sec <- function(a) floor((md(a + pi) + 1e-9) / (2 * pi / NAV_ENS_K)) %% NAV_ENS_K
-      a <- hd[h]; b <- md(a + z$bearing[h] + pi) - pi; cp <- nav_ens_capacity(matrix(tabulate(sec(b) * NAV_ENS_K + sec(a) + 1, NAV_ENS_K^2), NAV_ENS_K, byrow = TRUE)) }
+      a <- hd[h]; b <- md(a + z$bearing[h] + pi) - pi; if (d3) { a <- nav_octant(a, S$elevation[j[h]]); b <- nav_octant(z$target_azimuth[h], z$target_elevation[h]) } else { a <- sec(a); b <- sec(b) }; cp <- nav_ens_capacity(matrix(tabulate(b * NAV_ENS_K + a + 1, NAV_ENS_K^2), NAV_ENS_K, byrow = TRUE)) }
     add(g, ep, rf, "n11.gradient_sensing_capacity", cp, none, "bits/step", length(h), "steps", "conditional on a memoryless channel")
     ct <- gv(tids, ep, rf, "n6.commitment_time"); er <- vapply(zt, function(q) { b <- q$bearing[!is.na(q$bearing)]; if (length(b)) abs(b[length(b)]) else NaN }, 0); k <- !is.na(ct) & !is.na(er); ct <- ct[k]; er <- unname(er[k])
     add(g, ep, rf, "n11.speed_accuracy_tradeoff", if (length(ct) >= 5) nav_ens_ols(ct, er) else NaN, nav_ens_boot(length(ct), function(i) nav_ens_ols(ct[i], er[i])), paste0("rad/", Tm), length(ct), "tracks")
@@ -117,14 +118,14 @@ nav_ensemble <- function(ds, res) {
     add(g, "all", "", "n9.protrusion_lifetime.median", med, none, Tm, n, "tracks"); add(g, "all", "", "n9.protrusion_lifetime.share_seen_whole", if (n) sum(E) / n else NaN, none, "1", n, "tracks") }
   pc <- list(); nb <- NAV_ENS_RM / NAV_ENS_BG
   for (s in so(ts)) { q <- o_[o_$subject_id == s, ]
-    for (e in nav_epochs(ds, s)) { z <- q[q$frame >= e[[2]] & q$frame <= e[[3]], ]; if (nrow(z) < 3) next; A <- nav_hull(z$x, z$y)[1]; if (A <= NAV_EPS2) next
+    for (e in nav_epochs(ds, s)) { z <- q[q$frame >= e[[2]] & q$frame <= e[[3]], ]; if (nrow(z) < 3) next; A <- if (d3) nav_hull3(cbind(z$x, z$y, z$z))$volume else nav_hull(z$x, z$y)[1]; if (A <= NAV_EPS2) next
       k <- paste(sg[s], e[[1]], sep = "\r"); if (is.null(pc[[k]])) pc[[k]] <- list(c = numeric(nb), e = 0, g = unname(sg[s]), ep = e[[1]])
-      for (p in split(seq_len(nrow(z)), z$frame)) if (length(p) > 1) { ij <- utils::combn(p, 2); b <- floor(sqrt((z$x[ij[1, ]] - z$x[ij[2, ]])^2 + (z$y[ij[1, ]] - z$y[ij[2, ]])^2) / NAV_ENS_BG); pc[[k]]$c <- pc[[k]]$c + tabulate(b[b < nb] + 1, nb); pc[[k]]$e <- pc[[k]]$e + ncol(ij) / A } } }
-  for (p in pc) if (p$e > 0) for (b in 0:(nb - 1)) cell("n10.tip_pair_correlation", p$g, p$ep, "", b, NAV_ENS_BG, 0, 0, p$c[b + 1] / (p$e * pi * NAV_ENS_BG^2 * ((b + 1)^2 - b^2)), p$c[b + 1], "1")
+      for (p in split(seq_len(nrow(z)), z$frame)) if (length(p) > 1) { ij <- utils::combn(p, 2); b <- floor(sqrt((z$x[ij[1, ]] - z$x[ij[2, ]])^2 + (z$y[ij[1, ]] - z$y[ij[2, ]])^2 + (if (d3) (z$z[ij[1, ]] - z$z[ij[2, ]])^2 else 0)) / NAV_ENS_BG); pc[[k]]$c <- pc[[k]]$c + tabulate(b[b < nb] + 1, nb); pc[[k]]$e <- pc[[k]]$e + ncol(ij) / A } } }
+  for (p in pc) if (p$e > 0) for (b in 0:(nb - 1)) cell("n10.tip_pair_correlation", p$g, p$ep, "", b, NAV_ENS_BG, 0, 0, p$c[b + 1] / (if (d3) p$e * (4 / 3 * pi * NAV_ENS_BG^3 * ((b + 1)^3 - b^3)) else p$e * pi * NAV_ENS_BG^2 * ((b + 1)^2 - b^2)), p$c[b + 1], "1")
   if (all(c("lesion", "soma") %in% refs)) { sm <- ob[ob$role == "reference:soma", ]; j <- match(paste(tu[o_$track_id], o_$frame), paste(sm$unit_id, sm$frame)); e0 <- vapply(ts[o_$track_id], function(s) if (is.null(ev[[s]])) 1e9 else as.numeric(ev[[s]]), 0)
-    k <- !is.na(j) & o_$frame >= e0; an <- atan2(o_$y[k] - sm$y[j[k]], o_$x[k] - sm$x[j[k]]); au <- tu[o_$track_id[k]]; af <- o_$frame[k]; q <- R[R$reference == "lesion" & R$epoch == "post", ]; post <- tapply(q$frame0, q$track_id, min); out <- list()
+    k <- !is.na(j) & o_$frame >= e0; an <- atan2(o_$y[k] - sm$y[j[k]], o_$x[k] - sm$x[j[k]]); if (d3) { v3 <- cbind(o_$x[k] - sm$x[j[k]], o_$y[k] - sm$y[j[k]], o_$z[k] - sm$z[j[k]], deparse.level = 0); l3 <- nav_norm3(v3); v3 <- v3 / ifelse(l3 > 0, l3, 1); an <- seq_along(an) }; au <- tu[o_$track_id[k]]; af <- o_$frame[k]; q <- R[R$reference == "lesion" & R$epoch == "post", ]; post <- tapply(q$frame0, q$track_id, min); out <- list()
     for (u in so(au)) { q <- names(tg)[tu == u & names(tg) %in% names(post)]; ct <- gv(q, "post", "lesion", "n6.commitment_time"); q <- q[!is.na(ct)]; ct <- ct[!is.na(ct)]; if (length(q) < 2) next
-      fc <- floor(nav_qtl(sort(as.numeric(post[q]) + ct / dt), 0.5) + 1e-9); O <- vapply(split(an[au == u], af[au == u]), function(b) if (length(b) >= 2) sqrt(mean(cos(b))^2 + mean(sin(b))^2) else NaN, 0); O <- O[!is.nan(O)]; W <- NULL; e <- fc
+      fc <- floor(nav_qtl(sort(as.numeric(post[q]) + ct / dt), 0.5) + 1e-9); O <- vapply(split(an[au == u], af[au == u]), function(b) if (length(b) >= 2 && d3) nav_norm3(colMeans(v3[b, , drop = FALSE])) else if (length(b) >= 2) sqrt(mean(cos(b))^2 + mean(sin(b))^2) else NaN, 0); O <- O[!is.nan(O)]; W <- NULL; e <- fc
       repeat { x <- O[as.character((e - NAV_ENS_W):(e - 1))]; if (anyNA(x)) break; xc <- unname(x) - mean(x); v <- mean(xc^2); W <- rbind(W, c(v, if (v > 1e-18) sum(xc[-1] * xc[-NAV_ENS_W]) / sum(xc^2) else 0)); e <- e - NAV_ENS_W }
       if (!is.null(W) && nrow(W) >= 3 && mean(W[-1, 1]) > 1e-18) { g <- unname(tg[q[1]]); out[[g]] <- rbind(out[[g]], c(W[1, 1] / mean(W[-1, 1]), W[1, 2] - mean(W[-1, 2]))) } }
     for (g in so(tg)) { v <- if (is.null(out[[g]])) matrix(0, 0, 2) else out[[g]]; for (j in 1:2) add(g, "post", "lesion", paste0("n20.critical_fluctuation_peak.", c("variance_ratio", "autocorrelation_change")[j]),

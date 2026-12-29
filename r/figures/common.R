@@ -31,6 +31,8 @@ LU <- acq$length_unit; TU <- acq$time_unit; if (LU == "um") LU <- "µm"
 RATE <- paste0(LU, "/", TU)
 event_frame <- if (nrow(ev)) min(ev$frame) else NA
 ydown <- identical(acq$axis_orientation, "y_down")
+D3 <- identical(as.integer(acq$n_dim), 3L)                                            # positions with z: lengths are those of space, maps are views along an axis
+step_len <- function(s) sqrt(s$dx^2 + s$dy^2 + (if (D3) s$dz^2 else 0))
 tint <- function(h, f) { m <- grDevices::col2rgb(h)[, 1] / 255; grDevices::rgb(m[1] + (1 - m[1]) * f, m[2] + (1 - m[2]) * f, m[3] + (1 - m[3]) * f) }
 M <- merge(M, subj[, c("subject_id", "group")], by = "subject_id", all.x = TRUE)
 U <- tryCatch(rd("metrics", "unit_metrics_long.csv"), error = function(e) data.frame())

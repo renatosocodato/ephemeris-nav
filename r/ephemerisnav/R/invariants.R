@@ -29,6 +29,7 @@ nav_invariants <- function(bundle) {
   acq <- jsonlite::fromJSON(file.path(T_, "ingest", "acquisition.json"))
   K_ <- jsonlite::fromJSON(file.path(T_, "models", "invariants_constants.json"))
   C <- K_$constants; MC <- K_$model_constants; PEND <- K_$pending; over <- unlist(K_$overridden)
+  d3 <- nav_ndim(acq) == 3L; AX <- nav_axes(acq); QX <- paste0("q", AX); long <- function(v) sqrt(Reduce(`+`, lapply(v, function(u) u^2)))      # v: one vector per axis
   dt <- as.numeric(acq$frame_interval); tu <- acq$time_unit; lu <- acq$length_unit
   f_um <- if (lu %in% names(NAV_TO_UM)) unname(NAV_TO_UM[lu]) else NA_real_
   S <- nav_inv_read(T_, "ingest", "subjects"); K <- nav_inv_read(T_, "ingest", "tracks"); O <- nav_inv_read(T_, "ingest", "observations")
@@ -82,9 +83,9 @@ nav_invariants <- function(bundle) {
 
   # 2. information within cost
   if (!is.null(ST)) {
-    J_ <- merge(SR, ST[, c("track_id", "epoch", "frame0", "heading", "planar_speed")], by = c("track_id", "epoch", "frame0"))
+    J_ <- merge(SR, ST[, c("track_id", "epoch", "frame0", "heading", "planar_speed", if (d3) "elevation")], by = c("track_id", "epoch", "frame0"))
     J_ <- J_[J_$planar_speed > 0 & !is.na(J_$heading) & !is.na(J_$bearing), ]
-    kk <- as.integer(C$heading_sectors)
+    kk <- if (d3) 8L else as.integer(C$heading_sectors)      # in space: the eight octants
     sec <- function(a) as.integer(floor((nav_wrap_mod(a + pi, 2 * pi) + 1e-9) / (2 * pi / kk))) %% kk
     for (k in keys) { g <- k[1]; ep <- k[2]; rf <- k[3]
       z <- J_[J_$group == g & J_$epoch == ep & J_$reference == rf, ]
@@ -95,7 +96,7 @@ nav_invariants <- function(bundle) {
         add("information_within_cost", "heading_target", g, ep, rf, "information rate", NaN, "cost bound", NaN, paste0("bits/", tu), NaN, "not_computable",
             if (!is.null(P)) sprintf("fewer than %d steps", 2 * kk * kk) else "no ATP power for this group, epoch and reference", inp, cause); next }
       h <- z$heading; tgt <- nav_wrap_mod(h + z$bearing + pi, 2 * pi) - pi
-      x <- sec(h); y <- sec(tgt); n <- length(x)
+      if (d3) { x <- nav_octant(h, z$elevation); y <- nav_octant(z$target_azimuth, z$target_elevation) } else { x <- sec(h); y <- sec(tgt) }; n <- length(x)
       H <- function(cn) { cn <- cn[cn > 0]; p <- cn / n; -sum(p * log(p)) + (length(cn) - 1) / (2 * n) }
       I <- (H(tabulate(x + 1L, kk)) + H(tabulate(y + 1L, kk)) - H(tabulate(x * kk + y + 1L, kk * kk))) / log(2) / dt
       bound <- P / log(2)
@@ -155,21 +156,21 @@ nav_invariants <- function(bundle) {
   # 5. geometry consistency
   inp <- "ingest/observations, primitives/steps_reference"; cause <- "arithmetic of the positions: no model"
   R_ <- O[startsWith(as.character(O$role), "reference:"), ]; R_$name <- sub("^reference:", "", R_$role)
-  Tp <- O[O$track_id %in% names(tgroup), c("track_id", "subject_id", "unit_id", "frame", "x", "y")]
+  Tp <- O[O$track_id %in% names(tgroup), c("track_id", "subject_id", "unit_id", "frame", AX)]
   pos <- list()
   for (rf in rfs) {
     q <- R_[R_$name == rf, ]; q$unit_id[is.na(q$unit_id)] <- ""; sub_ <- all(q$unit_id == "")
     on <- if (sub_) c("subject_id", "frame") else c("unit_id", "frame")
-    qq <- q[, c(on, "x", "y")]; names(qq) <- c(on, "qx", "qy"); pos[[rf]] <- merge(Tp, qq, by = on)
+    qq <- q[, c(on, AX)]; names(qq) <- c(on, QX); pos[[rf]] <- merge(Tp, qq, by = on)
   }
   for (k in keys) { g <- k[1]; ep <- k[2]; rf <- k[3]
     z <- SR[SR$group == g & SR$epoch == ep & SR$reference == rf, c("track_id", "frame0", "range0", "range1")]
-    P0 <- pos[[rf]][, c("track_id", "frame", "x", "y", "qx", "qy")]
+    P0 <- pos[[rf]][, c("track_id", "frame", AX, QX)]
     a0 <- P0; names(a0)[2] <- "frame0"; a <- merge(z, a0, by = c("track_id", "frame0"))
-    a1 <- P0; a1$frame0 <- a1$frame - 1; a1$frame <- NULL; names(a1)[names(a1) %in% c("x", "y", "qx", "qy")] <- paste0(names(a1)[names(a1) %in% c("x", "y", "qx", "qy")], "_1")
+    a1 <- P0; a1$frame0 <- a1$frame - 1; a1$frame <- NULL; names(a1)[names(a1) %in% c(AX, QX)] <- paste0(names(a1)[names(a1) %in% c(AX, QX)], "_1")
     a <- merge(a, a1, by = c("track_id", "frame0"))
     if (!nrow(a)) next
-    w <- sqrt(((a$x_1 - a$qx_1) - (a$x - a$qx))^2 + ((a$y_1 - a$qy_1) - (a$y - a$qy))^2)
+    w <- long(lapply(AX, function(k) (a[[paste0(k, "_1")]] - a[[paste0("q", k, "_1")]]) - (a[[k]] - a[[paste0("q", k)]])))
     ex <- max(abs(a$range1 - a$range0) - w); sc <- if (any(w > 0)) nav_qtl(sort(w[w > 0]), 0.5) else 1
     tol <- 1e-9 * max(1, max(abs(a$range0))); mg <- (tol - ex) / sc
     add("geometry_consistency", "reverse_triangle", g, ep, rf, "largest |range change| - |relative step|", ex, "numerical zero", tol, lu, mg, nav_inv_status(mg),
@@ -178,11 +179,11 @@ nav_invariants <- function(bundle) {
   refs <- sort(as.character(names(pos)), method = "radix")
   if (length(refs) >= 2) for (i in 1:(length(refs) - 1)) for (j in (i + 1):length(refs)) {
     r1 <- refs[i]; r2 <- refs[j]
-    p1 <- pos[[r1]]; p2 <- pos[[r2]]; names(p1)[names(p1) %in% c("qx", "qy")] <- c("qx1", "qy1"); names(p2)[names(p2) %in% c("qx", "qy")] <- c("qx2", "qy2")
-    m_ <- merge(p1, p2, by = c("track_id", "subject_id", "unit_id", "frame", "x", "y"))
+    p1 <- pos[[r1]]; p2 <- pos[[r2]]; names(p1)[names(p1) %in% QX] <- paste0(QX, 1); names(p2)[names(p2) %in% QX] <- paste0(QX, 2)
+    m_ <- merge(p1, p2, by = c("track_id", "subject_id", "unit_id", "frame", AX))
     if (!nrow(m_)) next
     m_$group <- unname(tgroup[m_$track_id])
-    d1 <- sqrt((m_$x - m_$qx1)^2 + (m_$y - m_$qy1)^2); d2 <- sqrt((m_$x - m_$qx2)^2 + (m_$y - m_$qy2)^2); D <- sqrt((m_$qx1 - m_$qx2)^2 + (m_$qy1 - m_$qy2)^2)
+    gap <- function(p, q) long(Map(function(i, j) m_[[i]] - m_[[j]], p, q)); d1 <- gap(AX, paste0(QX, 1)); d2 <- gap(AX, paste0(QX, 2)); D <- gap(paste0(QX, 1), paste0(QX, 2))
     m_$ex <- pmax(abs(d1 - d2) - D, D - (d1 + d2)); m_$sc <- D
     for (g in unique(m_$group)) { gg <- m_[m_$group == g, ]
       ex <- max(gg$ex); sc <- nav_qtl(sort(gg$sc), 0.5); if (sc == 0) sc <- 1; tol <- 1e-9 * max(1, max(gg$sc)); mg <- (tol - ex) / sc

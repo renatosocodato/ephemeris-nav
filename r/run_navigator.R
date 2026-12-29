@@ -5,7 +5,7 @@
 # With --noise every value gets its noise floor and the flag recoverable (20 replicates of each family unless a number follows), and a table noise.csv.
 args <- commandArgs(trailingOnly = FALSE)
 here <- dirname(normalizePath(gsub("~+~", " ", sub("^--file=", "", args[grep("^--file=", args)]), fixed = TRUE)))
-for (f in c("core", "cards", "signalling", "pool", "tissue", "filaments", "ensemble", "physical", "declared", "fits", "systems", "noise", "parquet", "run")) source(file.path(here, "ephemerisnav", "R", paste0(f, ".R")))
+for (f in c("space", "core", "cards", "signalling", "pool", "tissue", "filaments", "ensemble", "physical", "declared", "fits", "systems", "noise", "parquet", "run")) source(file.path(here, "ephemerisnav", "R", paste0(f, ".R")))
 if (any(c("-h", "--help") %in% commandArgs(trailingOnly = TRUE))) { cat("usage: Rscript r/run_navigator.R <dataset directory> <output directory> [...]\n"); quit(status = 0) }
 a <- commandArgs(trailingOnly = TRUE); pq <- "--parquet" %in% a; a <- a[a != "--parquet"]; reps <- 0L; h <- which(a == "--noise")
 if (length(h)) { given <- length(a) > h && grepl("^[0-9]+$", a[h + 1]); reps <- if (given) as.integer(a[h + 1]) else 20L; a <- a[-c(h, if (given) h + 1)]; if (reps < 2) stop("--noise needs 2 replicates or more") }

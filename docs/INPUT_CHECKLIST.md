@@ -11,6 +11,7 @@ guessed, and a fault stops the run with its rule, its file and its row. The cont
 - [ ] Write down the length unit of the coordinates as they will be marked (µm or pixels). The software takes µm and minutes: pixels are multiplied
       by the pixel size before reading, except in ImageJ files, where it is declared.
 - [ ] Write down the projection (maximum-intensity projection of n planes, single plane) and whether y grows downward.
+- [ ] For marks with z: write down the distance between two slices, whether z grows into the sample, and any correction for the refractive index (`docs/THREE_DIMENSIONS.md`).
 - [ ] Mark one still point about twenty times over, without looking at the earlier marks. The SD of x and of y is your marking error: declare it as
       `localization_error`. It decides which values the software calls recoverable; without it, the software estimates it from the stillest
       reference that was marked anew in every frame; with neither, W10 says so and no value is called recoverable. A reference whose mark is often
@@ -93,9 +94,9 @@ is a decision of the person responsible for the data; the software never chooses
 | id | level | rule |
 |---|---|---|
 | E01 | error | a required table or column is absent |
-| E02 | error | a value does not have the type or one of the values the contract states; a subject without a group, a contrast that names no group, a unit name shared by two subjects, a coordinate beyond 100 m, or no tip marked in two frames in a row |
+| E02 | error | a value does not have the type or one of the values the contract states; a subject without a group, a contrast that names no group, a unit name shared by two subjects, a coordinate beyond 100 m, no tip marked in two frames in a row, `n_dim` other than 2 or 3, or z filled with `n_dim: 2` |
 | E03 | error | duplicate key in any table |
-| E04 | error | x present without y, or the reverse |
+| E04 | error | a mark with some of its coordinates and not all of them (x and y; x, y and z with `n_dim: 3`) |
 | E05 | error | a track or subject in the observations is absent from its table |
 | E06 | error | an event's reference or scope is absent from the data |
 | E07 | error | frame not an integer, or frames not increasing within a track |
@@ -115,6 +116,8 @@ is a decision of the person responsible for the data; the software never chooses
 | W09 | warning | a subject without the event that others have (no mark of the lesion, for instance): its whole tracks form the epoch `all`, apart from `baseline` and `post` |
 | W10 | warning | the marking error is neither declared nor told by the data: every reference repeats its position more often than independent marks would (more than 10 points above chance), or never moves, or there is none. No value will be called recoverable; declare `localization_error` |
 | W11 | warning | a subject of the metadata file that no mark names: a label may be misspelled |
+| W12 | warning | `n_dim: 3` without `z_orientation`: the sign of every handedness assumes right-handed axes |
+| W13 | warning | `n_dim: 3` and the marking error along z neither declared nor told by a reference that moves along z: that of the plane stands in; declare `localization_error_z` |
 
 The workbook readers also stop on: an unnamed column with values, a label without a role, x and y headers missing, a frame that is
 not an integer, a repeated frame (with its rows, and whether the copies are identical), frame numbers absent next to a repeated

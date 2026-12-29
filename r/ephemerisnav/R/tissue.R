@@ -5,7 +5,7 @@ nav_tissue <- function(ds, res = NULL) {
   if (!nrow(obs) || length(unique(obs$unit_id)) < 2) return(out0)
   gcol <- setdiff(names(ds$subjects), c("dataset_id", "subject_id"))[1]
   grp <- stats::setNames(as.character(ds$subjects[[gcol]]), ds$subjects$subject_id)
-  rows <- list(); srows <- list()
+  rows <- list(); srows <- list(); d3 <- nav_ndim(ds$acq) == 3L
   for (sid in sort(unique(obs$subject_id), method = "radix")) {
     g <- obs[obs$subject_id == sid, ]
     if (length(unique(g$unit_id)) < 2) next
@@ -13,16 +13,16 @@ nav_tissue <- function(ds, res = NULL) {
     for (ep in nav_epochs(ds, sid)) {
       z <- g[g$frame >= ep[[2]] & g$frame <= ep[[3]], ]
       if (!nrow(z)) next
-      key <- paste(floor(z$x / NAV_GRID), floor(z$y / NAV_GRID))
+      key <- paste(floor(z$x / NAV_GRID), floor(z$y / NAV_GRID)); if (d3) key <- paste(key, floor(z$z / NAV_GRID))
       us <- sort(unique(z$unit_id), method = "radix")
       cells <- lapply(us, function(u) unique(key[z$unit_id == u])); names(cells) <- us
       cnt <- table(unlist(cells))
       for (u in us) { v <- cells[[u]]; shared <- sum(cnt[v] > 1)
         rows[[length(rows) + 1L]] <- data.frame(subject_id = sid, unit_id = u, epoch = ep[[1]], group = gg, visited_cells = length(v),
                                                 neighbour_redundancy = if (length(v)) shared / length(v) else NaN, stringsAsFactors = FALSE) }
-      area <- if (nrow(z) >= 3) nav_hull(z$x, z$y)[1] else NaN
+      area <- if (nrow(z) < 3) NaN else if (d3) nav_hull3(cbind(z$x, z$y, z$z))$volume else nav_hull(z$x, z$y)[1]
       srows[[length(srows) + 1L]] <- data.frame(subject_id = sid, epoch = ep[[1]], group = gg, cells = length(us), visited_cells = length(cnt),
-        tissue_coverage = if (!is.na(area) && area > NAV_EPS2) length(cnt) * NAV_GRID^2 / area else NaN, stringsAsFactors = FALSE)
+        tissue_coverage = if (!is.na(area) && area > NAV_EPS2) length(cnt) * NAV_GRID^(if (d3) 3 else 2) / area else NaN, stringsAsFactors = FALSE)
     }
   }
   if (!length(rows)) return(out0)

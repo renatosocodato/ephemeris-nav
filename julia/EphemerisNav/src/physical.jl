@@ -16,9 +16,14 @@ function phys_sensing(c)
     y = 3pi * c["cue_diffusion_um2_min"] * c["tip_radius_um"]^3 * c["sensing_time_min"] * c["cue_uM"] * PHYS_AVOGADRO * c["cue_gradient_per_um"]^2
     return sqrt(pi * y / 2) * (besselix(0, y) + besselix(1, y))
 end
+"The same mean cosine for a direction read in space: a gradient estimate with the noise of phys_sensing on each of three axes."
+function phys_sensing3(c)
+    y = 3pi * c["cue_diffusion_um2_min"] * c["tip_radius_um"]^3 * c["sensing_time_min"] * c["cue_uM"] * PHYS_AVOGADRO * c["cue_gradient_per_um"]^2; r = sqrt(4y)
+    return r > 1e-2 ? (1 - 1 / (r * r)) * erf(r / sqrt(2)) + sqrt(2 / pi) * exp(-r * r / 2) / r : 2 * sqrt(2) * r / (3 * sqrt(pi))
+end
 
 function physical(ds, res, constants::AbstractString)
-    A = ds.acq; S, R, M = res.steps, res.steps_reference, res.track_metrics_long; empty = (physical_tracks=DataFrame(), physical_groups=DataFrame())
+    A = ds.acq; d3 = in_space(A); S, R, M = res.steps, res.steps_reference, res.track_metrics_long; empty = (physical_tracks=DataFrame(), physical_groups=DataFrame())
     (haskey(PHYS_UM, A["length_unit"]) && haskey(PHYS_MIN, A["time_unit"]) && nrow(S) > 0) || return empty
     fl = PHYS_UM[A["length_unit"]]; ft = PHYS_MIN[A["time_unit"]]; c = Dict{String,Any}(JSON.parsefile(constants)); ov = something(get(A, "physics", nothing), Dict()); over = sort([k for k in keys(ov) if haskey(c, k)])
     for k in over
@@ -40,7 +45,7 @@ function physical(ds, res, constants::AbstractString)
         add(ref, metric, v, unit, cause) = push!(rows, (track_id=q[1], epoch=q[2], reference=ref, metric=metric, value=Float64(v), unit=unit, group=sg[s_], subject_id=s_, unit_id=u_, data_kind=kind, causal_use=cause))
         g(m, r="") = get(val, (q[1], q[2], r, m), NaN)
         sp = g("n3.mean_speed") * fl / ft; dur = get(nst, q, 0) * dt; cost = dur > 0 ? N * g("n2.path_length") * fl / (c["delta_um"] * dur) : NaN
-        add("", "n8.surveillance_energy_cost", cost, "ATP/min", EN); add("", "n18.coverage_per_energy", cost > 0 ? g("n2.explored_area_rate") * fl^2 / ft / cost : NaN, "um^2/ATP", EN)
+        add("", "n8.surveillance_energy_cost", cost, "ATP/min", EN); add("", "n18.coverage_per_energy", cost > 0 ? (d3 ? g("n2.explored_volume_rate") * fl : g("n2.explored_area_rate")) * fl^2 / ft / cost : NaN, d3 ? "um^3/ATP" : "um^2/ATP", EN)
         add("", "n17.drag_force", gam * sp, "pN", DR); add("", "n17.reynolds_number", c["density_kg_m3"] * sp * 1e-6 / 60 * a * 1e-6 / (c["viscosity_mPa_s"] * 1e-3), "1", DR)
         add("", "n8.pause_gtpase_ratio", g("n3.pause_durations.mean") * ft / c["gtpase_cycle_min"], "1", "conditional on pauses timed by a GTPase cycle")
         for r in refs
@@ -62,19 +67,19 @@ function physical(ds, res, constants::AbstractString)
         v = sort(filter(!isnan, z.value)); grp(z.group[1], z.epoch[1], z.reference[1], z.metric[1], isempty(v) ? NaN : mean(v), boot_ci(Float64.(v)), z.unit[1], length(v), "tracks", z.causal_use[1])
     end
     if nrow(R) > 0
-        hs = Dict((String(S.track_id[i]), String(S.epoch[i]), S.frame0[i]) => (S.heading[i], S.planar_speed[i]) for i in 1:nrow(S)); B = Dict{Tuple{String,String,String},Vector{Tuple{Float64,Float64}}}()
+        md(x) = x - 2pi * floor(x / (2pi)); sec(x) = mod(Int(floor((md(x + pi) + 1e-9) / (2pi / PHYS_K))), PHYS_K)
+        hs = Dict((String(S.track_id[i]), String(S.epoch[i]), S.frame0[i]) => (S.heading[i], S.planar_speed[i], d3 ? S.elevation[i] : 0.0) for i in 1:nrow(S)); B = Dict{Tuple{String,String,String},Vector{Tuple{Float64,Float64,Int,Int}}}()
         for i in 1:nrow(R)
             s_ = who[(String(R.track_id[i]), String(R.epoch[i]))][1]; haskey(sg, s_) || continue
-            v = get!(B, (sg[s_], String(R.epoch[i]), String(R.reference[i])), Tuple{Float64,Float64}[]); h, sp = hs[(String(R.track_id[i]), String(R.epoch[i]), R.frame0[i])]
-            sp > 0 && !isnan(R.bearing[i]) && push!(v, (h, R.bearing[i]))
+            v = get!(B, (sg[s_], String(R.epoch[i]), String(R.reference[i])), Tuple{Float64,Float64,Int,Int}[]); h, sp, el = hs[(String(R.track_id[i]), String(R.epoch[i]), R.frame0[i])]
+            sp > 0 && !isnan(R.bearing[i]) && push!(v, d3 ? (h, R.bearing[i], octant(h, el), octant(R.target_azimuth[i], R.target_elevation[i])) : (h, R.bearing[i], sec(h), sec(md(h + R.bearing[i] + pi) - pi)))
         end
-        md(x) = x - 2pi * floor(x / (2pi)); sec(x) = mod(Int(floor((md(x + pi) + 1e-9) / (2pi / PHYS_K))), PHYS_K)
         for k in sort(collect(keys(B)))
             z = B[k]; n = length(z); b = NaN; cg = filter(!isnan, T.value[(T.group .== k[1]) .& (T.epoch .== k[2]) .& (T.metric .== "n8.surveillance_energy_cost")])
             if n >= 2 * PHYS_K^2 && !isempty(cg) && mean(cg) > 0
                 q = zeros(PHYS_K, PHYS_K)
-                for (h, be) in z
-                    q[sec(h)+1, sec(md(h + be + pi) - pi)+1] += 1
+                for (_, _, a_, b_) in z
+                    q[a_+1, b_+1] += 1
                 end
                 H(m) = (m = [x for x in m if x > 0]; p = m ./ n; -sum(p .* log.(p)) + (length(m) - 1) / (2n))
                 b = (H(sum(q, dims=2)) + H(sum(q, dims=1)) - H(q)) / log(2) / dt / mean(cg)
@@ -83,7 +88,7 @@ function physical(ds, res, constants::AbstractString)
             if k[3] == "lesion"
                 r = NaN
                 if n > 0 && all(c[x] !== nothing for x in ("cue_uM", "cue_diffusion_um2_min", "cue_gradient_per_um", "sensing_time_min"))
-                    ob = mean(cos.(last.(z))); best = phys_sensing(c); r = ob >= 1 - 1e-12 ? 0.0 : (ob > 0 && 0 < best < 1 ? sqrt(log(ob) / log(best)) : NaN)
+                    ob = mean(cos.([w[2] for w in z])); best = d3 ? phys_sensing3(c) : phys_sensing(c); r = ob >= 1 - 1e-12 ? 0.0 : (ob > 0 && 0 < best < 1 ? sqrt(log(ob) / log(best)) : NaN)
                 end
                 grp(k[1], k[2], k[3], "n11.sensing_limit_ratio", r, none, "1", n, "steps", "conditional on a perfect absorber of the tip radius and the declared cue")
             end

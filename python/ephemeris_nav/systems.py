@@ -11,7 +11,7 @@ import math
 import numpy as np
 import pandas as pd
 
-from . import core
+from . import core, space
 
 NAN = float('nan'); LATTICE = 80; NBOOT = 200
 DELAYS, FAST, SLOW = range(0, 11), (0.5, 1, 2, 4, 8), (2, 4, 8, 16)             # in frames; the slow time in multiples of the fast one
@@ -65,9 +65,11 @@ def holes(P):
     P = np.unique(P, axis=0); n = len(P)
     if n < 3:
         return NAN, NAN, []
-    d = np.hypot(*(P - P[0]).T); on = np.zeros(n, bool); on[0] = True; d[0] = np.inf; far = 0.0
+    d = space.norm(P - P[0]); on = np.zeros(n, bool); on[0] = True; d[0] = np.inf; far = 0.0
     for _ in range(n - 1):
-        j = int(np.argmin(d)); far = max(far, float(d[j])); on[j] = True; d = np.minimum(d, np.hypot(*(P - P[j]).T)); d[on] = np.inf
+        j = int(np.argmin(d)); far = max(far, float(d[j])); on[j] = True; d = np.minimum(d, space.norm(P - P[j])); d[on] = np.inf
+    if P.shape[1] == 3:                             # in space: the balls become one piece; their holes are not followed
+        return far / 2, NAN, []
     lo = P.min(axis=0); e = P.max(axis=0) - lo; h = float(e.max()) / LATTICE; nx, ny = [int(math.ceil(v / h - 1e-9)) + 1 for v in e]
     D = np.full(nx * ny, np.inf); X = lo[0] + h * np.repeat(np.arange(nx), ny); Y = lo[1] + h * np.tile(np.arange(ny), nx)
     for x, y in P:
@@ -97,7 +99,7 @@ def holes(P):
 
 
 def run(ds, res):
-    A = ds['acq']; S, R = res['steps'], res['steps_reference']
+    A = ds['acq']; AX = space.axes(ds); d3 = len(AX) == 3; S, R = res['steps'], res['steps_reference']
     if not len(S):
         return {}
     dt = float(A['frame_interval']); L, T = A['length_unit'], A['time_unit']; kind = A.get('data_kind', 'empirical')
@@ -133,7 +135,7 @@ def run(ds, res):
                         X.append([at[a - l] for l in range(1, 6)]); Y.append(b); own.append(t)
                 if f0 is None or s not in les.index:
                     continue
-                p = pos[t]; p = p[p['frame'] < f0]; h = np.hypot(p['x'] - les.loc[s, 'x'], p['y'] - les.loc[s, 'y']).to_numpy(); pf = p['frame'].to_numpy(); k = np.flatnonzero(np.diff(pf) == 1)
+                p = pos[t]; p = p[p['frame'] < f0]; h = space.norm(p[AX].to_numpy(float) - les.loc[s, AX].to_numpy(float)); pf = p['frame'].to_numpy(); k = np.flatnonzero(np.diff(pf) == 1)
                 if len(k) >= 10:
                     tr.append(t); W.append((dict(zip((f - f0).tolist(), -v)), -float((h[k + 1] - h[k]).mean()) / dt))
             n = 0
@@ -165,10 +167,10 @@ def run(ds, res):
     O = ds['obs'][ds['obs']['track_id'].isin(tg)]; O = O.assign(u=O['track_id'].map(tu))                                # holes of the area visited
     for (s, u), z in O.groupby(['subject_id', 'u'], sort=True):
         for ep, a, b in core.epochs_for(ds, s, ds['obs']['frame']):
-            q = z[(z['frame'] >= a) & (z['frame'] <= b)]; r, h, H = holes(q[['x', 'y']].to_numpy(float))
+            q = z[(z['frame'] >= a) & (z['frame'] <= b)]; r, h, H = holes(q[AX].to_numpy(float))
             if math.isnan(r):
                 continue
-            for nm, v, un in (('connecting_radius', r, L), ('holes', len(H), 'count'), ('largest_hole_radius', max([x[1] for x in H], default=0.0), L), ('largest_persistence', H[0][1] - H[0][0] if H else 0.0, L), ('total_persistence', sum(x[1] - x[0] for x in H), L), ('resolution', 2 * h, L)):
-                U.append(dict(subject_id=s, unit_id=u, group=sg[s], epoch=ep, metric='n21.coverage_persistent_homology.' + nm, value=float(v), unit=un, n=len(q), data_kind=kind, causal_use='descriptive; discs of one radius around every mark'))
+            for nm, v, un in (('connecting_radius', r, L),) if d3 else (('connecting_radius', r, L), ('holes', len(H), 'count'), ('largest_hole_radius', max([x[1] for x in H], default=0.0), L), ('largest_persistence', H[0][1] - H[0][0] if H else 0.0, L), ('total_persistence', sum(x[1] - x[0] for x in H), L), ('resolution', 2 * h, L)):
+                U.append(dict(subject_id=s, unit_id=u, group=sg[s], epoch=ep, metric='n21.coverage_persistent_homology.' + nm, value=float(v), unit=un, n=len(q), data_kind=kind, causal_use='descriptive; balls of one radius around every mark' if d3 else 'descriptive; discs of one radius around every mark'))
             Hs += [dict(subject_id=s, unit_id=u, group=sg[s], epoch=ep, rank=i + 1, appears=x[0], filled=x[1], unit=L, data_kind=kind) for i, x in enumerate(H)]
     return dict(groups=pd.DataFrame(G), curves=pd.DataFrame(C), units=pd.DataFrame(U), holes=pd.DataFrame(Hs))

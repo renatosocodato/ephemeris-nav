@@ -22,7 +22,7 @@ Every summary is computed per group and epoch (the epochs of core.epochs_for); r
 import numpy as np
 import pandas as pd
 
-from . import core
+from . import core, space
 
 EPS = 1e-9
 T_BINS = [0, 2, 5, 10, 20, 40, 80, 180]                 # min since the event
@@ -56,10 +56,10 @@ def response(ds):
         sid = e['scope_id']; ev = int(e['frame']); L = O[O['track_id'] == e['reference_track_id']]
         if not len(L):
             continue
-        lx, ly = float(L['x'].iloc[0]), float(L['y'].iloc[0])
+        AX = space.axes(ds); l0 = L[AX].iloc[0].to_numpy(float)
         tips = O[(O['subject_id'] == sid) & (O['role'] == 'tip')]
         for tid, g in tips.groupby('track_id'):
-            g = g.sort_values('frame', kind='stable'); f = g['frame'].to_numpy(); d = np.hypot(g['x'].to_numpy() - lx, g['y'].to_numpy() - ly)
+            g = g.sort_values('frame', kind='stable'); f = g['frame'].to_numpy(); d = space.norm(g[AX].to_numpy(float) - l0)
             ok = np.diff(f) == 1; u = -np.diff(d) / dt; t0 = (f[:-1] - ev) * dt
             pre = u[ok & (t0 < 0)]; post = ok & (t0 >= 0)
             if len(pre) < 10 or post.sum() < 20:
@@ -104,13 +104,13 @@ def response(ds):
 # ---- rung 5 -----------------------------------------------------------------------------------------------------------------
 def pool(ds, nb=5):
     O = ds['obs']; dt = float(ds['acq']['frame_interval']); grp = _groups(ds); acc = {}
-    soma = O[O['role'] == 'reference:soma'].set_index(['unit_id', 'frame'])[['x', 'y']]
+    soma = O[O['role'] == 'reference:soma'].set_index(['unit_id', 'frame'])[space.axes(ds)]
     tips = O[O['role'] == 'tip']
     for (sid, uid), g in tips.groupby(['subject_id', 'unit_id']):
         if (uid, g['frame'].iloc[0]) not in soma.index:
             continue
         s = soma.loc[uid]; g = g.join(s, on='frame', rsuffix='_s').dropna(subset=['x_s'])
-        g = g.assign(r=np.hypot(g['x'] - g['x_s'], g['y'] - g['y_s']))
+        g = g.assign(r=space.norm(np.column_stack([g[c] - g[c + '_s'] for c in space.axes(ds)])))
         W = g.pivot_table(index='frame', columns='track_id', values='r').dropna()
         if W.shape[1] < 2 or len(W) < 10:
             continue
@@ -154,15 +154,15 @@ def contact(ds):
     O = ds['obs']; grp = _groups(ds); acc = {}
     tips = O[O['role'] == 'tip']
     for sid, g in tips.groupby('subject_id'):
-        X = g.pivot_table(index='frame', columns='track_id', values='x'); Y = g.pivot_table(index='frame', columns='track_id', values='y')
+        W = [g.pivot_table(index='frame', columns='track_id', values=c) for c in space.axes(ds)]; X = W[0]
         cell = g.drop_duplicates('track_id').set_index('track_id')['unit_id'].reindex(X.columns).to_numpy()
         diff = cell[:, None] != cell[None, :]; iu = np.triu_indices(len(cell), 1); pair = diff[iu]
         for ep, lo, hi in _epoch_frames(ds, sid, X.index):
-            m = (X.index >= lo) & (X.index <= hi); x = X.to_numpy()[m]; y = Y.to_numpy()[m]; fr = X.index.to_numpy()[m]
+            m = (X.index >= lo) & (X.index <= hi); w = np.stack([v.to_numpy()[m] for v in W], axis=-1); fr = X.index.to_numpy()[m]
             if len(fr) < 5:
                 continue
             a = acc.setdefault((grp[sid], ep), dict(d=[], dd=[], d1=[], nn=[]))
-            Dm = np.hypot(x[:, :, None] - x[:, None, :], y[:, :, None] - y[:, None, :])
+            Dm = space.norm(w[:, :, None] - w[:, None, :])
             P = Dm[:, iu[0], iu[1]][:, pair]
             a['d'].append(P[np.isfinite(P)])
             cons = np.diff(fr) == 1

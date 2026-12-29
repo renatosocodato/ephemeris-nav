@@ -1,0 +1,11 @@
+dataset_id,subject_id,unit_id,track_id,role,frame,x,y,z,data_kind
+helix,S1,U1,H_soma,reference:soma,1,0.0,0.0,0.0,in_silico
+helix,S1,U1,H_soma,reference:soma,2,0.0,0.0,0.0,in_silico
+helix,S1,U1,H_soma,reference:soma,3,0.0,0.0,0.0,in_silico
+helix,S1,U1,H_soma,reference:soma,4,0.0,0.0,0.0,in_silico
+helix,S1,U1,H_soma,reference:soma,5,0.0,0.0,0.0,in_silico
+helix,S1,U1,H_tip,tip,1,2.0,0.0,0.0,in_silico
+helix,S1,U1,H_tip,tip,2,0.0,2.0,1.0,in_silico
+helix,S1,U1,H_tip,tip,3,-2.0,0.0,2.0,in_silico
+helix,S1,U1,H_tip,tip,4,0.0,-2.0,3.0,in_silico
+helix,S1,U1,H_tip,tip,5,2.0,0.0,4.0,in_silico

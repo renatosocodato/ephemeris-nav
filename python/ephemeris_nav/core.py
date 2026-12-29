@@ -8,7 +8,7 @@ import pandas as pd
 
 from scipy import special as _sp
 
-from . import cards
+from . import cards, space
 
 NAN = float('nan')
 
@@ -35,7 +35,10 @@ def _stop(T, acq):
     no(not len(O), 'observations.csv has no rows')
     for t in ('observations', 'events'):
         no(t in T and len(T[t]) and not T[t]['frame'].str.fullmatch(r'-?[0-9]+').all(), '%s.csv: a frame is not an integer' % t)
-    for c in ('x', 'y'):
+    no(acq['n_dim'] not in (2, 3), 'acquisition.json: n_dim must be 2 or 3')
+    no(acq['n_dim'] == 3 and 'z' not in O, 'observations.csv lacks the column z, and n_dim is 3')
+    no(acq['n_dim'] == 2 and 'z' in O and (O['z'] != '').any(), 'observations.csv holds z and n_dim is 2: declare n_dim 3, or leave z out')
+    for c in ('x', 'y', 'z')[:acq['n_dim']]:
         no(not np.isfinite(pd.to_numeric(O[c], errors='coerce').to_numpy(float)).all(), 'observations.csv: a value of %s is not a finite number' % c)
     no(O.duplicated(['track_id', 'frame']).any(), 'duplicate key (track_id, frame) in observations')
     no(K['track_id'].duplicated().any(), 'duplicate track_id in tracks')
@@ -54,6 +57,8 @@ def read_dataset(path):
     acq = json.load(open(os.path.join(path, 'acquisition.json'), encoding='utf-8'))
     _stop(dict(observations=obs, tracks=tracks, subjects=subjects, events=events), acq)
     obs['x'] = obs['x'].astype(float); obs['y'] = obs['y'].astype(float); obs['frame'] = obs['frame'].astype(int)
+    if acq['n_dim'] == 3:
+        obs['z'] = obs['z'].astype(float)
     if len(events):
         events['frame'] = events['frame'].astype(int)
     return dict(obs=obs, tracks=tracks, subjects=subjects, events=events, acq=acq, path=path)
@@ -354,7 +359,7 @@ def recording_lattices(metrology):
     return dict(zip(m['reference'].astype(str), m['value'].astype(float)))
 
 
-def marks_metrology(obs, unit, eps=EPS_ZERO):
+def marks_metrology(obs, unit, eps=EPS_ZERO, d3=False):
     """Rows of the metrology table that come from the marks alone: the lattice of the data set and of every recording, and the steps of every
     reference. The share of zero steps that chance explains is the mean over the lattices present, weighted by their steps."""
     mrow = []
@@ -370,6 +375,13 @@ def marks_metrology(obs, unit, eps=EPS_ZERO):
         lat[s] = recording_lattice(v, float(w.min()) if len(w) else NAN, q)
         mrow.append(dict(quantity='n0.recording_lattice', reference=s, value=lat[s], unit=unit, n=int(len(v))))
     qs = np.array([lat[s] or q for s in subj], dtype=float)
+    if d3:                                          # the spacing of the planes is a lattice of its own
+        ddz = g1['z'].diff().abs().to_numpy(); zz = od['z'].to_numpy(float); w = ddz[one]; w = w[w > eps]; qz = float(w.min()) if len(w) else NAN; latz = {}
+        mrow.append(dict(quantity='n0.quantization_step.z', reference='', value=qz, unit=unit, n=int(len(w))))
+        for s in sorted(set(subj)):
+            at = subj == s; w = ddz[one & at]; w = w[w > eps]; latz[s] = recording_lattice(zz[at], float(w.min()) if len(w) else NAN, qz)
+            mrow.append(dict(quantity='n0.recording_lattice.z', reference=s, value=latz[s], unit=unit, n=int(at.sum())))
+        qsz = np.nan_to_num(np.array([latz[s] or qz for s in subj], dtype=float))
     for role in sorted(set(r_ for r_ in roles if r_.startswith('reference:'))):
         sel = one & (roles == role)
         st = np.hypot(ddx[sel], ddy[sel]); nm_ = role.split(':', 1)[1]; rms = float(np.sqrt((st ** 2).mean())) if len(st) else NAN
@@ -377,6 +389,20 @@ def marks_metrology(obs, unit, eps=EPS_ZERO):
         mrow.append(dict(quantity='n0.reference_jitter.share_of_steps_moved', reference=nm_, value=float((st > eps).mean()) if len(st) else NAN, unit='1', n=int(len(st))))
         part = [(int((qs[sel] == u).sum()), chance_unmoved(float(np.sqrt((st[qs[sel] == u] ** 2).mean())), u)) for u in sorted(set(qs[sel][np.isfinite(qs[sel])]))]
         chance = sum(k * c for k, c in part if c == c) / sum(k for k, _ in part) if any(c == c for _, c in part) else NAN
+        if d3:
+            sz = ddz[sel]; mrow.append(dict(quantity='n0.reference_jitter.rms_step_plane', reference=nm_, value=rms, unit=unit, n=int(len(st))))
+            mrow.append(dict(quantity='n0.reference_jitter.rms_step_z', reference=nm_, value=float(np.sqrt((sz ** 2).mean())) if len(sz) else NAN, unit=unit, n=int(len(st))))
+            k = pc = 0.0
+            for a_, b_ in sorted(set(zip(qs[sel][np.isfinite(qs[sel])], qsz[sel][np.isfinite(qs[sel])]))) if len(st) else []:      # plane and z are unmoved together
+                at = (qs[sel] == a_) & (qsz[sel] == b_); c1 = chance_unmoved(float(np.sqrt((st[at] ** 2).mean())), a_)
+                rz = float(np.sqrt((sz[at] ** 2).mean())); c2 = 1.0 if rz <= eps else math.sqrt(chance_unmoved(rz * math.sqrt(2), b_))
+                k += at.sum(); pc += at.sum() * c1 * c2 if c1 == c1 else 0.0
+            chance = pc / k if k and chance == chance else NAN; st = np.sqrt(st ** 2 + sz ** 2); rms = float(np.sqrt((st ** 2).mean())) if len(st) else NAN
+            for r_ in mrow:                                     # the two rows above are of the steps in space
+                if r_['reference'] == nm_ and r_['quantity'] == 'n0.reference_jitter.rms_step':
+                    r_['value'] = rms
+                if r_['reference'] == nm_ and r_['quantity'] == 'n0.reference_jitter.share_of_steps_moved':
+                    r_['value'] = float((st > eps).mean()) if len(st) else NAN
         mrow.append(dict(quantity='n0.reference_jitter.unmoved_by_chance', reference=nm_, value=chance, unit='1', n=int(len(st))))
     return mrow
 
@@ -397,6 +423,7 @@ def compute(ds, eps=EPS_ZERO, summaries=True):
     unit_metrics_long, field_metrics_long, curves, distributions, metrology, summaries, contrasts, selftest). eps is the numerical zero in data units."""
     obs, tracks, dt = ds['obs'], ds['tracks'], float(ds['acq']['frame_interval'])
     L, T = ds['acq']['length_unit'], ds['acq']['time_unit']
+    AX = space.axes(ds); nd = len(AX); d3 = nd == 3; IS = 'not_defined_in_space'; hand = space.handedness(ds['acq']) if d3 else 1.0; into = -1.0 if ds['acq'].get('z_orientation') == 'out_of_sample' else 1.0
     pos = {tid: g.sort_values('frame', kind='stable') for tid, g in obs.groupby('track_id', sort=True)}
     refs = tracks[tracks['role'].str.startswith('reference:')]
     frames_all = obs['frame']
@@ -412,6 +439,8 @@ def compute(ds, eps=EPS_ZERO, summaries=True):
         return min(23, int(math.floor((a + math.pi + 1e-9) / BIN_A)))
 
     def add2(tid, row, epoch, ref, metric, value, unit, n, need=1):
+        if d3 and metric in space.PLANE_ONLY:
+            return add(tid, row, epoch, ref, metric, NAN, unit, n, IS)
         v = NAN if value is None else float(value)
         add(tid, row, epoch, ref, metric, v, unit, n, '' if not math.isnan(v) else ('too_few_steps' if n < need else 'not_defined_for_epoch'))
 
@@ -433,30 +462,32 @@ def compute(ds, eps=EPS_ZERO, summaries=True):
         my_refs = refs[((refs['scope'] == 'unit') & (refs['unit_id'] == tr['unit_id'])) | ((refs['scope'] == 'subject') & (refs['subject_id'] == tr['subject_id'])) | (refs['scope'] == 'dataset')]
         for epoch, f_lo, f_hi in epochs_for(ds, tr['subject_id'], frames_all):
             e = g[(g['frame'] >= f_lo) & (g['frame'] <= f_hi)]
-            fr = e['frame'].to_numpy(); xy = e[['x', 'y']].to_numpy()
+            fr = e['frame'].to_numpy(); xy = e[AX].to_numpy()
             n_obs = len(fr)
             if n_obs == 0:
                 continue
             consec = np.where(np.diff(fr) == 1)[0] if n_obs > 1 else np.array([], int)
-            u = xy[consec + 1] - xy[consec] if len(consec) else np.zeros((0, 2))
-            ln = np.hypot(u[:, 0], u[:, 1])
+            u = xy[consec + 1] - xy[consec] if len(consec) else np.zeros((0, nd))
+            ln = space.norm(u)
             sp = ln / dt
             hd = np.array([math.atan2(a[1], a[0]) if l > 0 else NAN for a, l in zip(u, ln)])
             turn = np.full(len(consec), NAN)
             for j in range(len(consec) - 1):
                 if consec[j + 1] == consec[j] + 1 and ln[j] > 0 and ln[j + 1] > 0:
-                    turn[j] = wrap(hd[j + 1] - hd[j])
+                    turn[j] = space.angle(u[j], u[j + 1]) if d3 else wrap(hd[j + 1] - hd[j])
             acc, jrk, kpa = cards.step_extras(u, consec, turn, ln, dt)
             for j, i in enumerate(consec):
                 steps.append(dict(track_id=tid, epoch=epoch, frame0=int(fr[i]), dx=u[j, 0], dy=u[j, 1], planar_speed=sp[j], heading=hd[j], turning_angle=turn[j],
                                   acceleration_x=acc[j, 0], acceleration_y=acc[j, 1], jerk_x=jrk[j, 0], jerk_y=jrk[j, 1], path_curvature=kpa[j], data_kind=kind))
+                if d3:
+                    steps[-1].update(dz=u[j, 2], elevation=math.atan2(u[j, 2], math.hypot(u[j, 0], u[j, 1])) if ln[j] > 0 else NAN, acceleration_z=acc[j, 2], jerk_z=jrk[j, 2])
             ns = len(consec)
             has_gap = n_obs >= 2 and (fr[-1] - fr[0] + 1) != n_obs
             span = fr[-1] - fr[0] + 1
             add(tid, row, epoch, '', 'n0.gap_fraction', (span - n_obs) / span, '1', ns)
             add(tid, row, epoch, '', 'n0.track_completeness', n_obs / (f_hi - f_lo + 1), '1', ns)
             path = float(ln.sum()) if ns else NAN
-            net = float(np.hypot(*(xy[-1] - xy[0]))) if n_obs >= 2 else NAN
+            net = float(space.norm(xy[-1] - xy[0])) if n_obs >= 2 else NAN
             add(tid, row, epoch, '', 'n2.path_length', path, L, ns)
             add(tid, row, epoch, '', 'n2.net_displacement', net, L, ns)
             add(tid, row, epoch, '', 'n2.global_velocity', net / ((fr[-1] - fr[0]) * dt) if n_obs >= 2 else NAN, L + '/' + T, ns)
@@ -467,7 +498,7 @@ def compute(ds, eps=EPS_ZERO, summaries=True):
             if n_obs >= 2:
                 dmax = 0.0
                 for a in range(n_obs - 1):
-                    dd = np.hypot(xy[a + 1:, 0] - xy[a, 0], xy[a + 1:, 1] - xy[a, 1]).max()
+                    dd = space.norm(xy[a + 1:] - xy[a]).max()
                     dmax = max(dmax, float(dd))
                 c = xy.mean(axis=0)
                 rg = math.sqrt(float(((xy - c) ** 2).sum(axis=1).mean())); rg = rg if rg > EPS_ZERO else 0.0      # a point that never moves has none
@@ -485,9 +516,15 @@ def compute(ds, eps=EPS_ZERO, summaries=True):
                 add(tid, row, epoch, '', 'n2.tortuosity', NAN, '1', ns, 'gap_policy')
             else:
                 add2(tid, row, epoch, '', 'n2.tortuosity', path / net if ns and net > 0 else NAN, '1', ns)
-            ha, hp = hull(xy) if n_obs >= 2 else (NAN, NAN)
+            H3 = space.hull3(xy) if d3 and n_obs >= 2 else None; ha, hp = (H3['area'], NAN) if H3 else (hull(xy) if n_obs >= 2 else (NAN, NAN))
             add(tid, row, epoch, '', 'n2.convex_hull_area', ha, L + '^2', ns)
-            add(tid, row, epoch, '', 'n2.convex_hull_perimeter', hp, L, ns)
+            add(tid, row, epoch, '', 'n2.convex_hull_perimeter', hp, L, ns, IS if d3 else '')
+            if d3:
+                dur_ = float(fr[-1] - fr[0]) * dt; zz = xy[:, 2]
+                add(tid, row, epoch, '', 'n2.convex_hull_volume', H3['volume'] if H3 else NAN, L + '^3', ns)
+                add2(tid, row, epoch, '', 'n2.explored_volume_rate', space.explored_volume(xy) / dur_ if dur_ > 0 else NAN, L + '^3/' + T, ns)
+                add(tid, row, epoch, '', 'n21.tip_depth.mean', into * float(zz.mean()), L, ns)
+                add2(tid, row, epoch, '', 'n21.tip_depth.rate', into * float(u[:, 2].mean()) / dt if ns else NAN, L + '/' + T, ns)
             add2(tid, row, epoch, '', 'n3.fano_factor', ln.var(ddof=1) / ln.mean() if ns >= 2 and ln.mean() > 0 else NAN, L, ns, 2)
             add2(tid, row, epoch, '', 'n3.duty_cycle', float((sp > 0).mean()) if ns else NAN, '1', ns)
             rl = run_lengths([bool(v > 0) for v in sp], chain0) if ns else {}
@@ -499,11 +536,11 @@ def compute(ds, eps=EPS_ZERO, summaries=True):
             else:
                 tirr = NAN
             add2(tid, row, epoch, '', 'n3.time_irreversibility', tirr, '1', ns, 2)
-            add2(tid, row, epoch, '', 'n5.drift_velocity', math.hypot(u[:, 0].mean(), u[:, 1].mean()) / dt if ns else NAN, L + '/' + T, ns)
+            add2(tid, row, epoch, '', 'n5.drift_velocity', float(space.norm(u.mean(axis=0))) / dt if ns else NAN, L + '/' + T, ns)
             at = {int(f): i for i, f in enumerate(fr)}
             msd = []
             for k in (1, 2, 3, 4):
-                sq = [(xy[at[f + k], 0] - xy[i, 0]) ** 2 + (xy[at[f + k], 1] - xy[i, 1]) ** 2 for f, i in at.items() if f + k in at]
+                sq = [((xy[at[f + k]] - xy[i]) ** 2).sum() for f, i in at.items() if f + k in at]
                 msd.append(float(np.mean(sq)) if sq else NAN)
             add2(tid, row, epoch, '', 'n5.msd.lag1', msd[0], L + '^2', ns)
             if all((not math.isnan(v)) and v > 0 for v in msd):
@@ -515,19 +552,24 @@ def compute(ds, eps=EPS_ZERO, summaries=True):
             for m_, v_, u_, n_, k_ in cards.kinematic(xy, fr, consec, sp, dt, L, T) + cards.kinematic2(xy, fr, consec, ln, turn, dt, L, T):
                 add2(tid, row, epoch, '', m_, v_, u_, n_, k_)
             den = float((ln ** 2).mean()) if ns else 0.0
-            add2(tid, row, epoch, '', 'n5.velocity_autocorrelation.lag1', float(np.mean([u[j, 0] * u[j + 1, 0] + u[j, 1] * u[j + 1, 1] for j in pj])) / den if pj and den > 0 else NAN, '1', ns, 2)
+            add2(tid, row, epoch, '', 'n5.velocity_autocorrelation.lag1', float(np.mean([(u[j] * u[j + 1]).sum() for j in pj])) / den if pj and den > 0 else NAN, '1', ns, 2)
             tn = turn[~np.isnan(turn)]
             add2(tid, row, epoch, '', 'n5.turning_angle_distribution.mean_cosine', float(np.cos(tn).mean()) if len(tn) else NAN, '1', ns, 2)
             if ns >= 2:
-                r2 = (u[:, 0] - u[:, 0].mean()) ** 2 + (u[:, 1] - u[:, 1].mean()) ** 2
-                ngp = float((r2 ** 2).mean()) / (2 * float(r2.mean()) ** 2) - 1 if r2.mean() > EPS2 else NAN
+                r2 = ((u - u.mean(axis=0)) ** 2).sum(axis=1)
+                ngp = float((r2 ** 2).mean()) / ((5 / 3 if d3 else 2) * float(r2.mean()) ** 2) - 1 if r2.mean() > EPS2 else NAN
             else:
                 ngp = NAN
             add2(tid, row, epoch, '', 'n5.non_gaussian_parameter', ngp, '1', ns, 2)
             hh = hd[~np.isnan(hd)]
-            add2(tid, row, epoch, '', 'n16.rotational_isotropy.resultant_length', math.hypot(float(np.cos(hh).mean()), float(np.sin(hh).mean())) if len(hh) else NAN, '1', ns)
-            if len(tn) >= 3:
-                c0 = tn - tn.mean(); v2 = float((c0 ** 2).mean())
+            add2(tid, row, epoch, '', 'n16.rotational_isotropy.resultant_length', (float(space.norm((u[ln > 0] / ln[ln > 0][:, None]).mean(axis=0))) if d3 else math.hypot(float(np.cos(hh).mean()), float(np.sin(hh).mean()))) if len(hh) else NAN, '1', ns)
+            tm = tn
+            if d3:                                  # the signed angle of a path in space is its torsion
+                tm = np.array([space.torsion(u[j], u[j + 1], u[j + 2]) for j in range(ns - 2) if consec[j + 2] == consec[j] + 2]); tm = hand * tm[~np.isnan(tm)]
+                if len(tm) >= 3:                    # a torsion of half a turn has no sign: it counts half on each side
+                    tm = np.concatenate([tm, np.where(np.abs(tm) >= math.pi, -tm, tm)])
+            if len(tm) >= 3:
+                c0 = tm - tm.mean(); v2 = float((c0 ** 2).mean())
                 skew = float((c0 ** 3).mean()) / v2 ** 1.5 if v2 > EPS2 else NAN
             else:
                 skew = NAN
@@ -589,23 +631,29 @@ def compute(ds, eps=EPS_ZERO, summaries=True):
                 pent = NAN
             add2(tid, row, epoch, '', 'n3.permutation_entropy', pent, '1', ns, 3)
             if has_gap:
-                add(tid, row, epoch, '', 'n15.hull_perimeter_ratio', NAN, '1', ns, 'gap_policy')
+                add(tid, row, epoch, '', 'n15.hull_perimeter_ratio', NAN, '1', ns, IS if d3 else 'gap_policy')
                 add(tid, row, epoch, '', 'n15.hull_area_ratio', NAN, '1', ns, 'gap_policy')
+                if d3:
+                    add(tid, row, epoch, '', 'n15.hull_volume_ratio', NAN, '1', ns, 'gap_policy')
             else:
-                hpr = har = NAN
+                hpr = har = hvr = NAN
                 if ns >= 2:
-                    s2_ = float((ln ** 2).mean()) / 2.0
-                    if s2_ > EPS2:
+                    s2_ = float((ln ** 2).mean()) / nd
+                    if d3 and s2_ > EPS2:
+                        har, hvr = space.hull_ratios(H3, s2_, ns)
+                    elif s2_ > EPS2:
                         sg_ = math.sqrt(s2_)
                         hpr = hp / (math.sqrt(2 * math.pi) * sg_ * sum(k ** -0.5 for k in range(1, ns + 1)))
                         har = ha / (s2_ / 2.0 * sum(1.0 / math.sqrt(i * j) for i in range(1, ns + 1) for j in range(1, ns - i + 1)))
                 add2(tid, row, epoch, '', 'n15.hull_perimeter_ratio', hpr, '1', ns, 2)
                 add2(tid, row, epoch, '', 'n15.hull_area_ratio', har, '1', ns, 2)
-            cells = [(int(math.floor(a_ / GRID)), int(math.floor(b_ / GRID))) for a_, b_ in xy]
+                if d3:
+                    add2(tid, row, epoch, '', 'n15.hull_volume_ratio', hvr, '1', ns, 3)
+            cells = [tuple(int(math.floor(a_ / GRID)) for a_ in p_) for p_ in xy]
             if has_gap:
-                add(tid, row, epoch, '', 'n18.search_efficiency', NAN, L, ns, 'gap_policy')
+                add(tid, row, epoch, '', 'n18.search_efficiency', NAN, L + '^2' if d3 else L, ns, 'gap_policy')
             else:
-                add2(tid, row, epoch, '', 'n18.search_efficiency', len(set(cells)) * GRID ** 2 / path if ns and path > 0 else NAN, L, ns)
+                add2(tid, row, epoch, '', 'n18.search_efficiency', len(set(cells)) * GRID ** nd / path if ns and path > 0 else NAN, L + '^2' if d3 else L, ns)
             seen = set(); rev = 0
             for i in range(n_obs):
                 if i > 0 and fr[i] - fr[i - 1] == 1 and cells[i] in seen:
@@ -613,7 +661,7 @@ def compute(ds, eps=EPS_ZERO, summaries=True):
                 seen.add(cells[i])
             add2(tid, row, epoch, '', 'n18.revisit_rate', rev / ns if ns else NAN, '1', ns)
             for k in range(1, MAX_LAG + 1):
-                sq = [(xy[at[f + k], 0] - xy[i, 0]) ** 2 + (xy[at[f + k], 1] - xy[i, 1]) ** 2 for f, i in at.items() if f + k in at]
+                sq = [((xy[at[f + k]] - xy[i]) ** 2).sum() for f, i in at.items() if f + k in at]
                 if sq:
                     curves.append(dict(track_id=tid, epoch=epoch, curve='n5.msd', lag=k, value=float(np.mean(sq)), n_pairs=len(sq), unit=L + '^2', data_kind=kind))
             sf0 = {int(fr[i]): j for j, i in enumerate(consec)}
@@ -621,12 +669,12 @@ def compute(ds, eps=EPS_ZERO, summaries=True):
                 pr = [(j, sf0[f + k]) for f, j in sf0.items() if f + k in sf0]
                 if pr:
                     curves.append(dict(track_id=tid, epoch=epoch, curve='n5.velocity_autocorrelation', lag=k,
-                                       value=float(np.mean([u[a_, 0] * u[b_, 0] + u[a_, 1] * u[b_, 1] for a_, b_ in pr])) / dt ** 2, n_pairs=len(pr), unit=L + '^2/' + T + '^2', data_kind=kind))
+                                       value=float(np.mean([(u[a_] * u[b_]).sum() for a_, b_ in pr])) / dt ** 2, n_pairs=len(pr), unit=L + '^2/' + T + '^2', data_kind=kind))
             # ---- distributions of a track, counted per subject and epoch
             for k in DIST_LAGS:
                 for f, i in at.items():
                     if f + k in at:
-                        r_ = math.hypot(xy[at[f + k], 0] - xy[i, 0], xy[at[f + k], 1] - xy[i, 1])
+                        r_ = float(space.norm(xy[at[f + k]] - xy[i]))
                         dadd(row['subject_id'], epoch, '', 'n5.displacement_distribution.lag%d' % k, math.floor((r_ + eps) / BIN_L), kind)
             for a_ in tn:
                 dadd(row['subject_id'], epoch, '', 'n5.turning_angle_distribution', abin(float(a_)), kind)
@@ -640,13 +688,13 @@ def compute(ds, eps=EPS_ZERO, summaries=True):
                 if rf['track_id'] not in pos:
                     continue
                 name = rf['role'].split(':', 1)[1]
-                q = pos[rf['track_id']].set_index('frame')[['x', 'y']]
+                q = pos[rf['track_id']].set_index('frame')[AX]
                 have = np.array([f in q.index for f in fr])
                 if not have.any():
                     continue
-                qxy = np.full((n_obs, 2), NAN)
+                qxy = np.full((n_obs, nd), NAN)
                 qxy[have] = q.loc[fr[have]].to_numpy()
-                d = np.hypot(xy[:, 0] - qxy[:, 0], xy[:, 1] - qxy[:, 1])
+                d = space.norm(xy - qxy)
                 ok = np.array([have[i] and have[i + 1] for i in consec], bool) if ns else np.array([], bool)
                 idx = consec[ok]
                 rho = (d[idx + 1] - d[idx]) / dt
@@ -655,27 +703,31 @@ def compute(ds, eps=EPS_ZERO, summaries=True):
                 bear = np.full(len(idx), NAN); hdk = hd[ok]
                 beta = [math.atan2(xy[i, 1] - qxy[i, 1], xy[i, 0] - qxy[i, 0]) if d[i] > 0 else NAN for i in range(n_obs)]
                 two = sorted(my_refs['role']) if len(my_refs) == 2 else None
-                if two:                             # side of the axis from the first reference (alphabetical) to the second
+                if two and not d3:                  # side of the axis from the first reference (alphabetical) to the second
                     ax = [pos[my_refs[my_refs['role'] == r_]['track_id'].iloc[0]].set_index('frame')[['x', 'y']].reindex(fr).to_numpy() for r_ in two]
                     cr_ = (ax[1][:, 0] - ax[0][:, 0]) * (xy[:, 1] - ax[0][:, 1]) - (ax[1][:, 1] - ax[0][:, 1]) * (xy[:, 0] - ax[0][:, 0])
                     side = [NAN if math.isnan(v_) else (1.0 if v_ > eps else -1.0 if v_ < -eps else 0.0) for v_ in cr_]
                 else:
                     side = [NAN] * n_obs
-                held = np.hypot(xy[idx + 1, 0] - qxy[idx, 0], xy[idx + 1, 1] - qxy[idx, 1]); nshare.setdefault(name, []).append((rho, (d[idx + 1] - held) / dt))
+                held = space.norm(xy[idx + 1] - qxy[idx]); nshare.setdefault(name, []).append((rho, (d[idx + 1] - held) / dt))
                 for j, i in enumerate(idx):
                     follow = j + 1 < len(idx) and idx[j + 1] == i + 1
                     if d[i] > 0:
                         er = (xy[i] - qxy[i]) / d[i]
-                        tang[j] = (er[0] * uu[j, 1] - er[1] * uu[j, 0]) / dt
+                        tang[j] = float(space.norm(space.cross(er, uu[j]))) / dt if d3 else (er[0] * uu[j, 1] - er[1] * uu[j, 0]) / dt
                         if ll[j] > 0:
                             cosv[j] = float(np.dot(uu[j], qxy[i] - xy[i])) / (ll[j] * d[i])
-                            bear[j] = wrap(math.atan2(qxy[i, 1] - xy[i, 1], qxy[i, 0] - xy[i, 0]) - hdk[j])
+                            bear[j] = space.angle(uu[j], qxy[i] - xy[i]) if d3 else wrap(math.atan2(qxy[i, 1] - xy[i, 1], qxy[i, 0] - xy[i, 0]) - hdk[j])
                     cls = 'outward' if rho[j] > eps else ('inward' if rho[j] < -eps else 'zero')
                     steps_ref.append(dict(track_id=tid, epoch=epoch, reference=name, frame0=int(fr[i]), range0=d[i], range1=d[i + 1], range_rate=rho[j],
                                           tangential_rate=tang[j], directional_cosine=cosv[j], bearing=bear[j], radial_class=cls,
                                           relative_dx=uu[j, 0] - (qxy[i + 1, 0] - qxy[i, 0]), relative_dy=uu[j, 1] - (qxy[i + 1, 1] - qxy[i, 1]),
                                           radial_acceleration=(rho[j + 1] - rho[j]) / dt if follow else NAN,
-                                          angular_velocity=wrap(beta[i + 1] - beta[i]) / dt if d[i] > 0 and d[i + 1] > 0 else NAN, axis_side=side[i], data_kind=kind))
+                                          angular_velocity=(space.angle(xy[i] - qxy[i], xy[i + 1] - qxy[i + 1]) if d3 else wrap(beta[i + 1] - beta[i])) / dt if d[i] > 0 and d[i + 1] > 0 else NAN, axis_side=side[i], data_kind=kind))
+                    if d3:
+                        w_ = qxy[i] - xy[i]
+                        steps_ref[-1].update(relative_dz=uu[j, 2] - (qxy[i + 1, 2] - qxy[i, 2]), target_azimuth=math.atan2(w_[1], w_[0]) if d[i] > 0 else NAN,
+                                             target_elevation=math.atan2(w_[2], math.hypot(w_[0], w_[1])) if d[i] > 0 else NAN)
                 nr = len(idx)
                 cls = np.where(rho > eps, 1, np.where(rho < -eps, -1, 0))
                 pairs = [(a, b) for a, b in zip(range(nr - 1), range(1, nr)) if idx[b] == idx[a] + 1]
@@ -741,8 +793,8 @@ def compute(ds, eps=EPS_ZERO, summaries=True):
                 else:
                     fmi = NAN
                     if have[0] and ns and path > 0 and d[0] > 0:
-                        ex, ey = (qxy[0, 0] - xy[0, 0]) / d[0], (qxy[0, 1] - xy[0, 1]) / d[0]
-                        fmi = float((u[:, 0] * ex + u[:, 1] * ey).sum()) / path
+                        ex = (qxy[0] - xy[0]) / d[0]
+                        fmi = float((u * ex).sum(axis=1).sum()) / path
                     add2(tid, row, epoch, name, 'n6.forward_migration_index', fmi, '1', nr)
                 if nr >= 3:
                     xs, ys = d[idx], sp[ok]
@@ -827,16 +879,20 @@ def compute(ds, eps=EPS_ZERO, summaries=True):
                     elif 1 - rl > 1e-9:
                         kap = 1 / (rl ** 3 - 4 * rl ** 2 + 3 * rl)
                     pvt = 0.5 * math.erfc(cb * math.sqrt(len(bb)))
+                    if d3:                          # about the direction of the reference, in space
+                        rl = abs(cb); kap = space.vmf_kappa(rl); pvt = 0.5 * math.erfc(cb * math.sqrt(1.5 * len(bb)))
                 add2(tid, row, epoch, name, 'n6.angular_concentration', kap, '1', nr, 3)
                 add2(tid, row, epoch, name, 'n6.angular_concentration.resultant_length', rl, '1', nr, 3)
                 add2(tid, row, epoch, name, 'n6.angular_concentration.v_test_p', pvt, '1', nr, 3)
-                for m_, v_, u_, n_, k_ in cards.radial(cls, rchain, kap, nr):
+                for m_, v_, u_, n_, k_ in cards.radial(cls, rchain, kap, nr, d3):
                     add2(tid, row, epoch, name, m_, v_, u_, n_, k_)
                 for i in idx:
                     dadd(row['subject_id'], epoch, name, 'n1.range_rate', math.floor((d[i + 1] - d[i] + eps) / BIN_L), kind)
                 for b_ in bb:
                     dadd(row['subject_id'], epoch, name, 'n1.bearing_to_reference', abin(float(b_)), kind)
-                if nr:
+                if nr and d3:
+                    rv = xy - qxy; am = float(space.norm(space.cross(rv[idx], uu).mean(axis=0))) / dt; wn = space.winding(rv, idx); sw = 0.5 * float(space.norm(space.cross(rv[idx], rv[idx + 1]).sum(axis=0)))
+                elif nr:
                     am = float(np.mean([((xy[i, 0] - qxy[i, 0]) * uu[j, 1] - (xy[i, 1] - qxy[i, 1]) * uu[j, 0]) / dt for j, i in enumerate(idx)]))
                     wn = sum(wrap(math.atan2(xy[i + 1, 1] - qxy[i + 1, 1], xy[i + 1, 0] - qxy[i + 1, 0]) - math.atan2(xy[i, 1] - qxy[i, 1], xy[i, 0] - qxy[i, 0])) for i in idx) / (2 * math.pi)
                     sw = 0.5 * sum((xy[i, 0] - qxy[i, 0]) * (xy[i + 1, 1] - qxy[i + 1, 1]) - (xy[i, 1] - qxy[i, 1]) * (xy[i + 1, 0] - qxy[i + 1, 0]) for i in idx)
@@ -847,6 +903,8 @@ def compute(ds, eps=EPS_ZERO, summaries=True):
                 add2(tid, row, epoch, name, 'n16.signed_swept_area', sw, L + '^2', nr)
                 tt = tang[~np.isnan(tang)]
                 npos, nneg = int((tt > eps).sum()), int((tt < -eps).sum())
+                if d3:
+                    npos, nneg = space.chirality(xy - qxy, idx); npos, nneg = (npos, nneg) if hand > 0 else (nneg, npos)
                 add2(tid, row, epoch, name, 'n16.handedness_index', (npos - nneg) / (npos + nneg) if npos + nneg else NAN, '1', nr)
                 lab3 = {1: 'outward', 0: 'zero', -1: 'inward'}
                 for a_ in (1, 0, -1):
@@ -874,7 +932,7 @@ def compute(ds, eps=EPS_ZERO, summaries=True):
                 qm = pos[rf['track_id']]; qm = qm[(qm['frame'] >= f_lo) & (qm['frame'] <= f_hi)]
                 ref_series[name] = dict(scope=rf['scope'], have=have, q=qxy, d=d, rho={int(fr[i]): float(rho[j]) for j, i in enumerate(idx)},
                                         cls={int(fr[i]): int(cls[j]) for j, i in enumerate(idx)},
-                                        qmap={int(f): (float(a_), float(b_)) for f, a_, b_ in zip(qm['frame'], qm['x'], qm['y'])})
+                                        qmap={int(f): v_ for f, v_ in zip(qm['frame'], qm[AX].to_numpy(float))})
 
             # ---- two references: anchor of scope unit, target of wider scope
             for an in sorted(k for k, v in ref_series.items() if v['scope'] == 'unit'):
@@ -884,12 +942,16 @@ def compute(ds, eps=EPS_ZERO, summaries=True):
                     for j, i in enumerate(consec):
                         if not (A['have'][i] and A['have'][i + 1] and B['have'][i] and B['have'][i + 1]):
                             continue
-                        ax_ = B['q'][i + 1] - A['q'][i + 1]; la = math.hypot(ax_[0], ax_[1])
+                        ax_ = B['q'][i + 1] - A['q'][i + 1]; la = float(space.norm(ax_))
                         if la == 0:
                             continue
                         ex, ey = ax_[0] / la, ax_[1] / la
                         wx = (xy[i + 1, 0] - A['q'][i + 1, 0]) - (xy[i, 0] - A['q'][i, 0]); wy = (xy[i + 1, 1] - A['q'][i + 1, 1]) - (xy[i, 1] - A['q'][i, 1])
-                        ys.append((wx * ex + wy * ey) / dt); zs.append(abs(ex * wy - ey * wx) / dt)
+                        if d3:
+                            ew = ax_ / la; wv = (xy[i + 1] - A['q'][i + 1]) - (xy[i] - A['q'][i])
+                            ys.append(float(space.dot(wv, ew)) / dt); zs.append(float(space.norm(space.cross(ew, wv))) / dt)
+                        else:
+                            ys.append((wx * ex + wy * ey) / dt); zs.append(abs(ex * wy - ey * wx) / dt)
                         ra, rb = (A['d'][i + 1] - A['d'][i]) / dt, (B['d'][i + 1] - B['d'][i]) / dt
                         if abs(ra) + abs(rb) > eps:
                             tw.append((ra + rb) / (abs(ra) + abs(rb)))
@@ -898,8 +960,8 @@ def compute(ds, eps=EPS_ZERO, summaries=True):
                     add2(tid, row, epoch, lab, 'n6.off_axis_rate', float(np.mean(zs)) if zs else NAN, L + '/' + T, n2r)
                     add2(tid, row, epoch, lab, 'n6.tug_of_war_index', float(np.mean(tw)) if tw else NAN, '1', n2r)
             store.setdefault((tr['subject_id'], tr['unit_id'], epoch, f_lo, f_hi), []).append(
-                dict(tid=tid, fr=fr, xy=xy, steps={int(fr[i]): (float(u[j, 0]), float(u[j, 1]), float(sp[j])) for j, i in enumerate(consec)}, refs=ref_series, kind=kind,
-                     cells=cells, ms=float(sp.mean()) if ns else NAN, commit=commit, sx=[float(xy[i, 0]) for i in consec], sy=[float(xy[i, 1]) for i in consec]))
+                dict(tid=tid, fr=fr, xy=xy, steps={int(fr[i]): tuple(float(a_) for a_ in u[j]) + (float(sp[j]),) for j, i in enumerate(consec)}, refs=ref_series, kind=kind,
+                     cells=cells, ms=float(sp.mean()) if ns else NAN, commit=commit, sx=[float(xy[i, 0]) for i in consec], sy=[float(xy[i, 1]) for i in consec], sp=xy[consec] if ns else np.zeros((0, nd)), su=u))
 
     # ------------------------------------------------------------ metrics of a unit (level N9)
     umet = []
@@ -912,7 +974,7 @@ def compute(ds, eps=EPS_ZERO, summaries=True):
     for k in sorted(store):
         tl = sorted(store[k], key=lambda t: t['tid']); f_lo, f_hi = k[3], k[4]; kind = tl[0]['kind']
         F = sorted(set(f for t in tl for f in t['steps']))
-        addu(k, '', 'n9.active_protrusion_count', float(np.mean([sum(1 for t in tl if f in t['steps'] and t['steps'][f][2] > 0) for f in F])) if F else NAN, 'count', len(F), kind)
+        addu(k, '', 'n9.active_protrusion_count', float(np.mean([sum(1 for t in tl if f in t['steps'] and t['steps'][f][-1] > 0) for f in F])) if F else NAN, 'count', len(F), kind)
         dur = (f_hi - f_lo + 1) * dt
         addu(k, '', 'n9.protrusion_birth_rate', sum(1 for t in tl if t['fr'][0] > f_lo) / dur, '1/' + T, len(tl), kind)
         addu(k, '', 'n9.protrusion_death_rate', sum(1 for t in tl if t['fr'][-1] < f_hi) / dur, '1/' + T, len(tl), kind)
@@ -924,11 +986,15 @@ def compute(ds, eps=EPS_ZERO, summaries=True):
                     continue
                 for i, f in enumerate(t['fr']):
                     if r['have'][i] and r['d'][i] > 0:
-                        geo.setdefault(int(f), []).append((t['xy'][i, 0] - r['q'][i, 0], t['xy'][i, 1] - r['q'][i, 1], r['d'][i]))
+                        geo.setdefault(int(f), []).append(tuple(t['xy'][i] - r['q'][i]) + (r['d'][i],))
             pol, order, cov = [], [], []
             for f in sorted(geo):
                 g_ = geo[f]
                 if len(g_) < 2:
+                    continue
+                if d3:
+                    G_ = np.array(g_, float); pol.append(float(space.norm(G_[:, :3].sum(axis=0))) / float(G_[:, 3].sum())); G_ = G_[:, :3] / G_[:, 3:]
+                    order.append(float(space.norm(G_.mean(axis=0)))); cov.append((1 + math.cos(space.largest_empty_cap(G_))) / 2)
                     continue
                 pol.append(math.hypot(sum(a_[0] for a_ in g_), sum(a_[1] for a_ in g_)) / sum(a_[2] for a_ in g_))
                 ang = sorted(math.atan2(a_[1], a_[0]) for a_ in g_)
@@ -968,8 +1034,8 @@ def compute(ds, eps=EPS_ZERO, summaries=True):
             for f in F:
                 if f in qmap and f + 1 in qmap:
                     st = [t['steps'][f] for t in tl if f in t['steps']]
-                    mx_, my_ = float(np.mean([a_[0] for a_ in st])), float(np.mean([a_[1] for a_ in st]))
-                    num += (qmap[f + 1][0] - qmap[f][0]) * mx_ + (qmap[f + 1][1] - qmap[f][1]) * my_; den_s += mx_ ** 2 + my_ ** 2; nf += 1
+                    mv_ = [float(np.mean([a_[c_] for a_ in st])) for c_ in range(nd)]
+                    num += sum((qmap[f + 1][c_] - qmap[f][c_]) * mv_[c_] for c_ in range(nd)); den_s += sum(v_ ** 2 for v_ in mv_); nf += 1
             addu(k, an, 'n9.soma_tip_coupling', num / den_s if nf and den_s > EPS2 else NAN, '1', nf, kind)
 
     # ------------------------------------------------------------ territory of a unit, field of a subject, response of a track
@@ -988,8 +1054,8 @@ def compute(ds, eps=EPS_ZERO, summaries=True):
             for f, c_ in zip(t['fr'], t['cells']):
                 byf.setdefault(int(f), set()).add(c_)
         allc = set().union(*byf.values()); pts = np.vstack([t['xy'] for t in tl])
-        ha_u = hull(pts)[0] if len(pts) >= 2 else NAN
-        addu(k, '', 'n10.territory_coverage', len(allc) * GRID ** 2 / ha_u if not math.isnan(ha_u) and ha_u > EPS2 else NAN, '1', len(pts), kind)
+        ha_u = (space.hull3(pts)['volume'] if d3 else hull(pts)[0]) if len(pts) >= 2 else NAN
+        addu(k, '', 'n10.territory_coverage', len(allc) * GRID ** nd / ha_u if not math.isnan(ha_u) and ha_u > EPS2 else NAN, '1', len(pts), kind)
         acc = set(); tsv = NAN
         for f in sorted(byf):
             acc |= byf[f]
@@ -1006,12 +1072,12 @@ def compute(ds, eps=EPS_ZERO, summaries=True):
         mt = [t for t in tips_ if not math.isnan(t['ms'])]
         mor = NAN
         if len(mt) >= 3:
-            z = np.array([t['ms'] for t in mt]); z = z - z.mean(); cx = [float(t['xy'][:, 0].mean()) for t in mt]; cy = [float(t['xy'][:, 1].mean()) for t in mt]
+            z = np.array([t['ms'] for t in mt]); z = z - z.mean(); cx = [np.array([float(t['xy'][:, c_].mean()) for c_ in range(nd)]) for t in mt]
             num = w_ = 0.0
             for a_ in range(len(mt)):
                 for b_ in range(len(mt)):
                     if a_ != b_:
-                        dist = math.hypot(cx[a_] - cx[b_], cy[a_] - cy[b_])
+                        dist = float(space.norm(cx[a_] - cx[b_]))
                         if dist > EPS_ZERO:
                             num += z[a_] * z[b_] / dist; w_ += 1.0 / dist
             if float((z ** 2).sum()) > EPS2 and w_ > 0:
@@ -1020,7 +1086,10 @@ def compute(ds, eps=EPS_ZERO, summaries=True):
         X = np.array([a_ for t in tips_ for a_ in t['sx']]); Y = np.array([a_ for t in tips_ for a_ in t['sy']])
         DX = np.array([t['steps'][f][0] for t in tips_ for f in sorted(t['steps'])]); DY = np.array([t['steps'][f][1] for t in tips_ for f in sorted(t['steps'])])
         div = NAN
-        if len(X) >= 3:
+        if d3 and len(X) >= 4:
+            P_ = np.vstack([t['sp'] for t in tips_]); U_ = np.vstack([t['su'] for t in tips_]); P_ = P_ - P_.mean(axis=0); G_ = P_.T @ P_; H_ = P_.T @ U_
+            a_ = [space.solve3(G_, H_[:, c_]) for c_ in range(3)]; div = float(a_[0][0] + a_[1][1] + a_[2][2]) / dt if a_[0] is not None else NAN
+        elif not d3 and len(X) >= 3:
             xc, yc = X - X.mean(), Y - Y.mean()
             sxx, syy, sxy = float((xc * xc).sum()), float((yc * yc).sum()), float((xc * yc).sum())
             det = sxx * syy - sxy * sxy
@@ -1045,8 +1114,8 @@ def compute(ds, eps=EPS_ZERO, summaries=True):
         if 'post' not in bytid[tid]:
             continue
         kp, tp = bytid[tid]['post']; row = dict(subject_id=kp[0], unit_id=kp[1], data_kind=tp['kind'])
-        post = [tp['steps'][f][2] for f in sorted(tp['steps'])]; pf = sorted(tp['steps'])
-        base = [bytid[tid]['baseline'][1]['steps'][f][2] for f in sorted(bytid[tid]['baseline'][1]['steps'])] if 'baseline' in bytid[tid] else []
+        post = [tp['steps'][f][-1] for f in sorted(tp['steps'])]; pf = sorted(tp['steps'])
+        base = [bytid[tid]['baseline'][1]['steps'][f][-1] for f in sorted(bytid[tid]['baseline'][1]['steps'])] if 'baseline' in bytid[tid] else []
         gain = lat = NAN
         if base and post:
             mb = float(np.mean(base))
@@ -1061,13 +1130,13 @@ def compute(ds, eps=EPS_ZERO, summaries=True):
         add2(tid, row, 'post', '', 'n12.response_latency', lat, T, len(post))
 
     # ------------------------------------------------------------ metrology of the data set (level N0)
-    mrow = marks_metrology(obs, L, eps)
+    mrow = marks_metrology(obs, L, eps, d3)
     od = obs.sort_values(['track_id', 'frame']); dfr = od.groupby('track_id')['frame'].diff().to_numpy(); roles = od['role'].to_numpy()
 
     for nm_ in sorted(nshare):
         a_ = np.concatenate([v_[0] for v_ in nshare[nm_]]); b_ = np.concatenate([v_[1] for v_ in nshare[nm_]])
         mrow.append(dict(quantity='n0.reference_noise_share.range_rate', reference=nm_, value=float(b_.var() / a_.var()) if len(a_) >= 2 and a_.var() > EPS2 else NAN, unit='1', n=int(len(a_))))
-    v1, v2, nf_ = cards.field_drift(obs, dt)
+    v1, v2, nf_ = cards.field_drift(obs, dt, AX)
     mrow.append(dict(quantity='n0.field_drift.rms_speed', reference='', value=v1, unit=L + '/' + T, n=nf_)); mrow.append(dict(quantity='n0.field_drift.net_speed', reference='', value=v2, unit=L + '/' + T, n=nf_))
     tg = dfr[(roles == 'tip') & ~np.isnan(dfr)]
     mrow.append(dict(quantity='n0.effective_temporal_resolution', reference='', value=2 * dt * float(tg.mean()) if len(tg) else NAN, unit=T, n=int(len(tg))))

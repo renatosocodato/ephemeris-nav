@@ -1,0 +1,62 @@
+# What each metric is when the positions hold z (n_dim: 3). A card that is not listed keeps its definition: it uses only distances, inner
+# products, states of a distance and times, which mean the same in the plane and in space. With n_dim: 2 nothing here applies.
+#
+# definition   what is computed in space (d = 3); unit when it differs from the card
+# not_defined  has no counterpart in space: the value is missing with the reason not_defined_in_space
+# space_only   cards that exist only with n_dim: 3; in the plane they have no rows
+# Orientation: signs of chirality hold for a right-handed frame. `z_orientation` (into_sample or out_of_sample) and `axis_orientation` say how z and y were
+# recorded, and the sign is turned when the recorded frame is left-handed.
+
+definition:
+  n0.localization_error: "two values: sigma per axis in the plane and sigma_z along the optical axis (localization_error_z), which is usually larger"
+  n0.quantization_step: "one lattice in the plane and one along z (n0.quantization_step.z), because the plane spacing differs from the pixel"
+  n0.reference_jitter: "steps in space; the share unmoved by chance is the product of the shares of the plane and of z, each with its own lattice"
+  n0.speed_noise_floor: "mean length of a step at rest, E||(e_x, e_y, e_z)|| with variances 2 sigma^2, 2 sigma^2, 2 sigma_z^2, over dt; 4 sigma / sqrt(pi) / dt when sigma_z = sigma"
+  n0.min_detectable_displacement: "displacement exceeded at rest with probability alpha, from the distribution of the same length"
+  n1.planar_speed: "speed in space, ||u|| / dt; the column keeps its name"
+  n1.heading: "azimuth atan2(u_y, u_x), and the column elevation = atan2(u_z, ||(u_x, u_y)||)"
+  n1.turning_angle: "angle between successive steps, atan2(||u x v||, u . v), from 0 to pi; it has no sign in space"
+  n1.tangential_rate: "||e_r x u|| / dt, not negative"
+  n1.angular_velocity: "angle between successive radius vectors / dt, not negative"
+  n1.bearing_to_reference: "angle between the step and the direction to the reference, from 0 to pi"
+  n1.two_centre_coordinates: "the two ranges; a line in space has no sides, so axis_side is missing"
+  n2.gyration_anisotropy: "relative shape anisotropy 1 - 3 (l1 l2 + l2 l3 + l3 l1) / (l1 + l2 + l3)^2: 0 isotropic, 1 a line, as in the plane"
+  n2.convex_hull_area: "area of the surface of the convex hull; a flat hull counts both faces"
+  n2.path_fractal_dimension: "held between 1 and 3"
+  n5.generalized_diffusion_coefficient: "K from MSD = 6 K t^alpha"
+  n5.non_gaussian_parameter: "3 <r^4> / (5 <r^2>^2) - 1"
+  n6.angular_concentration: "kappa of a von Mises-Fisher distribution about the direction of the reference, coth(kappa) - 1 / kappa = |<cos psi>|, the resultant length; V test with variance 1/3"
+  n9.polarization_order: "length of the mean unit vector from the anchor to the tips"
+  n9.angular_coverage: "1 - share of the sphere in the largest empty cap between the tips"
+  n10.velocity_divergence: "trace of the 3 x 3 matrix of the affine fit"
+  n10.territory_coverage: "visited cubes over the volume of the convex hull"
+  n10.tip_pair_correlation: "shells of a sphere, against a uniform density over the volume of the hull"
+  n11.heading_target_information: "eight octants of the sphere in place of eight sectors of the circle"
+  n11.gradient_sensing_capacity: "eight octants of the sphere in place of eight sectors of the circle"
+  n11.direction_fisher_information: "kappa (coth(kappa) - 1 / kappa), per tangent direction"
+  n15.hull_area_ratio: "surface of the hull over 2 sigma^2 sum_i sum_j (i j)^-0.5, four times the mean hull area of a planar projection of n isotropic Gaussian steps (Cauchy)"
+  n16.angular_momentum: "length of the mean vector (p - q) x u / dt"
+  n16.winding_number: "turns about the axis of the mean angular momentum through the reference"
+  n16.signed_swept_area: "length of the vector 0.5 sum_i (p[i] - q[i]) x (p[i+1] - q[i+1]), not negative"
+  n16.handedness_index: "(right - left) / (right + left) by the sign of r[i] . (r[i+1] x r[i+2]), r the position from the reference: true chirality, the same from every point of view"
+  n16.rotational_isotropy: "length of the mean unit step vector"
+  n16.mirror_asymmetry: "skewness of the torsion angle (signed angle between the planes of successive pairs of steps); a torsion of half a turn has no sign and counts half on each side"
+  n17.bundle_persistence_length: "-mean step / ln <cos phi>: tangent correlations decay twice as fast in space as in the plane for the same stiffness"
+  n18.search_efficiency: {is: "volume of the visited cubes over the path length", unit: L^2}
+  n18.revisit_rate: "cubes in place of cells"
+  n18.detection_time: "targets on a cubic lattice in the volume of the hull, found within a ball"
+  n18.coverage_per_energy: {is: "explored_volume_rate over surveillance_energy_cost", unit: L^3}
+  n19.kalman_state_estimate: "three axes, the noise along z being sigma_z"
+  n5.motion_model_class: "likelihoods over three axes"
+  n21.coverage_persistent_homology: "balls in place of discs; the radius at which they become one piece (holes of the union are not followed)"
+
+not_defined:
+  n2.convex_hull_perimeter: "a body has no perimeter"
+  n2.explored_area_rate: "see explored_volume_rate"
+  n15.hull_perimeter_ratio: "a body has no perimeter"
+
+space_only:
+  n2.convex_hull_volume: {is: "volume of the convex hull of the positions", unit: L^3}
+  n2.explored_volume_rate: {is: "volume of the union of balls of radius r = 2 length units around visited positions (counted on a lattice of side 0.25) / duration", unit: L^3/T}
+  n15.hull_volume_ratio: {is: "convex_hull_volume / (sigma^3 E|det G| / 6 sum_{i+j+k<=n} (i j k)^-0.5), E|det G| = 2 sqrt(2 / pi) for a 3 x 3 standard normal matrix: the expectation for n isotropic Gaussian steps", unit: "1"}
+  n21.tip_depth: {is: "mean z of the tip and its mean rate, positive into the sample (the sign is reversed with z_orientation: out_of_sample)", unit: L}
