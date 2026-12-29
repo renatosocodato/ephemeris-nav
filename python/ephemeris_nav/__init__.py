@@ -2,7 +2,7 @@
 
 Written from spec/metrics.yaml.
 """
-__version__ = '0.1.0rc3'
+__version__ = '0.1.0'
 TRACK_METRICS = ['n0.gap_fraction', 'n0.track_completeness',
          'n2.path_length', 'n2.net_displacement', 'n2.global_velocity', 'n2.straightness', 'n2.amplitude', 'n2.radius_of_gyration',
          'n3.mean_speed', 'n3.median_speed', 'n3.speed_cv', 'n3.pause_fraction',

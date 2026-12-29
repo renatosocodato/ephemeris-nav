@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0-rc3 (release candidate)
+## 0.1.0 (29 December 2026)
 
 The first complete version.
 

@@ -1,6 +1,6 @@
 # NAVIGATOR-Ephemeris: the output family. The product of a run is the bundle, not the code.
 # Checked by tools/check_spec.py: every level reaches at least one table and one figure.
-version: 0.1.0-rc3
+version: 0.1.0
 status: release candidate; every product listed is generated for the demonstration data set, except the panels marked needs
 
 principle: >

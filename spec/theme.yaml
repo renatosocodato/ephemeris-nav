@@ -1,6 +1,6 @@
 # NAVIGATOR output theme. Typography and line weights are those of r/theme/theme.R;
 # navy, gold and blue, plus an orange for the lesion.
-version: 0.1.0-rc3
+version: 0.1.0
 typography: {family: Arial, tick_pt: 6.5, axis_pt: 7.0, title_pt: 7.5, legend_pt: 6.5, tag_pt: 9.0, annotation_pt: 6.0, min_pt: 5.0}
 lines: {axis: 0.3, data: 0.5, emphasis: 0.7, hair: 0.25}
 figure: {width_mm: 180, dpi: 600, formats: [pdf, png, svg], title_max_words: 6}

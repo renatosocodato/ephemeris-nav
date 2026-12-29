@@ -1,6 +1,6 @@
 # NAVIGATOR-Ephemeris: metric catalogue (the card is data)
 # Checked and expanded by tools/check_spec.py, which also writes docs/METRIC_CATALOGUE.md.
-version: 0.1.0-rc3
+version: 0.1.0
 status: release candidate; every formula, law or constant from the literature has its verdict and sources in spec/verification.yaml
 
 notation:

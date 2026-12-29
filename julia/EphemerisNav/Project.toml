@@ -1,6 +1,6 @@
 name = "EphemerisNav"
 uuid = "6f1c2b9e-3d47-4c8a-9b21-5e0a7d4c1f30"
-version = "0.1.0-rc3"
+version = "0.1.0"
 authors = ["Renato Socodato"]
 
 [deps]

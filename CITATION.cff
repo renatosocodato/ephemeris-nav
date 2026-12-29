@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it with these metadata."
 title: "NAVIGATOR-Ephemeris: physics and statistics of tracked trajectories"
 type: software
-version: 0.1.0-rc3
-date-released: '2026-12-25'
+version: 0.1.0
+date-released: '2026-12-29'
 license: Apache-2.0
 repository-code: https://github.com/renatosocodato/ephemeris-nav
 url: https://pypi.org/project/ephemeris-nav/

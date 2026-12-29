@@ -1,5 +1,5 @@
 # NAVIGATOR-Ephemeris: architecture as data. The loop is checked by tools/check_spec.py.
-version: 0.1.0-rc3
+version: 0.1.0
 status: release candidate; simulators native in Julia, called from Python
 
 principle: >

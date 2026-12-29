@@ -1,5 +1,5 @@
 # NAVIGATOR-Ephemeris: canonical input contract. Prose in spec/DATA_CONTRACT.md.
-version: 0.1.0-rc3
+version: 0.1.0
 interchange: {primary: "Parquet (Arrow)", fallback: CSV, metadata: "JSON or YAML sidecar"}
 
 types: {id: string, int: integer, float: floating point, str: string, bool: boolean, enum: one of the listed values}

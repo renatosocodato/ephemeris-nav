@@ -3,7 +3,7 @@
 # conformance/literature_contract.py tests each law by simulation or by a numerical solution that does not use the engines; what remains
 # are definitions and measured constants (memory coefficient, capping, GTPase and elongation rates, the ratio of fluctuation to response).
 # verdict: confirmed | conditional (right under stated conditions) | corrected (the card was changed) | unresolved
-version: 0.1.0-rc3
+version: 0.1.0
 
 entries:
   - cards: [n0.speed_noise_floor]

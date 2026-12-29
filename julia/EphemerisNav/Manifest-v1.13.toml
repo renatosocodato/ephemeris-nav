@@ -129,7 +129,7 @@ version = "1.4.1"
 deps = ["CSV", "DataFrames", "JSON", "LinearAlgebra", "PrecompileTools", "SpecialFunctions", "Statistics"]
 path = "."
 uuid = "6f1c2b9e-3d47-4c8a-9b21-5e0a7d4c1f30"
-version = "0.1.0-rc3"
+version = "0.1.0"
 
 [[deps.FileWatching]]
 uuid = "7b1f6079-737a-58dc-b8bc-7a2ca5c1b5ee"

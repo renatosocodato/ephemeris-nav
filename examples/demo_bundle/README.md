@@ -9,4 +9,4 @@
 - `reports/`: start with `master.md`; one summary per level, `contrasts.md` when groups are compared, `methods.md`, `summary.json`.
 - `manifest.json`: checksums, versions, parameters.
 
-Levels run: N0, N1, N2, N3, N4, N5, N6, N9, N10, N11, N12, N15, N16, N17, N18, N20. Specification 0.1.0-rc3, software 0.1.0rc3 (python).
+Levels run: N0, N1, N2, N3, N4, N5, N6, N9, N10, N11, N12, N15, N16, N17, N18, N20. Specification 0.1.0, software 0.1.0 (python).
